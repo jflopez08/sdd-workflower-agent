@@ -106,6 +106,7 @@
 
 - **Goal:** Apply any missing metadata fields to `python-qa/SKILL.md`.
 - **Phase:** 1 | **Req:** REQ-1
+- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
 
 **Steps:** Same pattern as T1-02, applied to `python-qa/SKILL.md`.
 
