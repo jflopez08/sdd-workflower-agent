@@ -439,7 +439,7 @@ git status --porcelain
 
 All of the following must be true before Phase 1 is marked complete:
 
-- [ ] T1-01: Findings table produced and covers all SKILL.md files.
+- [x] T1-01: Findings table produced and covers all SKILL.md files.
 - [ ] T1-02 through T1-12: All SKILL.md files pass metadata completeness check.
 - [ ] T1-13: Workstream A commit created.
 - [ ] T1-14: `scripts/sync-skill-versions.sh` exists and is executable.
