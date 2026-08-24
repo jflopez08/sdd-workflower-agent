@@ -206,6 +206,19 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 # Should produce no output
 ```
 
+> **pyyaml / virtual environment requirement:** `pyyaml` is not installed by default on
+> macOS or many Linux distributions. All YAML validation commands that import `yaml` must
+> use a virtual environment:
+> ```bash
+> VENV_DIR=$(mktemp -d)
+> python3 -m venv "$VENV_DIR"
+> "$VENV_DIR/bin/pip" install --quiet pyyaml
+> # Use "$VENV_DIR/bin/python3" for any "import yaml" commands.
+> rm -rf "$VENV_DIR"
+> ```
+> The `sync-skill-versions.sh` script itself does not import `yaml` — it uses pure regex
+> patching — so it does **not** require this virtual environment.
+
 ---
 
 ## Risks & Tradeoffs
@@ -290,6 +303,8 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 4. ✅ All modified SKILL.md files parse as valid YAML frontmatter.
 5. ✅ `release-publish/SKILL.md` references the sync script in its pipeline steps.
 6. ✅ `specs/` documents are committed and complete.
+7. ✅ Git tag `v1.1.0` created and pushed; all SKILL.md files carry `metadata.version: "1.1.0"`;
+   GitHub release `v1.1.0` published.
 
 ---
 

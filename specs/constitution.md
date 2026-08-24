@@ -137,9 +137,32 @@ to sibling skills) are allowed.
 
 - No `npm`, `node`, `brew`, `pip`, or `gem` packages as script dependencies.
 - No external HTTP calls from `scripts/` (no `curl` to third-party APIs).
-- No Python packages beyond the standard library.
+- No Python packages beyond the standard library **in `scripts/`** (the sync script uses
+  only `re`, `sys`, and `os`).
 
-### 3.3 New Dependency Approval
+### 3.3 pyyaml — Virtual Environment Requirement
+
+`pyyaml` is **not** part of the Python standard library and is not installed by default on
+macOS or most Linux distributions. Any command (in tasks, validation gates, or agent
+procedures) that runs `import yaml` must use a virtual environment:
+
+```bash
+VENV_DIR=$(mktemp -d)
+python3 -m venv "$VENV_DIR"
+"$VENV_DIR/bin/pip" install --quiet pyyaml
+# … run commands with "$VENV_DIR/bin/python3" …
+rm -rf "$VENV_DIR"
+```
+
+Rules:
+- **`scripts/sync-skill-versions.sh`** must never `import yaml`; use pure-regex frontmatter
+  patching only (this is already the design per DEC-003).
+- **Validation and verification scripts** (run manually or by agents) that parse YAML
+  frontmatter must always use the venv pattern above.
+- **Agent-run inline `python3 -c` commands** that import `yaml` must use the venv pattern.
+- The temporary venv directory must be cleaned up (`rm -rf`) after each use.
+
+### 3.4 New Dependency Approval
 
 Any new dependency must be documented in `specs/decisions.md` with:
 - Why the dependency is needed.

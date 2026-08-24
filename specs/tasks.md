@@ -64,7 +64,15 @@
 1. Read T1-01 findings for `gh-workflows`.
 2. If all fields are present and non-empty, mark task complete (no changes needed).
 3. Otherwise, apply targeted `apply_diff` patches for each missing field only.
-4. Verify YAML validity: `python3 -c "import yaml; yaml.safe_load(open('gh-workflows/SKILL.md').read().split('---')[1])"`
+4. Verify YAML validity using a virtual environment (pyyaml is not installed by default):
+   ```bash
+   VENV_DIR=$(mktemp -d)
+   python3 -m venv "$VENV_DIR"
+   "$VENV_DIR/bin/pip" install --quiet pyyaml
+   "$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('gh-workflows/SKILL.md').read().split('---')[1])"
+   echo "Exit: $?"
+   rm -rf "$VENV_DIR"
+   ```
 
 **Verification:**
 - `grep -A 20 '^---' gh-workflows/SKILL.md` shows all required fields.
@@ -306,11 +314,16 @@ git status --porcelain
    grep -r "version:" */SKILL.md | grep -v "$VERSION"
    # Expected: no output
    ```
-4. Validate YAML for each SKILL.md:
+4. Validate YAML for each SKILL.md using a virtual environment (pyyaml is not installed by
+   default):
    ```bash
+   VENV_DIR=$(mktemp -d)
+   python3 -m venv "$VENV_DIR"
+   "$VENV_DIR/bin/pip" install --quiet pyyaml
    for f in $(find . -name 'SKILL.md' -not -path './.git/*'); do
-     python3 -c "import yaml; yaml.safe_load(open('$f').read().split('---')[1])" && echo "OK: $f" || echo "FAIL: $f"
+     "$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('$f').read().split('---')[1])" && echo "OK: $f" || echo "FAIL: $f"
    done
+   rm -rf "$VENV_DIR"
    ```
 5. Run script a second time; verify no files changed (idempotency):
    ```bash
@@ -372,7 +385,15 @@ git status --porcelain
 
 **Verification:**
 - `grep -A 5 'sync-skill' release-publish/SKILL.md` shows the new step.
-- YAML parse: `python3 -c "import yaml; yaml.safe_load(open('release-publish/SKILL.md').read().split('---')[1])"`
+- YAML parse (use a virtual environment — pyyaml is not installed by default):
+  ```bash
+  VENV_DIR=$(mktemp -d)
+  python3 -m venv "$VENV_DIR"
+  "$VENV_DIR/bin/pip" install --quiet pyyaml
+  "$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('release-publish/SKILL.md').read().split('---')[1])"
+  echo "Exit: $?"
+  rm -rf "$VENV_DIR"
+  ```
 
 **Dependencies:** T1-17
 
@@ -444,6 +465,81 @@ git status --porcelain
 
 ---
 
+
+## Phase 1 — Workstream E: Tag Release
+
+### T1-22: Tag release v1.1.0 and update all skill `metadata.version` fields
+
+- **Goal:** After all Phase 1 workstreams (A–D) are complete and the Phase 1 snapshot is
+  committed, cut the `v1.1.0` release and confirm every `metadata.version` field in every
+  SKILL.md is updated to `1.1.0`.
+- **Phase:** 1 | **Req:** REQ-2 (version synchronization)
+- **Expected changes:**
+  - `VERSION` file updated to `1.1.0`
+  - All `SKILL.md` files — `metadata.version: "1.1.0"`
+  - `CHANGELOG.md` — Phase 1 entry added
+  - Git tag `v1.1.0` created and pushed
+
+**Steps:**
+
+1. Confirm all Phase 1 completion-gate items (T1-01 through T1-21 and the phase snapshot)
+   are checked before proceeding.
+2. Run `release-prepare` to draft `release-notes/RELEASE_NOTES.md` and confirm the
+   proposed version bump is `1.1.0`.
+3. Update `VERSION` to `1.1.0`:
+   ```bash
+   echo "1.1.0" > VERSION
+   ```
+4. Run the version sync script to stamp all SKILL.md files:
+   ```bash
+   ./scripts/sync-skill-versions.sh
+   ```
+5. Verify all skills now carry `1.1.0`:
+   ```bash
+   VENV_DIR=$(mktemp -d)
+   python3 -m venv "$VENV_DIR"
+   "$VENV_DIR/bin/pip" install --quiet pyyaml
+   VERSION=$(cat VERSION)
+   for f in $(find . -name 'SKILL.md' -not -path './.git/*'); do
+     "$VENV_DIR/bin/python3" -c "
+   import yaml, sys
+   with open('$f') as fh:
+       content = fh.read()
+   parts = content.split('---', 2)
+   if len(parts) < 3:
+       print('FAIL (no frontmatter): $f'); sys.exit(1)
+   fm = yaml.safe_load(parts[1])
+   ver = (fm.get('metadata') or {}).get('version', '')
+   if ver != '$VERSION':
+       print(f'VERSION MISMATCH: $f — got {ver}')
+   else:
+       print(f'OK: $f ({ver})')
+   "
+   done
+   rm -rf "$VENV_DIR"
+   ```
+   Expected: all lines print `OK: ... (1.1.0)`.
+6. Update `CHANGELOG.md` with the Phase 1 entry.
+7. Stage, commit, tag, and push:
+   ```bash
+   git add VERSION '*/SKILL.md' CHANGELOG.md
+   git commit -m "chore(release): release v1.1.0"
+   git tag v1.1.0
+   git push origin main --tags
+   ```
+8. Create the GitHub release (via `release-publish` skill or `gh release create`).
+
+**Verification:**
+- `cat VERSION` returns `1.1.0`.
+- `grep -r 'version:' */SKILL.md | grep -v '"1.1.0"'` produces no output.
+- `git tag -l 'v1.1.0'` returns `v1.1.0`.
+- GitHub release `v1.1.0` visible in the repository.
+
+**Dependencies:** T1-20, T1-21, Phase 1 snapshot committed.
+
+---
+
+
 ## Phase 1 — Completion Gate
 
 All of the following must be true before Phase 1 is marked complete:
@@ -460,3 +556,4 @@ All of the following must be true before Phase 1 is marked complete:
 - [ ] T1-20: Workstream C commit created.
 - [ ] T1-21: All `specs/` documents committed.
 - [ ] Phase 1 snapshot created in `specs/phases/phase-01/`.
+- [ ] T1-22: `VERSION` set to `1.1.0`; all SKILL.md `metadata.version` fields read `"1.1.0"`; git tag `v1.1.0` created and pushed; GitHub release published.

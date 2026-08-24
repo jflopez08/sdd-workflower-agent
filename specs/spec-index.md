@@ -56,6 +56,7 @@ Use this file to quickly answer:
 | SPEC-018 | Automated skill version synchronization | Planned | Phase 1 (v1.1.0) | [`tasks.md`](tasks.md), [`plan.md`](plan.md) |
 | SPEC-019 | CI/CD metadata lint gate | Planned | Phase 2 | [`plan.md`](plan.md) |
 | SPEC-020 | Skill eval infrastructure | Planned | Phase 2 | [`plan.md`](plan.md) |
+| SPEC-021 | Phase 1 v1.1.0 tag release | Planned | Phase 1 (v1.1.0) | [`tasks.md T1-22`](tasks.md), [`decisions.md DEC-006`](decisions.md) |
 
 ---
 
@@ -131,6 +132,19 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 
 ---
 
+### SPEC-021: Phase 1 v1.1.0 tag release
+
+- **Status:** Planned (Phase 1, v1.1.0)
+- **Summary:** Task T1-22 — bump `VERSION` to `1.1.0`, run `sync-skill-versions.sh`, commit,
+  tag `v1.1.0`, and publish a GitHub release. This is the final Phase 1 exit gate and proves
+  the full release pipeline end-to-end with the sync step included.
+- **Current State:** Planned. Follows phase snapshot completion.
+- **Execution State:** [`tasks.md T1-22`](tasks.md), [`decisions.md DEC-006`](decisions.md)
+
+---
+
 ## Version History
 
 - **v1.0** (Phase 1 baseline): Initial specification index for `sdd-workflow` repository.
+- **v1.1** (Phase 1 amendment): Added SPEC-021 (v1.1.0 tag release), documented pyyaml
+  venv requirement (DEC-005), and added DEC-006 (phase-1 tag release decision).

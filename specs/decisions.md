@@ -160,3 +160,104 @@ If user-facing documentation is added in the future, it goes in `docs/`.
 - `specs/` is the authoritative location for requirements, plan, tasks, validation,
   constitution, decisions, risk register, and spec index.
 - No SDD documents appear in the repository root or in `docs/`.
+
+---
+
+## DEC-005: pyyaml validation uses a temporary virtual environment
+
+- **Date:** Phase 1 (amended during active development)
+- **Status:** Accepted
+- **Scope:** Process / Architecture
+- **Related Docs:** [`constitution.md §3.3`](constitution.md), [`validation.md`](validation.md),
+  [`tasks.md`](tasks.md)
+
+### Context
+
+Several validation and verification commands throughout `tasks.md` and `validation.md` call
+`python3 -c "import yaml; yaml.safe_load(...)"` to check YAML frontmatter correctness after
+patching. `pyyaml` is not part of the Python standard library and is not installed by default
+on macOS (via system Python) or most Linux distributions. Running these commands bare would
+fail with `ModuleNotFoundError: No module named 'yaml'` unless the developer happened to
+have pyyaml globally installed.
+
+The `scripts/sync-skill-versions.sh` script itself does **not** import `yaml` (it uses pure
+regex on the raw text — see DEC-003), so the script has no problem. The issue is specific to
+human/agent-run validation commands.
+
+### Decision
+
+All verification commands that `import yaml` must use a temporary virtual environment,
+created and cleaned up inline:
+
+```bash
+VENV_DIR=$(mktemp -d)
+python3 -m venv "$VENV_DIR"
+"$VENV_DIR/bin/pip" install --quiet pyyaml
+"$VENV_DIR/bin/python3" -c "import yaml; ..."
+rm -rf "$VENV_DIR"
+```
+
+This pattern is self-contained, requires no global install, leaves no residue, and works
+identically on macOS and Linux.
+
+### Alternatives Considered
+
+- **Require global `pip install pyyaml`** — Rejected; adds a required setup step not tracked
+  in the constitution and breaks on developer machines with externally-managed Python (PEP 668
+  on modern macOS/Debian).
+- **Use `ruamel.yaml`** — Rejected; same problem, less ubiquitous, not meaningful here.
+- **Parse YAML with pure Python regex / string splitting** — Rejected for validation use; the
+  whole point of the validation command is to confirm the YAML is structurally valid, which
+  requires an actual YAML parser. Pure regex is appropriate for the sync script (which only
+  substitutes a known key-value line) but not for a correctness check.
+- **Rely on developer's existing environment** — Rejected; non-deterministic across machines.
+
+### Consequences
+
+- Every `import yaml` verification command in `tasks.md` and `validation.md` uses the venv
+  pattern.
+- The `sync-skill-versions.sh` script remains venv-free (no `import yaml` in scripts).
+- Constitution §3.3 codifies this rule for all future additions.
+
+---
+
+## DEC-006: Phase 1 closes with a v1.1.0 tag release
+
+- **Date:** Phase 1 (amended during active development)
+- **Status:** Accepted
+- **Scope:** Process
+- **Related Docs:** [`tasks.md T1-22`](tasks.md), [`plan.md §Phase 1 Exit Criteria`](plan.md),
+  [`constitution.md §8`](constitution.md)
+
+### Context
+
+Phase 1 delivers metadata completeness enforcement and version synchronization automation
+(T1-01 through T1-21). Without actually cutting a tagged release at the end of the phase,
+the primary deliverable of Phase 1 — `metadata.version` values in SKILL.md matching the
+repository version — remains unverified against a real release event. Additionally, the
+`sync-skill-versions.sh` script is only exercised in isolation during T1-16; a real release
+end-to-end test is needed.
+
+### Decision
+
+Phase 1 concludes with task T1-22: bump `VERSION` to `1.1.0`, run
+`scripts/sync-skill-versions.sh`, commit, tag `v1.1.0`, and publish a GitHub release. This
+makes all SKILL.md `metadata.version` fields read `"1.1.0"` and proves the full release
+pipeline works with the new sync step integrated.
+
+The tag release (T1-22) is the final gate item in the Phase 1 Completion Gate.
+
+### Alternatives Considered
+
+- **Defer the actual tag to Phase 2** — Rejected; Phase 1's primary deliverable is
+  version synchronization, which is not complete until at least one real release has used the
+  sync script.
+- **Require a Phase 1 tag during Phase 2 pre-work** — Rejected; awkward sequencing and
+  conflates phases.
+
+### Consequences
+
+- `VERSION` at Phase 1 close = `1.1.0`.
+- All SKILL.md files: `metadata.version: "1.1.0"`.
+- Git tag `v1.1.0` exists on `main`.
+- Phase 2 begins from a clean `1.1.0` baseline.

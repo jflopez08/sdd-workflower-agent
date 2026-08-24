@@ -50,10 +50,23 @@ Every SKILL.md in the repository must contain all of the following non-empty fie
 
 ### Per-Skill Verification
 
+> **pyyaml is not installed by default.** Create a virtual environment before running these
+> commands:
+> ```bash
+> VENV_DIR=$(mktemp -d)
+> python3 -m venv "$VENV_DIR"
+> "$VENV_DIR/bin/pip" install --quiet pyyaml
+> # Use "$VENV_DIR/bin/python3" in place of "python3" in every command below.
+> # Remove the venv when done: rm -rf "$VENV_DIR"
+> ```
+
 **Verification command:**
 ```bash
+VENV_DIR=$(mktemp -d)
+python3 -m venv "$VENV_DIR"
+"$VENV_DIR/bin/pip" install --quiet pyyaml
 for f in $(find . -name 'SKILL.md' -not -path './.git/*'); do
-  python3 -c "
+  "$VENV_DIR/bin/python3" -c "
 import yaml, sys
 with open('$f') as file:
     content = file.read()
@@ -72,6 +85,7 @@ else:
     print(f'OK: $f')
 "
 done
+rm -rf "$VENV_DIR"
 ```
 **Expected:** All lines print `OK: ...`
 
@@ -115,10 +129,14 @@ VERSION=$(cat VERSION)
 grep -r "version:" */SKILL.md | grep -v "\"$VERSION\""
 # Expected: no output
 
-# YAML validity
+# YAML validity (pyyaml requires a virtual environment — not installed by default)
+VENV_DIR=$(mktemp -d)
+python3 -m venv "$VENV_DIR"
+"$VENV_DIR/bin/pip" install --quiet pyyaml
 for f in $(find . -name 'SKILL.md' -not -path './.git/*'); do
-  python3 -c "import yaml; yaml.safe_load(open('$f').read().split('---')[1])" || echo "FAIL: $f"
+  "$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('$f').read().split('---')[1])" || echo "FAIL: $f"
 done
+rm -rf "$VENV_DIR"
 # Expected: no FAIL lines
 
 # Idempotency
@@ -140,10 +158,14 @@ git status --porcelain
 
 **Verification command:**
 ```bash
+VENV_DIR=$(mktemp -d)
+python3 -m venv "$VENV_DIR"
+"$VENV_DIR/bin/pip" install --quiet pyyaml
 for f in $(find . -name 'SKILL.md' -not -path './.git/*'); do
   head -1 "$f" | grep -q '^---$' || echo "FAIL (no leading ---): $f"
-  python3 -c "import yaml; yaml.safe_load(open('$f').read().split('---')[1])" 2>&1 | grep -q 'Error' && echo "YAML FAIL: $f" || true
+  "$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('$f').read().split('---')[1])" 2>&1 | grep -q 'Error' && echo "YAML FAIL: $f" || true
 done
+rm -rf "$VENV_DIR"
 # Expected: no output
 ```
 
