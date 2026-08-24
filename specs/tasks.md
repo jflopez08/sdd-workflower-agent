@@ -207,15 +207,15 @@
 
 ---
 
-### T1-12: Patch `status-sdd/SKILL.md`, `task-commit/SKILL.md`, `task-implement/SKILL.md`, `task-merge/SKILL.md`, `task-run/SKILL.md`, `task-verify/SKILL.md` metadata
+### T1-12: Patch `status-sdd/SKILL.md`, `task-commit/SKILL.md`, `task-implement/SKILL.md`, `task-merge/SKILL.md`, `task-run/SKILL.md`, `task-verify/SKILL.md`, `quick-commit/SKILL.md` metadata
 
-- **Goal:** Apply any missing metadata fields to the remaining six task-workflow skill files.
+- **Goal:** Apply any missing metadata fields to the remaining seven task-workflow and direct-commit skill files.
 - **Phase:** 1 | **Req:** REQ-1
 
-**Steps:** Same pattern as T1-02, applied to each of the six files in sequence.
+**Steps:** Same pattern as T1-02, applied to each of the seven files in sequence.
 
 **Verification:**
-- All six files pass the YAML parse check.
+- All seven files pass the YAML parse check.
 - `find . -name 'SKILL.md' | xargs grep -L 'iconName'` produces no output.
 
 **Dependencies:** T1-01
