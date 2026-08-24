@@ -1,0 +1,307 @@
+# SDD Workflow Skills — Project Constitution
+
+**Version:** 1.0 (Phase 1 baseline)
+**Applies to:** All contributors, agents, and automated tooling working in this repository.
+
+---
+
+## 1. Coding Standards
+
+### 1.1 Skill Frontmatter (SKILL.md)
+
+#### Required Fields
+
+Every SKILL.md frontmatter block must contain all of the following fields, in this order:
+
+```yaml
+---
+name: <kebab-case-identifier>
+description: >-
+  <multi-line description with trigger phrases>
+metadata:
+  author: Product Excellence Office
+  version: "<semver>"
+  display_name: <Human-Readable Title>
+  short_description: <One sentence shown in skill list UI.>
+  iconName: <icon-identifier>
+  example_prompts:
+    - "<prompt 1>"
+    - "<prompt 2>"
+    - "<prompt 3>"
+---
+```
+
+#### Field Rules
+
+| Field | Rule |
+|-------|------|
+| `name` | kebab-case; must match the containing directory name exactly |
+| `description` | Multi-line; must include at least one block of trigger phrases |
+| `metadata.author` | Always `"Product Excellence Office"` |
+| `metadata.version` | Quoted semver string; must match repository VERSION file at release time |
+| `metadata.display_name` | Title Case; human-readable; no internal code names |
+| `metadata.short_description` | Single sentence; ends with a period; no markdown |
+| `metadata.iconName` | Non-empty string; use existing icon names from the platform |
+| `metadata.example_prompts` | List of 3–5 realistic invocations |
+
+#### Allowed Optional Fields
+
+Optional fields may appear after `example_prompts`. Permitted optional fields:
+
+- `argument-hint` — Short hint for command palette (e.g. `"[version, e.g. v1.9.0]"`)
+- `user-invocable` — Boolean (defaults to `true`)
+- `disable-model-invocation` — Boolean (defaults to `false`)
+
+No other custom metadata fields are permitted without an update to this constitution.
+
+#### Forbidden Patterns
+
+- Do not use plain (unquoted) strings for `version:` in new skills; always quote.
+- Do not use tabs in YAML frontmatter; indent with two spaces.
+- Do not place content on the same line as a `---` delimiter.
+- Do not nest `example_prompts` items (flat list only).
+
+### 1.2 Shell Scripts
+
+All scripts in `scripts/` must:
+
+- Use `#!/usr/bin/env bash` shebang (not `/bin/sh`).
+- Include `set -euo pipefail` at the top.
+- Be executable (`chmod +x`).
+- Support `--dry-run` flag for all write operations.
+- Print errors to stderr (`>&2`), progress to stdout.
+- Exit with documented codes (0 = success, 1 = config error, 2 = validation error).
+
+### 1.3 Markdown Style (Skill Bodies)
+
+- Use `##` sections for top-level headings within a skill body.
+- Use `###` for sub-sections; avoid deeper nesting where possible.
+- Code blocks must include a language identifier (` ```bash`, ` ```yaml`, ` ```python`).
+- Lines in skill bodies should be kept under 100 characters where practical.
+
+---
+
+## 2. Architecture Rules
+
+### 2.1 Layering
+
+This repository is a flat collection of skills. There is no runtime code beyond scripts.
+
+```
+skills/
+├── <skill-dir>/SKILL.md    # Declarative skill definition
+└── scripts/                 # Automation utilities (version sync, release)
+```
+
+Rules:
+- Skills do not import or depend on each other at runtime.
+- Scripts depend only on: the `VERSION` file, SKILL.md files, and standard Unix tools.
+- No skill body may reference absolute file paths (use relative paths and `~` conventions only).
+
+### 2.2 Dependency Direction
+
+```
+release-publish/SKILL.md  →  scripts/sync-skill-versions.sh  →  VERSION
+release-run/SKILL.md      →  release-publish (via skill orchestration)
+rotate-phase-sdd/SKILL.md →  sdd-docs convention (docs only)
+```
+
+No other cross-skill hard dependencies are permitted. Soft references (documentation links
+to sibling skills) are allowed.
+
+### 2.3 Module Boundaries
+
+| Boundary | Rule |
+|----------|------|
+| `specs/` | SDD documents only. No skill bodies here. |
+| `scripts/` | Automation scripts only. No skill bodies or specs. |
+| `*/SKILL.md` | Each SKILL.md is self-contained. |
+| `*/README.md` | Human-facing documentation for the skill directory. |
+| `release-notes/` | Release notes only (`RELEASE_NOTES.md`). Not committed permanently. |
+
+---
+
+## 3. Dependency Policy
+
+### 3.1 Allowed Dependencies
+
+| Dependency | Allowed |
+|------------|---------|
+| `git` | ✅ Required |
+| `python3` | ✅ Required (for YAML patching and validation) |
+| `bash` (3.2+) | ✅ Required |
+| Standard Unix tools (`sed`, `awk`, `grep`, `find`) | ✅ Allowed |
+| `gh` (GitHub CLI) | ✅ Allowed (for release scripts) |
+
+### 3.2 Forbidden Dependencies
+
+- No `npm`, `node`, `brew`, `pip`, or `gem` packages as script dependencies.
+- No external HTTP calls from `scripts/` (no `curl` to third-party APIs).
+- No Python packages beyond the standard library.
+
+### 3.3 New Dependency Approval
+
+Any new dependency must be documented in `specs/decisions.md` with:
+- Why the dependency is needed.
+- Why existing allowed dependencies cannot fulfill the need.
+- How to install it on a fresh macOS developer machine.
+
+---
+
+## 4. Security & Privacy Rules
+
+### 4.1 Secrets
+
+- **Never** commit API tokens, passwords, or personal access tokens to any file.
+- **Never** log or print values from environment variables that could contain credentials.
+- The `scripts/sync-skill-versions.sh` script must never read or print environment variables
+  other than `VERSION` (derived from the VERSION file, not an env var).
+
+### 4.2 Logging Redaction
+
+- Scripts print only: file paths, version strings, and exit codes.
+- No script may print the full contents of a SKILL.md body to stdout.
+
+### 4.3 PII Handling
+
+- No PII appears in skill bodies, example prompts, or scripts.
+- Example prompts in SKILL.md must use fictional names and generic scenarios.
+
+---
+
+## 5. Testing Rules
+
+### 5.1 Script Testing
+
+Every script in `scripts/` must be manually validated before merging:
+
+1. `--dry-run` mode must be verified to make no file changes (see Gate V-02).
+2. Live mode must produce correct output (see Gate V-02).
+3. Idempotency: running twice produces no second change.
+4. Edge cases: script must be tested against a SKILL.md with an unquoted `version:` value.
+
+### 5.2 YAML Validity
+
+Every SKILL.md change must pass the YAML validity check in Gate V-03 before committing.
+
+### 5.3 No Regressions
+
+After any Workstream A or B commit, the following must hold:
+
+- `find . -name 'SKILL.md' -not -path './.git/*' | xargs grep -L 'iconName'` produces no output.
+- `find . -name 'SKILL.md' -not -path './.git/*' | xargs grep -L 'example_prompts'` produces no output.
+
+---
+
+## 6. Pull Request & Review Gates
+
+### 6.1 PR Requirements
+
+Every PR to `main` must:
+
+- Reference the task ID (e.g. `T1-13`) in the PR description.
+- Include the output of the relevant validation commands as evidence.
+- Not introduce new missing metadata fields.
+- Pass all YAML validity checks.
+
+### 6.2 Review Checklist
+
+Before approving a PR:
+
+- [ ] SKILL.md changes only touch metadata fields or legitimate body content.
+- [ ] No secrets or tokens introduced.
+- [ ] Script changes include `--dry-run` test evidence.
+- [ ] `specs/` documents are consistent with each other.
+
+### 6.3 Merge Requirements
+
+- Merge strategy: **rebase** (no merge commits).
+- All gates in `specs/validation.md` for the current phase must be `✅ PASS` before the
+  phase is closed (not just individual PRs).
+
+---
+
+## 7. Agent Rules
+
+### 7.1 Allowed Operations
+
+Agents working in this repository may:
+
+- Read any file in the repository.
+- Apply targeted `apply_diff` patches to SKILL.md frontmatter fields.
+- Write new files in `specs/` or `scripts/`.
+- Add or modify `example_prompts`, `short_description`, `iconName`, `display_name` fields.
+- Run `git status`, `git diff`, `grep`, and `find` commands.
+
+### 7.2 Forbidden Operations
+
+- **Never** rewrite a SKILL.md body in full without explicit user instruction.
+- **Never** rename skill directories.
+- **Never** change the `name` field in a SKILL.md without changing the directory name
+  to match, or vice versa.
+- **Never** add dependencies not listed in §3.1.
+- **Never** commit directly to `main` without a PR unless the user explicitly approves
+  a direct push (e.g. for SDD doc-only commits with no code impact).
+
+### 7.3 Diff Size Limits
+
+- A single Workstream A commit should touch only SKILL.md files (no scripts, no specs).
+- A single Workstream B commit should touch only the sync script and SKILL.md `version:` fields.
+- Avoid mixing workstream concerns in a single commit.
+
+### 7.4 Agent Code Changes
+
+For every SKILL.md change:
+
+1. Read the file before patching.
+2. Apply only the minimum necessary `apply_diff` — do not reorder fields.
+3. Run the YAML validity check after patching.
+4. Confirm the `name` field still matches the directory name.
+
+---
+
+## 8. Versioning & Release
+
+### 8.1 Semantic Versioning
+
+This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
+
+| Change type | Version bump |
+|-------------|-------------|
+| New skill added | `MINOR` |
+| Existing skill body significantly revised | `MINOR` |
+| Metadata-only patch (frontmatter fields) | `PATCH` |
+| Breaking change to skill interface (name or trigger pattern change) | `MAJOR` |
+| SDD doc-only changes (no skill changes) | `PATCH` |
+
+### 8.2 Release Process
+
+1. Run `release-prepare` to draft `release-notes/RELEASE_NOTES.md` and propose a version bump.
+2. Review and approve the release notes.
+3. Run `release-publish <version>` which:
+   a. Updates the `VERSION` file.
+   b. Runs `scripts/sync-skill-versions.sh` to sync `metadata.version` in all SKILL.md files.
+   c. Commits the version change.
+   d. Pushes the git tag.
+   e. Creates the GitHub release.
+
+### 8.3 VERSION File Format
+
+- Plain semver, no `v` prefix: e.g. `1.1.0`
+- `metadata.version` in SKILL.md must match exactly, quoted: `"1.1.0"`
+
+---
+
+## 9. Constitution Updates
+
+### 9.1 Update Process
+
+1. Propose changes via a `docs(specs):` PR.
+2. Changes to §7 (Agent Rules) or §8 (Versioning) require explicit maintainer approval.
+3. Record the change in the Version History below.
+
+### 9.2 Version History
+
+| Version | Date | Change |
+|---------|------|--------|
+| 1.0 | Phase 1 baseline | Initial constitution |

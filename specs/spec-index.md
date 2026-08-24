@@ -1,0 +1,136 @@
+# SDD Workflow Skills — Specification Index
+
+This document is the top-level index of implemented and planned capability areas for the
+`sdd-workflow` repository.
+
+It provides a durable map between:
+- project goals in [`requirements.md`](requirements.md)
+- roadmap direction in [`plan.md`](plan.md)
+- current execution state in [`tasks.md`](tasks.md)
+- validation expectations in [`validation.md`](validation.md)
+- historical execution snapshots in [`phases/`](phases/)
+
+---
+
+## Purpose
+
+Use this file to quickly answer:
+
+- What capability areas exist today?
+- Which phase introduced them?
+- Are they implemented, maintained, or only planned?
+- Which documents define and validate them?
+
+---
+
+## Status Legend
+
+- **Implemented** — Delivered and part of the current repository
+- **Maintained** — Implemented and currently operational
+- **Planned** — Identified for future phase work
+- **Deferred** — Explicitly postponed pending future prioritization
+
+---
+
+## Capability Index
+
+| ID | Capability Area | Status | Introduced In | Primary Docs |
+|----|-----------------|--------|---------------|--------------|
+| SPEC-001 | SDD documentation creation and rotation | Maintained | Phase 1 (v1.0.0) | [`sdd-docs/SKILL.md`](../sdd-docs/SKILL.md), [`requirements.md`](requirements.md) |
+| SPEC-002 | Phase snapshot and rotation workflow | Maintained | Phase 1 (v1.0.0) | [`rotate-phase-sdd/SKILL.md`](../rotate-phase-sdd/SKILL.md) |
+| SPEC-003 | Project status update and commit | Maintained | Phase 1 (v1.0.0) | [`status-sdd/SKILL.md`](../status-sdd/SKILL.md) |
+| SPEC-004 | Task implementation workflow | Maintained | Phase 1 (v1.0.0) | [`task-implement/SKILL.md`](../task-implement/SKILL.md) |
+| SPEC-005 | Task verification workflow | Maintained | Phase 1 (v1.0.0) | [`task-verify/SKILL.md`](../task-verify/SKILL.md) |
+| SPEC-006 | Task commit and PR creation | Maintained | Phase 1 (v1.0.0) | [`task-commit/SKILL.md`](../task-commit/SKILL.md) |
+| SPEC-007 | Task merge workflow | Maintained | Phase 1 (v1.0.0) | [`task-merge/SKILL.md`](../task-merge/SKILL.md) |
+| SPEC-008 | Full end-to-end task pipeline | Maintained | Phase 1 (v1.0.0) | [`task-run/SKILL.md`](../task-run/SKILL.md) |
+| SPEC-009 | Release preparation and version proposal | Maintained | Phase 1 (v1.0.0) | [`release-prepare/SKILL.md`](../release-prepare/SKILL.md) |
+| SPEC-010 | Release publishing and git tagging | Maintained | Phase 1 (v1.0.0) | [`release-publish/SKILL.md`](../release-publish/SKILL.md) |
+| SPEC-011 | Full end-to-end release pipeline | Maintained | Phase 1 (v1.0.0) | [`release-run/SKILL.md`](../release-run/SKILL.md) |
+| SPEC-012 | GitHub CLI workflow guidance | Maintained | Phase 1 (v1.0.0) | [`gh-workflows/SKILL.md`](../gh-workflows/SKILL.md) |
+| SPEC-013 | Git workflow guidance | Maintained | Phase 1 (v1.0.0) | [`git-workflows/SKILL.md`](../git-workflows/SKILL.md) |
+| SPEC-014 | Go quality assurance | Maintained | Phase 1 (v1.0.0) | [`go-qa/SKILL.md`](../go-qa/SKILL.md) |
+| SPEC-015 | Python quality assurance | Maintained | Phase 1 (v1.0.0) | [`python-qa/SKILL.md`](../python-qa/SKILL.md) |
+| SPEC-016 | Rust quality assurance | Maintained | Phase 1 (v1.0.0) | [`rust-qa/SKILL.md`](../rust-qa/SKILL.md) |
+| SPEC-017 | Skill metadata completeness enforcement | Planned | Phase 1 (v1.1.0) | [`tasks.md`](tasks.md), [`validation.md`](validation.md) |
+| SPEC-018 | Automated skill version synchronization | Planned | Phase 1 (v1.1.0) | [`tasks.md`](tasks.md), [`plan.md`](plan.md) |
+| SPEC-019 | CI/CD metadata lint gate | Planned | Phase 2 | [`plan.md`](plan.md) |
+| SPEC-020 | Skill eval infrastructure | Planned | Phase 2 | [`plan.md`](plan.md) |
+
+---
+
+## Detailed Capability Notes
+
+### SPEC-001: SDD documentation creation and rotation
+
+- **Status:** Maintained
+- **Summary:** Core skill for creating and maintaining the five SDD documents
+  (`requirements.md`, `plan.md`, `tasks.md`, `validation.md`, `constitution.md`) and the
+  optional governance documents (`decisions.md`, `risk-register.md`, `spec-index.md`).
+  Includes the canonical `specs/` layout and phase rotation procedure.
+- **Current State:** Implemented in v1.0.0. Active skill.
+
+---
+
+### SPEC-002: Phase snapshot and rotation workflow
+
+- **Status:** Maintained
+- **Summary:** Skill that guides the end-of-phase snapshot procedure: copy executed
+  tasks/validation/plan into `specs/phases/phase-xx/`, clear root files, update
+  CHANGELOG.md, and mark phase complete in `plan.md`.
+- **Current State:** Implemented in v1.0.0. Active skill.
+
+---
+
+### SPEC-017: Skill metadata completeness enforcement
+
+- **Status:** Planned (Phase 1, v1.1.0)
+- **Summary:** Agent-assisted audit of all SKILL.md files to identify missing or malformed
+  required metadata fields, followed by targeted patches.
+- **Current State:** Planned. Execution begins in Phase 1 Workstream A (T1-01 through T1-13).
+- **Execution State:** [`tasks.md`](tasks.md)
+
+---
+
+### SPEC-018: Automated skill version synchronization
+
+- **Status:** Planned (Phase 1, v1.1.0)
+- **Summary:** `scripts/sync-skill-versions.sh` — reads the VERSION file and patches
+  `metadata.version` in every SKILL.md. Called by `release-publish` on each release.
+- **Current State:** Planned. Execution begins in Phase 1 Workstream B (T1-14 through T1-17).
+- **Execution State:** [`tasks.md`](tasks.md), [`plan.md`](plan.md)
+
+---
+
+## Traceability Map
+
+### Living Governance and Scope
+- Rules and standards: [`constitution.md`](constitution.md)
+- Product and operational scope: [`requirements.md`](requirements.md)
+- Multi-phase roadmap: [`plan.md`](plan.md)
+- Current execution state: [`tasks.md`](tasks.md)
+- Current validation state: [`validation.md`](validation.md)
+- Durable decision history: [`decisions.md`](decisions.md)
+- Risk tracking: [`risk-register.md`](risk-register.md)
+
+### Historical Execution
+- Phase history and snapshot policy: [`phases/README.md`](phases/README.md)
+
+---
+
+## Maintenance Rules
+
+Update this file when:
+
+- A new capability area is implemented.
+- A planned capability becomes active work.
+- A capability is deprecated, deferred, or superseded.
+- A new phase introduces a distinct functional area.
+
+This file should remain concise and index-oriented. Detailed design belongs in linked documents.
+
+---
+
+## Version History
+
+- **v1.0** (Phase 1 baseline): Initial specification index for `sdd-workflow` repository.
