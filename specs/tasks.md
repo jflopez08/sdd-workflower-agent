@@ -58,6 +58,7 @@
 
 - **Goal:** Apply any missing metadata fields identified in T1-01 to `gh-workflows/SKILL.md`.
 - **Phase:** 1 | **Req:** REQ-1
+- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
 
 **Steps:**
 1. Read T1-01 findings for `gh-workflows`.
