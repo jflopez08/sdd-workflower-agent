@@ -1,0 +1,209 @@
+---
+name: release-prepare
+description: >-
+  Use when the user wants to prepare a release, decide the next version, draft release notes, or
+  identify what work has accumulated since the last tag. Trigger for phrases like "prepare a
+  release", "what should the next version be", "draft release notes", "we finished a workstream,
+  time to tag", "what's changed since the last tag", or "/release-prepare". Also use when the
+  user needs to write release-notes/RELEASE_NOTES.md before running /release-publish.
+metadata:
+  author: Product Excellence Office
+  version: "1.0"
+  display_name: Release Prepare
+  short_description: Analyzes git history since the last tag, proposes the next version bump, and drafts release-notes/RELEASE_NOTES.md in Keep a Changelog format.
+  iconName: document
+  example_prompts:
+    - "Prepare a release"
+    - "What should the next version be?"
+    - "Draft release notes for everything since v1.8.0"
+    - "We finished a workstream, time to tag a release"
+    - "What's changed since the last tag?"
+---
+
+# Release Prepare
+
+Guide the user through deciding the next version and producing a `release-notes/RELEASE_NOTES.md`
+ready for `release-publish` to consume.
+
+## Step 0 — Detect Release Scripts and VERSION File
+
+Check whether this workspace has the standard release scripts and version infrastructure:
+
+```bash
+ls scripts/build.sh scripts/release.sh scripts/build-release.sh scripts/cleanup.sh scripts/ci-test.sh 2>/dev/null && echo "scripts present" || echo "scripts absent"
+```
+
+Also check for the `VERSION` file:
+```bash
+cat VERSION 2>/dev/null || echo "VERSION file absent"
+```
+
+Record:
+- Which scripts are present (used conditionally in steps below)
+- Whether a `VERSION` file exists and its current value
+- If `scripts/build-release.sh` is present — this is the **preferred** release pipeline
+
+## Step 1 — Read the Last Tag and Git Log
+
+```bash
+git tag --sort=-version:refname | head -5
+```
+
+```bash
+git log --oneline $(git tag --sort=-version:refname | head -1)..HEAD
+```
+
+If there are no tags yet, run `git log --oneline` to get all commits.
+
+Record: the most recent tag (e.g. `v1.8.2`) and the list of commits since that tag.
+
+## Step 2 — Read the Project Docs
+
+Read `specs/tasks.md` and `specs/plan.md` (first 80 lines each is usually sufficient):
+- Which workstreams / task groups are marked ✅ Complete since the last tag
+- The current phase and the version range listed in the roadmap
+- Any maintenance or security fixes in the commit log
+
+If neither file exists at `specs/`, try `docs/tasks.md` and `docs/plan.md` (legacy layout).
+If no SDD docs exist at all, derive the scope from the git log only.
+
+### Optional: Parallelize Document Reads
+
+For large docs or slow filesystems, spawn subagents to read `specs/tasks.md` and `specs/plan.md`
+in parallel, then combine results.
+
+## Step 3 — Read the VERSION File
+
+If `VERSION` exists, read it:
+```bash
+cat VERSION
+```
+
+The version in `VERSION` is the **current** version (no `v` prefix, e.g. `1.8.2`).
+The new release version should be higher. Cross-check with the latest git tag for consistency:
+- Tag `v1.8.2` → `VERSION` should contain `1.8.2`
+- If they diverge, flag it to the user
+
+## Step 4 — Propose the Version Bump
+
+Apply semantic versioning rules against the commits and completed work:
+
+| Change type | Bump |
+|-------------|------|
+| Breaking API change | MAJOR |
+| New tool, new capability, new public behaviour | MINOR |
+| Bug fix, security patch, doc/test/chore only | PATCH |
+
+Present the proposed new version (e.g. `v1.9.0`) and one-sentence justification.
+Ask for confirmation with `ask_followup_question` before proceeding.
+
+## Step 5 — Draft Release Notes
+
+Write `release-notes/RELEASE_NOTES.md` using `write_file`.
+
+> **Directory convention:**
+> - `release-notes/` — human-authored notes file (tracked in git). Write the notes here.
+> - `release/` — generated build artifacts (gitignored). Do NOT write notes here.
+
+**Format:** Keep a Changelog (`https://keepachangelog.com/en/1.0.0/`).
+
+This file is consumed by two things:
+1. `scripts/cleanup.sh` — prepends it verbatim into `CHANGELOG.md` after a release
+2. `gh release create --notes-file` — populates the GitHub release description
+
+The format must therefore match the `CHANGELOG.md` entry structure exactly.
+
+### CHANGELOG Entry Format
+
+`CHANGELOG.md` uses this exact structure — every new entry **must** follow it:
+
+```markdown
+## [v<VERSION>] - <YYYY-MM-DD>
+
+### Added
+- <new capability> (`<package or file>`)
+
+### Changed
+- <behaviour change or improvement> (`<package or file>`)
+
+### Fixed
+- <bug fix description> (`<package or file>`)
+
+### Security
+- <dependency bump or vulnerability fix>
+
+---
+```
+
+Rules:
+- **Only include sections that have entries** — omit `### Security` if no security changes.
+- The `---` separator after each entry is required. It marks the boundary for `cleanup.sh`.
+- Version headings use the full `v` prefix: `## [v1.9.0]`.
+- Date format is ISO 8601: `YYYY-MM-DD`.
+- Each bullet is one line. No padding with boilerplate.
+- Source file/package references in backtick parentheses: `(`scripts/build.sh`)`
+
+**Write `release-notes/RELEASE_NOTES.md` with the same structure** — a single entry for the
+new version. Use today's date. Populate bullets from git log commits and `specs/tasks.md` deliverables.
+
+### Example RELEASE_NOTES.md
+
+```markdown
+## [v1.9.0] - 2026-07-02
+
+### Added
+- Streaming export for large JQL result sets with configurable batch size (`internal/export`)
+- JQL search result cache with configurable TTL (`internal/cache`)
+- 5 new Prometheus metric families for export and cache operations (`internal/metrics`)
+
+### Changed
+- Default batch size for export increased from 100 to 500 (`internal/export`)
+
+### Fixed
+- Rate limiter now respects per-tool burst limits correctly (`internal/ratelimit`)
+
+---
+```
+
+## Step 6 — Update VERSION File (if present)
+
+If a `VERSION` file exists, it should be updated to the new version before tagging:
+
+```bash
+echo "<NEW_VERSION_WITHOUT_V>" > VERSION
+```
+
+For example, for release `v1.9.0`: `echo "1.9.0" > VERSION`
+
+Also update any version references in `README.md` (the `| **Current Version** |` table row)
+to match `v<VERSION>`. See `specs/root-files-conventions.md` for the CI consistency requirement.
+
+## Step 7 — Update Skill Metadata Versions (SDD Workspace only)
+
+If this project is the SDD skills workspace, update the `metadata.version` field in every
+`SKILL.md` to the new MAJOR.MINOR version (strip the patch segment):
+- Tag `v1.9.0` → metadata version `"1.9"`
+- Tag `v2.0.0` → metadata version `"2.0"`
+
+Use `search_and_replace` across all `*/SKILL.md` files:
+```
+search:  version: "1.8"
+replace: version: "1.9"
+```
+
+Commit the version bump before tagging.
+
+## Step 8 — Hand Off to release-publish
+
+Tell the user:
+
+> Release notes are at `release-notes/RELEASE_NOTES.md`. Review and edit them if needed,
+> then run `/release-publish <VERSION>` to tag, build, and publish.
+>
+> If `scripts/build-release.sh` is present, `/release-publish` will use it as the canonical
+> pipeline (build → package → tag → push → GitHub release → cleanup) in a single command.
+
+If `scripts/build.sh` was **not** found in Step 0, warn the user that the publish step will
+need to build manually.
+
+Print the proposed version prominently so it is easy to copy.
