@@ -1,5 +1,5 @@
 ---
-name: gh-workflow
+name: gh-workflows
 description: >-
   Manage GitHub workflows using the GitHub CLI (gh) including pull requests, issues, releases,
   and repository operations. Use when the user asks for GitHub operations, PR management, issue

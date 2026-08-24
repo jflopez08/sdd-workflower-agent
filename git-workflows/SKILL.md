@@ -1,5 +1,5 @@
 ---
-name: git-workflow
+name: git-workflows
 description: >-
   Manage Git workflows including branching, commits, pull requests, and repository maintenance.
   Use when the user asks for Git operations, workflow guidance, branch management, pull request
