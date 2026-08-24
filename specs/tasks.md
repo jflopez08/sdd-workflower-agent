@@ -211,6 +211,7 @@
 
 - **Goal:** Apply any missing metadata fields to the remaining seven task-workflow and direct-commit skill files.
 - **Phase:** 1 | **Req:** REQ-1
+- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
 
 **Steps:** Same pattern as T1-02, applied to each of the seven files in sequence.
 
@@ -545,7 +546,7 @@ git status --porcelain
 All of the following must be true before Phase 1 is marked complete:
 
 - [x] T1-01: Findings table produced and covers all SKILL.md files.
-- [ ] T1-02 through T1-12: All SKILL.md files pass metadata completeness check.
+- [x] T1-02 through T1-12: All SKILL.md files pass metadata completeness check.
 - [ ] T1-13: Workstream A commit created.
 - [ ] T1-14: `scripts/sync-skill-versions.sh` exists and is executable.
 - [ ] T1-15: Dry-run confirms no file writes occur.
