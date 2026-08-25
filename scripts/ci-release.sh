@@ -109,11 +109,11 @@ preflight() {
     log_success "Preflight passed"
 }
 
-# ─── Step 1: Lint ────────────────────────────────────────────────────────────
+# ─── Step 1: Validate ────────────────────────────────────────────────────────
 run_lint() {
-    log_step "Step 1 / 6 — Metadata lint"
-    "${SCRIPT_DIR}/ci-lint.sh"
-    log_success "ci-lint.sh passed — all SKILL.md files are valid"
+    log_step "Step 1 / 6 — Metadata validation (ci-validate.sh)"
+    "${SCRIPT_DIR}/ci-validate.sh"
+    log_success "ci-validate.sh passed — all SKILL.md files are valid"
 }
 
 # ─── Step 2: Version sync ────────────────────────────────────────────────────

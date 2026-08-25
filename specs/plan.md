@@ -5,12 +5,20 @@
 | Phase | Title | Status | Version Range |
 |-------|-------|--------|---------------|
 | Phase 1 | Skill Metadata Audit & Version Automation | ✅ Complete | v1.0.0 → v1.1.0 |
-| Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | 🔵 Active | v1.1.0 → v1.2.0 |
+| Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | ✅ Complete | v1.1.0 → v1.2.0 |
+| Phase 3 | Script Modernization & Skill Enhancement | 🔵 Active | v1.2.0 → v1.3.0 |
+| Phase 4 | Eval Infrastructure & Skill Quality Validation | 📋 Planned | v1.3.0 → v1.4.0 |
+| Phase 5 | New Skills, Subagent Personas & Workflow Completion | 📋 Planned | v1.4.0 → v1.5.0 |
 
 ### Phase Dependencies
 
 - Phase 2 depends on Phase 1: the version-sync script must be proven correct locally before
   being wired into GitHub Actions.
+- Phase 3 depends on Phase 2: the CI/CD scripts and install scripts must be complete before
+  the script modernization workstream refactors them.
+- Phase 4 depends on Phase 3: skill SKILL.md enhancements must be complete before eval sets
+  can be written against the stabilized content.
+- Phase 5 depends on Phase 4: new skills must pass the eval infrastructure before shipping.
 
 ---
 
@@ -622,3 +630,240 @@ The outcome of Phase 1 determines the canonical format going forward.
 
 - **Phase 1 baseline** (initial): Roadmap drafted covering metadata audit, version sync script,
   release integration, and SDD docs creation.
+- **Phase 2 baseline**: Added Phase 2 section — CI/CD, install scripts, release pipeline.
+  Updated Roadmap Overview table; added Phase 2 Interfaces, Failure Modes, and Implementation Notes.
+- **Phase 3 baseline**: Marked Phase 2 Complete. Added Phases 3, 4, and 5 sections. Updated
+  Phase Dependencies. Added DEC-012 (script decomposition), DEC-013 (500-line limit),
+  DEC-014 (eval-first ordering).
+
+---
+
+## Phase 3 — Script Modernization & Skill Enhancement
+
+### Objectives
+
+1. **Replace `scripts/ci-release.sh`** with a modular script suite matching the
+   `external-references/scripts/` patterns: separate concerns for lint-validation,
+   cleanup, and orchestration.
+2. **Enhance the three core SDD skills** (`sdd-docs`, `status-sdd`, `rotate-phase-sdd`)
+   using the `skill-creator` skill to add reference files, templates, subagent guidance,
+   and cross-skill links — while keeping each SKILL.md ≤ 500 lines.
+3. **Create supporting file structures** for each skill (modelled on `persona-creator/`):
+   `references/`, `templates/`, validation scripts, and optional eval stubs.
+4. **Document new doc conventions** driven by insights from `external-references/docs/`.
+5. **Update SDD spec documents** for Phase 3 and close Phase 2.
+
+### Deliverables
+
+#### Workstream A — Script Modernization
+
+| Script | Description |
+|--------|-------------|
+| `scripts/cleanup.sh` | Post-release: prepend RELEASE_NOTES.md into CHANGELOG.md. Modelled on `external-references/scripts/cleanup.sh` but adapted to skill repo (no dist/ or release/ dirs). |
+| `scripts/ci-validate.sh` | Validate-only pass: YAML lint + metadata completeness check; no side effects. Split from ci-release.sh for composability. |
+| `scripts/ci-release.sh` | **Refactored** orchestrator calling `ci-validate.sh` → `sync-skill-versions.sh` → commit → tag → push → gh release. Replaces the Phase 2 monolith with a cleaner delegation model. |
+
+#### Workstream B — Skill SKILL.md Rewrite
+
+- Rewrite `sdd-docs/SKILL.md` (≤ 500 lines) — add cross-skill references, subagent usage guidance, and links to new `sdd-docs/references/` files.
+- Rewrite `rotate-phase-sdd/SKILL.md` (≤ 500 lines) — add subagent guidance, cross-skill references, and links to `rotate-phase-sdd/references/`.
+- Rewrite `status-sdd/SKILL.md` (≤ 500 lines) — add cross-skill references, subagent usage guidance.
+
+#### Workstream C — Reference & Template Files
+
+- `sdd-docs/references/doc-conventions.md` — folder and file naming conventions from external references
+- `sdd-docs/references/cross-skill-map.md` — which skills complement sdd-docs in a full SDD workflow
+- `sdd-docs/references/subagent-guide.md` — when and how to use subagents in SDD workflows
+- `sdd-docs/templates/` — `requirements.md.template`, `plan.md.template`, `tasks.md.template`, `validation.md.template`, `constitution.md.template`
+- `rotate-phase-sdd/references/phase-rotation-patterns.md` — common rotation scenarios with examples
+- `rotate-phase-sdd/references/subagent-guide.md` — delegating snapshot creation to subagents
+- `status-sdd/references/commit-patterns.md` — commit message conventions and examples
+- `status-sdd/references/subagent-guide.md` — delegating status analysis to subagents
+
+#### Workstream D — Agent Personas (optional stubs)
+
+- `agents/sdd-snapshot-agent.yaml` — subagent for parallel snapshot file creation
+- `agents/sdd-status-analyzer.yaml` — subagent for analyzing task progress across large task lists
+
+#### Workstream E — SDD Docs Phase 3
+
+- Update `specs/plan.md` with Phase 3–5 (this document)
+- Replace `specs/tasks.md` with Phase 3 task list
+- Replace `specs/validation.md` with Phase 3 validation gates
+- Snapshot Phase 2 into `specs/phases/phase-02/`
+- Update `specs/spec-index.md` with Phase 3 entries
+- Append new decisions (DEC-012+) to `specs/decisions.md`
+
+### Non-Goals for Phase 3
+
+- No binary compilation — this is still a skill-only repository.
+- No new skills authored in Phase 3 (deferred to Phase 5).
+- No eval runner infrastructure (deferred to Phase 4).
+- The `docs/` reference documents (`ARCHITECTURE.md`, `OPERATIONS.md`, `TOOLS.md`, etc.) are informational references only; no analogues are created in Phase 3.
+
+### Dependencies
+
+- Phase 2 complete (v1.2.0 released, CI workflows active, install scripts working).
+- `skill-creator` skill available to guide SKILL.md rewrites.
+- `persona-creator` skill available to guide agent persona authoring.
+
+### Interfaces
+
+#### `scripts/cleanup.sh` Interface
+
+```
+Usage:
+  ./scripts/cleanup.sh [--dry-run]
+
+Purpose:
+  Prepend release-notes/RELEASE_NOTES.md into CHANGELOG.md (before first ## entry).
+  Unlike the jira-mcp reference, does NOT remove dist/ or release/ (no such dirs here).
+
+Exit codes:
+  0  — success or dry-run preview complete
+  1  — CHANGELOG.md or RELEASE_NOTES.md not found
+```
+
+#### `scripts/ci-validate.sh` Interface
+
+```
+Usage:
+  ./scripts/ci-validate.sh [--fix]
+
+Purpose:
+  Run YAML validity and metadata completeness lint only.
+  With --fix: run sync-skill-versions.sh after a version-only mismatch.
+
+Exit codes:
+  0  — all SKILL.md files pass
+  1  — one or more SKILL.md files fail metadata check
+  2  — VERSION file not found
+```
+
+### Exit Criteria
+
+- [ ] `scripts/cleanup.sh` exists, is executable, dry-run mode works, and correctly prepends RELEASE_NOTES.md into CHANGELOG.md.
+- [ ] `scripts/ci-validate.sh` exists, passes on clean repo, fails on corrupted SKILL.md.
+- [ ] `scripts/ci-release.sh` delegates to `ci-validate.sh` (calls it rather than reimplementing lint logic).
+- [ ] All three SKILL.md files (`sdd-docs`, `rotate-phase-sdd`, `status-sdd`) are ≤ 500 lines.
+- [ ] All three SKILL.md files contain cross-skill references and subagent guidance.
+- [ ] Each skill directory has a `references/` subfolder with at least two reference documents.
+- [ ] `sdd-docs/templates/` contains template stubs for all five core SDD documents.
+- [ ] `agents/sdd-snapshot-agent.yaml` and `agents/sdd-status-analyzer.yaml` exist and are valid agent YAML.
+- [ ] `specs/phases/phase-02/` snapshot created (plan.md, tasks.md, validation.md, notes.md).
+- [ ] `specs/spec-index.md` updated with Phase 3 entries.
+- [ ] Git tag `v1.3.0` created and pushed; GitHub release published.
+
+---
+
+## Phase 4 — Eval Infrastructure & Skill Quality Validation
+
+### Objectives
+
+1. Build eval sets for the three core SDD skills (`sdd-docs`, `status-sdd`, `rotate-phase-sdd`) modelled on the `persona-creator` eval structure.
+2. Create grading scripts (adapted from `external-references/persona-creator/scripts/grade_run.py`).
+3. Wire skill evals into CI as an optional gate.
+4. Introduce `scripts/validate-skill.sh` — a portable YAML + schema + eval-structure validator for any skill directory.
+
+### Deliverables
+
+#### Workstream A — Eval Sets
+
+- `sdd-docs/evals/evals.json` — 6 execution-quality eval prompts for sdd-docs skill
+- `sdd-docs/evals/train.json` — 24-query trigger/no-trigger eval set
+- `rotate-phase-sdd/evals/evals.json` — 6 eval prompts for rotate-phase-sdd
+- `rotate-phase-sdd/evals/train.json` — 24-query trigger eval set
+- `status-sdd/evals/evals.json` — 6 eval prompts for status-sdd
+- `status-sdd/evals/train.json` — 24-query trigger eval set
+
+#### Workstream B — Grading Infrastructure
+
+- `scripts/grade-skill-evals.py` — deterministic grader for skill eval runs; adapted from `persona-creator/scripts/grade_run.py`
+- `scripts/validate-skill.sh` — validates a skill directory for correct structure (SKILL.md frontmatter, required fields, ≤500 lines, references/ present)
+
+#### Workstream C — CI Integration
+
+- `.github/workflows/skill-eval.yml` — optional CI workflow that runs `validate-skill.sh` for changed skill directories
+- Add `validate-skill.sh` call to `scripts/ci-validate.sh`
+
+#### Workstream D — SDD Docs Phase 4
+
+- Snapshot Phase 3 → `specs/phases/phase-03/`
+- Update `specs/tasks.md` and `specs/validation.md` for Phase 4
+- Update `specs/spec-index.md`
+- Append DEC-013+ to `specs/decisions.md`
+
+### Non-Goals for Phase 4
+
+- No eval runner web UI (deferred to Phase 5 or beyond).
+- No automated grade result publishing.
+- No coverage requirements on eval pass rates (manual review only).
+
+### Dependencies
+
+- Phase 3 complete (v1.3.0 released, SKILL.md rewrites done).
+- `skill-creator` skill for eval authoring guidance.
+- Python 3.x available for grading scripts.
+
+### Exit Criteria
+
+- [ ] All three skill `evals/` directories exist with `evals.json` and `train.json`.
+- [ ] `scripts/grade-skill-evals.py` produces a `grading.json` for a given eval run.
+- [ ] `scripts/validate-skill.sh` passes on all 17 managed skill directories.
+- [ ] `scripts/validate-skill.sh` fails on a deliberately malformed test fixture.
+- [ ] `.github/workflows/skill-eval.yml` exists and YAML is valid.
+- [ ] Git tag `v1.4.0` created and pushed; GitHub release published.
+
+---
+
+## Phase 5 — New Skills, Subagent Personas & Workflow Completion
+
+### Objectives
+
+1. Author two new skills identified as high-value additions to the SDD workflow:
+   - **`sdd-validate`** — runs structural validation on all SDD documents in a `specs/` folder; reports gaps, missing sections, and policy violations against the constitution.
+   - **`sdd-plan-next-phase`** — guided workflow for drafting the next phase section in `specs/plan.md` based on `requirements.md` and current phase exit status.
+2. Enhance three existing skills with real subagent integration (using personas from Phase 3 `agents/`):
+   - `rotate-phase-sdd` — use `sdd-snapshot-agent` for parallel snapshot file creation.
+   - `status-sdd` — use `sdd-status-analyzer` for large task list progress analysis.
+3. Wire the new skills into the install scripts (`install.sh`, `install.ps1`).
+4. Cut final release `v1.5.0`.
+
+### Deliverables
+
+#### Workstream A — New Skills
+
+- `sdd-validate/SKILL.md` — validates `specs/` document structure
+- `sdd-plan-next-phase/SKILL.md` — guided next-phase planning workflow
+
+#### Workstream B — Subagent Enhancement
+
+- Activate subagent calls in `rotate-phase-sdd/SKILL.md` and `status-sdd/SKILL.md`
+- Update `agents/sdd-snapshot-agent.yaml` and `agents/sdd-status-analyzer.yaml` with final production-ready personas
+
+#### Workstream C — Install Script Updates
+
+- Update `install.sh` skills list: add `sdd-validate`, `sdd-plan-next-phase`
+- Update `install.ps1` skills list accordingly
+- Update `docs/INSTALL.md` skills table
+
+#### Workstream D — SDD Docs Phase 5
+
+- Snapshot Phase 4 → `specs/phases/phase-04/`
+- Update all SDD docs for Phase 5
+- Final `specs/spec-index.md` update
+- Cut `v1.5.0`
+
+### Non-Goals for Phase 5
+
+- No eval viewer UI.
+- No registry publishing.
+
+### Exit Criteria
+
+- [ ] `sdd-validate/SKILL.md` exists with correct frontmatter and ≤ 500 lines.
+- [ ] `sdd-plan-next-phase/SKILL.md` exists with correct frontmatter and ≤ 500 lines.
+- [ ] Subagent calls work end-to-end for `rotate-phase-sdd` and `status-sdd`.
+- [ ] Install scripts updated with all 19 skill names.
+- [ ] Git tag `v1.5.0` published.
+

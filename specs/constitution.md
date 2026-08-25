@@ -78,6 +78,9 @@ All scripts in `scripts/` must:
 - Use `###` for sub-sections; avoid deeper nesting where possible.
 - Code blocks must include a language identifier (` ```bash`, ` ```yaml`, ` ```python`).
 - Lines in skill bodies should be kept under 100 characters where practical.
+- **Line limit:** SKILL.md files must not exceed **500 lines** total (frontmatter + body).
+  If a skill body grows beyond this limit, move excess prose to `references/` documents
+  within the skill directory and link to them from the body. See DEC-013.
 
 ---
 
@@ -427,3 +430,4 @@ This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
 | 1.1 | Phase 1 amendment | Added §7.5 (skill-creator consultation for managed skill directories) and updated §6.2 review checklist |
 | 1.2 | Phase 1 amendment | Added §7.6 (persona-creator consultation for `agents/`) and updated §2.3 module boundaries |
 | 1.3 | Post-Phase 1 | Removed `gh-workflows/` from the §7.5 managed directories list following deletion of the directory |
+| 1.4 | Phase 3 baseline | Added §1.3 SKILL.md 500-line limit rule (DEC-013) |

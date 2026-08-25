@@ -52,13 +52,19 @@ Use this file to quickly answer:
 | SPEC-014 | Go quality assurance | Maintained | Phase 1 (v1.0.0) | [`go-qa/SKILL.md`](../go-qa/SKILL.md) |
 | SPEC-015 | Python quality assurance | Maintained | Phase 1 (v1.0.0) | [`python-qa/SKILL.md`](../python-qa/SKILL.md) |
 | SPEC-016 | Rust quality assurance | Maintained | Phase 1 (v1.0.0) | [`rust-qa/SKILL.md`](../rust-qa/SKILL.md) |
-| SPEC-017 | Skill metadata completeness enforcement | Planned | Phase 1 (v1.1.0) | [`tasks.md`](tasks.md), [`validation.md`](validation.md) |
-| SPEC-018 | Automated skill version synchronization | Planned | Phase 1 (v1.1.0) | [`tasks.md`](tasks.md), [`plan.md`](plan.md) |
-| SPEC-019 | CI/CD metadata lint gate | Planned | Phase 2 | [`plan.md`](plan.md) |
-| SPEC-020 | Skill eval infrastructure | Planned | Phase 2 | [`plan.md`](plan.md) |
-| SPEC-021 | Phase 1 v1.1.0 tag release | Planned | Phase 1 (v1.1.0) | [`tasks.md T1-22`](tasks.md), [`decisions.md DEC-006`](decisions.md) |
+| SPEC-017 | Skill metadata completeness enforcement | Implemented | Phase 1 (v1.1.0) | [`phases/phase-01/tasks.md`](phases/phase-01/tasks.md), [`validation.md`](validation.md) |
+| SPEC-018 | Automated skill version synchronization | Implemented | Phase 1 (v1.1.0) | [`phases/phase-01/tasks.md`](phases/phase-01/tasks.md), [`plan.md`](plan.md) |
+| SPEC-019 | CI/CD metadata lint gate (`ci-lint.sh`, GitHub Actions) | Implemented | Phase 2 (v1.2.0) | [`phases/phase-02/tasks.md`](phases/phase-02/tasks.md), [`plan.md`](plan.md) |
+| SPEC-020 | One-command install scripts (`install.sh`, `install.ps1`) | Implemented | Phase 2 (v1.2.0) | [`phases/phase-02/tasks.md`](phases/phase-02/tasks.md) |
+| SPEC-021 | Automated release pipeline (`ci-release.sh`) | Implemented | Phase 2 (v1.2.0) | [`phases/phase-02/tasks.md`](phases/phase-02/tasks.md), [`plan.md`](plan.md) |
 | SPEC-022 | Skill-creator consultation for managed skill directories | Maintained | Phase 1 (v1.1.0) | [`constitution.md §7.5`](constitution.md), [`decisions.md DEC-007`](decisions.md) |
 | SPEC-023 | Persona-creator consultation for `agents/` directory | Maintained | Phase 1 (v1.1.0) | [`constitution.md §7.6`](constitution.md), [`decisions.md DEC-008`](decisions.md) |
+| SPEC-024 | Modular script suite (`cleanup.sh`, `ci-validate.sh`) | Active | Phase 3 (v1.3.0) | [`tasks.md`](tasks.md), [`plan.md`](plan.md) |
+| SPEC-025 | SDD skill enhancement (references/, templates/, ≤500 lines) | Planned | Phase 3 (v1.3.0) | [`tasks.md`](tasks.md), [`plan.md`](plan.md) |
+| SPEC-026 | Agent persona stubs (`sdd-snapshot-agent`, `sdd-status-analyzer`) | Planned | Phase 3 (v1.3.0) | [`tasks.md`](tasks.md), [`agents/`](../agents/) |
+| SPEC-027 | Skill eval infrastructure (eval sets + grading scripts) | Planned | Phase 4 (v1.4.0) | [`plan.md`](plan.md) |
+| SPEC-028 | New SDD skills (`sdd-validate`, `sdd-plan-next-phase`) | Planned | Phase 5 (v1.5.0) | [`plan.md`](plan.md) |
+| SPEC-029 | Subagent integration for rotate-phase-sdd and status-sdd | Planned | Phase 5 (v1.5.0) | [`plan.md`](plan.md) |
 
 ---
 
@@ -194,3 +200,8 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 - **v1.4** (post-Phase 1): Marked SPEC-012 (`gh-workflows`) as Removed following deletion
   of the `gh-workflows/` directory. Removed `gh-workflows` from the managed directories
   list in SPEC-022.
+- **v1.5** (Phase 2 close): Promoted SPEC-017–021 to Implemented (Phase 2 complete, v1.2.0).
+  Updated SPEC-019–021 descriptions to reflect delivered artifacts.
+- **v1.6** (Phase 3 baseline): Added SPEC-024 (modular scripts, Active), SPEC-025 (skill
+  enhancement, Planned), SPEC-026 (agent personas, Planned), SPEC-027 (eval infrastructure,
+  Planned), SPEC-028 (new SDD skills, Planned), SPEC-029 (subagent integration, Planned).

@@ -493,3 +493,116 @@ the release workflow. No custom secrets are required.
 - Both workflows work out-of-the-box on any GitHub repository with Actions enabled.
 - The `release.yml` workflow requires `permissions: contents: write` in its YAML.
 - No secrets beyond `GITHUB_TOKEN` need to be configured in repository settings.
+
+---
+
+## DEC-012: Extract lint logic into `scripts/ci-validate.sh` (script decomposition)
+
+- **Date:** Phase 3 baseline
+- **Status:** Accepted
+- **Scope:** Architecture
+- **Related Docs:** [`plan.md §Phase 3`](plan.md), [`tasks.md T3-02`](tasks.md)
+
+### Context
+
+`scripts/ci-release.sh` (Phase 2) reimplements the Python venv + YAML lint logic inline. This
+coupling means the lint check cannot be run independently — a developer wanting to validate
+SKILL.md files locally must either run the full release orchestrator (which has side effects) or
+read the inline Python code and reproduce it manually. The same logic is also duplicated in
+the GitHub Actions `skill-lint.yml` workflow description.
+
+### Decision
+
+Extract the metadata completeness and YAML validity logic into a standalone
+`scripts/ci-validate.sh`. `ci-release.sh` calls `ci-validate.sh` in Step 1 instead of
+reimplementing it. The GitHub Actions workflow can also call `ci-validate.sh` directly.
+
+### Alternatives Considered
+
+- **Keep inline logic in `ci-release.sh`** — Rejected; developers cannot run validation
+  without triggering the full release path.
+- **Create a Python script instead of bash** — Rejected; the Python venv pattern already
+  handles the `pyyaml` dependency in a self-contained way; a bash wrapper is consistent
+  with the existing script style.
+
+### Consequences
+
+- `scripts/ci-validate.sh` is the single authoritative lint implementation.
+- `scripts/ci-release.sh` shrinks; its Step 1 is a delegation call.
+- CI workflows can call `ci-validate.sh` directly without wrapping inline Python.
+
+---
+
+## DEC-013: SKILL.md bodies must not exceed 500 lines
+
+- **Date:** Phase 3 baseline
+- **Status:** Accepted
+- **Scope:** Process / Coding Standards
+- **Related Docs:** [`constitution.md §1.3`](constitution.md), [`tasks.md T3-04`](tasks.md)
+
+### Context
+
+As skills mature, their SKILL.md bodies grow. The three core SDD skills (`sdd-docs`,
+`rotate-phase-sdd`, `status-sdd`) approach or exceed a length where the full body is
+difficult to read in a single pass and causes token-budget pressure when loaded into agent
+context. The `persona-creator` skill demonstrates that dense prose can be replaced by concise
+instructions + `references/` files without losing information.
+
+### Decision
+
+Any SKILL.md that exceeds 500 lines must be refactored to ≤ 500 lines before the phase closes.
+Excess prose is moved to `references/` documents within the skill directory and linked from
+the SKILL.md body.
+
+This rule is codified as a Phase 3 exit criterion and will be enforced by
+`scripts/validate-skill.sh` in Phase 4.
+
+### Alternatives Considered
+
+- **No hard limit** — Rejected; unbounded growth makes skills unwieldy for agent loading.
+- **200-line limit** — Rejected; too aggressive for skills with multi-step workflows;
+  would require moving core instructions into references, degrading discoverability.
+- **700-line limit** — Rejected; already too long to review in a single context window.
+
+### Consequences
+
+- Three SKILL.md files require rewriting in Phase 3 (T3-04, T3-05, T3-06).
+- New skills created in Phase 5 must stay ≤ 500 lines from inception.
+- `scripts/validate-skill.sh` (Phase 4) will automate this check.
+
+---
+
+## DEC-014: Phase 4 introduces eval infrastructure before new skills ship
+
+- **Date:** Phase 3 baseline
+- **Status:** Accepted
+- **Scope:** Process
+- **Related Docs:** [`plan.md §Phase 4`](plan.md), [`plan.md §Phase 5`](plan.md)
+
+### Context
+
+Phase 5 introduces two new skills (`sdd-validate`, `sdd-plan-next-phase`). Without a way to
+measure skill quality (trigger accuracy, output completeness, edge case handling), shipping
+new skills is a guess. The `persona-creator` skill has demonstrated that eval sets + grading
+scripts significantly improve skill reliability and give maintainers objective evidence of
+improvement across iterations.
+
+### Decision
+
+Phase 4 builds eval infrastructure before Phase 5 ships new skills. Eval sets are written for
+the three enhanced SDD skills (as a baseline) and the `validate-skill.sh` script provides a
+structural gate. New skills in Phase 5 must have an eval set as part of their Definition of Done.
+
+### Alternatives Considered
+
+- **Skip evals, ship new skills directly** — Rejected; produces skills of unknown quality
+  with no way to measure regressions after future edits.
+- **Write evals in Phase 5 alongside new skills** — Rejected; eval-first forces clearer
+  spec authoring and avoids retrofitting evals to an already-shipped design.
+
+### Consequences
+
+- Phase 4 is a prerequisite for Phase 5.
+- Every new skill added after Phase 4 must include `evals/evals.json` and `evals/train.json`.
+- The `validate-skill.sh` script checks for evals presence as a structural gate.
+
