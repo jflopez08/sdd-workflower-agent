@@ -89,6 +89,11 @@ Wait for explicit confirmation. Do not auto-advance.
 
 Spawn a second subagent to execute the full release-publish workflow:
 
+> **Note:** The `release-publish` pipeline includes a **skill version sync step** that runs
+> `scripts/sync-skill-versions.sh` to stamp all `SKILL.md` `metadata.version` fields with the
+> new version number before tagging and publishing. This sync runs automatically as part of the
+> publish sequence; no manual action is needed here.
+
 ```
 Run the release-publish workflow for version <VERSION>.
 
@@ -105,9 +110,10 @@ Otherwise execute the manual steps (preflight → tag → build → package → 
 
 Execute all steps in sequence:
 1. Confirmation gate — show release summary and ask user to confirm
-2. Run ./scripts/build-release.sh <VERSION_WITHOUT_V>  (or manual steps if absent)
-3. Run ./scripts/cleanup.sh after the GitHub release is confirmed  (or manual cleanup)
-4. Completion summary
+2. Skill version sync — run ./scripts/sync-skill-versions.sh <VERSION> to stamp all SKILL.md files
+3. Run ./scripts/build-release.sh <VERSION_WITHOUT_V>  (or manual steps if absent)
+4. Run ./scripts/cleanup.sh after the GitHub release is confirmed  (or manual cleanup)
+5. Completion summary
 
 Set fork_context=true to inherit current repository context.
 ```
