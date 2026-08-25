@@ -10,52 +10,31 @@ permissions:
 
 jobs:
   release:
-    name: Create GitHub release
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          # Checkout with token so we can push back the version-sync commit
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
-      - name: Configure git identity
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Make scripts executable
-        run: chmod +x scripts/sync-skill-versions.sh scripts/ci-lint.sh
-
       - name: Sync skill versions (belt-and-suspenders)
-        run: |
-          ./scripts/sync-skill-versions.sh
-          # Commit the sync if any files changed
-          if ! git diff --quiet; then
-            git add $(find . -name 'SKILL.md' -not -path './.git/*' | sort) VERSION
-            git commit -m "chore: sync skill versions to ${{ github.ref_name }}" || true
-            git push origin HEAD:main || true
-          fi
+        run: ./scripts/sync-skill-versions.sh
 
       - name: Create GitHub release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ github.ref_name }}"
-          NOTES_FILE="release-notes/RELEASE_NOTES.md"
-          if [ -f "${NOTES_FILE}" ]; then
-            gh release create "${TAG}" \
-              --title "Release ${TAG}" \
-              --notes-file "${NOTES_FILE}"
+          if [ -f "release-notes/RELEASE_NOTES.md" ]; then
+            gh release create "${{ github.ref_name }}" \
+              --title "Release ${{ github.ref_name }}" \
+              --notes-file release-notes/RELEASE_NOTES.md
           else
-            gh release create "${TAG}" \
-              --title "Release ${TAG}" \
+            gh release create "${{ github.ref_name }}" \
+              --title "Release ${{ github.ref_name }}" \
               --generate-notes
           fi
