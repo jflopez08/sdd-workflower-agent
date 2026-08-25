@@ -793,9 +793,51 @@ Exit codes:
 - Update `specs/spec-index.md`
 - Append DEC-013+ to `specs/decisions.md`
 
+#### Workstream E — Eval-Loop Reference Docs & Per-Skill Eval Infrastructure
+
+Modelled on `external-references/persona-creator/` — each skill needs reference docs that
+explain *how to run and iterate on its evals*, not just the eval content itself. Without
+these, the `evals/` directories created in Workstream A are unusable in practice.
+
+**Eval-loop reference docs** (one set per skill, same role as `persona-creator/references/testing-workflow.md`,
+`references/schemas.md`, and `references/platform-bob-*.md`):
+
+- `sdd-docs/references/testing-workflow.md` — how to run `evals/evals.json`, grade with shared `scripts/grade-skill-evals.py`, interpret `grading.json`, and iterate on the SKILL.md
+- `sdd-docs/references/eval-schemas.md` — exact field names/shapes for `evals.json`, `grading.json`, and `train.json` as they apply to the sdd-docs skill
+- `rotate-phase-sdd/references/testing-workflow.md` — same pattern for rotate-phase-sdd
+- `rotate-phase-sdd/references/eval-schemas.md` — eval schema reference for rotate-phase-sdd
+- `status-sdd/references/testing-workflow.md` — same pattern for status-sdd
+- `status-sdd/references/eval-schemas.md` — eval schema reference for status-sdd
+
+**Per-skill eval runner scripts:**
+
+- `sdd-docs/scripts/validate_skill.py` — thin wrapper around `scripts/validate-skill.sh` that validates `sdd-docs/` structure; produces a machine-readable result
+- `rotate-phase-sdd/scripts/validate_skill.py` — same for rotate-phase-sdd
+- `status-sdd/scripts/validate_skill.py` — same for status-sdd
+- `scripts/eval-viewer/generate_review.py` — shared eval-viewer generator (adapted from `persona-creator/eval-viewer/`); scans a skill workspace eval run and produces a self-contained HTML review page
+- `scripts/eval-viewer/viewer.html` — shared viewer template
+
+> **Note:** The shared eval-viewer lives at `scripts/eval-viewer/` rather than being duplicated
+> per skill. Each skill's `references/testing-workflow.md` references the shared viewer path.
+
+#### Workstream F — New Skill Candidates Survey
+
+Leveraging eval results and gap analysis from Workstreams A–E, produce a structured
+recommendation document for new skills that would enhance the SDD workflow.
+
+- `specs/new-skill-candidates.md` — authored at end of Phase 4; captures:
+  - Gaps identified from eval runs and skill quality review
+  - Candidate skill names, descriptions, and trigger phrases
+  - Prioritised shortlist (≥ 2 candidates beyond the two already planned for Phase 5)
+  - Go/no-go rationale for each candidate
+
+> **Note:** This document gates Phase 5 Workstream A. The two skills already planned
+> (`sdd-validate`, `sdd-plan-next-phase`) are pre-approved; this survey may surface
+> additional candidates for Phase 5 or a later phase.
+
 ### Non-Goals for Phase 4
 
-- No eval runner web UI (deferred to Phase 5 or beyond).
+- No per-skill eval-viewer copies (one shared viewer at `scripts/eval-viewer/` is sufficient).
 - No automated grade result publishing.
 - No coverage requirements on eval pass rates (manual review only).
 
@@ -804,6 +846,7 @@ Exit codes:
 - Phase 3 complete (v1.3.0 released, SKILL.md rewrites done).
 - `skill-creator` skill for eval authoring guidance.
 - Python 3.x available for grading scripts.
+- `external-references/persona-creator/references/` as the reference model for testing-workflow and eval-schemas docs.
 
 ### Exit Criteria
 
@@ -812,6 +855,10 @@ Exit codes:
 - [ ] `scripts/validate-skill.sh` passes on all 17 managed skill directories.
 - [ ] `scripts/validate-skill.sh` fails on a deliberately malformed test fixture.
 - [ ] `.github/workflows/skill-eval.yml` exists and YAML is valid.
+- [ ] Each of the three SDD skills has `references/testing-workflow.md` and `references/eval-schemas.md`.
+- [ ] Each of the three SDD skills has a `scripts/validate_skill.py`.
+- [ ] `scripts/eval-viewer/generate_review.py` and `scripts/eval-viewer/viewer.html` exist and are non-empty.
+- [ ] `specs/new-skill-candidates.md` exists with ≥ 2 new candidates beyond the Phase 5 pre-approved pair, each with a name, description, trigger phrases, and go/no-go rationale.
 - [ ] Git tag `v1.4.0` created and pushed; GitHub release published.
 
 ---
