@@ -1,24 +1,77 @@
-# Tasks — Phase 2: CI/CD Integration, Install Scripts & Skill Distribution
+# Current Tasks — SDD Workflow Skills
+
+**Phase:** 2 — CI/CD Integration, Install Scripts & Skill Distribution
+
+**Version:** v1.1.0 – v1.2.0
+
+**Status:** 🔧 IN PROGRESS — Phase 1 complete (v1.1.0 released); Phase 2 execution in progress
+
+---
+
+> **Lifecycle notice**
+>
+> **At Phase 2 close:** This file will be snapshotted verbatim to `specs/phases/phase-02/tasks.md`
+> (with all task checkboxes in their final state) before any changes are made to the root file.
+>
+> **Post-Phase-2 purpose (maintenance mode):** The root `tasks.md` becomes the tracker for
+> ad-hoc maintenance work (bug fixes, dependency updates, improvements). Each new maintenance
+> item follows the same Task ID scheme (`TM-01`, `TM-02`, …) and must include a Verification
+> block.
+
+---
 
 > **Phase 1 tasks** are archived in [`specs/phases/phase-01/tasks.md`](phases/phase-01/tasks.md).
-> This document covers only Phase 2 work targeting tag `v1.2.0`.
+
+---
+
+## Phase 2 — CI/CD Integration, Install Scripts & Skill Distribution
+
+### Overview
+
+Phase 2 delivers the automation infrastructure needed to make skill distribution reliable and repeatable. Phase 1 established the skill authoring conventions; Phase 2 makes them enforceable via CI and trivially installable by end users.
+
+**Phase 2 drivers:**
+- **No CI enforcement:** Metadata fields can drift or go missing between releases with no automated gate to catch failures.
+- **No install automation:** Users must manually copy skill directories; there is no one-command install path for macOS, Linux, or Windows.
+- **No release pipeline:** Cutting a release requires multiple manual steps with no script to orchestrate them consistently.
+- **Outdated SDD docs:** `specs/plan.md`, `specs/requirements.md`, and `specs/validation.md` all need a Phase 2 pass.
+
+**Workstreams:**
+- **A**: CI Scripts (v1.2.0) — 2 tasks
+- **B**: GitHub Actions Workflows (v1.2.0) — 2 tasks
+- **C**: Install Scripts (v1.2.0) — 2 tasks
+- **D**: Documentation (v1.2.0) — 1 task
+- **E**: SDD Docs & Phase Close (v1.2.0) — 4 tasks
+
+### Task Index
+
+| Task ID | Title | Workstream | Status |
+|---------|-------|-----------|--------|
+| T2-01 | Write `scripts/ci-lint.sh` | A | [ ] |
+| T2-02 | Write `scripts/ci-release.sh` | A | [ ] |
+| T2-03 | Create `.github/workflows/skill-lint.yml` | B | [ ] |
+| T2-04 | Create `.github/workflows/release.yml` | B | [ ] |
+| T2-05 | Write `install.sh` (macOS / Linux) | C | [ ] |
+| T2-06 | Write `install.ps1` (Windows / PowerShell) | C | [ ] |
+| T2-07 | Create `docs/INSTALL.md` | D | [ ] |
+| T2-08 | Update SDD docs for Phase 2 | E | [ ] |
+| T2-09 | Replace `specs/validation.md` with Phase 2 gates | E | [ ] |
+| T2-10 | Snapshot Phase 2 and create `specs/phases/phase-02/` | E | [ ] |
+| T2-11 | Cut release `v1.2.0` | E | [ ] |
 
 ---
 
 ## Workstream A — CI Scripts
 
----
+### T2-01 — Write `scripts/ci-lint.sh`
 
-### T2-01: Write `scripts/ci-lint.sh`
+**Objective:** Create a standalone metadata lint script callable from CI and locally.
 
-- **ID:** T2-01
-- **Phase:** 2
-- **Goal:** Create a standalone metadata lint script callable from CI and locally.
-- **Expected changes:** `scripts/ci-lint.sh` (new file)
-- **Dependencies:** None
+**Expected changes:** `scripts/ci-lint.sh` (new file)
 
-**Steps:**
+**Dependencies:** None
 
+**Implementation Steps:**
 1. Create `scripts/ci-lint.sh` with `#!/usr/bin/env bash` and `set -euo pipefail`.
 2. Implement `--fix` flag: when set, run `sync-skill-versions.sh` after finding only `metadata.version` mismatches.
 3. Create a temporary Python virtual environment and install `pyyaml` (per DEC-005).
@@ -32,8 +85,7 @@
 6. Clean up the virtual environment.
 7. Make the script executable: `chmod +x scripts/ci-lint.sh`.
 
-**Verification:**
-
+**Validation:**
 ```bash
 chmod +x scripts/ci-lint.sh
 ./scripts/ci-lint.sh
@@ -52,18 +104,19 @@ open('git-workflows/SKILL.md', 'w').write('---'.join(parts))
 cp git-workflows/SKILL.md.bak git-workflows/SKILL.md && rm git-workflows/SKILL.md.bak
 ```
 
+**Gate:** Script exits 0 on a clean repository; exits 1 with a `FAIL:` line when a required field is missing.
+
 ---
 
-### T2-02: Write `scripts/ci-release.sh`
+### T2-02 — Write `scripts/ci-release.sh`
 
-- **ID:** T2-02
-- **Phase:** 2
-- **Goal:** Create a full release pipeline orchestrator that mirrors the style of `external-references/scripts/build-release.sh` but adapted for a skill-only repository.
-- **Expected changes:** `scripts/ci-release.sh` (new file)
-- **Dependencies:** T2-01 (uses ci-lint.sh in preflight)
+**Objective:** Create a full release pipeline orchestrator that mirrors the style of `external-references/scripts/build-release.sh` but adapted for a skill-only repository.
 
-**Steps:**
+**Expected changes:** `scripts/ci-release.sh` (new file)
 
+**Dependencies:** T2-01 (uses ci-lint.sh in preflight)
+
+**Implementation Steps:**
 1. Create `scripts/ci-release.sh` with `#!/usr/bin/env bash`, `set -euo pipefail`, and color logging functions (`log_info`, `log_success`, `log_warn`, `log_error`, `log_step`).
 2. Accept `<version>` as the first positional argument; strip leading `v` internally; always create the tag as `v${VERSION}`.
 3. Support `DRY_RUN=true` environment variable (skip tag/push/release steps).
@@ -81,30 +134,28 @@ cp git-workflows/SKILL.md.bak git-workflows/SKILL.md && rm git-workflows/SKILL.m
 11. Print a summary with next steps.
 12. Make executable: `chmod +x scripts/ci-release.sh`.
 
-**Verification:**
-
+**Validation:**
 ```bash
 chmod +x scripts/ci-release.sh
 DRY_RUN=true ./scripts/ci-release.sh 1.2.0
 # Expected: all steps print; tag/push/release steps print [DRY_RUN] warning; exit 0
 ```
 
+**Gate:** Dry-run completes with exit 0; all six steps are logged; no tag or push occurs when `DRY_RUN=true`.
+
 ---
 
 ## Workstream B — GitHub Actions Workflows
 
----
+### T2-03 — Create `.github/workflows/skill-lint.yml`
 
-### T2-03: Create `.github/workflows/skill-lint.yml`
+**Objective:** Run metadata lint on every PR to `main` so missing fields block merging.
 
-- **ID:** T2-03
-- **Phase:** 2
-- **Goal:** Run metadata lint on every PR to `main` so missing fields block merging.
-- **Expected changes:** `.github/workflows/skill-lint.yml` (new file)
-- **Dependencies:** T2-01
+**Expected changes:** `.github/workflows/skill-lint.yml` (new file)
 
-**Steps:**
+**Dependencies:** T2-01
 
+**Implementation Steps:**
 1. Create `.github/workflows/skill-lint.yml`.
 2. Set trigger: `on: pull_request` targeting `main`.
 3. Set permissions: `contents: read`.
@@ -115,8 +166,7 @@ DRY_RUN=true ./scripts/ci-release.sh 1.2.0
    - Run step: `./scripts/ci-lint.sh`.
 5. Ensure the workflow file is valid YAML.
 
-**Verification:**
-
+**Validation:**
 ```bash
 # Validate YAML syntax locally (requires pyyaml venv)
 VENV_DIR=$(mktemp -d)
@@ -126,18 +176,19 @@ python3 -m venv "$VENV_DIR" && "$VENV_DIR/bin/pip" install --quiet pyyaml
 rm -rf "$VENV_DIR"
 ```
 
+**Gate:** Workflow YAML parses without error; trigger, permissions, and run step are all present.
+
 ---
 
-### T2-04: Create `.github/workflows/release.yml`
+### T2-04 — Create `.github/workflows/release.yml`
 
-- **ID:** T2-04
-- **Phase:** 2
-- **Goal:** Auto-create a GitHub release when a `v*` tag is pushed; run sync as belt-and-suspenders.
-- **Expected changes:** `.github/workflows/release.yml` (new file)
-- **Dependencies:** T2-02
+**Objective:** Auto-create a GitHub release when a `v*` tag is pushed; run sync as belt-and-suspenders.
 
-**Steps:**
+**Expected changes:** `.github/workflows/release.yml` (new file)
 
+**Dependencies:** T2-02
+
+**Implementation Steps:**
 1. Create `.github/workflows/release.yml`.
 2. Set trigger: `on: push` with `tags: ['v*']`.
 3. Set permissions: `contents: write`.
@@ -149,8 +200,7 @@ rm -rf "$VENV_DIR"
    - Create release step: `gh release create "${{ github.ref_name }}"` with `--notes-file` if `release-notes/RELEASE_NOTES.md` exists, else `--generate-notes`.
 5. Ensure the workflow file is valid YAML.
 
-**Verification:**
-
+**Validation:**
 ```bash
 VENV_DIR=$(mktemp -d)
 python3 -m venv "$VENV_DIR" && "$VENV_DIR/bin/pip" install --quiet pyyaml
@@ -159,22 +209,21 @@ python3 -m venv "$VENV_DIR" && "$VENV_DIR/bin/pip" install --quiet pyyaml
 rm -rf "$VENV_DIR"
 ```
 
+**Gate:** Workflow YAML parses without error; tag trigger, `contents: write` permission, and release step are present.
+
 ---
 
 ## Workstream C — Install Scripts
 
----
+### T2-05 — Write `install.sh` (macOS / Linux)
 
-### T2-05: Write `install.sh` (macOS / Linux)
+**Objective:** Create a one-command installer that copies all skill directories and agent files into the user's Bob environment.
 
-- **ID:** T2-05
-- **Phase:** 2
-- **Goal:** Create a one-command installer that copies all skill directories and agent files into the user's Bob environment.
-- **Expected changes:** `install.sh` (new file at repository root)
-- **Dependencies:** None
+**Expected changes:** `install.sh` (new file at repository root)
 
-**Steps:**
+**Dependencies:** None
 
+**Implementation Steps:**
 1. Create `install.sh` with `#!/usr/bin/env bash` and `set -euo pipefail`.
 2. Define configuration variables (overridable via env):
    - `GH_HOST` (default: `github.com`)
@@ -188,7 +237,7 @@ rm -rf "$VENV_DIR"
    - Clone the repository at the resolved tag into a temp directory using `git clone --depth 1 --branch "${VERSION}"`.
    - If git clone fails, attempt to download the source tarball via `curl`.
 6. Implement `install_skills()`:
-   - Define the skills list (all 17 managed skill directories from constitution §7.5 + `task-verify`).
+   - Define the skills list (all 17 managed skill directories).
    - For each skill directory found in the cloned repo, copy it to `${SKILLS_DIR}/<name>/` using `cp -r` with overwrite.
    - Create `${SKILLS_DIR}` with `mkdir -p` if it does not exist.
 7. Implement `install_agents()`:
@@ -198,8 +247,7 @@ rm -rf "$VENV_DIR"
 9. Implement `main()` calling all functions in order; clean up temp directory on EXIT via `trap`.
 10. Make executable: `chmod +x install.sh`.
 
-**Skills to install** (from `agents/` and skill dirs):
-
+**Skills to install:**
 ```
 git-workflows   go-qa           python-qa       quick-commit
 release-notes   release-prepare release-publish release-run
@@ -208,8 +256,7 @@ task-commit     task-implement  task-merge      task-run
 task-verify
 ```
 
-**Verification:**
-
+**Validation:**
 ```bash
 chmod +x install.sh
 
@@ -223,18 +270,19 @@ SKILLS_DIR="$SKILLS_DIR" AGENTS_DIR="$AGENTS_DIR" VERSION=v1.1.0 bash install.sh
 # Expected: no error; skills overwritten cleanly
 ```
 
+**Gate:** All 17 skill directories present in `SKILLS_DIR` after install; re-run produces no errors.
+
 ---
 
-### T2-06: Write `install.ps1` (Windows / PowerShell)
+### T2-06 — Write `install.ps1` (Windows / PowerShell)
 
-- **ID:** T2-06
-- **Phase:** 2
-- **Goal:** Create the Windows equivalent of `install.sh` using PowerShell 5.1+.
-- **Expected changes:** `install.ps1` (new file at repository root)
-- **Dependencies:** T2-05 (mirrors its behavior)
+**Objective:** Create the Windows equivalent of `install.sh` using PowerShell 5.1+.
 
-**Steps:**
+**Expected changes:** `install.ps1` (new file at repository root)
 
+**Dependencies:** T2-05 (mirrors its behavior)
+
+**Implementation Steps:**
 1. Create `install.ps1` with `#Requires -Version 5.1`, `[CmdletBinding()]`, `Set-StrictMode -Version Latest`, and `$ErrorActionPreference = "Stop"`.
 2. Define configuration variables (overridable via `$env:*`):
    - `$GheHost` (default: `github.com`)
@@ -250,8 +298,7 @@ SKILLS_DIR="$SKILLS_DIR" AGENTS_DIR="$AGENTS_DIR" VERSION=v1.1.0 bash install.sh
 8. Implement `Print-Summary`: print the list of installed skills.
 9. Implement `Main` calling all functions; clean up temp directory in a `finally` block.
 
-**Verification (manual — requires Windows or WSL with PowerShell):**
-
+**Validation (manual — requires Windows or WSL with PowerShell):**
 ```powershell
 # Set override dirs for testing
 $env:SKILLS_DIR = "$env:TEMP\test-bob\skills"
@@ -261,22 +308,21 @@ $env:VERSION = "v1.1.0"
 Get-ChildItem $env:SKILLS_DIR  # Expected: all skill directories present
 ```
 
+**Gate:** All 17 skill directories present in `$SkillsDir` after install; `finally` block cleans up temp directory.
+
 ---
 
 ## Workstream D — Documentation
 
----
+### T2-07 — Create `docs/INSTALL.md`
 
-### T2-07: Create `docs/INSTALL.md`
+**Objective:** Write the user-facing installation guide covering quick start through uninstall.
 
-- **ID:** T2-07
-- **Phase:** 2
-- **Goal:** Write the user-facing installation guide covering quick start through uninstall.
-- **Expected changes:** `docs/INSTALL.md` (new file)
-- **Dependencies:** T2-05, T2-06
+**Expected changes:** `docs/INSTALL.md` (new file)
 
-**Steps:**
+**Dependencies:** T2-05, T2-06
 
+**Implementation Steps:**
 1. Create `docs/` directory if it does not exist.
 2. Write `docs/INSTALL.md` with the following sections:
    - **Overview** — what this repository installs and where.
@@ -291,8 +337,7 @@ Get-ChildItem $env:SKILLS_DIR  # Expected: all skill directories present
    - **Uninstall** — `rm -rf ~/.bob/skills/<name>` for each skill; `rm ~/.bob/agents/<file>` for agents.
    - **Troubleshooting** — common errors (git not found, VERSION not resolved, permission denied).
 
-**Verification:**
-
+**Validation:**
 ```bash
 [ -s docs/INSTALL.md ] && echo "OK: docs/INSTALL.md" || echo "FAIL"
 # Check all 17 skill names appear in the doc
@@ -304,65 +349,68 @@ for skill in git-workflows go-qa python-qa quick-commit release-notes \
 done
 ```
 
+**Gate:** `docs/INSTALL.md` exists and is non-empty; all 17 skill names appear in the document.
+
 ---
 
 ## Workstream E — SDD Docs & Phase Close
 
----
+### T2-08 — Update SDD Docs for Phase 2
 
-### T2-08: Update `specs/plan.md`, `specs/requirements.md`, `specs/tasks.md`, `specs/validation.md`
+**Objective:** Bring all root SDD documents up to date for Phase 2.
 
-- **ID:** T2-08
-- **Phase:** 2
-- **Goal:** Bring all root SDD documents up to date for Phase 2.
-- **Expected changes:** `specs/plan.md`, `specs/requirements.md`, `specs/tasks.md` (this file), `specs/validation.md`
-- **Dependencies:** All T2-01 through T2-07 deliverables defined
+**Expected changes:** `specs/plan.md`, `specs/requirements.md`, `specs/tasks.md` (this file), `specs/validation.md`
 
-**Steps:**
+**Dependencies:** All T2-01 through T2-07 deliverables defined
 
+**Implementation Steps:**
 1. Update `specs/plan.md`: flesh out Phase 2 objectives, deliverables, interfaces, failure modes, and exit criteria. ✅ Done.
 2. Update `specs/requirements.md`: add Phase 2 goals, flows, constraints, and success criteria. ✅ Done.
 3. Replace `specs/tasks.md` with this Phase 2 task list. ✅ Done (this file).
 4. Replace `specs/validation.md` with Phase 2 validation gates (see T2-09).
 
-**Verification:**
-
+**Validation:**
 ```bash
 for f in specs/plan.md specs/requirements.md specs/tasks.md specs/validation.md; do
   [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
 done
 ```
 
+**Gate:** All four spec files exist and are non-empty; each contains Phase 2 content.
+
 ---
 
-### T2-09: Replace `specs/validation.md` with Phase 2 gates
+### T2-09 — Replace `specs/validation.md` with Phase 2 Gates
 
-- **ID:** T2-09
-- **Phase:** 2
-- **Goal:** Document the objective pass/fail criteria for Phase 2 deliverables.
-- **Expected changes:** `specs/validation.md`
-- **Dependencies:** T2-08
+**Objective:** Document the objective pass/fail criteria for Phase 2 deliverables.
 
-**Steps:**
+**Expected changes:** `specs/validation.md`
 
+**Dependencies:** T2-08
+
+**Implementation Steps:**
 1. Write Phase 2 validation gates (see the companion `validation.md` for the full gate list).
 2. Include gates for: ci-lint.sh passes, PR CI gate blocks bad metadata, install.sh functional,
    install.ps1 functional, ci-release.sh dry-run, workflows YAML validity, INSTALL.md complete.
 
-**Verification:** See `specs/validation.md` Gate V2-01 through V2-08.
+**Validation:**
+```bash
+grep -c "^### " specs/validation.md  # Expected: ≥8 gates (V2-01 through V2-08)
+```
+
+**Gate:** `specs/validation.md` contains gates V2-01 through V2-08 with explicit pass/fail criteria for each.
 
 ---
 
-### T2-10: Snapshot Phase 2 and create `specs/phases/phase-02/`
+### T2-10 — Snapshot Phase 2 and Create `specs/phases/phase-02/`
 
-- **ID:** T2-10
-- **Phase:** 2
-- **Goal:** Freeze the Phase 2 artifacts as an auditable snapshot before Phase 3 begins.
-- **Expected changes:** `specs/phases/phase-02/` (new directory with plan.md, tasks.md, validation.md, notes.md)
-- **Dependencies:** All Phase 2 gates pass (V2-01 through V2-08)
+**Objective:** Freeze the Phase 2 artifacts as an auditable snapshot before Phase 3 begins.
 
-**Steps:**
+**Expected changes:** `specs/phases/phase-02/` (new directory with plan.md, tasks.md, validation.md, notes.md)
 
+**Dependencies:** All Phase 2 gates pass (V2-01 through V2-08)
+
+**Implementation Steps:**
 1. Create `specs/phases/phase-02/`.
 2. Copy relevant Phase 2 plan content to `specs/phases/phase-02/plan.md`.
 3. Copy this tasks file to `specs/phases/phase-02/tasks.md`.
@@ -372,8 +420,7 @@ done
    - Lessons learned.
    - Any follow-up risks or open questions for Phase 3.
 
-**Verification:**
-
+**Validation:**
 ```bash
 for f in specs/phases/phase-02/plan.md specs/phases/phase-02/tasks.md \
           specs/phases/phase-02/validation.md specs/phases/phase-02/notes.md; do
@@ -381,18 +428,19 @@ for f in specs/phases/phase-02/plan.md specs/phases/phase-02/tasks.md \
 done
 ```
 
+**Gate:** All four phase-02 snapshot files exist and are non-empty.
+
 ---
 
-### T2-11: Cut release `v1.2.0`
+### T2-11 — Cut Release `v1.2.0`
 
-- **ID:** T2-11
-- **Phase:** 2
-- **Goal:** Close Phase 2 with a published GitHub release at tag `v1.2.0`.
-- **Expected changes:** `VERSION`, all `*/SKILL.md` `metadata.version` fields, `CHANGELOG.md`, git tag `v1.2.0`
-- **Dependencies:** All Phase 2 exit criteria met (T2-01 through T2-10 complete, all validation gates pass)
+**Objective:** Close Phase 2 with a published GitHub release at tag `v1.2.0`.
 
-**Steps:**
+**Expected changes:** `VERSION`, all `*/SKILL.md` `metadata.version` fields, `CHANGELOG.md`, git tag `v1.2.0`
 
+**Dependencies:** All Phase 2 exit criteria met (T2-01 through T2-10 complete, all validation gates pass)
+
+**Implementation Steps:**
 1. Run `release-prepare` skill to draft `release-notes/RELEASE_NOTES.md` for the Phase 2 changes.
 2. Review and approve the release notes.
 3. Update `VERSION` to `1.2.0`.
@@ -404,8 +452,7 @@ done
    - GitHub release `v1.2.0` published.
 5. Run `./scripts/cleanup.sh` if applicable to update `CHANGELOG.md`.
 
-**Verification:**
-
+**Validation:**
 ```bash
 cat VERSION
 # Expected: 1.2.0
@@ -417,3 +464,5 @@ grep -r '"version"' */SKILL.md 2>/dev/null || \
   grep -r 'version:' */SKILL.md | grep -v '"1.2.0"'
 # Expected: no output (all skills at 1.2.0)
 ```
+
+**Gate:** `VERSION` reads `1.2.0`; git tag `v1.2.0` exists; all `*/SKILL.md` files carry `metadata.version: "1.2.0"`; GitHub release published.
