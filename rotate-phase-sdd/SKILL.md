@@ -42,6 +42,29 @@ Or with optional phase number:
 
 ---
 
+## ⚠️ Mandatory File Placement Rule
+
+**All snapshot files and rotated spec files MUST be written inside `specs/` — never at the project root.**
+
+This rule applies to every file operation performed during a phase rotation:
+
+| Action | Required path | ❌ Never do this |
+|--------|--------------|-----------------|
+| Phase snapshot folder | `specs/phases/phase-XX/` | `phases/phase-XX/` at project root |
+| Frozen plan | `specs/phases/phase-XX/plan.md` | `phases/phase-XX/plan.md` at root |
+| Frozen tasks | `specs/phases/phase-XX/tasks.md` | `phases/phase-XX/tasks.md` at root |
+| Frozen validation | `specs/phases/phase-XX/validation.md` | `phases/phase-XX/validation.md` at root |
+| Phase notes | `specs/phases/phase-XX/notes.md` | `phases/phase-XX/notes.md` at root |
+| Phase history index | `specs/phases/README.md` | `phases/README.md` at root |
+| Rotated tasks (next phase) | `specs/tasks.md` | `tasks.md` at project root |
+| Rotated validation (next phase) | `specs/validation.md` | `validation.md` at project root |
+
+**Before writing any file during this rotation, verify the path starts with `specs/`.** If `specs/phases/` does not yet exist, create it before proceeding.
+
+The only files that legitimately live outside `specs/` during a rotation are: `CHANGELOG.md` (root) and git commands that stage or tag.
+
+---
+
 ## Step 0 — Determine the Current Phase Number
 
 1. Read `specs/tasks.md` (or `specs/plan.md` if tasks is empty) to identify the current phase.

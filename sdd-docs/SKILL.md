@@ -46,6 +46,25 @@ For detailed conventions on each folder, refer to:
 
 ---
 
+## ⚠️ Mandatory File Placement Rule
+
+**All SDD spec files MUST be created inside the `specs/` folder — never at the project root.**
+
+This rule is non-negotiable and applies to every agent action in this skill:
+
+| Action | Required path | ❌ Never do this |
+|--------|--------------|-----------------|
+| Create any core spec file | `specs/<file>.md` | `<file>.md` at project root |
+| Create optional docs | `specs/decisions.md`, `specs/risk-register.md`, `specs/spec-index.md` | at project root |
+| Create phase snapshots | `specs/phases/phase-xx/<file>.md` | `phases/phase-xx/<file>.md` at root |
+| Create phase index | `specs/phases/README.md` | `phases/README.md` at root |
+
+**Before writing any file in this skill, verify the path starts with `specs/`.** If the user's project does not yet have a `specs/` directory, create it first.
+
+The only files that legitimately live at the project root are: `README.md`, `CONTRIBUTING.md`, `VERSION`, `CHANGELOG.md`, and other non-spec files (`package.json`, `Makefile`, etc.).
+
+---
+
 ## Repository Layout
 
 ```text
