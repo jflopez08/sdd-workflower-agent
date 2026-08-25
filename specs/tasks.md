@@ -53,7 +53,7 @@ Phase 2 delivers the automation infrastructure needed to make skill distribution
 | T2-04 | Create `.github/workflows/release.yml` | B | [x] |
 | T2-05 | Write `install.sh` (macOS / Linux) | C | [x] |
 | T2-06 | Write `install.ps1` (Windows / PowerShell) | C | [x] |
-| T2-07 | Create `docs/INSTALL.md` | D | [ ] |
+| T2-07 | Create `docs/INSTALL.md` | D | [x] |
 | T2-08 | Update SDD docs for Phase 2 | E | [ ] |
 | T2-09 | Replace `specs/validation.md` with Phase 2 gates | E | [ ] |
 | T2-10 | Snapshot Phase 2 and create `specs/phases/phase-02/` | E | [ ] |

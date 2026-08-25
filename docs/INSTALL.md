@@ -1,6 +1,7 @@
 # Installing sdd-workflow Skills
 
-This guide covers installing all skills and agent personas from the `sdd-workflow` repository into your local Bob environment.
+This guide covers installing all skills and agent personas from the `sdd-workflow` repository
+into your local Bob environment. For usage after installation see the [README](../README.md).
 
 ---
 
@@ -10,7 +11,7 @@ The `sdd-workflow` repository ships 17 Bob skills that guide spec-driven develop
 release automation, code quality workflows, and more. The install scripts copy each skill
 directory into `~/.bob/skills/` and any agent persona YAML files into `~/.bob/agents/`.
 
-No compiled binaries are installed — the install copies the SKILL.md files and supporting
+No compiled binaries are installed — the installer copies SKILL.md files and supporting
 content that Bob reads directly.
 
 ---
@@ -18,8 +19,21 @@ content that Bob reads directly.
 ## Prerequisites
 
 - **Bob AI** must be installed and configured on your machine.
-- **Internet access** to download the release from GitHub.
+- **Internet access** to reach `github.ibm.com`.
 - **`git`** in your PATH (recommended; the installer falls back to `curl` if git is absent).
+- **`GH_TOKEN`** — a GitHub Enterprise personal access token with the following minimum
+  permissions on the `jfls/sdd-workflow` repository:
+
+| Permission  | Scope                | Why                                                              |
+|-------------|----------------------|------------------------------------------------------------------|
+| **Contents** | Read               | Download `install.sh` / `install.ps1` from the repository       |
+| **Releases** | Read (via Contents) | Fetch release metadata and download the source archive           |
+
+> **Classic PAT:** Select the `repo` scope (read-only access to private repositories is
+> sufficient — `public_repo` alone is not enough for GHE private repos).
+>
+> **Fine-grained PAT:** Grant **Contents → Read** on the `jfls/sdd-workflow` repository.
+> No other permissions are needed.
 
 ---
 
@@ -27,29 +41,78 @@ content that Bob reads directly.
 
 ### macOS / Linux
 
+The installer requires a GitHub Enterprise personal access token. You can supply it in two ways:
+
+**Option A — temp variable (one-time export):**
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/jfls/sdd-workflow/main/install.sh | bash
+# Set the token for this shell session only
+export GH_TOKEN="ghp_your_token_here"
+
+# Install the latest release
+curl -fsSL -H "Authorization: token $GH_TOKEN" \
+  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
 ```
+
+**Option B — 1Password CLI (recommended; avoids storing the token in shell history):**
+
+```bash
+# Requires the 1Password CLI (op) — https://developer.1password.com/docs/cli/get-started
+# Replace "op://vault/item/field" with your actual secret reference
+GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
+  curl -fsSL -H "Authorization: token $GH_TOKEN" \
+  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
+```
+
+> **Tip:** You can also use `op run` to inject secrets automatically:
+> ```bash
+> op run --env-file=.env -- bash -c 'curl -fsSL -H "Authorization: token $GH_TOKEN" \
+>   https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash'
+> ```
+> where `.env` contains `GH_TOKEN=op://Tools/GHES-PAT/credential`.
 
 This installs the latest published release into the default directories:
 
-| Type | Default path |
-|------|-------------|
+| Type   | Default path     |
+|--------|------------------|
 | Skills | `~/.bob/skills/` |
 | Agents | `~/.bob/agents/` |
 
 ### Windows (PowerShell)
 
+The installer requires a GitHub Enterprise personal access token. You can supply it in two ways:
+
+**Option A — temp variable (current session only):**
+
 ```powershell
-irm https://raw.githubusercontent.com/jfls/sdd-workflow/main/install.ps1 | iex
+# Set the token for this session only (not persisted)
+$env:GH_TOKEN = "ghp_your_token_here"
+$headers = @{ Authorization = "token $env:GH_TOKEN" }
+
+# Install the latest release
+irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflow/main/install.ps1 | iex
+```
+
+**Option B — 1Password CLI (recommended; avoids storing the token in session history):**
+
+```powershell
+# Requires the 1Password CLI (op) — https://developer.1password.com/docs/cli/get-started
+$env:GH_TOKEN = op read "op://Tools/GHES-PAT/credential"
+$headers = @{ Authorization = "token $env:GH_TOKEN" }
+
+# Install the latest release
+irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflow/main/install.ps1 | iex
+
+# Clear the token from the session when done
+Remove-Item Env:GH_TOKEN
 ```
 
 This installs into:
 
-| Type | Default path |
-|------|-------------|
-| Skills | `$HOME\.bob\skills\` |
-| Agents | `$HOME\.bob\agents\` |
+| Type   | Default path           |
+|--------|------------------------|
+| Skills | `$HOME\.bob\skills\`   |
+| Agents | `$HOME\.bob\agents\`   |
 
 ---
 
@@ -58,21 +121,31 @@ This installs into:
 ### macOS / Linux
 
 ```bash
-VERSION=v1.2.0 bash <(curl -fsSL https://raw.githubusercontent.com/jfls/sdd-workflow/main/install.sh)
+# Inline version pin — no separate export needed
+GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
+  VERSION=v1.2.0 \
+  curl -fsSL -H "Authorization: token $GH_TOKEN" \
+  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
 ```
 
 Or download and run directly:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/jfls/sdd-workflow/main/install.sh -o install.sh
+curl -fsSL -H "Authorization: token $GH_TOKEN" \
+  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh -o install.sh
 VERSION=v1.2.0 bash install.sh
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
-$env:VERSION = "v1.2.0"
-irm https://raw.githubusercontent.com/jfls/sdd-workflow/main/install.ps1 | iex
+$env:GH_TOKEN = op read "op://Tools/GHES-PAT/credential"
+$env:VERSION  = "v1.2.0"
+$headers      = @{ Authorization = "token $env:GH_TOKEN" }
+
+irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflow/main/install.ps1 | iex
+
+Remove-Item Env:GH_TOKEN
 ```
 
 ---
@@ -94,7 +167,8 @@ bash install.sh
 ```powershell
 $env:SKILLS_DIR = "C:\custom\path\skills"
 $env:AGENTS_DIR = "C:\custom\path\agents"
-irm .../install.ps1 | iex
+$headers = @{ Authorization = "token $env:GH_TOKEN" }
+irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflow/main/install.ps1 | iex
 ```
 
 ---
@@ -105,7 +179,8 @@ If you prefer to review the script before running it:
 
 ```bash
 # 1. Download the script
-curl -fsSL https://raw.githubusercontent.com/jfls/sdd-workflow/main/install.sh -o install.sh
+curl -fsSL -H "Authorization: token $GH_TOKEN" \
+  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh -o install.sh
 
 # 2. Review it
 less install.sh
@@ -117,7 +192,7 @@ bash install.sh
 Alternatively, clone the repository and run the script from the clone:
 
 ```bash
-git clone --depth 1 https://github.com/jfls/sdd-workflow.git
+git clone --depth 1 https://x-token:$GH_TOKEN@github.ibm.com/jfls/sdd-workflow.git
 cd sdd-workflow
 bash install.sh
 ```
@@ -128,30 +203,30 @@ bash install.sh
 
 ### Skills (`~/.bob/skills/`)
 
-| Skill | Description |
-|-------|-------------|
-| `git-workflows` | GitHub CLI (gh) operations: repositories, issues, PRs, and Actions |
-| `go-qa` | Go code quality automation: fmt, vet, test, and lint gates |
-| `python-qa` | Python code quality: black, isort, flake8, mypy, and pytest gates |
-| `quick-commit` | Commit and push miscellaneous changes directly to main |
-| `release-notes` | Draft and format RELEASE_NOTES.md from git history |
-| `release-prepare` | Analyze git log, propose version bump, write release notes |
-| `release-publish` | Tag the repo, run sync script, create GitHub release |
-| `release-run` | Orchestrate full prepare → review → publish pipeline end-to-end |
-| `rotate-phase-sdd` | Complete current SDD phase, snapshot docs, prepare for next phase |
-| `rust-qa` | Rust code quality: fmt, clippy, test, and audit gates |
-| `sdd-docs` | Create and maintain spec-driven development documents |
-| `status-sdd` | Update project status, commit progress, sync SDD documentation |
-| `task-commit` | Commit and push a completed tasks.md task |
-| `task-implement` | Implement a task from tasks.md step by step |
-| `task-merge` | Review and merge a PR created by task-run or task-commit |
-| `task-run` | Run a full task end-to-end: implement → verify → commit → PR |
-| `task-verify` | Verify and test that a completed task is working correctly |
+| Skill               | Description                                                             |
+|---------------------|-------------------------------------------------------------------------|
+| `git-workflows`     | Git operations: branching, commits, rebases, and repository maintenance  |
+| `go-qa`             | Go code quality: `go test`, `go vet`, `golangci-lint`, and `gofmt`     |
+| `python-qa`         | Python code quality: `pytest`, `ruff`, `mypy`/`pyright`, and fixtures   |
+| `quick-commit`      | Commit and push miscellaneous changes directly to main                  |
+| `release-notes`     | Draft and format `RELEASE_NOTES.md` from git history                   |
+| `release-prepare`   | Analyze git log, propose version bump, and write release notes          |
+| `release-publish`   | Tag the repo, run sync script, create GitHub release                    |
+| `release-run`       | Orchestrate full prepare → review → publish pipeline end-to-end         |
+| `rotate-phase-sdd`  | Complete current SDD phase, snapshot docs, prepare for next phase       |
+| `rust-qa`           | Rust code quality: `cargo test`, `clippy`, `rustfmt`, and `cargo audit` |
+| `sdd-docs`          | Create and maintain spec-driven development documents                   |
+| `status-sdd`        | Update project status, commit progress, sync SDD documentation          |
+| `task-commit`       | Commit and push a completed `tasks.md` task, open a PR                  |
+| `task-implement`    | Implement a task from `tasks.md` step by step                           |
+| `task-merge`        | Review and merge a PR created by `task-run` or `task-commit`            |
+| `task-run`          | Run a full task end-to-end: implement → verify → commit → PR            |
+| `task-verify`       | Verify and test that a completed task is working correctly               |
 
 ### Agents (`~/.bob/agents/`)
 
-Agent persona YAML files, if any exist in the repository's `agents/` directory, are copied
-to `~/.bob/agents/`. These are used by skills that spawn specialist subagents.
+Agent persona YAML files in the repository's `agents/` directory are copied to
+`~/.bob/agents/`. These are used by skills that spawn specialist subagents.
 
 ---
 
@@ -162,10 +237,15 @@ existing skill directories are replaced cleanly.
 
 ```bash
 # Upgrade to latest
-curl -fsSL https://raw.githubusercontent.com/jfls/sdd-workflow/main/install.sh | bash
+GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
+  curl -fsSL -H "Authorization: token $GH_TOKEN" \
+  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
 
 # Upgrade to a specific version
-VERSION=v1.3.0 bash <(curl -fsSL https://raw.githubusercontent.com/jfls/sdd-workflow/main/install.sh)
+GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
+  VERSION=v1.3.0 \
+  curl -fsSL -H "Authorization: token $GH_TOKEN" \
+  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
 ```
 
 ---
@@ -213,7 +293,7 @@ foreach ($skill in $skills) {
 
 ## Troubleshooting
 
-### `git: command not found`
+**`git: command not found`**
 
 The installer prefers `git clone` but falls back to a `curl` tarball download. If both are
 unavailable, install git first:
@@ -222,30 +302,31 @@ unavailable, install git first:
 - **Linux:** `sudo apt install git` or `sudo yum install git`
 - **Windows:** [https://git-scm.com/download/win](https://git-scm.com/download/win)
 
-### Could not determine latest release version
+**Could not determine latest release version**
 
-The installer queries the GitHub API to find the latest tag. If this fails:
+The installer queries the GitHub API to find the latest tag. Set `VERSION` explicitly as a
+workaround:
 
 ```bash
 VERSION=v1.2.0 bash install.sh
 ```
 
-### Permission denied
+**Permission denied**
 
-If `~/.bob/skills/` requires elevated permissions, use the `SKILLS_DIR` override to install
-to a writable location:
+If `~/.bob/skills/` requires elevated permissions, use `SKILLS_DIR` to install to a writable
+location:
 
 ```bash
 SKILLS_DIR="${HOME}/my-bob-skills" bash install.sh
 ```
 
-### Bob does not recognize the installed skills
+**Bob does not recognize the installed skills**
 
-1. Confirm the skills are in the correct directory: `ls ~/.bob/skills/`
-2. Ensure each skill directory contains a `SKILL.md` file: `ls ~/.bob/skills/sdd-docs/`
-3. Restart Bob (some hosts require a restart to pick up new skills).
+- Confirm the skills are in the correct directory: `ls ~/.bob/skills/`
+- Ensure each skill directory contains a `SKILL.md` file: `ls ~/.bob/skills/sdd-docs/`
+- Restart Bob (some hosts require a restart to pick up new skills).
 
-### Windows: execution policy error
+**Windows: execution policy error**
 
 If PowerShell blocks the script, run:
 
@@ -259,12 +340,13 @@ Then retry the install command.
 
 ## Environment Variable Reference
 
-| Variable | Platform | Default | Description |
-|----------|----------|---------|-------------|
-| `VERSION` | Both | latest release tag | Release tag to install (e.g. `v1.2.0`) |
-| `SKILLS_DIR` | bash | `~/.bob/skills` | Skills install directory |
-| `AGENTS_DIR` | bash | `~/.bob/agents` | Agents install directory |
-| `GH_HOST` | Both | `github.com` | GitHub host (for GitHub Enterprise) |
-| `REPO` | Both | `jfls/sdd-workflow` | Repository path |
-| `$env:SKILLS_DIR` | PowerShell | `$HOME\.bob\skills` | Skills install directory |
-| `$env:AGENTS_DIR` | PowerShell | `$HOME\.bob\agents` | Agents install directory |
+| Variable          | Platform   | Default           | Description                                        |
+|-------------------|------------|-------------------|----------------------------------------------------|
+| `GH_TOKEN`        | Both       | _(required)_      | Personal access token for `github.ibm.com`         |
+| `VERSION`         | Both       | latest release    | Release tag to install (e.g. `v1.2.0`)             |
+| `SKILLS_DIR`      | bash       | `~/.bob/skills`   | Skills install directory                            |
+| `AGENTS_DIR`      | bash       | `~/.bob/agents`   | Agents install directory                            |
+| `GH_HOST`         | Both       | `github.ibm.com`  | GitHub host (use `github.com` for public GitHub)    |
+| `REPO`            | Both       | `jfls/sdd-workflow` | Repository path                                  |
+| `$env:SKILLS_DIR` | PowerShell | `$HOME\.bob\skills` | Skills install directory                         |
+| `$env:AGENTS_DIR` | PowerShell | `$HOME\.bob\agents` | Agents install directory                         |
