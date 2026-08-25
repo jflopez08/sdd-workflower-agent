@@ -257,6 +257,21 @@ git add VERSION README.md
 git commit -m "chore(release): bump version to v<VERSION>"
 ```
 
+### Step — Sync skill versions
+
+Run the sync script to update `metadata.version` in all SKILL.md files:
+
+```bash
+./scripts/sync-skill-versions.sh
+```
+
+Then stage and include in the release commit:
+
+```bash
+git add '*/SKILL.md'
+git commit --amend --no-edit
+```
+
 `build-release.sh` validates `VERSION` matches the requested version and warns (with a
 confirmation prompt) if they differ.
 
