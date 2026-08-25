@@ -40,7 +40,16 @@ PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 # ─── Flags ───────────────────────────────────────────────────────────────────
 FIX_MODE=false
 for arg in "$@"; do
-    [[ "${arg}" == "--fix" ]] && FIX_MODE=true
+    case "${arg}" in
+        --fix)
+            FIX_MODE=true
+            ;;
+        *)
+            log_error "Unknown argument: ${arg}"
+            echo "Usage: $0 [--fix]" >&2
+            exit 1
+            ;;
+    esac
 done
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -108,26 +117,40 @@ main() {
 
         # Run the Python checker inline
         local result
+        local exit_code
+        set +e
         result=$("${venv_dir}/bin/python3" - "${rel}" "${version}" <<'PYEOF'
-import sys, yaml, re
+import sys, yaml
 
 filepath = sys.argv[1]
 repo_version = sys.argv[2]
+required_fields = [
+    'name',
+    'description',
+    'metadata.author',
+    'metadata.version',
+    'metadata.display_name',
+    'metadata.short_description',
+    'metadata.iconName',
+    'metadata.example_prompts',
+]
 
 try:
-    with open(filepath) as fh:
+    with open(filepath, encoding='utf-8') as fh:
         content = fh.read()
 except OSError as e:
     print(f"FAIL: {filepath} — cannot read file: {e}")
     sys.exit(1)
 
-# Split on frontmatter delimiters
-parts = content.split('---', 2)
-if len(parts) < 3:
-    print(f"FAIL: {filepath} — no YAML frontmatter (missing --- delimiters)")
+if not content.startswith('---\n') and content != '---':
+    print(f"FAIL: {filepath} — no YAML frontmatter (missing opening --- delimiter)")
     sys.exit(1)
 
-# Parse frontmatter
+parts = content.split('---', 2)
+if len(parts) < 3:
+    print(f"FAIL: {filepath} — no YAML frontmatter (missing closing --- delimiter)")
+    sys.exit(1)
+
 try:
     fm = yaml.safe_load(parts[1])
 except yaml.YAMLError as e:
@@ -138,42 +161,45 @@ if not isinstance(fm, dict):
     print(f"FAIL: {filepath} — frontmatter is not a YAML mapping")
     sys.exit(1)
 
-# Check required top-level fields
 missing = []
-for key in ('name', 'description'):
-    if not fm.get(key):
-        missing.append(key)
+version_mismatch = False
+actual_version = None
 
-# Check required metadata fields
-meta = fm.get('metadata') or {}
-if not isinstance(meta, dict):
-    missing.append('metadata (not a mapping)')
-else:
-    for key in ('author', 'version', 'display_name', 'short_description', 'iconName', 'example_prompts'):
-        if not meta.get(key):
-            missing.append(f'metadata.{key}')
+for field in required_fields:
+    value = fm
+    for key in field.split('.'):
+        if isinstance(value, dict) and key in value:
+            value = value[key]
+        else:
+            value = None
+            break
+    if value in (None, '', []):
+        missing.append(field)
+    elif field == 'metadata.version':
+        actual_version = str(value)
+        if actual_version != repo_version:
+            version_mismatch = True
 
 if missing:
-    # Check if the only failure is metadata.version
-    if missing == ['metadata.version']:
-        print(f"FAIL_VERSION_ONLY: {filepath} — version mismatch (got '{meta.get('version', '')}', want '{repo_version}')")
-        sys.exit(2)
     print(f"FAIL: {filepath} — missing: {', '.join(missing)}")
     sys.exit(1)
 
-# All checks passed
+if version_mismatch:
+    print(f"FAIL_VERSION_ONLY: {filepath} — version mismatch (got '{actual_version}', want '{repo_version}')")
+    sys.exit(2)
+
 print(f"OK:   {filepath}")
 sys.exit(0)
 PYEOF
-        ) || true
+)
+        exit_code=$?
+        set -e
 
-        local exit_code=$?
-
-        if [[ "${result}" == FAIL_VERSION_ONLY:* ]]; then
+        if [ "${exit_code}" -eq 2 ]; then
             echo -e "${YELLOW}${result}${NC}"
             ((version_only_fails++)) || true
             ((failed++)) || true
-        elif [[ "${result}" == FAIL:* ]]; then
+        elif [ "${exit_code}" -ne 0 ]; then
             echo -e "${RED}${result}${NC}"
             ((failed++)) || true
         else
