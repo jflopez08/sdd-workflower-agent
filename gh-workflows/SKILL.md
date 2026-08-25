@@ -8,7 +8,7 @@ description: >-
   "approve a PR", "set up GitHub Actions", or any gh CLI operation.
 metadata:
   author: Product Excellence Office
-  version: "1.0"
+  version: "1.0.0"
   display_name: GitHub Workflows
   short_description: Guides GitHub CLI (gh) operations — PRs, issues, releases, repository settings, and GitHub Actions — with safe defaults.
   iconName: wrench
