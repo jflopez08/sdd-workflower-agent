@@ -98,8 +98,12 @@ preflight() {
     if [ "${file_version}" != "${VERSION}" ]; then
         log_warn "VERSION file contains '${file_version}' but you are releasing '${VERSION}'."
         log_warn "Update VERSION before releasing to keep the source of truth in sync."
-        read -r -p "Continue anyway? [y/N] " _confirm
-        [[ "${_confirm}" =~ ^[Yy]$ ]] || die "Aborted."
+        if "${DRY_RUN}"; then
+            log_warn "[DRY_RUN] Skipping prompt — continuing with version mismatch."
+        else
+            read -r -p "Continue anyway? [y/N] " _confirm
+            [[ "${_confirm}" =~ ^[Yy]$ ]] || die "Aborted."
+        fi
     fi
 
     log_success "Preflight passed"
