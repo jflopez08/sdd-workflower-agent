@@ -2,29 +2,33 @@
 # install.sh — Install or upgrade sdd-workflow skills and agents on macOS and Linux
 #
 # Usage:
-#   # Install latest release
-#   curl -fsSL https://raw.githubusercontent.com/<org>/sdd-workflow/main/install.sh | bash
+#   # Install latest release (token required for SAML-protected GHE)
+#   export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
+#   curl -fsSL -H "Authorization: token $GH_TOKEN" \
+#     https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
 #
 #   # Install a specific version
 #   VERSION=v1.2.0 bash install.sh
 #
-# Environment variables:
+# Environment variables (export before piping to bash):
+#   GH_TOKEN     — personal access token for SAML-protected GHE (required)
 #   VERSION      — override the release to install (default: latest)
 #   SKILLS_DIR   — override skills install directory (default: ~/.bob/skills)
 #   AGENTS_DIR   — override agents install directory (default: ~/.bob/agents)
-#   GH_HOST      — GitHub host (default: github.com)
-#   REPO         — repository path (default: <org>/sdd-workflow)
+#   GH_HOST      — GitHub host (default: github.ibm.com)
+#   REPO         — repository path (default: jfls/sdd-workflow)
 
 set -euo pipefail
 
 # ---------------------------------------------------------------------------
 # Configuration (overridable via environment)
 # ---------------------------------------------------------------------------
-GH_HOST="${GH_HOST:-github.com}"
+GH_HOST="${GH_HOST:-github.ibm.com}"
 REPO="${REPO:-jfls/sdd-workflow}"
 SKILLS_DIR="${SKILLS_DIR:-${HOME}/.bob/skills}"
 AGENTS_DIR="${AGENTS_DIR:-${HOME}/.bob/agents}"
 VERSION="${VERSION:-}"
+GH_TOKEN="${GH_TOKEN:-}"
 
 # ---------------------------------------------------------------------------
 # Skills to install (authoritative list from constitution §7.5)
@@ -82,13 +86,16 @@ resolve_version() {
         api_url="https://api.${GH_HOST}/repos/${REPO}/releases/latest"
     fi
 
+    local auth_args=()
+    [ -n "${GH_TOKEN}" ] && auth_args=(-H "Authorization: token ${GH_TOKEN}")
+
     local tag=""
     if command -v python3 >/dev/null 2>&1; then
-        tag=$(curl -fsSL "${api_url}" 2>/dev/null \
+        tag=$(curl -fsSL "${auth_args[@]}" "${api_url}" 2>/dev/null \
             | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name',''))" \
             2>/dev/null || true)
     else
-        tag=$(curl -fsSL "${api_url}" 2>/dev/null \
+        tag=$(curl -fsSL "${auth_args[@]}" "${api_url}" 2>/dev/null \
             | grep '"tag_name"' | head -1 \
             | sed 's/.*"tag_name": *"//;s/".*//' || true)
     fi
@@ -110,7 +117,14 @@ clone_repo() {
     _INSTALL_TMP_DIR=$(mktemp -d)
     trap 'rm -rf "${_INSTALL_TMP_DIR:-}"' EXIT
 
+    local auth_args=()
+    [ -n "${GH_TOKEN}" ] && auth_args=(-H "Authorization: token ${GH_TOKEN}")
+
+    # Embed token in clone URL if provided (avoids interactive prompt)
     local clone_url="https://${GH_HOST}/${REPO}.git"
+    if [ -n "${GH_TOKEN}" ]; then
+        clone_url="https://x-token:${GH_TOKEN}@${GH_HOST}/${REPO}.git"
+    fi
 
     if command -v git >/dev/null 2>&1; then
         log_info "Cloning ${REPO} at ${VERSION}..."
@@ -131,9 +145,10 @@ clone_repo() {
     fi
 
     log_info "Downloading source tarball from ${tarball_url}..."
-    if ! curl -fsSL "${tarball_url}" | tar xz -C "${_INSTALL_TMP_DIR}" 2>/dev/null; then
+    if ! curl -fsSL "${auth_args[@]}" "${tarball_url}" | tar xz -C "${_INSTALL_TMP_DIR}" 2>/dev/null; then
         log_error "Failed to download source tarball."
         log_error "Check your network access and that ${VERSION} exists as a release."
+        [ -z "${GH_TOKEN}" ] && log_error "This host may require authentication — try setting GH_TOKEN."
         exit 2
     fi
 
