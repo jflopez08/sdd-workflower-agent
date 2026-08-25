@@ -551,7 +551,7 @@ All of the following must be true before Phase 1 is marked complete:
 - [x] T1-14: `scripts/sync-skill-versions.sh` exists and is executable.
 - [x] T1-15: Dry-run confirms no file writes occur.
 - [x] T1-16: Live run updates all SKILL.md `metadata.version` fields; YAML valid; idempotent.
-- [ ] T1-17: Workstream B commit created.
+- [x] T1-17: Workstream B commit created.
 - [x] T1-18: `release-publish/SKILL.md` includes sync script step.
 - [ ] T1-19: `release-run/SKILL.md` mentions sync step.
 - [ ] T1-20: Workstream C commit created.
