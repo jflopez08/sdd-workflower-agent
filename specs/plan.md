@@ -758,6 +758,8 @@ Exit codes:
 
 ## Phase 4 — Eval Infrastructure & Skill Quality Validation
 
+**Target Release:** `v1.4.0`
+
 ### Objectives
 
 1. Build eval sets for the three core SDD skills (`sdd-docs`, `status-sdd`, `rotate-phase-sdd`) modelled on the `persona-creator` eval structure.
@@ -864,6 +866,8 @@ recommendation document for new skills that would enhance the SDD workflow.
 ---
 
 ## Phase 5 — New Skills, Subagent Personas & Workflow Completion
+
+**Target Release:** `v1.5.0`
 
 ### Objectives
 
