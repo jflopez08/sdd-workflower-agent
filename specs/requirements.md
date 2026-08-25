@@ -93,14 +93,54 @@ Two concrete problems exist:
 3. The script updates `metadata.version` in every SKILL.md to the new version string.
 4. The updated files are staged and committed as part of the release commit.
 
-### Flow 3: New skill onboarding
+### Flow 3: Skill creation and modification in managed directories
 
-1. A contributor creates a new SKILL.md using the `skill-creator` or `persona-creator` skill.
-2. They set `metadata.version` to `"1.0"` (the initial placeholder).
-3. At the next tag release, the version-sync script overwrites the placeholder with the
-   authoritative repository version.
+1. A contributor creates or modifies a SKILL.md in one of the managed skill directories
+   (see `constitution.md` §7.5 for the authoritative list).
+2. Before making any changes, the contributor **activates the `skill-creator` skill** to
+   ensure the frontmatter schema, description quality, and `example_prompts` standards are
+   applied correctly.
+3. They follow `skill-creator` guidance during authoring or editing.
+4. After the change, they run the V-01 metadata completeness check to confirm no required
+   fields were inadvertently dropped.
+5. For new skills, `metadata.version` is set to `"1.0"` (the initial placeholder) and will
+   be overwritten by the version-sync script at the next tag release.
+
+### Flow 4: Agent persona creation for subagent-enhanced skills
+
+1. A skill author decides to enhance an existing skill to leverage subagents (e.g. to
+   reduce main-context token usage or parallelize work across focused agents).
+2. Before authoring any agent persona YAML file, the contributor **activates the
+   `persona-creator` skill** (`use_skill("persona-creator")`) to ensure identity design,
+   system prompt structure, tool selection, output schema, and behavior constraints are
+   correctly defined.
+3. They follow the `persona-creator` guided workflow: identity design → system prompt →
+   tool selection → output schema → behavior constraints.
+4. The resulting YAML file is placed in `agents/` at the repository root.
+5. The enhancement is treated as a `MINOR` version bump per `constitution.md` §8.1.
+
+---
 
 ## Constraints
+
+### Skill Modification Constraint
+
+- **Managed skill directories:** Whenever any file in the skill directories listed in
+  `constitution.md` §7.5 is created, modified, or enhanced, the `skill-creator` skill must
+  be activated prior to making changes. This applies to agents and human contributors alike.
+- **Rationale:** `skill-creator` enforces the metadata schema defined in §1.1 of the
+  constitution, preventing drift in `display_name`, `short_description`, `iconName`, and
+  `example_prompts` that would otherwise require a future audit pass.
+
+### Agent Persona Constraint
+
+- **Agent persona directory:** Whenever any agent persona YAML file is created or modified
+  in `agents/`, the `persona-creator` skill must be activated prior to making changes.
+  This applies to agents and human contributors alike.
+- **Rationale:** `persona-creator` enforces correct identity design, system prompt structure,
+  minimal tool selection, canonical output schema, and behavior constraints — ensuring
+  subagent personas introduced by skill enhancements are reliable and consistent.
+- **Reference:** `constitution.md` §7.6, `decisions.md` DEC-008.
 
 ### Platform Constraints
 
@@ -142,3 +182,9 @@ Two concrete problems exist:
 ## Version History
 
 - **Phase 1 baseline** (initial): Requirements drafted for skill metadata audit and version sync.
+- **Phase 1 amendment**: Added Flow 3 (skill creation and modification in managed directories)
+  and the Skill Modification Constraint mandating `skill-creator` consultation per
+  `constitution.md` §7.5.
+- **Phase 1 amendment**: Added Flow 4 (agent persona creation for subagent-enhanced skills)
+  and the Agent Persona Constraint mandating `persona-creator` consultation per
+  `constitution.md` §7.6 and `decisions.md` DEC-008.

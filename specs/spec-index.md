@@ -47,7 +47,7 @@ Use this file to quickly answer:
 | SPEC-009 | Release preparation and version proposal | Maintained | Phase 1 (v1.0.0) | [`release-prepare/SKILL.md`](../release-prepare/SKILL.md) |
 | SPEC-010 | Release publishing and git tagging | Maintained | Phase 1 (v1.0.0) | [`release-publish/SKILL.md`](../release-publish/SKILL.md) |
 | SPEC-011 | Full end-to-end release pipeline | Maintained | Phase 1 (v1.0.0) | [`release-run/SKILL.md`](../release-run/SKILL.md) |
-| SPEC-012 | GitHub CLI workflow guidance | Maintained | Phase 1 (v1.0.0) | [`gh-workflows/SKILL.md`](../gh-workflows/SKILL.md) |
+| SPEC-012 | GitHub CLI workflow guidance | Removed | Phase 1 (v1.0.0) | ~~`gh-workflows/`~~ (directory deleted) |
 | SPEC-013 | Git workflow guidance | Maintained | Phase 1 (v1.0.0) | [`git-workflows/SKILL.md`](../git-workflows/SKILL.md) |
 | SPEC-014 | Go quality assurance | Maintained | Phase 1 (v1.0.0) | [`go-qa/SKILL.md`](../go-qa/SKILL.md) |
 | SPEC-015 | Python quality assurance | Maintained | Phase 1 (v1.0.0) | [`python-qa/SKILL.md`](../python-qa/SKILL.md) |
@@ -57,6 +57,8 @@ Use this file to quickly answer:
 | SPEC-019 | CI/CD metadata lint gate | Planned | Phase 2 | [`plan.md`](plan.md) |
 | SPEC-020 | Skill eval infrastructure | Planned | Phase 2 | [`plan.md`](plan.md) |
 | SPEC-021 | Phase 1 v1.1.0 tag release | Planned | Phase 1 (v1.1.0) | [`tasks.md T1-22`](tasks.md), [`decisions.md DEC-006`](decisions.md) |
+| SPEC-022 | Skill-creator consultation for managed skill directories | Maintained | Phase 1 (v1.1.0) | [`constitution.md §7.5`](constitution.md), [`decisions.md DEC-007`](decisions.md) |
+| SPEC-023 | Persona-creator consultation for `agents/` directory | Maintained | Phase 1 (v1.1.0) | [`constitution.md §7.6`](constitution.md), [`decisions.md DEC-008`](decisions.md) |
 
 ---
 
@@ -132,6 +134,27 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 
 ---
 
+### SPEC-022: Skill-creator consultation for managed skill directories
+
+- **Status:** Maintained
+- **Summary:** Any agent or human contributor editing, creating, or enhancing files in the
+  managed skill directories must activate the `skill-creator` skill before applying changes.
+  This procedural control prevents metadata schema drift in the 17 managed skill directories
+  after the Phase 1 Workstream A audit. Defined by DEC-007 and codified in
+  `constitution.md` §7.5. Enforced at review time via the §6.2 PR checklist item. Will be
+  supplemented by automated CI lint in Phase 2 (R-03 mitigation).
+- **Current State:** Active procedural rule. Phase 2 CI lint will provide an automated
+  backstop.
+- **Managed directories:**
+  `git-workflows`, `go-qa`, `python-qa`, `quick-commit`, `release-notes`, `release-prepare`,
+  `release-publish`, `release-run`, `rotate-phase-sdd`, `rust-qa`, `sdd-docs`, `status-sdd`,
+  `task-commit`, `task-implement`, `task-merge`, `task-run`, `task-verify`
+
+> **Note:** `gh-workflows/` was removed from the repository after Phase 1 and is no longer
+> a managed directory.
+
+---
+
 ### SPEC-021: Phase 1 v1.1.0 tag release
 
 - **Status:** Planned (Phase 1, v1.1.0)
@@ -143,8 +166,31 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 
 ---
 
+### SPEC-023: Persona-creator consultation for `agents/` directory
+
+- **Status:** Maintained
+- **Summary:** Any agent or human contributor creating or modifying a persona YAML file in
+  `agents/` must activate the `persona-creator` skill before applying changes. The
+  `agents/` directory is the canonical location for agent persona YAML files used by
+  skills in this repository that leverage subagents. This procedural control ensures
+  personas are well-defined, with correct identity design, system prompts, minimal tool
+  selection, canonical output schemas, and behavior constraints. Defined by DEC-008 and
+  codified in `constitution.md` §7.6.
+- **Current State:** Active procedural rule. Currently `agents/` is empty; the rule
+  applies when any skill is enhanced to leverage subagents and introduces a persona file.
+- **Risk coverage:** R-07 in `risk-register.md`.
+
+---
+
 ## Version History
 
 - **v1.0** (Phase 1 baseline): Initial specification index for `sdd-workflow` repository.
 - **v1.1** (Phase 1 amendment): Added SPEC-021 (v1.1.0 tag release), documented pyyaml
   venv requirement (DEC-005), and added DEC-006 (phase-1 tag release decision).
+- **v1.2** (Phase 1 amendment): Added SPEC-022 (skill-creator consultation for managed skill
+  directories), reflecting DEC-007 and `constitution.md` §7.5.
+- **v1.3** (Phase 1 amendment): Added SPEC-023 (persona-creator consultation for `agents/`
+  directory), reflecting DEC-008 and `constitution.md` §7.6.
+- **v1.4** (post-Phase 1): Marked SPEC-012 (`gh-workflows`) as Removed following deletion
+  of the `gh-workflows/` directory. Removed `gh-workflows` from the managed directories
+  list in SPEC-022.

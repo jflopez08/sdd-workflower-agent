@@ -42,7 +42,6 @@
 
    | Skill | Missing Fields | Notes |
    |-------|----------------|-------|
-   | `gh-workflows` | — | All fields present |
    | `git-workflows` | — | All fields present |
    | ... | ... | ... |
 
@@ -56,27 +55,9 @@
 
 ### T1-02: Patch `gh-workflows/SKILL.md` metadata
 
-- **Goal:** Apply any missing metadata fields identified in T1-01 to `gh-workflows/SKILL.md`.
+- **Goal:** ~~Apply any missing metadata fields identified in T1-01 to `gh-workflows/SKILL.md`.~~
 - **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:**
-1. Read T1-01 findings for `gh-workflows`.
-2. If all fields are present and non-empty, mark task complete (no changes needed).
-3. Otherwise, apply targeted `apply_diff` patches for each missing field only.
-4. Verify YAML validity using a virtual environment (pyyaml is not installed by default):
-   ```bash
-   VENV_DIR=$(mktemp -d)
-   python3 -m venv "$VENV_DIR"
-   "$VENV_DIR/bin/pip" install --quiet pyyaml
-   "$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('gh-workflows/SKILL.md').read().split('---')[1])"
-   echo "Exit: $?"
-   rm -rf "$VENV_DIR"
-   ```
-
-**Verification:**
-- `grep -A 20 '^---' gh-workflows/SKILL.md` shows all required fields.
-- YAML parse command exits 0.
+- **Status:** ✅ N/A — `gh-workflows/` directory has been removed from the repository.
 
 **Dependencies:** T1-01
 

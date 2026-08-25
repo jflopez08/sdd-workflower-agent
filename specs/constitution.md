@@ -118,6 +118,7 @@ to sibling skills) are allowed.
 | `*/SKILL.md` | Each SKILL.md is self-contained. |
 | `*/README.md` | Human-facing documentation for the skill directory. |
 | `release-notes/` | Release notes only (`RELEASE_NOTES.md`). Not committed permanently. |
+| `agents/` | Agent persona YAML files only. One YAML file per agent. See §7.6. |
 
 ---
 
@@ -235,6 +236,8 @@ Before approving a PR:
 - [ ] No secrets or tokens introduced.
 - [ ] Script changes include `--dry-run` test evidence.
 - [ ] `specs/` documents are consistent with each other.
+- [ ] If any managed skill directory (§7.5) was modified, `skill-creator` was consulted and
+      the V-01 metadata completeness check passed.
 
 ### 6.3 Merge Requirements
 
@@ -265,6 +268,61 @@ Agents working in this repository may:
 - **Never** add dependencies not listed in §3.1.
 - **Never** commit directly to `main` without a PR unless the user explicitly approves
   a direct push (e.g. for SDD doc-only commits with no code impact).
+
+### 7.5 Skill-Creator Consultation (Managed Skill Directories)
+
+When any file inside the following skill directories is **created, modified, or enhanced**,
+the agent **must** activate the `skill-creator` skill before applying changes:
+
+```
+git-workflows/      go-qa/              python-qa/
+quick-commit/       release-notes/      release-prepare/
+release-publish/    release-run/        rotate-phase-sdd/
+rust-qa/            sdd-docs/           status-sdd/
+task-commit/        task-implement/     task-merge/
+task-run/           task-verify/
+```
+
+> **Note:** `gh-workflows/` was removed from the repository and is no longer a managed
+> directory.
+
+**Why:** The `skill-creator` skill enforces the frontmatter schema, description quality,
+`example_prompts` standards, and `iconName` conventions defined in §1.1. Activating it
+prevents regressions introduced by edits that do not go through the metadata completeness
+checks that Workstream A established.
+
+**Consultation procedure:**
+
+1. Use `use_skill("skill-creator")` to load the skill-creator instructions into context.
+2. Follow its guidance for the specific operation (create / modify / enhance).
+3. After the edit, confirm that the YAML frontmatter still passes the V-01 metadata
+   completeness check (see `validation.md` Gate V-01).
+
+**This rule applies to ALL agents and humans editing files in those directories.**
+
+### 7.6 Persona-Creator Consultation (Agent Personas Directory)
+
+When any agent persona YAML file inside `agents/` is **created or modified**, the agent
+**must** activate the `persona-creator` skill before applying changes.
+
+**Why:** The `persona-creator` skill enforces correct identity design, system prompt
+structure, tool selection, canonical output schema, and behavior constraint conventions
+for agent persona YAML files. Activating it ensures that any subagent persona added to
+support enhanced skills is well-defined, purposeful, and consistent.
+
+**Scope:** All files in `agents/`. This directory is the canonical location for agent
+persona YAML files used by skills in this repository that leverage subagents.
+
+**Consultation procedure:**
+
+1. Use `use_skill("persona-creator")` to load the persona-creator instructions into context.
+2. Follow its guided workflow: identity design → system prompt → tool selection →
+   output schema definition → behavior constraints.
+3. After authoring, confirm the YAML file is valid and the agent persona is coherent.
+
+**Versioning:** New or modified agent personas are a `MINOR` version bump (see §8.1).
+
+**This rule applies to ALL agents and humans adding or editing files in `agents/`.**
 
 ### 7.3 Diff Size Limits
 
@@ -328,3 +386,6 @@ This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
 | Version | Date | Change |
 |---------|------|--------|
 | 1.0 | Phase 1 baseline | Initial constitution |
+| 1.1 | Phase 1 amendment | Added §7.5 (skill-creator consultation for managed skill directories) and updated §6.2 review checklist |
+| 1.2 | Phase 1 amendment | Added §7.6 (persona-creator consultation for `agents/`) and updated §2.3 module boundaries |
+| 1.3 | Post-Phase 1 | Removed `gh-workflows/` from the §7.5 managed directories list following deletion of the directory |

@@ -261,3 +261,111 @@ The tag release (T1-22) is the final gate item in the Phase 1 Completion Gate.
 - All SKILL.md files: `metadata.version: "1.1.0"`.
 - Git tag `v1.1.0` exists on `main`.
 - Phase 2 begins from a clean `1.1.0` baseline.
+
+---
+
+## DEC-007: Mandatory `skill-creator` consultation for managed skill directories
+
+- **Date:** Phase 1 (amendment)
+- **Status:** Accepted
+- **Scope:** Process / Agent Rules
+- **Related Docs:** [`constitution.md §7.5`](constitution.md), [`requirements.md §Skill Modification Constraint`](requirements.md),
+  [`risk-register.md R-03`](risk-register.md)
+
+### Context
+
+After Phase 1 Workstream A established metadata completeness for all current SKILL.md files,
+the risk remained that future edits to those files would silently re-introduce missing or
+malformed metadata fields (see R-03). Two options existed:
+
+a) **Rely solely on Gate V-01** — run the metadata completeness check after every edit and
+   catch problems at review/validation time.
+b) **Mandate proactive use of `skill-creator`** — require that the `skill-creator` skill
+   is activated *before* making edits in the managed directories, so schema guidance is
+   available during authoring rather than only in post-edit validation.
+
+### Decision
+
+Any agent or human contributor editing, creating, or enhancing files in any of the following
+skill directories must activate the `skill-creator` skill **before** making changes:
+
+```
+git-workflows, go-qa, python-qa, quick-commit, release-notes, release-prepare,
+release-publish, release-run, rotate-phase-sdd, rust-qa, sdd-docs, status-sdd,
+task-commit, task-implement, task-merge, task-run, task-verify
+```
+
+> **Note:** `gh-workflows` was removed from the repository after Phase 1 and is no longer
+> in this list.
+
+This is codified in `constitution.md` §7.5 and enforced by the §6.2 PR review checklist.
+
+### Alternatives Considered
+
+- **Gate V-01 only (post-edit)** — Rejected as the sole control. Post-edit checks catch
+  problems but do not guide the author during the edit, increasing the chance of a failed
+  review cycle.
+- **Enforce via CI lint script alone** — Viable for Phase 2 but not yet available. The
+  `skill-creator` consultation provides a Phase 1 procedural control until CI is wired in.
+- **No formal rule** — Rejected; without a documented rule, the metadata-completeness work
+  of Workstream A will gradually erode as skills are updated.
+
+### Consequences
+
+- The §6.2 PR review checklist gains a `skill-creator` consultation checkbox.
+- Risk R-03 is upgraded from "Deferred (Phase 2 CI only)" to "Monitored" with an active
+  Phase 1 procedural mitigation.
+- `requirements.md` Flow 3 is updated to describe the managed-directory workflow.
+- The `spec-index.md` gains SPEC-022 to track this capability.
+
+---
+
+## DEC-008: Mandatory `persona-creator` consultation for agent persona files
+
+- **Date:** Phase 1 (amendment)
+- **Status:** Accepted
+- **Scope:** Process / Agent Rules
+- **Related Docs:** [`constitution.md §7.6`](constitution.md), [`requirements.md §Flow 4`](requirements.md),
+  [`risk-register.md R-07`](risk-register.md)
+
+### Context
+
+Several skills in this repository can be enhanced to leverage subagents — for example,
+a skill that spawns a focused investigator or builder subagent to reduce main-context
+token usage (see `cavecrew` pattern). When such enhancements are made, the corresponding
+agent persona YAML files are placed in `agents/` (at the repository root). Without a
+governing rule, those files could be authored inconsistently: missing system prompt
+structure, using more tools than necessary, omitting a canonical output schema, or lacking
+behavior constraints — all of which degrade subagent reliability.
+
+The parallel situation for SKILL.md files is covered by DEC-007 (`skill-creator`
+consultation). A symmetric rule is needed for `agents/`.
+
+### Decision
+
+Any agent or human contributor creating or modifying a persona YAML file in `agents/`
+must activate the `persona-creator` skill **before** making changes. This is codified in
+`constitution.md` §7.6.
+
+The `persona-creator` skill enforces:
+- Identity design (WHO the agent is, what it specializes in)
+- System prompt authoring
+- Minimal and purposeful tool selection
+- Canonical output schema definition
+- Behavior constraints
+
+### Alternatives Considered
+
+- **No rule — author ad-hoc** — Rejected; produces inconsistent personas that may use
+  excessive tools, have vague identities, or return unstructured output.
+- **Enforce via schema lint only (Phase 2)** — Deferred but not sufficient alone; a YAML
+  schema validator cannot assess whether the system prompt is coherent or tool selection
+  is appropriate.
+
+### Consequences
+
+- Any skill enhancement that introduces a subagent persona must include a `persona-creator`
+  consultation as part of the authoring step.
+- New agent personas trigger a `MINOR` version bump per `constitution.md` §8.1.
+- `spec-index.md` gains SPEC-023 to track this capability.
+- R-07 in `risk-register.md` tracks the residual risk of poorly authored agent personas.

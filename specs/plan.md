@@ -23,6 +23,8 @@ sdd-workflow/
 ├── SKILL.md files          # One per skill directory; frontmatter = metadata contract
 ├── VERSION                 # Single source of version truth ("1.0.0", no v prefix)
 ├── CHANGELOG.md            # Keep a Changelog format; updated per release
+├── agents/                 # Agent persona YAML files for subagent-enhanced skills
+│                           # (use persona-creator skill before authoring — see §7.6)
 ├── scripts/
 │   └── sync-skill-versions.sh   # [Phase 1] Updates metadata.version in all SKILL.md files
 └── specs/                  # SDD specification documents (this folder)
@@ -38,6 +40,7 @@ sdd-workflow/
 | `release-prepare` skill | Analyzes git log, proposes version bump, writes RELEASE_NOTES.md |
 | `release-publish` skill | Tags the repo, runs build/release scripts |
 | `release-run` skill | Orchestrates prepare → review → publish end-to-end |
+| `agents/` directory | Holds persona YAML files for skills that use subagents; governed by DEC-008 |
 
 ### Data Flow
 
@@ -121,7 +124,6 @@ Plain text, single line, no `v` prefix. Example: `1.0.0`
 2   At least one SKILL.md produced invalid YAML after patching
 
 # Dry-run output format
-[DRY RUN] Would update: gh-workflows/SKILL.md  1.0 -> 1.1.0
 [DRY RUN] Would update: git-workflows/SKILL.md  1.0 -> 1.1.0
 ```
 
@@ -190,7 +192,6 @@ writes nothing. This allows safe preview before a release commit.
 
 ```
 Syncing skill versions to 1.1.0...
-  Updated: gh-workflows/SKILL.md
   Updated: git-workflows/SKILL.md
   Skipped (already 1.1.0): sdd-docs/SKILL.md
 Done. 11 updated, 1 skipped.

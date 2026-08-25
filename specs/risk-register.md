@@ -38,10 +38,11 @@
 |----|-------|----------|-------------|--------|--------------------|-----------------|
 | [R-01](#r-01-sed-portability) | `sed` behavior differs macOS vs Linux | M | M | 🟢 Mitigated | T1-14 (use python3) | [V-R01](#validation-gate-v-r01) |
 | [R-02](#r-02-skill-body-truncation) | SKILL.md body accidentally truncated | H | L | 🟢 Mitigated | T1-14 (frontmatter-only patch), T1-16 | [V-R02](#validation-gate-v-r02) |
-| [R-03](#r-03-new-skills-miss-audit) | New skills added after audit miss metadata fields | M | M | ⏸ Deferred | Phase 2 CI lint gate | [V-R03](#validation-gate-v-r03) |
+| [R-03](#r-03-new-skills-miss-audit) | New skills added after audit miss metadata fields | M | M | 🟡 Monitored | DEC-007 (`skill-creator` consultation), Phase 2 CI lint gate | [V-R03](#validation-gate-v-r03) |
 | [R-04](#r-04-version-line-in-body) | `version:` appears in skill body (not frontmatter) | L | L | 🟢 Mitigated | T1-14 (boundary-aware parser) | [V-R04](#validation-gate-v-r04) |
 | [R-05](#r-05-release-engineer-skips-sync) | Release engineer forgets to run sync script | M | M | 🟡 Monitored | T1-18 (sync in release-publish) | [V-R05](#validation-gate-v-r05) |
 | [R-06](#r-06-version-file-divergence) | VERSION file diverges from latest git tag | M | L | 🟡 Monitored | Release-publish skill writes VERSION first | [V-R06](#validation-gate-v-r06) |
+| [R-07](#r-07-poorly-authored-agent-persona) | Agent persona added to `agents/` without `persona-creator` | M | L | 🟡 Monitored | DEC-008 (`persona-creator` consultation) | [V-R07](#validation-gate-v-r07) |
 
 ---
 
@@ -89,18 +90,25 @@
 
 ### R-03: New skills added after audit miss metadata fields
 
-- **Severity:** M | **Probability:** M | **Status:** ⏸ Deferred
-- **Description:** Phase 1 audits existing skills and patches them. A new skill added after
-  Phase 1 may not follow the metadata standard if the author is unaware or forgets.
-- **Mitigation (deferred):** Phase 2 will add `scripts/lint-skill-metadata.sh` and wire it
-  into GitHub Actions CI as a required PR gate.
-- **Residual risk (Phase 1):** Medium. Mitigated partially by constitution.md §1.1 and the
-  fact that all new skills are reviewed before merge.
+- **Severity:** M | **Probability:** M | **Status:** 🟡 Monitored
+- **Description:** Phase 1 audits existing skills and patches them. A new skill added or
+  modified after Phase 1 may not follow the metadata standard if the author is unaware or
+  forgets.
+- **Mitigation (Phase 1 — procedural):** DEC-007 mandates that contributors activate the
+  `skill-creator` skill before editing any file in the managed skill directories
+  (see `constitution.md` §7.5). This provides authoring-time guidance so schema
+  requirements are applied proactively rather than caught only at review.
+- **Mitigation (Phase 2 — automated):** Phase 2 will add `scripts/lint-skill-metadata.sh`
+  and wire it into GitHub Actions CI as a required PR gate.
+- **Residual risk (Phase 1):** Low-medium. The procedural control (DEC-007) reduces
+  probability; the Gate V-01 check and the §6.2 review checklist item catch any misses.
 
 #### Validation Gate V-R03
 
 | Check | Required | Result | Evidence |
 |-------|----------|--------|----------|
+| `skill-creator` consultation rule documented | `constitution.md §7.5` exists | ⬜ PENDING | |
+| §6.2 PR review checklist includes `skill-creator` item | Entry present in checklist | ⬜ PENDING | |
 | Phase 2 CI lint gate added | `.github/workflows/skill-lint.yml` exists | ⬜ PENDING (Phase 2) | |
 
 ---
@@ -156,3 +164,28 @@
 | Check | Required | Result | Evidence |
 |-------|----------|--------|----------|
 | VERSION file updated before `git tag` in `release-publish` steps | Confirmed in `release-publish/SKILL.md` order | ⬜ PENDING | |
+
+---
+
+### R-07: Poorly authored agent persona added to `agents/`
+
+- **Severity:** M | **Probability:** L | **Status:** 🟡 Monitored
+- **Description:** When a skill is enhanced to leverage subagents, a contributor may author a
+  persona YAML file in `agents/` without consulting the `persona-creator` skill. The result
+  may be a persona with an unclear identity, a poorly scoped system prompt, excessive tool
+  assignments, no canonical output schema, or missing behavior constraints — degrading the
+  subagent's reliability and usefulness.
+- **Mitigation:** DEC-008 mandates that contributors activate the `persona-creator` skill
+  before creating or modifying any file in `agents/`. This is codified in `constitution.md`
+  §7.6.
+- **Residual risk:** Low. `agents/` is currently empty and only populated when skills are
+  intentionally enhanced. The `persona-creator` consultation requirement and the general PR
+  review process provide two checkpoints.
+
+#### Validation Gate V-R07
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `persona-creator` consultation rule documented | `constitution.md §7.6` exists | ✅ PASS | Added in Phase 1 amendment |
+| DEC-008 recorded in `decisions.md` | Entry present | ✅ PASS | Added in Phase 1 amendment |
+| SPEC-023 recorded in `spec-index.md` | Entry present | ✅ PASS | Added in Phase 1 amendment |
