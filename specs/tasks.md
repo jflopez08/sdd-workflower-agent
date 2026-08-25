@@ -43,7 +43,7 @@ a `templates/` folder. Two agent persona stubs are drafted.
 **Workstreams:**
 - **A**: Script Modernization — 5 tasks
 - **B**: Skill SKILL.md Rewrite — 3 tasks
-- **C**: Reference & Template Files — 9 tasks
+- **C**: Reference & Template Files — 6 tasks
 - **D**: Agent Personas — 2 tasks
 - **E**: SDD Docs & Phase Close — 5 tasks
 
@@ -59,16 +59,17 @@ a `templates/` folder. Two agent persona stubs are drafted.
 | T3-06 | Rewrite `rotate-phase-sdd/SKILL.md` | B | [ ] |
 | T3-07 | Rewrite `status-sdd/SKILL.md` | B | [ ] |
 | T3-08 | Create `sdd-docs/references/` files | C | [ ] |
-| T3-09 | Create `sdd-docs/templates/` files | C | [ ] |
-| T3-10 | Create `rotate-phase-sdd/references/` files | C | [ ] |
-| T3-11 | Create `status-sdd/references/` files | C | [ ] |
-| T3-12 | Create `rotate-phase-sdd/templates/` files | C | [ ] |
-| T3-13 | Draft `agents/sdd-snapshot-agent.yaml` | D | [ ] |
-| T3-14 | Draft `agents/sdd-status-analyzer.yaml` | D | [ ] |
-| T3-15 | Update SDD docs for Phase 3 | E | [x] |
-| T3-16 | Snapshot Phase 2 → `specs/phases/phase-02/` | E | [ ] |
-| T3-17 | Update `specs/spec-index.md` and `specs/decisions.md` | E | [ ] |
-| T3-18 | Cut release `v1.3.0` | E | [ ] |
+| T3-09 | Create `sdd-docs/templates/` files (core 5) | C | [ ] |
+| T3-10 | Create `sdd-docs/templates/` files (supplemental 4) | C | [ ] |
+| T3-11 | Create `rotate-phase-sdd/references/` files | C | [ ] |
+| T3-12 | Create `status-sdd/references/` files | C | [ ] |
+| T3-13 | Create `rotate-phase-sdd/templates/` files | C | [ ] |
+| T3-14 | Draft `agents/sdd-snapshot-agent.yaml` | D | [ ] |
+| T3-15 | Draft `agents/sdd-status-analyzer.yaml` | D | [ ] |
+| T3-16 | Update SDD docs for Phase 3 | E | [x] |
+| T3-17 | Snapshot Phase 2 → `specs/phases/phase-02/` | E | [ ] |
+| T3-18 | Update `specs/spec-index.md` and `specs/decisions.md` | E | [ ] |
+| T3-19 | Cut release `v1.3.0` | E | [ ] |
 
 > **Phase 4 forward-reference:** Full eval-loop consistency with `persona-creator` (per-skill
 > `references/testing-workflow.md`, `references/eval-schemas.md`, per-skill `scripts/validate_skill.py`,
@@ -302,6 +303,8 @@ subagent guidance, links to new `references/` files, and a clear pointer to `tem
 
 **Dependencies:** T3-08, T3-09 (reference and template files should exist before final links are added)
 
+> **Note:** T3-10 (supplemental templates) is also a soft dependency if all nine template files should exist before links are finalized.
+
 **Steps:**
 1. Activate `skill-creator` skill.
 2. Apply the current SKILL.md through the skill-creator review cycle.
@@ -342,7 +345,7 @@ subagent guidance, and links to `references/` files.
 
 **Expected changes:** `rotate-phase-sdd/SKILL.md` (modified)
 
-**Dependencies:** T3-10
+**Dependencies:** T3-11
 
 **Steps:**
 1. Activate `skill-creator` skill.
@@ -376,7 +379,7 @@ and subagent guidance.
 
 **Expected changes:** `status-sdd/SKILL.md` (modified)
 
-**Dependencies:** T3-11
+**Dependencies:** T3-12
 
 **Steps:**
 1. Activate `skill-creator` skill.
@@ -461,7 +464,56 @@ done
 
 ---
 
-### T3-10 — Create `rotate-phase-sdd/references/` Files
+### T3-10 — Create `sdd-docs/templates/` Supplemental Files
+
+**Objective:** Create template stubs for four supplemental SDD documents not covered by T3-09: the decision register, risk register, spec index, and install-test report.
+
+**Expected changes:** Four new `.template` files added to `sdd-docs/templates/`.
+
+**Dependencies:** T3-09 (the `sdd-docs/templates/` directory must already exist)
+
+**Steps:**
+1. Create `sdd-docs/templates/decisions.md.template` — decision register template with:
+   - Header block (project name, purpose paragraph)
+   - `## Purpose` — three-bullet "use this file to answer" block
+   - `## Status Legend` — four statuses: Accepted, Superseded, Deferred, Proposed
+   - `## Decision Template` — fenced entry stub with fields: Date, Status, Scope, Deciders, Context, Decision, Alternatives Considered, Consequences, Follow-up
+   - `## DEC-001: <First Decision>` — one fully-filled sample entry using placeholder text
+2. Create `sdd-docs/templates/risk-register.md.template` — risk register template with:
+   - Header block (project name, version/date placeholder, scope, review cycle)
+   - `## Status Legend` — five statuses with emoji: 🟢 Mitigated, 🟡 Monitored, 🔵 Accepted, 🔴 Open, ⏸ Deferred
+   - `## Severity & Probability Scale` — H/M/L table
+   - `## Risk Index` — summary table with columns: ID, Title, Severity, Probability, Status, Mitigating Task(s), Validation Gate
+   - `## R-001: <First Risk>` — one sample entry with fields: Description, Trigger, Impact, Mitigation, Validation Gate
+3. Create `sdd-docs/templates/spec-index.md.template` — specification index template with:
+   - Header block (project name, purpose paragraph linking to the five core SDD docs)
+   - `## Purpose` — "use this file to quickly answer" block
+   - `## Status Legend` — Implemented / In Progress / Planned / Deprecated
+   - `## Capability Index` — table with columns: Spec ID, Capability Area, Phase Introduced, Status, Key Documents
+   - One sample row (SPEC-001) with placeholder values
+   - `## SPEC-001: <Capability Area>` — sample detail entry with sub-sections: Summary, Requirements, Plan Reference, Tasks, Validation, Notes
+4. Create `sdd-docs/templates/install-test-report.md.template` — install/test report template with:
+   - Header block (tested by, date, scripts under test, version under test — all as placeholders)
+   - `## Summary Table` — platform × script matrix table (macOS arm64/amd64, Linux amd64/arm64, Windows amd64)
+   - `## Test Details` section with one sample platform sub-section containing: platform detection block, checksum verification block, binary smoke-test block, result line
+   - `## Known Gaps` — freeform section for platforms not live-tested
+   - Inline `<!-- -->` comments on each section explaining what to fill in
+
+**Verification:**
+```bash
+for f in sdd-docs/templates/decisions.md.template \
+          sdd-docs/templates/risk-register.md.template \
+          sdd-docs/templates/spec-index.md.template \
+          sdd-docs/templates/install-test-report.md.template; do
+  [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
+done
+```
+
+**Gate:** All four template files exist and are non-empty.
+
+---
+
+### T3-11 — Create `rotate-phase-sdd/references/` Files
 
 **Expected changes:**
 - `rotate-phase-sdd/references/phase-rotation-patterns.md` (new)
@@ -483,7 +535,7 @@ done
 
 ---
 
-### T3-11 — Create `status-sdd/references/` Files
+### T3-12 — Create `status-sdd/references/` Files
 
 **Expected changes:**
 - `status-sdd/references/commit-patterns.md` (new)
@@ -505,7 +557,7 @@ done
 
 ---
 
-### T3-12 — Create `rotate-phase-sdd/templates/` Files
+### T3-13 — Create `rotate-phase-sdd/templates/` Files
 
 **Objective:** Create a template stub for the `phases/phase-xx/notes.md` file that
 `rotate-phase-sdd` produces at rotation. This is the only rotation artifact not covered
@@ -514,7 +566,7 @@ by the five core SDD templates in `sdd-docs/templates/`.
 **Expected changes:**
 - `rotate-phase-sdd/templates/notes.md.template` (new)
 
-**Dependencies:** T3-10 (references/ should exist so the template can cross-reference them)
+**Dependencies:** T3-11 (references/ should exist so the template can cross-reference them)
 
 **Steps:**
 1. Create `rotate-phase-sdd/templates/notes.md.template` with annotated sections:
@@ -543,7 +595,7 @@ grep -c '##' rotate-phase-sdd/templates/notes.md.template
 > **Prerequisite:** Activate `persona-creator` skill before authoring any agent YAML
 > (per `constitution.md` §7.6 and DEC-008). Each new persona triggers a MINOR version bump.
 
-### T3-13 — Draft `agents/sdd-snapshot-agent.yaml`
+### T3-14 — Draft `agents/sdd-snapshot-agent.yaml`
 
 **Objective:** Create the `sdd-snapshot-agent` persona that creates snapshot directories
 for a completed SDD phase in parallel.
@@ -568,7 +620,7 @@ grep 'name:\|tools:\|You are' agents/sdd-snapshot-agent.yaml
 
 ---
 
-### T3-14 — Draft `agents/sdd-status-analyzer.yaml`
+### T3-15 — Draft `agents/sdd-status-analyzer.yaml`
 
 **Objective:** Create the `sdd-status-analyzer` persona that analyzes a large `tasks.md`
 file and returns a structured progress summary.
@@ -607,7 +659,7 @@ grep 'name:\|tools:\|read-only' agents/sdd-status-analyzer.yaml
 
 ## Workstream E — SDD Docs & Phase Close
 
-### T3-15 — Update SDD Docs for Phase 3
+### T3-16 — Update SDD Docs for Phase 3
 
 **Objective:** Bring all root SDD documents up to date for Phase 3.
 
@@ -615,9 +667,10 @@ grep 'name:\|tools:\|read-only' agents/sdd-status-analyzer.yaml
 
 **Expected changes:** `specs/plan.md` ✅, `specs/tasks.md` ✅ (this file), `specs/validation.md` ✅
 
+
 ---
 
-### T3-16 — Snapshot Phase 2 → `specs/phases/phase-02/`
+### T3-17 — Snapshot Phase 2 → `specs/phases/phase-02/`
 
 **Objective:** Freeze the Phase 2 artifacts as an auditable snapshot.
 
@@ -644,7 +697,7 @@ done
 
 ---
 
-### T3-17 — Update `specs/spec-index.md` and `specs/decisions.md`
+### T3-18 — Update `specs/spec-index.md` and `specs/decisions.md`
 
 **Objective:** Record Phase 3 capabilities and new decisions.
 
@@ -658,11 +711,11 @@ done
 
 ---
 
-### T3-18 — Cut Release `v1.3.0`
+### T3-19 — Cut Release `v1.3.0`
 
 **Objective:** Close Phase 3 with a published GitHub release at tag `v1.3.0`.
 
-**Dependencies:** All Phase 3 exit criteria met (T3-01 through T3-17 complete)
+**Dependencies:** All Phase 3 exit criteria met (T3-01 through T3-18 complete)
 
 **Steps:**
 1. Run `release-prepare` skill to draft `release-notes/RELEASE_NOTES.md`.
