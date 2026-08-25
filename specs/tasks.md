@@ -55,7 +55,7 @@ Phase 2 delivers the automation infrastructure needed to make skill distribution
 | T2-06 | Write `install.ps1` (Windows / PowerShell) | C | [x] |
 | T2-07 | Create `docs/INSTALL.md` | D | [x] |
 | T2-08 | Update SDD docs for Phase 2 | E | [x] |
-| T2-09 | Replace `specs/validation.md` with Phase 2 gates | E | [ ] |
+| T2-09 | Replace `specs/validation.md` with Phase 2 gates | E | [x] |
 | T2-10 | Snapshot Phase 2 and create `specs/phases/phase-02/` | E | [ ] |
 | T2-11 | Cut release `v1.2.0` | E | [ ] |
 
