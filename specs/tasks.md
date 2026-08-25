@@ -49,7 +49,7 @@ Phase 2 delivers the automation infrastructure needed to make skill distribution
 |---------|-------|-----------|--------|
 | T2-01 | Write `scripts/ci-lint.sh` | A | [x] |
 | T2-02 | Write `scripts/ci-release.sh` | A | [x] |
-| T2-03 | Create `.github/workflows/skill-lint.yml` | B | [ ] |
+| T2-03 | Create `.github/workflows/skill-lint.yml` | B | [x] |
 | T2-04 | Create `.github/workflows/release.yml` | B | [x] |
 | T2-05 | Write `install.sh` (macOS / Linux) | C | [x] |
 | T2-06 | Write `install.ps1` (Windows / PowerShell) | C | [ ] |
