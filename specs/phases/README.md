@@ -44,10 +44,15 @@ At the close of each phase:
 
 | Phase | Title | Status | Version | Snapshot |
 |-------|-------|--------|---------|---------|
-| Phase 1 | Skill Metadata Audit & Version Automation | 🔧 In Progress | v1.0.0 → v1.1.0 | Not yet created |
+| Phase 1 | Skill Metadata Audit & Version Automation | ✅ Complete | v1.0.0 → v1.1.0 | `specs/phases/phase-01/` |
 
 ---
 
 ## Frozen Snapshots
 
-*No snapshots yet. The first snapshot will be created at Phase 1 close.*
+### Phase 1 — Skill Metadata Audit & Version Automation
+
+- **Snapshot:** `specs/phases/phase-01/`
+- **Closed:** 2025-08-13
+- **Version:** v1.1.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`

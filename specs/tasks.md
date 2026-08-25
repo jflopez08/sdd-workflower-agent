@@ -557,5 +557,5 @@ All of the following must be true before Phase 1 is marked complete:
 - [x] T1-19: `release-run/SKILL.md` mentions sync step.
 - [x] T1-20: Workstream C commit created.
 - [x] T1-21: All `specs/` documents committed.
-- [ ] Phase 1 snapshot created in `specs/phases/phase-01/`.
-- [ ] T1-22: `VERSION` set to `1.1.0`; all SKILL.md `metadata.version` fields read `"1.1.0"`; git tag `v1.1.0` created and pushed; GitHub release published.
+- [x] Phase 1 snapshot created in `specs/phases/phase-01/`.
+- [x] T1-22: `VERSION` set to `1.1.0`; all SKILL.md `metadata.version` fields read `"1.1.0"`; git tag `v1.1.0` created and pushed; GitHub release published.

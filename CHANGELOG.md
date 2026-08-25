@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.1.0] - 2025-08-13
+
+### Added
+- `scripts/sync-skill-versions.sh` — version-sync script that patches `metadata.version` in
+  all SKILL.md files from the `VERSION` file; supports `--dry-run` mode.
+- `specs/` SDD documentation suite: `requirements.md`, `plan.md`, `tasks.md`,
+  `validation.md`, `constitution.md`, `decisions.md`, `risk-register.md`, `spec-index.md`,
+  `specs/phases/README.md`.
+- Phase 1 snapshot committed to `specs/phases/phase-01/`.
+
+### Changed
+- All SKILL.md `metadata.version` fields updated to `"1.1.0"`.
+- `release-publish/SKILL.md` — added `sync-skill-versions.sh` step to the release pipeline.
+- `release-run/SKILL.md` — documented sync step in Phase 2 of the pipeline description.
+- `VERSION` bumped from `1.0.0` to `1.1.0`.
+
+### Phase 1 Summary
+Phase 1 (Skill Metadata Audit & Version Automation) is complete. All 12 SKILL.md files
+pass the metadata completeness audit; the version-sync script is proven correct and
+idempotent; the release pipeline integrates the sync call; and the full SDD spec suite
+is committed to `specs/`.
+
+---
+
 ## [v1.0.0] - 2026-08-13
 
 ### Added
