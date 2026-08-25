@@ -1,542 +1,419 @@
-# Tasks — Phase 1: Skill Metadata Audit & Version Automation
+# Tasks — Phase 2: CI/CD Integration, Install Scripts & Skill Distribution
 
-**Phase:** 1 — Skill Metadata Audit & Version Automation
-**Version range:** v1.0.0 → v1.1.0
-**Status:** 🔧 IN PROGRESS
-
----
-
-> **Lifecycle notice**
->
-> **At Phase 1 close:** This file will be snapshotted verbatim to `specs/phases/phase-01/tasks.md`
-> (with all task checkboxes in their final state) before any changes are made to the root file.
->
-> **Post-Phase-1 purpose:** The root `tasks.md` will be replaced with a fresh file for Phase 2
-> tracking (CI/CD integration and eval infrastructure).
+> **Phase 1 tasks** are archived in [`specs/phases/phase-01/tasks.md`](phases/phase-01/tasks.md).
+> This document covers only Phase 2 work targeting tag `v1.2.0`.
 
 ---
 
-## Phase 1 — Workstream A: Metadata Audit & Patch
+## Workstream A — CI Scripts
 
-### T1-01: Metadata audit — produce findings table
+---
 
-- **Goal:** Read every SKILL.md in the repository and identify missing or malformed required
-  metadata fields.
-- **Phase:** 1 | **Req:** REQ-1 (metadata completeness)
-- **Expected changes:** No file changes; findings table produced as output only.
+### T2-01: Write `scripts/ci-lint.sh`
+
+- **ID:** T2-01
+- **Phase:** 2
+- **Goal:** Create a standalone metadata lint script callable from CI and locally.
+- **Expected changes:** `scripts/ci-lint.sh` (new file)
+- **Dependencies:** None
 
 **Steps:**
 
-1. List all `SKILL.md` files: `find . -name 'SKILL.md' -not -path './.git/*'`
-2. For each file, read the frontmatter block (between `---` delimiters).
-3. Check for the presence and non-emptiness of each required field:
-   - `name` (kebab-case, matches directory name)
-   - `description` (multi-line string with trigger phrases)
-   - `metadata.author`
-   - `metadata.version`
-   - `metadata.display_name`
-   - `metadata.short_description`
-   - `metadata.iconName`
-   - `metadata.example_prompts` (list, ≥ 3 items)
-4. Produce a findings table:
-
-   | Skill | Missing Fields | Notes |
-   |-------|----------------|-------|
-   | `git-workflows` | — | All fields present |
-   | ... | ... | ... |
+1. Create `scripts/ci-lint.sh` with `#!/usr/bin/env bash` and `set -euo pipefail`.
+2. Implement `--fix` flag: when set, run `sync-skill-versions.sh` after finding only `metadata.version` mismatches.
+3. Create a temporary Python virtual environment and install `pyyaml` (per DEC-005).
+4. For each `SKILL.md` found under `*/SKILL.md` (excluding `.git/`):
+   - Check the YAML frontmatter parses without error.
+   - Check that all required fields are present: `name`, `description`, `metadata.author`,
+     `metadata.version`, `metadata.display_name`, `metadata.short_description`,
+     `metadata.iconName`, `metadata.example_prompts`.
+   - Print `OK:   <file>` or `FAIL: <file> — missing: <fields>`.
+5. Exit 0 if all pass; exit 1 if any fail; exit 2 if VERSION file not found.
+6. Clean up the virtual environment.
+7. Make the script executable: `chmod +x scripts/ci-lint.sh`.
 
 **Verification:**
-- The findings table covers all SKILL.md files found by the `find` command.
-- Each row has an explicit status (no empty cells).
 
-**Dependencies:** None.
-
----
-
-### T1-02: Patch `gh-workflows/SKILL.md` metadata
-
-- **Goal:** ~~Apply any missing metadata fields identified in T1-01 to `gh-workflows/SKILL.md`.~~
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ N/A — `gh-workflows/` directory has been removed from the repository.
-
-**Dependencies:** T1-01
-
----
-
-### T1-03: Patch `git-workflows/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to `git-workflows/SKILL.md`.
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:** Same pattern as T1-02, applied to `git-workflows/SKILL.md`.
-
-**Verification:** Same as T1-02 with path `git-workflows/SKILL.md`.
-
-**Dependencies:** T1-01
-
----
-
-### T1-04: Patch `go-qa/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to `go-qa/SKILL.md`.
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:** Same pattern as T1-02, applied to `go-qa/SKILL.md`.
-
-**Verification:** Same as T1-02 with path `go-qa/SKILL.md`.
-
-**Dependencies:** T1-01
-
----
-
-### T1-05: Patch `python-qa/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to `python-qa/SKILL.md`.
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:** Same pattern as T1-02, applied to `python-qa/SKILL.md`.
-
-**Verification:** Same as T1-02 with path `python-qa/SKILL.md`.
-
-**Dependencies:** T1-01
-
----
-
-### T1-06: Patch `rust-qa/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to `rust-qa/SKILL.md`.
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:** Same pattern as T1-02, applied to `rust-qa/SKILL.md`.
-
-**Verification:** Same as T1-02 with path `rust-qa/SKILL.md`.
-
-**Dependencies:** T1-01
-
----
-
-### T1-07: Patch `release-prepare/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to `release-prepare/SKILL.md`.
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:** Same pattern as T1-02, applied to `release-prepare/SKILL.md`.
-
-**Verification:** Same as T1-02 with path `release-prepare/SKILL.md`.
-
-**Dependencies:** T1-01
-
----
-
-### T1-08: Patch `release-publish/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to `release-publish/SKILL.md`.
-- **Phase:** 1 | **Req:** REQ-1
-
-**Steps:** Same pattern as T1-02, applied to `release-publish/SKILL.md`.
-
-**Verification:** Same as T1-02 with path `release-publish/SKILL.md`.
-
-**Dependencies:** T1-01
-
----
-
-### T1-09: Patch `release-run/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to `release-run/SKILL.md`.
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:** Same pattern as T1-02, applied to `release-run/SKILL.md`.
-
-**Verification:** Same as T1-02 with path `release-run/SKILL.md`.
-
-**Dependencies:** T1-01
-
----
-
-### T1-10: Patch `rotate-phase-sdd/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to `rotate-phase-sdd/SKILL.md`.
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:** Same pattern as T1-02, applied to `rotate-phase-sdd/SKILL.md`.
-
-**Verification:** Same as T1-02 with path `rotate-phase-sdd/SKILL.md`.
-
-**Dependencies:** T1-01
-
----
-
-### T1-11: Patch `sdd-docs/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to `sdd-docs/SKILL.md`.
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:** Same pattern as T1-02, applied to `sdd-docs/SKILL.md`.
-
-**Verification:** Same as T1-02 with path `sdd-docs/SKILL.md`.
-
-**Dependencies:** T1-01
-
----
-
-### T1-12: Patch `status-sdd/SKILL.md`, `task-commit/SKILL.md`, `task-implement/SKILL.md`, `task-merge/SKILL.md`, `task-run/SKILL.md`, `task-verify/SKILL.md`, `quick-commit/SKILL.md` metadata
-
-- **Goal:** Apply any missing metadata fields to the remaining seven task-workflow and direct-commit skill files.
-- **Phase:** 1 | **Req:** REQ-1
-- **Status:** ✅ Complete — no changes needed (all required fields present per T1-01 findings)
-
-**Steps:** Same pattern as T1-02, applied to each of the seven files in sequence.
-
-**Verification:**
-- All seven files pass the YAML parse check.
-- `find . -name 'SKILL.md' | xargs grep -L 'iconName'` produces no output.
-
-**Dependencies:** T1-01
-
----
-
-### T1-13: Commit Workstream A changes
-
-- **Goal:** Create a single commit for all metadata patch changes.
-- **Phase:** 1
-
-**Steps:**
-1. Verify there are no unintended changes outside the SKILL.md files: `git diff --name-only`
-2. Stage all modified SKILL.md files: `git add '*/SKILL.md'`
-3. Commit: `git commit -m "feat(skills): complete metadata audit — fill missing frontmatter fields"`
-
-**Verification:**
-- `git show --stat HEAD` shows only SKILL.md files changed.
-- `git diff HEAD~1..HEAD -- '*/SKILL.md' | grep '^+' | grep -v '+++' | grep -v 'metadata\|version\|display\|short_desc\|iconName\|example'` should be empty (only metadata lines added).
-
-**Dependencies:** T1-02 through T1-12
-
----
-
-## Phase 1 — Workstream B: Version Sync Script
-
-### T1-14: Write `scripts/sync-skill-versions.sh`
-
-- **Goal:** Implement a portable shell script that reads the VERSION file and patches
-  `metadata.version` in every SKILL.md.
-- **Phase:** 1 | **Req:** REQ-2 (version synchronization)
-- **Expected changes:** `scripts/sync-skill-versions.sh` (new file)
-
-**Steps:**
-
-1. Create `scripts/` directory if it does not exist.
-2. Write `scripts/sync-skill-versions.sh` with:
-   - `--dry-run` flag support.
-   - Reads `VERSION` file from repository root.
-   - Finds all `SKILL.md` files (excluding `.git/`).
-   - For each file: reads frontmatter, replaces `version: "..."` value with new version.
-   - Uses `python3` for in-place edit (portable across macOS and Linux).
-   - Prints one line per file: `Updated: <path>` or `Skipped (already <ver>): <path>`.
-   - Exits 1 if VERSION file not found; exits 2 if any post-patch YAML is invalid.
-3. Make the script executable: `chmod +x scripts/sync-skill-versions.sh`
-
-**Verification:**
 ```bash
-# Script exists and is executable
-ls -la scripts/sync-skill-versions.sh
+chmod +x scripts/ci-lint.sh
+./scripts/ci-lint.sh
+# Expected: all lines print "OK:" with exit 0
 
-# Dry-run lists all SKILL.md files
-./scripts/sync-skill-versions.sh --dry-run
-
-# Dry-run exits 0
-echo $?
+# Negative test: temporarily corrupt a SKILL.md
+cp git-workflows/SKILL.md git-workflows/SKILL.md.bak
+python3 -c "
+content = open('git-workflows/SKILL.md').read()
+parts = content.split('---', 2)
+import re
+parts[1] = re.sub(r'  iconName:.*\n', '', parts[1])
+open('git-workflows/SKILL.md', 'w').write('---'.join(parts))
+"
+./scripts/ci-lint.sh; echo "exit: $?"  # Expected: FAIL line, exit 1
+cp git-workflows/SKILL.md.bak git-workflows/SKILL.md && rm git-workflows/SKILL.md.bak
 ```
 
-**Dependencies:** T1-13
-
 ---
 
-### T1-15: Validate dry-run output
+### T2-02: Write `scripts/ci-release.sh`
 
-- **Goal:** Confirm `--dry-run` output is correct and complete.
-- **Phase:** 1
+- **ID:** T2-02
+- **Phase:** 2
+- **Goal:** Create a full release pipeline orchestrator that mirrors the style of `external-references/scripts/build-release.sh` but adapted for a skill-only repository.
+- **Expected changes:** `scripts/ci-release.sh` (new file)
+- **Dependencies:** T2-01 (uses ci-lint.sh in preflight)
 
 **Steps:**
-1. Run `./scripts/sync-skill-versions.sh --dry-run 2>&1`
-2. Verify: all SKILL.md files appear in output.
-3. Verify: no files are written (`git status` shows no changes after dry-run).
+
+1. Create `scripts/ci-release.sh` with `#!/usr/bin/env bash`, `set -euo pipefail`, and color logging functions (`log_info`, `log_success`, `log_warn`, `log_error`, `log_step`).
+2. Accept `<version>` as the first positional argument; strip leading `v` internally; always create the tag as `v${VERSION}`.
+3. Support `DRY_RUN=true` environment variable (skip tag/push/release steps).
+4. Implement **preflight** checks:
+   - Verify `git` and `python3` are in PATH.
+   - Verify working tree is clean (no staged or modified tracked files; untracked allowed).
+   - Verify tag does not already exist.
+   - Verify `VERSION` file matches the requested version; if not, warn and prompt.
+5. Implement **Step 1: Lint** — run `./scripts/ci-lint.sh`; fail if non-zero.
+6. Implement **Step 2: Version sync** — run `./scripts/sync-skill-versions.sh`; fail with exit 2 if non-zero.
+7. Implement **Step 3: Commit** — `git add '*/SKILL.md' VERSION` then `git commit -m "chore: sync skill versions to v${VERSION}"`.
+8. Implement **Step 4: Tag** — `git tag -a "v${VERSION}" -m "Release v${VERSION}"`.
+9. Implement **Step 5: Push** — `git push origin "v${VERSION}"`.
+10. Implement **Step 6: GitHub Release** — use `gh release create` with `--notes-file release-notes/RELEASE_NOTES.md` if the file exists; fall back to printing the manual command.
+11. Print a summary with next steps.
+12. Make executable: `chmod +x scripts/ci-release.sh`.
 
 **Verification:**
+
 ```bash
-./scripts/sync-skill-versions.sh --dry-run
-git status --porcelain
-# Expected: no output (no file changes)
+chmod +x scripts/ci-release.sh
+DRY_RUN=true ./scripts/ci-release.sh 1.2.0
+# Expected: all steps print; tag/push/release steps print [DRY_RUN] warning; exit 0
 ```
 
-**Dependencies:** T1-14
+---
+
+## Workstream B — GitHub Actions Workflows
 
 ---
 
-### T1-16: Run version sync live and validate
+### T2-03: Create `.github/workflows/skill-lint.yml`
 
-- **Goal:** Run the script live against the current VERSION value and verify all SKILL.md
-  files are updated correctly.
-- **Phase:** 1
-
-**Steps:**
-1. Note the current VERSION: `cat VERSION`
-2. Run `./scripts/sync-skill-versions.sh`
-3. Verify all SKILL.md files have the correct version:
-   ```bash
-   VERSION=$(cat VERSION)
-   grep -r "version:" */SKILL.md | grep -v "$VERSION"
-   # Expected: no output
-   ```
-4. Validate YAML for each SKILL.md using a virtual environment (pyyaml is not installed by
-   default):
-   ```bash
-   VENV_DIR=$(mktemp -d)
-   python3 -m venv "$VENV_DIR"
-   "$VENV_DIR/bin/pip" install --quiet pyyaml
-   for f in $(find . -name 'SKILL.md' -not -path './.git/*'); do
-     "$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('$f').read().split('---')[1])" && echo "OK: $f" || echo "FAIL: $f"
-   done
-   rm -rf "$VENV_DIR"
-   ```
-5. Run script a second time; verify no files changed (idempotency):
-   ```bash
-   ./scripts/sync-skill-versions.sh
-   git status --porcelain
-   # Expected: no output
-   ```
-
-**Verification:**
-- `grep -r "version:" */SKILL.md | grep -v "$VERSION"` produces no output.
-- All YAML parse commands exit 0.
-- Second run produces no git diff.
-
-**Dependencies:** T1-15
-
----
-
-### T1-17: Commit Workstream B — version sync script
-
-- **Goal:** Commit the sync script and updated SKILL.md version fields.
-- **Phase:** 1
-
-**Steps:**
-1. Stage: `git add scripts/sync-skill-versions.sh '*/SKILL.md'`
-2. Commit: `git commit -m "feat(scripts): add sync-skill-versions.sh; sync all skills to $(cat VERSION)"`
-
-**Verification:**
-- `git show --stat HEAD` includes `scripts/sync-skill-versions.sh` and SKILL.md files.
-
-**Dependencies:** T1-16
-
----
-
-## Phase 1 — Workstream C: Release Integration
-
-### T1-18: Update `release-publish/SKILL.md` to call sync script
-
-- **Goal:** Integrate the version sync script call into the `release-publish` skill workflow
-  so it runs automatically on every release.
-- **Phase:** 1 | **Req:** REQ-2
-
-**Expected changes:** `release-publish/SKILL.md` — add sync script step.
-
-**Steps:**
-1. Read `release-publish/SKILL.md` to locate the step where VERSION is written.
-2. Add a step immediately after VERSION is written and before the git tag push:
-   ```markdown
-   ### Step N — Sync skill versions
-   Run the sync script to update `metadata.version` in all SKILL.md files:
-   ```bash
-   ./scripts/sync-skill-versions.sh
-   ```
-   Then stage and include in the release commit:
-   ```bash
-   git add '*/SKILL.md'
-   ```
-   ```
-3. Apply the diff with `apply_diff`.
-
-**Verification:**
-- `grep -A 5 'sync-skill' release-publish/SKILL.md` shows the new step.
-- YAML parse (use a virtual environment — pyyaml is not installed by default):
-  ```bash
-  VENV_DIR=$(mktemp -d)
-  python3 -m venv "$VENV_DIR"
-  "$VENV_DIR/bin/pip" install --quiet pyyaml
-  "$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('release-publish/SKILL.md').read().split('---')[1])"
-  echo "Exit: $?"
-  rm -rf "$VENV_DIR"
-  ```
-
-**Dependencies:** T1-17
-
----
-
-### T1-19: Update `release-run/SKILL.md` to reflect sync step
-
-- **Goal:** Update the pipeline description in `release-run/SKILL.md` to mention the sync step.
-- **Phase:** 1 | **Req:** REQ-2
-
-**Expected changes:** `release-run/SKILL.md` — update pipeline summary.
-
-**Steps:**
-1. Read `release-run/SKILL.md` pipeline overview section.
-2. Add a note that `release-publish` now includes a skill version sync step.
-3. Apply `apply_diff`.
-
-**Verification:**
-- `grep 'sync' release-run/SKILL.md` shows at least one reference.
-
-**Dependencies:** T1-18
-
----
-
-### T1-20: Commit Workstream C — release integration
-
-- **Goal:** Commit the release skill updates.
-- **Phase:** 1
-
-**Steps:**
-1. Stage: `git add release-publish/SKILL.md release-run/SKILL.md`
-2. Commit: `git commit -m "feat(release): integrate skill version sync into release-publish workflow"`
-
-**Verification:**
-- `git show --stat HEAD` shows only `release-publish/SKILL.md` and `release-run/SKILL.md`.
-
-**Dependencies:** T1-19
-
----
-
-## Phase 1 — Workstream D: SDD Docs
-
-### T1-21: Create `specs/` SDD documentation suite
-
-- **Goal:** Write the complete SDD spec suite in `specs/` for this repository.
-- **Phase:** 1 | **Validation:** V-21
-- **Status:** ✅ Complete — all nine `specs/` documents written and committed
-
-**Expected changes:**
-- `specs/requirements.md` (new)
-- `specs/plan.md` (new)
-- `specs/tasks.md` (this file, new)
-- `specs/validation.md` (new)
-- `specs/constitution.md` (new)
-- `specs/decisions.md` (new)
-- `specs/risk-register.md` (new)
-- `specs/spec-index.md` (new)
-- `specs/phases/README.md` (new)
-
-**Steps:**
-1. Write each document following the SDD Docs skill guidelines.
-2. Cross-reference documents with consistent IDs (REQ-*, T1-*, DEC-*, R-*).
-3. Commit: `docs(specs): initialize Phase 1 SDD documentation`
-
-**Verification:**
-- `ls specs/` lists all nine documents.
-- Each document is non-empty and has a title heading.
-
-**Dependencies:** None (parallel with other workstreams).
-
----
-
-
-## Phase 1 — Workstream E: Tag Release
-
-### T1-22: Tag release v1.1.0 and update all skill `metadata.version` fields
-
-- **Goal:** After all Phase 1 workstreams (A–D) are complete and the Phase 1 snapshot is
-  committed, cut the `v1.1.0` release and confirm every `metadata.version` field in every
-  SKILL.md is updated to `1.1.0`.
-- **Phase:** 1 | **Req:** REQ-2 (version synchronization)
-- **Expected changes:**
-  - `VERSION` file updated to `1.1.0`
-  - All `SKILL.md` files — `metadata.version: "1.1.0"`
-  - `CHANGELOG.md` — Phase 1 entry added
-  - Git tag `v1.1.0` created and pushed
+- **ID:** T2-03
+- **Phase:** 2
+- **Goal:** Run metadata lint on every PR to `main` so missing fields block merging.
+- **Expected changes:** `.github/workflows/skill-lint.yml` (new file)
+- **Dependencies:** T2-01
 
 **Steps:**
 
-1. Confirm all Phase 1 completion-gate items (T1-01 through T1-21 and the phase snapshot)
-   are checked before proceeding.
-2. Run `release-prepare` to draft `release-notes/RELEASE_NOTES.md` and confirm the
-   proposed version bump is `1.1.0`.
-3. Update `VERSION` to `1.1.0`:
-   ```bash
-   echo "1.1.0" > VERSION
-   ```
-4. Run the version sync script to stamp all SKILL.md files:
-   ```bash
-   ./scripts/sync-skill-versions.sh
-   ```
-5. Verify all skills now carry `1.1.0`:
-   ```bash
-   VENV_DIR=$(mktemp -d)
-   python3 -m venv "$VENV_DIR"
-   "$VENV_DIR/bin/pip" install --quiet pyyaml
-   VERSION=$(cat VERSION)
-   for f in $(find . -name 'SKILL.md' -not -path './.git/*'); do
-     "$VENV_DIR/bin/python3" -c "
-   import yaml, sys
-   with open('$f') as fh:
-       content = fh.read()
-   parts = content.split('---', 2)
-   if len(parts) < 3:
-       print('FAIL (no frontmatter): $f'); sys.exit(1)
-   fm = yaml.safe_load(parts[1])
-   ver = (fm.get('metadata') or {}).get('version', '')
-   if ver != '$VERSION':
-       print(f'VERSION MISMATCH: $f — got {ver}')
-   else:
-       print(f'OK: $f ({ver})')
-   "
-   done
-   rm -rf "$VENV_DIR"
-   ```
-   Expected: all lines print `OK: ... (1.1.0)`.
-6. Update `CHANGELOG.md` with the Phase 1 entry.
-7. Stage, commit, tag, and push:
-   ```bash
-   git add VERSION '*/SKILL.md' CHANGELOG.md
-   git commit -m "chore(release): release v1.1.0"
-   git tag v1.1.0
-   git push origin main --tags
-   ```
-8. Create the GitHub release (via `release-publish` skill or `gh release create`).
+1. Create `.github/workflows/skill-lint.yml`.
+2. Set trigger: `on: pull_request` targeting `main`.
+3. Set permissions: `contents: read`.
+4. Add a single job `lint`:
+   - `runs-on: ubuntu-latest`
+   - Checkout step with `actions/checkout@v4`.
+   - Python setup step with `actions/setup-python@v5` (`python-version: '3.x'`).
+   - Run step: `./scripts/ci-lint.sh`.
+5. Ensure the workflow file is valid YAML.
 
 **Verification:**
-- `cat VERSION` returns `1.1.0`.
-- `grep -r 'version:' */SKILL.md | grep -v '"1.1.0"'` produces no output.
-- `git tag -l 'v1.1.0'` returns `v1.1.0`.
-- GitHub release `v1.1.0` visible in the repository.
 
-**Dependencies:** T1-20, T1-21, Phase 1 snapshot committed.
+```bash
+# Validate YAML syntax locally (requires pyyaml venv)
+VENV_DIR=$(mktemp -d)
+python3 -m venv "$VENV_DIR" && "$VENV_DIR/bin/pip" install --quiet pyyaml
+"$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('.github/workflows/skill-lint.yml').read())" \
+  && echo "YAML OK" || echo "YAML FAIL"
+rm -rf "$VENV_DIR"
+```
 
 ---
 
+### T2-04: Create `.github/workflows/release.yml`
 
-## Phase 1 — Completion Gate
+- **ID:** T2-04
+- **Phase:** 2
+- **Goal:** Auto-create a GitHub release when a `v*` tag is pushed; run sync as belt-and-suspenders.
+- **Expected changes:** `.github/workflows/release.yml` (new file)
+- **Dependencies:** T2-02
 
-All of the following must be true before Phase 1 is marked complete:
+**Steps:**
 
-- [x] T1-01: Findings table produced and covers all SKILL.md files.
-- [x] T1-02 through T1-12: All SKILL.md files pass metadata completeness check.
-- [x] T1-13: Workstream A commit created.
-- [x] T1-14: `scripts/sync-skill-versions.sh` exists and is executable.
-- [x] T1-15: Dry-run confirms no file writes occur.
-- [x] T1-16: Live run updates all SKILL.md `metadata.version` fields; YAML valid; idempotent.
-- [x] T1-17: Workstream B commit created.
-- [x] T1-18: `release-publish/SKILL.md` includes sync script step.
-- [x] T1-19: `release-run/SKILL.md` mentions sync step.
-- [x] T1-20: Workstream C commit created.
-- [x] T1-21: All `specs/` documents committed.
-- [x] Phase 1 snapshot created in `specs/phases/phase-01/`.
-- [x] T1-22: `VERSION` set to `1.1.0`; all SKILL.md `metadata.version` fields read `"1.1.0"`; git tag `v1.1.0` created and pushed; GitHub release published.
+1. Create `.github/workflows/release.yml`.
+2. Set trigger: `on: push` with `tags: ['v*']`.
+3. Set permissions: `contents: write`.
+4. Add a single job `release`:
+   - `runs-on: ubuntu-latest`
+   - Checkout step: `actions/checkout@v4` with `fetch-depth: 0`.
+   - Python setup step: `actions/setup-python@v5`.
+   - Run sync (belt-and-suspenders): `./scripts/sync-skill-versions.sh`.
+   - Create release step: `gh release create "${{ github.ref_name }}"` with `--notes-file` if `release-notes/RELEASE_NOTES.md` exists, else `--generate-notes`.
+5. Ensure the workflow file is valid YAML.
+
+**Verification:**
+
+```bash
+VENV_DIR=$(mktemp -d)
+python3 -m venv "$VENV_DIR" && "$VENV_DIR/bin/pip" install --quiet pyyaml
+"$VENV_DIR/bin/python3" -c "import yaml; yaml.safe_load(open('.github/workflows/release.yml').read())" \
+  && echo "YAML OK" || echo "YAML FAIL"
+rm -rf "$VENV_DIR"
+```
+
+---
+
+## Workstream C — Install Scripts
+
+---
+
+### T2-05: Write `install.sh` (macOS / Linux)
+
+- **ID:** T2-05
+- **Phase:** 2
+- **Goal:** Create a one-command installer that copies all skill directories and agent files into the user's Bob environment.
+- **Expected changes:** `install.sh` (new file at repository root)
+- **Dependencies:** None
+
+**Steps:**
+
+1. Create `install.sh` with `#!/usr/bin/env bash` and `set -euo pipefail`.
+2. Define configuration variables (overridable via env):
+   - `GH_HOST` (default: `github.com`)
+   - `REPO` (default: repository owner/name)
+   - `SKILLS_DIR` (default: `~/.bob/skills`)
+   - `AGENTS_DIR` (default: `~/.bob/agents`)
+   - `VERSION` (default: empty → auto-detect latest)
+3. Implement color logging functions matching the style in `external-references/install.sh`.
+4. Implement `resolve_version()`: if `VERSION` is not set, call the GitHub API to fetch the latest release tag. Support `GH_HOST` for GitHub Enterprise.
+5. Implement `clone_repo()`:
+   - Clone the repository at the resolved tag into a temp directory using `git clone --depth 1 --branch "${VERSION}"`.
+   - If git clone fails, attempt to download the source tarball via `curl`.
+6. Implement `install_skills()`:
+   - Define the skills list (all 17 managed skill directories from constitution §7.5 + `task-verify`).
+   - For each skill directory found in the cloned repo, copy it to `${SKILLS_DIR}/<name>/` using `cp -r` with overwrite.
+   - Create `${SKILLS_DIR}` with `mkdir -p` if it does not exist.
+7. Implement `install_agents()`:
+   - If `agents/` directory exists in the cloned repo and is non-empty, copy all files to `${AGENTS_DIR}/`.
+   - Create `${AGENTS_DIR}` with `mkdir -p` if it does not exist.
+8. Implement `print_summary()`: print a table of installed skill names and their installed path.
+9. Implement `main()` calling all functions in order; clean up temp directory on EXIT via `trap`.
+10. Make executable: `chmod +x install.sh`.
+
+**Skills to install** (from `agents/` and skill dirs):
+
+```
+git-workflows   go-qa           python-qa       quick-commit
+release-notes   release-prepare release-publish release-run
+rotate-phase-sdd rust-qa        sdd-docs        status-sdd
+task-commit     task-implement  task-merge      task-run
+task-verify
+```
+
+**Verification:**
+
+```bash
+chmod +x install.sh
+
+# Dry-run style test (mock SKILLS_DIR)
+SKILLS_DIR=$(mktemp -d)/skills AGENTS_DIR=$(mktemp -d)/agents VERSION=v1.1.0 bash install.sh
+ls "$SKILLS_DIR"           # Expected: all skill directories present
+ls "$AGENTS_DIR" 2>/dev/null || echo "No agents (OK if agents/ is empty)"
+
+# Re-run idempotency
+SKILLS_DIR="$SKILLS_DIR" AGENTS_DIR="$AGENTS_DIR" VERSION=v1.1.0 bash install.sh
+# Expected: no error; skills overwritten cleanly
+```
+
+---
+
+### T2-06: Write `install.ps1` (Windows / PowerShell)
+
+- **ID:** T2-06
+- **Phase:** 2
+- **Goal:** Create the Windows equivalent of `install.sh` using PowerShell 5.1+.
+- **Expected changes:** `install.ps1` (new file at repository root)
+- **Dependencies:** T2-05 (mirrors its behavior)
+
+**Steps:**
+
+1. Create `install.ps1` with `#Requires -Version 5.1`, `[CmdletBinding()]`, `Set-StrictMode -Version Latest`, and `$ErrorActionPreference = "Stop"`.
+2. Define configuration variables (overridable via `$env:*`):
+   - `$GheHost` (default: `github.com`)
+   - `$Repo` (default: repository owner/name)
+   - `$SkillsDir` (default: `$HOME\.bob\skills`)
+   - `$AgentsDir` (default: `$HOME\.bob\agents`)
+   - `$Version` (default: empty → auto-detect latest)
+3. Implement logging helpers (`Write-Info`, `Write-Success`, `Write-Warn`, `Write-Err`) matching `external-references/install.ps1` style.
+4. Implement `Resolve-Version`: call `Invoke-RestMethod` against the GitHub API to fetch the latest release tag; support `$GheHost` for GitHub Enterprise.
+5. Implement `Clone-Repo`: call `git clone --depth 1 --branch $Version` into a temp directory; fall back to `Invoke-WebRequest` tarball download if git fails.
+6. Implement `Install-Skills`: for each skill directory, `Copy-Item -Recurse -Force` to `$SkillsDir\<name>`.
+7. Implement `Install-Agents`: if `agents\` exists and is non-empty, `Copy-Item` all files to `$AgentsDir\`.
+8. Implement `Print-Summary`: print the list of installed skills.
+9. Implement `Main` calling all functions; clean up temp directory in a `finally` block.
+
+**Verification (manual — requires Windows or WSL with PowerShell):**
+
+```powershell
+# Set override dirs for testing
+$env:SKILLS_DIR = "$env:TEMP\test-bob\skills"
+$env:AGENTS_DIR = "$env:TEMP\test-bob\agents"
+$env:VERSION = "v1.1.0"
+.\install.ps1
+Get-ChildItem $env:SKILLS_DIR  # Expected: all skill directories present
+```
+
+---
+
+## Workstream D — Documentation
+
+---
+
+### T2-07: Create `docs/INSTALL.md`
+
+- **ID:** T2-07
+- **Phase:** 2
+- **Goal:** Write the user-facing installation guide covering quick start through uninstall.
+- **Expected changes:** `docs/INSTALL.md` (new file)
+- **Dependencies:** T2-05, T2-06
+
+**Steps:**
+
+1. Create `docs/` directory if it does not exist.
+2. Write `docs/INSTALL.md` with the following sections:
+   - **Overview** — what this repository installs and where.
+   - **Prerequisites** — Bob AI installed, `git` in PATH, internet access.
+   - **Quick Start** — one-liner `curl | bash` command.
+   - **Install a Specific Version** — `VERSION=vX.Y.Z bash install.sh`.
+   - **Override Install Directories** — `SKILLS_DIR` and `AGENTS_DIR` env vars.
+   - **Windows** — PowerShell one-liner.
+   - **Manual Install** — clone + run script without piping.
+   - **What Gets Installed** — table of all 17 skills with short descriptions.
+   - **Upgrade** — re-run install command; idempotent.
+   - **Uninstall** — `rm -rf ~/.bob/skills/<name>` for each skill; `rm ~/.bob/agents/<file>` for agents.
+   - **Troubleshooting** — common errors (git not found, VERSION not resolved, permission denied).
+
+**Verification:**
+
+```bash
+[ -s docs/INSTALL.md ] && echo "OK: docs/INSTALL.md" || echo "FAIL"
+# Check all 17 skill names appear in the doc
+for skill in git-workflows go-qa python-qa quick-commit release-notes \
+             release-prepare release-publish release-run rotate-phase-sdd \
+             rust-qa sdd-docs status-sdd task-commit task-implement \
+             task-merge task-run task-verify; do
+  grep -q "${skill}" docs/INSTALL.md && echo "OK: ${skill}" || echo "MISSING: ${skill}"
+done
+```
+
+---
+
+## Workstream E — SDD Docs & Phase Close
+
+---
+
+### T2-08: Update `specs/plan.md`, `specs/requirements.md`, `specs/tasks.md`, `specs/validation.md`
+
+- **ID:** T2-08
+- **Phase:** 2
+- **Goal:** Bring all root SDD documents up to date for Phase 2.
+- **Expected changes:** `specs/plan.md`, `specs/requirements.md`, `specs/tasks.md` (this file), `specs/validation.md`
+- **Dependencies:** All T2-01 through T2-07 deliverables defined
+
+**Steps:**
+
+1. Update `specs/plan.md`: flesh out Phase 2 objectives, deliverables, interfaces, failure modes, and exit criteria. ✅ Done.
+2. Update `specs/requirements.md`: add Phase 2 goals, flows, constraints, and success criteria. ✅ Done.
+3. Replace `specs/tasks.md` with this Phase 2 task list. ✅ Done (this file).
+4. Replace `specs/validation.md` with Phase 2 validation gates (see T2-09).
+
+**Verification:**
+
+```bash
+for f in specs/plan.md specs/requirements.md specs/tasks.md specs/validation.md; do
+  [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
+done
+```
+
+---
+
+### T2-09: Replace `specs/validation.md` with Phase 2 gates
+
+- **ID:** T2-09
+- **Phase:** 2
+- **Goal:** Document the objective pass/fail criteria for Phase 2 deliverables.
+- **Expected changes:** `specs/validation.md`
+- **Dependencies:** T2-08
+
+**Steps:**
+
+1. Write Phase 2 validation gates (see the companion `validation.md` for the full gate list).
+2. Include gates for: ci-lint.sh passes, PR CI gate blocks bad metadata, install.sh functional,
+   install.ps1 functional, ci-release.sh dry-run, workflows YAML validity, INSTALL.md complete.
+
+**Verification:** See `specs/validation.md` Gate V2-01 through V2-08.
+
+---
+
+### T2-10: Snapshot Phase 2 and create `specs/phases/phase-02/`
+
+- **ID:** T2-10
+- **Phase:** 2
+- **Goal:** Freeze the Phase 2 artifacts as an auditable snapshot before Phase 3 begins.
+- **Expected changes:** `specs/phases/phase-02/` (new directory with plan.md, tasks.md, validation.md, notes.md)
+- **Dependencies:** All Phase 2 gates pass (V2-01 through V2-08)
+
+**Steps:**
+
+1. Create `specs/phases/phase-02/`.
+2. Copy relevant Phase 2 plan content to `specs/phases/phase-02/plan.md`.
+3. Copy this tasks file to `specs/phases/phase-02/tasks.md`.
+4. Copy the completed validation file to `specs/phases/phase-02/validation.md`.
+5. Write `specs/phases/phase-02/notes.md` capturing:
+   - Deviations from plan.
+   - Lessons learned.
+   - Any follow-up risks or open questions for Phase 3.
+
+**Verification:**
+
+```bash
+for f in specs/phases/phase-02/plan.md specs/phases/phase-02/tasks.md \
+          specs/phases/phase-02/validation.md specs/phases/phase-02/notes.md; do
+  [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
+done
+```
+
+---
+
+### T2-11: Cut release `v1.2.0`
+
+- **ID:** T2-11
+- **Phase:** 2
+- **Goal:** Close Phase 2 with a published GitHub release at tag `v1.2.0`.
+- **Expected changes:** `VERSION`, all `*/SKILL.md` `metadata.version` fields, `CHANGELOG.md`, git tag `v1.2.0`
+- **Dependencies:** All Phase 2 exit criteria met (T2-01 through T2-10 complete, all validation gates pass)
+
+**Steps:**
+
+1. Run `release-prepare` skill to draft `release-notes/RELEASE_NOTES.md` for the Phase 2 changes.
+2. Review and approve the release notes.
+3. Update `VERSION` to `1.2.0`.
+4. Run `./scripts/ci-release.sh 1.2.0` (or equivalent via `release-publish`):
+   - Preflight passes.
+   - `sync-skill-versions.sh` updates all `metadata.version` to `"1.2.0"`.
+   - Commit `chore: sync skill versions to v1.2.0`.
+   - Tag `v1.2.0` created and pushed.
+   - GitHub release `v1.2.0` published.
+5. Run `./scripts/cleanup.sh` if applicable to update `CHANGELOG.md`.
+
+**Verification:**
+
+```bash
+cat VERSION
+# Expected: 1.2.0
+
+git tag | grep v1.2.0
+# Expected: v1.2.0
+
+grep -r '"version"' */SKILL.md 2>/dev/null || \
+  grep -r 'version:' */SKILL.md | grep -v '"1.2.0"'
+# Expected: no output (all skills at 1.2.0)
+```

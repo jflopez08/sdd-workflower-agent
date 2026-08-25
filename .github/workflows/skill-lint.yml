@@ -1,0 +1,29 @@
+name: Skill Lint
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Validate SKILL.md metadata
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Make lint script executable
+        run: chmod +x scripts/ci-lint.sh
+
+      - name: Run metadata lint
+        run: ./scripts/ci-lint.sh

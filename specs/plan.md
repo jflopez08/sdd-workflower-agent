@@ -5,7 +5,7 @@
 | Phase | Title | Status | Version Range |
 |-------|-------|--------|---------------|
 | Phase 1 | Skill Metadata Audit & Version Automation | ✅ Complete | v1.0.0 → v1.1.0 |
-| Phase 2 | CI/CD Integration & Skill Eval Infrastructure | 🔵 Planned | v1.2.0+ |
+| Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | 🔵 Active | v1.1.0 → v1.2.0 |
 
 ### Phase Dependencies
 
@@ -26,7 +26,17 @@ sdd-workflow/
 ├── agents/                 # Agent persona YAML files for subagent-enhanced skills
 │                           # (use persona-creator skill before authoring — see §7.6)
 ├── scripts/
-│   └── sync-skill-versions.sh   # [Phase 1] Updates metadata.version in all SKILL.md files
+│   ├── sync-skill-versions.sh   # [Phase 1] Updates metadata.version in all SKILL.md files
+│   ├── ci-lint.sh               # [Phase 2] Metadata completeness + YAML validity lint gate
+│   └── ci-release.sh            # [Phase 2] Full release pipeline (tag → sync → push → GH release)
+├── install.sh              # [Phase 2] macOS/Linux skill + agent installer
+├── install.ps1             # [Phase 2] Windows skill + agent installer
+├── docs/
+│   └── INSTALL.md          # [Phase 2] Installation guide
+├── .github/
+│   └── workflows/
+│       ├── skill-lint.yml  # [Phase 2] PR gate: metadata lint on every PR
+│       └── release.yml     # [Phase 2] Release gate: version sync + GH release on tag push
 └── specs/                  # SDD specification documents (this folder)
 ```
 
@@ -37,6 +47,10 @@ sdd-workflow/
 | `SKILL.md` frontmatter | Declares skill identity, metadata, and trigger patterns |
 | `VERSION` file | Single version source of truth for the repository |
 | `sync-skill-versions.sh` | Reads VERSION, patches `metadata.version` in every SKILL.md |
+| `ci-lint.sh` | Validates metadata completeness + YAML validity; called from CI and locally |
+| `ci-release.sh` | Full release pipeline: preflight → sync → tag → push → GitHub release |
+| `install.sh` | Installs all skills into `~/.bob/skills/` and agents into `~/.bob/agents/` |
+| `install.ps1` | Windows equivalent of `install.sh` |
 | `release-prepare` skill | Analyzes git log, proposes version bump, writes RELEASE_NOTES.md |
 | `release-publish` skill | Tags the repo, runs build/release scripts |
 | `release-run` skill | Orchestrates prepare → review → publish end-to-end |
@@ -48,7 +62,7 @@ sdd-workflow/
 git tag vX.Y.Z
      │
      ▼
-release-publish runs sync-skill-versions.sh
+release-publish / ci-release.sh runs sync-skill-versions.sh
      │
      ▼
 VERSION file read  →  version string extracted
@@ -58,6 +72,26 @@ Each SKILL.md  →  metadata.version: "X.Y.Z"  (patch-in-place)
      │
      ▼
 git commit "chore: sync skill versions to vX.Y.Z"
+     │
+     ▼
+GitHub Actions release.yml uploads GitHub Release (tag-triggered)
+
+━━━━ Install flow ━━━━
+
+User: curl -fsSL .../install.sh | bash
+     │
+     ▼
+Script fetches latest GitHub release tag (or uses $VERSION env var)
+     │
+     ▼
+Clones repository at that tag (or downloads source tarball)
+     │
+     ▼
+Copies skill dirs  →  ~/.bob/skills/<skill-name>/
+Copies agents/     →  ~/.bob/agents/
+     │
+     ▼
+Prints confirmation + list of installed skills
 ```
 
 ---
@@ -309,40 +343,240 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 ---
 
-## Phase 2 — CI/CD Integration & Skill Eval Infrastructure
+## Phase 2 — CI/CD Integration, Install Scripts & Skill Distribution
 
 ### Objectives
 
 1. Wire the metadata lint check and version-sync script into a GitHub Actions CI workflow.
-2. Establish a basic eval harness for selected skills (initially `sdd-docs` and `task-run`).
-3. Enforce metadata completeness as a required CI gate on every PR.
+2. Create `install.sh` and `install.ps1` so any Bob user can install all skills and agents
+   from this repository into the standard Bob directories (`~/.bob/skills/` and
+   `~/.bob/agents/`) with a single command.
+3. Write CI scripts (`scripts/ci-lint.sh`, `scripts/ci-release.sh`) that mirror the quality
+   and style of reference scripts in `external-references/scripts/`.
+4. Enforce metadata completeness as a required CI gate on every PR.
+5. Produce a `docs/INSTALL.md` that describes the install experience end-to-end.
 
-### Deliverables (planned)
+### Deliverables
 
-- `.github/workflows/skill-lint.yml` — runs metadata lint on every PR.
-- `.github/workflows/release.yml` — calls `sync-skill-versions.sh` as part of the release job.
-- `evals/` directory with eval sets for at least two skills.
-- `scripts/lint-skill-metadata.sh` — standalone lint script callable from CI.
+#### Workstream A — CI Scripts
+
+- `scripts/ci-lint.sh` — standalone metadata lint script; callable from CI and locally.
+  - Validates all required SKILL.md frontmatter fields are present.
+  - Validates YAML frontmatter parses without error.
+  - Exits 0 for pass, non-zero for failures.
+  - Supports `--fix` flag to re-run sync script when only `metadata.version` is wrong.
+- `scripts/ci-release.sh` — full release pipeline orchestrator.
+  - Preflight: clean working tree, VERSION file matches requested version, tag does not exist.
+  - Step 1: runs `sync-skill-versions.sh` to update all `metadata.version` fields.
+  - Step 2: commits the version-sync changes.
+  - Step 3: creates and pushes the annotated git tag.
+  - Step 4: creates the GitHub release with the RELEASE_NOTES.md body.
+  - Supports `DRY_RUN=true` to skip the tag/push/release steps.
+
+#### Workstream B — GitHub Actions Workflows
+
+- `.github/workflows/skill-lint.yml` — triggers on every PR; runs `scripts/ci-lint.sh`.
+  - Fails the PR check if any SKILL.md has missing required fields or invalid YAML.
+- `.github/workflows/release.yml` — triggers on `push` events matching `v*` tags.
+  - Runs `sync-skill-versions.sh` (belt-and-suspenders in case it was not run locally).
+  - Creates the GitHub release from the tag annotation and `RELEASE_NOTES.md`.
+
+#### Workstream C — Install Scripts
+
+- `install.sh` — macOS and Linux installer.
+  - Accepts optional `VERSION` env var; defaults to latest GitHub release tag.
+  - Copies all skill directories (listed in constitution §7.5 plus `task-verify`) into
+    `~/.bob/skills/<skill-name>/`.
+  - Copies all files from `agents/` into `~/.bob/agents/`.
+  - Idempotent: safe to re-run; overwrites existing versions.
+  - Accepts `SKILLS_DIR` and `AGENTS_DIR` env var overrides.
+  - Prints a confirmation table of installed skills and their versions.
+- `install.ps1` — Windows equivalent.
+  - Same behavior as `install.sh` adapted for PowerShell 5.1+.
+  - Default install paths: `$HOME\.bob\skills\` and `$HOME\.bob\agents\`.
+
+#### Workstream D — Documentation
+
+- `docs/INSTALL.md` — installation guide.
+  - Quick start (one-liner curl command).
+  - Manual install instructions (clone + script).
+  - What gets installed (skill list with descriptions).
+  - Override options (`VERSION`, `SKILLS_DIR`, `AGENTS_DIR`).
+  - Upgrade instructions.
+  - Uninstall instructions.
+
+#### Workstream E — SDD Docs
+
+- Update root SDD documents for Phase 2 (this file, `tasks.md`, `validation.md`).
+- Snapshot Phase 2 artifacts to `specs/phases/phase-02/` at phase close.
 
 ### Non-Goals for Phase 2
 
-- Full eval runner UI (no eval-viewer in this repository).
-- Publishing skills to a registry.
+- Skill eval infrastructure / eval runner — deferred to Phase 3.
+- Distributing skills via a registry or package manager.
+- Per-skill independent versioning.
+- Windows binary `.exe` artifacts (install script clones the source tree, not compiled artifacts).
 
 ### Dependencies
 
-- Phase 1 complete: sync script and release integration must be proven locally first.
+- Phase 1 complete: sync script and release integration must be proven locally first. ✅
 - GitHub Actions runner access for the repository.
+- The repository must have at least one published release tag (`v1.1.0`) before the release
+  workflow can be tested end-to-end.
+
+### Interfaces
+
+#### `scripts/ci-lint.sh` Interface
+
+```bash
+# Usage
+./scripts/ci-lint.sh [--fix]
+
+# Exit codes
+0   All SKILL.md files pass metadata completeness and YAML validity checks
+1   One or more SKILL.md files have missing required fields or invalid YAML
+2   VERSION file not found (should not happen in CI but covered for local use)
+
+# Output (stdout) — one line per file
+OK:   git-workflows/SKILL.md
+FAIL: some-skill/SKILL.md — missing: metadata.iconName, metadata.example_prompts
+```
+
+#### `scripts/ci-release.sh` Interface
+
+```bash
+# Usage
+./scripts/ci-release.sh <version>
+
+# Exit codes
+0   Release created successfully
+1   Preflight failed (dirty tree, existing tag, VERSION mismatch)
+2   sync-skill-versions.sh failed
+3   git operations failed
+4   GitHub release creation failed
+
+# Environment overrides
+DRY_RUN=true   Skip tag/push/release steps (build + sync only)
+GH_HOST        GitHub host (default: github.com)
+GITHUB_TOKEN   Personal access token for gh CLI authentication
+```
+
+#### `install.sh` Interface
+
+```bash
+# Usage
+curl -fsSL https://raw.githubusercontent.com/<org>/<repo>/main/install.sh | bash
+# or
+VERSION=v1.2.0 bash install.sh
+
+# Environment variables
+VERSION      Override the release to install (default: latest)
+SKILLS_DIR   Override the skills install directory (default: ~/.bob/skills)
+AGENTS_DIR   Override the agents install directory (default: ~/.bob/agents)
+GH_HOST      GitHub host (default: github.com)
+REPO         Repository path (default: <org>/sdd-workflow)
+
+# Exit codes
+0   All skills and agents installed successfully
+1   Could not determine version / network error
+2   git clone / download failed
+3   One or more copy operations failed
+```
+
+### Failure Modes
+
+#### Install Script Failures
+
+| Condition | Behavior |
+|-----------|----------|
+| `~/.bob/skills/` does not exist | Script creates it with `mkdir -p` |
+| `~/.bob/agents/` does not exist | Script creates it with `mkdir -p` |
+| Skill already installed | Overwritten (idempotent) |
+| Network unavailable | Prints error with curl/git exit code; exits 1 |
+| `git` not found | Prints dependency error; exits 1 |
+
+#### CI Lint Failures
+
+| Condition | Behavior |
+|-----------|----------|
+| Missing required field | Prints `FAIL: <file> — missing: <fields>`; continues checking all files; exits 1 |
+| Invalid YAML frontmatter | Prints `FAIL: <file> — YAML parse error`; exits 1 |
+| No SKILL.md files found | Prints warning; exits 0 (no skills = no failures) |
 
 ### Exit Criteria
 
-1. PR to `main` with a SKILL.md missing a required metadata field fails CI.
-2. Release workflow triggers version sync automatically; no manual step required.
-3. At least two skills have eval sets with ≥ 3 test cases each.
+1. `scripts/ci-lint.sh` exits 0 on the current repository (all skills pass).
+2. PR to `main` with a SKILL.md missing a required metadata field fails the `skill-lint` CI check.
+3. `install.sh` installs all skills to `~/.bob/skills/` and any agents to `~/.bob/agents/` correctly.
+4. `install.ps1` installs all skills to `$HOME\.bob\skills\` and agents to `$HOME\.bob\agents\` on Windows.
+5. `scripts/ci-release.sh` dry-run completes without error.
+6. Release workflow (`release.yml`) is present and syntactically valid.
+7. `docs/INSTALL.md` is committed and covers quick-start through uninstall.
+8. Git tag `v1.2.0` created and published; all SKILL.md files carry `metadata.version: "1.2.0"`.
 
 ---
 
-## Implementation Notes
+---
+
+## Phase 2 — Implementation Notes
+
+### Install Script: What Gets Installed
+
+The install scripts copy the following directories from the repository into `~/.bob/skills/`:
+
+```
+git-workflows    go-qa           python-qa        quick-commit
+release-notes    release-prepare release-publish  release-run
+rotate-phase-sdd rust-qa         sdd-docs         status-sdd
+task-commit      task-implement  task-merge       task-run
+task-verify
+```
+
+All files inside `agents/` are copied into `~/.bob/agents/`.
+
+These two directories are unchanged:
+- `specs/` — SDD documents, not installed.
+- `scripts/` — Automation scripts, not installed.
+- `external-references/` — Reference material, not installed.
+- `.github/` — CI workflows, not installed.
+- `docs/` — Repository documentation, not installed.
+
+### Install Script: Source Strategy
+
+The install scripts fetch the source tree for the requested tag from GitHub. Two strategies
+are supported, tried in order:
+
+1. **`git clone --depth 1 --branch <tag>`** — preferred; reliable and produces a clean tree.
+2. **`curl` tarball download** — fallback when `git` is unavailable or produces an error.
+
+The scripts never download pre-compiled binaries — there are none. The install source is
+always the SKILL.md + supporting file tree.
+
+### CI Lint Script: Dependency Strategy
+
+`scripts/ci-lint.sh` must validate YAML frontmatter without requiring `pyyaml` to be
+globally installed. It follows the venv pattern established in DEC-005:
+
+```bash
+VENV_DIR=$(mktemp -d)
+python3 -m venv "$VENV_DIR" && "$VENV_DIR/bin/pip" install --quiet pyyaml
+# … validate …
+rm -rf "$VENV_DIR"
+```
+
+This is safe to run in a stock GitHub Actions `ubuntu-latest` runner.
+
+### GitHub Actions: Runner & Permissions
+
+Both workflow files use `ubuntu-latest` and require the following permissions:
+- `contents: read` for the lint workflow.
+- `contents: write` for the release workflow (to create the GitHub Release).
+
+No secrets beyond `GITHUB_TOKEN` (auto-provided by Actions) are required.
+
+---
+
+## Phase 1 Implementation Notes (retained for reference)
 
 ### Script Cross-Platform Portability
 

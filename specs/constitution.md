@@ -119,6 +119,10 @@ to sibling skills) are allowed.
 | `*/README.md` | Human-facing documentation for the skill directory. |
 | `release-notes/` | Release notes only (`RELEASE_NOTES.md`). Not committed permanently. |
 | `agents/` | Agent persona YAML files only. One YAML file per agent. See §7.6. |
+| `install.sh` | Repository-root installer for macOS/Linux. See §1.4. |
+| `install.ps1` | Repository-root installer for Windows. See §1.4. |
+| `docs/` | User-facing documentation (e.g. `INSTALL.md`). No SDD specs here. |
+| `.github/workflows/` | GitHub Actions workflow YAML files only. |
 
 ---
 
@@ -193,6 +197,38 @@ Any new dependency must be documented in `specs/decisions.md` with:
 
 ---
 
+## 1.4 Install Scripts (`install.sh`, `install.ps1`)
+
+Install scripts at the repository root must:
+
+- Copy only the directories listed in §7.5 (managed skill directories) into the target
+  `SKILLS_DIR` (default: `~/.bob/skills/`).
+- Copy agent persona files from `agents/` into `AGENTS_DIR` (default: `~/.bob/agents/`).
+- Be idempotent: safe to run multiple times without leaving stale files.
+- Support `VERSION`, `SKILLS_DIR`, and `AGENTS_DIR` environment variable overrides.
+- Warn (not fail) if `~/.bob/` does not exist (see DEC-009).
+- Use `git clone --depth 1` as the primary source strategy; fall back to `curl` tarball
+  (see DEC-010).
+- Never modify shell rc files (`~/.bashrc`, `~/.zshrc`, `~/.profile`).
+- Never write outside of `SKILLS_DIR` and `AGENTS_DIR`.
+- Print a summary of installed skills and their paths on completion.
+- Exit with documented exit codes (0 = success, 1 = version/network error, 2 = clone failed,
+  3 = copy operation failed).
+
+### 1.5 GitHub Actions Workflows (`.github/workflows/`)
+
+Workflow files must:
+
+- Be valid YAML (parseable by `yaml.safe_load`).
+- Declare explicit `permissions:` blocks (least privilege).
+- Use `actions/checkout@v4` and `actions/setup-python@v5` for all Python-based steps.
+- Use `ubuntu-latest` as the default runner (see DEC-011).
+- Use only `GITHUB_TOKEN` for authentication (no PATs committed or referenced as secrets).
+- Not include any hardcoded credentials, tokens, or repo-specific values that would
+  prevent the workflow from working in a fork.
+
+---
+
 ## 5. Testing Rules
 
 ### 5.1 Script Testing
@@ -223,7 +259,7 @@ After any Workstream A or B commit, the following must hold:
 
 Every PR to `main` must:
 
-- Reference the task ID (e.g. `T1-13`) in the PR description.
+- Reference the task ID (e.g. `T2-01`) in the PR description.
 - Include the output of the relevant validation commands as evidence.
 - Not introduce new missing metadata fields.
 - Pass all YAML validity checks.
@@ -237,7 +273,9 @@ Before approving a PR:
 - [ ] Script changes include `--dry-run` test evidence.
 - [ ] `specs/` documents are consistent with each other.
 - [ ] If any managed skill directory (§7.5) was modified, `skill-creator` was consulted and
-      the V-01 metadata completeness check passed.
+      the metadata completeness check passed.
+- [ ] If `install.sh` or `install.ps1` was modified, the skills list is consistent with §7.5.
+- [ ] If a workflow file in `.github/workflows/` was modified, YAML validity was verified.
 
 ### 6.3 Merge Requirements
 

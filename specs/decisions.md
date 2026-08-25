@@ -369,3 +369,127 @@ The `persona-creator` skill enforces:
 - New agent personas trigger a `MINOR` version bump per `constitution.md` §8.1.
 - `spec-index.md` gains SPEC-023 to track this capability.
 - R-07 in `risk-register.md` tracks the residual risk of poorly authored agent personas.
+
+---
+
+## DEC-009: Install script warns but does not require Bob to be installed
+
+- **Date:** Phase 2 baseline
+- **Status:** Accepted
+- **Scope:** Process / Architecture
+- **Related Docs:** [`requirements.md §Open Questions`](requirements.md), [`plan.md §Phase 2`](plan.md)
+
+### Context
+
+The install scripts (`install.sh`, `install.ps1`) copy skills into `~/.bob/skills/` and
+agents into `~/.bob/agents/`. A user who runs the installer without Bob AI installed will
+get the files in place but won't be able to use them yet. Two options were considered:
+
+a) **Fail if `~/.bob/` does not exist** — explicit guard prevents confusing partial installs.
+b) **Warn but proceed** — the user may be pre-staging skills for a Bob installation they
+   intend to complete shortly after.
+
+### Decision
+
+The install scripts **warn** if `~/.bob/` does not exist but **do not fail**. They still
+create `~/.bob/skills/` and `~/.bob/agents/` via `mkdir -p` and copy all files. A yellow
+warning message is printed:
+
+```
+[WARN] ~/.bob/ does not exist — Bob AI may not be installed.
+[WARN] Skills and agents have been installed and will be available once Bob is set up.
+```
+
+### Alternatives Considered
+
+- **Fail if `~/.bob/` missing** — Rejected; too aggressive. A user installing Bob for the
+  first time might run the skills installer first.
+- **No check at all** — Rejected; silent install into a directory tree not associated with
+  any installed Bob instance is confusing for debuggers.
+
+### Consequences
+
+- `install.sh` and `install.ps1` always complete successfully if network and git are
+  available, even on a machine without Bob installed.
+- The warning is actionable: the user is told Bob may need to be installed.
+
+---
+
+## DEC-010: Install scripts use `git clone --depth 1` as primary, curl tarball as fallback
+
+- **Date:** Phase 2 baseline
+- **Status:** Accepted
+- **Scope:** Architecture
+- **Related Docs:** [`plan.md §Phase 2 Implementation Notes`](plan.md)
+
+### Context
+
+The install scripts need to fetch the source tree at a specific tag to copy skill
+directories to the user's machine. Two approaches exist:
+
+a) **`git clone --depth 1 --branch <tag>`** — clean, familiar, produces a full directory
+   tree, handles permissions correctly, works with private repositories if the user has
+   git credentials configured.
+b) **`curl` tarball download** — works without git installed; used by many install scripts.
+   GitHub provides tarballs at `archive/refs/tags/<tag>.tar.gz`.
+
+### Decision
+
+Use `git clone --depth 1 --branch ${VERSION}` as the **primary strategy**, with a `curl`
+tarball download as a **fallback** if git clone fails or `git` is not in PATH.
+
+The fallback uses:
+```bash
+curl -fsSL "https://${GH_HOST}/${REPO}/archive/refs/tags/${VERSION}.tar.gz" | tar xz
+```
+
+### Alternatives Considered
+
+- **`curl` only** — Rejected as primary; less reliable for private repos; `git` is
+  universally available on developer machines and CI runners.
+- **`git clone` only, no fallback** — Rejected; too brittle in environments where git is
+  not installed (some minimal Docker images, Windows without Git for Windows).
+
+### Consequences
+
+- `git` is a soft dependency: install works without it (via fallback), but `git` is preferred.
+- Install scripts print a `[WARN]` message when falling back to curl.
+
+---
+
+## DEC-011: GitHub Actions workflows use `ubuntu-latest` and `GITHUB_TOKEN`
+
+- **Date:** Phase 2 baseline
+- **Status:** Accepted
+- **Scope:** Architecture
+- **Related Docs:** [`plan.md §GitHub Actions: Runner & Permissions`](plan.md)
+
+### Context
+
+The two GitHub Actions workflows (`skill-lint.yml`, `release.yml`) need a runner and
+authentication mechanism. Options considered:
+
+a) **`ubuntu-latest`** — GitHub-hosted runner; zero cost for public repos; `python3` and
+   `git` are pre-installed.
+b) **Self-hosted runner** — would require maintaining runner infrastructure.
+
+For authentication, the release workflow needs to create GitHub releases. Options:
+a) **`GITHUB_TOKEN`** — automatically provided by Actions; no manual secret management.
+b) **Personal access token (PAT)** — requires manual setup and rotation.
+
+### Decision
+
+Use `ubuntu-latest` GitHub-hosted runners. Use the auto-provided `GITHUB_TOKEN` for
+the release workflow. No custom secrets are required.
+
+### Alternatives Considered
+
+- **Self-hosted runner** — Rejected for Phase 2; adds operational complexity.
+- **PAT for release** — Rejected; `GITHUB_TOKEN` with `contents: write` permission is
+  sufficient and requires no manual secret management.
+
+### Consequences
+
+- Both workflows work out-of-the-box on any GitHub repository with Actions enabled.
+- The `release.yml` workflow requires `permissions: contents: write` in its YAML.
+- No secrets beyond `GITHUB_TOKEN` need to be configured in repository settings.
