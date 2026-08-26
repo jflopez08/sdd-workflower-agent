@@ -56,7 +56,7 @@ a `templates/` folder. Two agent persona stubs are drafted.
 | T3-01 | Write `scripts/cleanup.sh` | A | [x] |
 | T3-02 | Write `scripts/ci-validate.sh` | A | [x] |
 | T3-03 | Replace `scripts/ci-release.sh` with composable `scripts/release.sh` + thin orchestrator | A | [x] |
-| T3-04 | Write `scripts/ci-test.sh` | A | [ ] |
+| T3-04 | Write `scripts/ci-test.sh` | A | [x] |
 | T3-05 | Rewrite `sdd-docs/SKILL.md` | B | [ ] |
 | T3-06 | Rewrite `rotate-phase-sdd/SKILL.md` | B | [ ] |
 | T3-07 | Rewrite `status-sdd/SKILL.md` | B | [ ] |
