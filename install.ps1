@@ -48,7 +48,6 @@ $SkillDirs = @(
     "go-qa"
     "python-qa"
     "quick-commit"
-    "release-notes"
     "release-prepare"
     "release-publish"
     "release-run"
