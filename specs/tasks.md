@@ -60,7 +60,7 @@ a `templates/` folder. Two agent persona stubs are drafted.
 | T3-05 | Rewrite `sdd-docs/SKILL.md` | B | [x] |
 | T3-06 | Rewrite `rotate-phase-sdd/SKILL.md` | B | [x] |
 | T3-07 | Rewrite `status-sdd/SKILL.md` | B | [x] |
-| T3-08 | Create `sdd-docs/references/` files | C | [ ] |
+| T3-08 | Create `sdd-docs/references/` files | C | [x] |
 | T3-09 | Create `sdd-docs/templates/` files (core 5) | C | [ ] |
 | T3-10 | Create `sdd-docs/templates/` files (supplemental 4) | C | [ ] |
 | T3-11 | Create `rotate-phase-sdd/references/` files | C | [x] |
