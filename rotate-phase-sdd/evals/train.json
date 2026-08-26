@@ -1,0 +1,98 @@
+[
+  {
+    "query": "We've finished all the tasks in Phase 2. Rotate the phase and prepare Phase 3.",
+    "trigger": true
+  },
+  {
+    "query": "/rotate-phase-sdd",
+    "trigger": true
+  },
+  {
+    "query": "Complete the current phase and start the next one",
+    "trigger": true
+  },
+  {
+    "query": "Snapshot phase 01 and prepare phase 02",
+    "trigger": true
+  },
+  {
+    "query": "Rotate phase 03 of the SDD project",
+    "trigger": true
+  },
+  {
+    "query": "Finish phase 2 and freeze the spec documents into the phase snapshot",
+    "trigger": true
+  },
+  {
+    "query": "/rotate-phase-sdd 04",
+    "trigger": true
+  },
+  {
+    "query": "All tasks in the current phase are done. Close it out and prepare for the next phase.",
+    "trigger": true
+  },
+  {
+    "query": "Create the phase-02 snapshot directory and update the phase index",
+    "trigger": true
+  },
+  {
+    "query": "I want to rotate the phase and carry forward two incomplete tasks to the next one",
+    "trigger": true
+  },
+  {
+    "query": "Clear tasks.md and validation.md for the next phase after snapshotting the current one",
+    "trigger": true
+  },
+  {
+    "query": "Phase 1 is complete — freeze the artifacts, update the changelog, and prepare Phase 2",
+    "trigger": true
+  },
+  {
+    "query": "Fix the authentication bug in my login module",
+    "trigger": false
+  },
+  {
+    "query": "Write a Python script to parse CSV files",
+    "trigger": false
+  },
+  {
+    "query": "Create SDD docs and plan.md for a new project from scratch",
+    "trigger": false
+  },
+  {
+    "query": "Initialize the specs/ folder with requirements.md and constitution.md",
+    "trigger": false
+  },
+  {
+    "query": "Review my pull request and suggest improvements",
+    "trigger": false
+  },
+  {
+    "query": "Generate a PowerPoint presentation from these bullet points",
+    "trigger": false
+  },
+  {
+    "query": "Create a Jira ticket for this bug",
+    "trigger": false
+  },
+  {
+    "query": "Design an agent persona for a senior security analyst",
+    "trigger": false
+  },
+  {
+    "query": "Run the unit tests for the authentication module",
+    "trigger": false
+  },
+  {
+    "query": "Write a CHANGELOG entry for the v2.1.0 release",
+    "trigger": false
+  },
+  {
+    "query": "Summarize this meeting transcript",
+    "trigger": false
+  },
+  {
+    "query": "Search IBM documentation for QRadar upgrade procedures",
+    "trigger": false
+  }
+]
