@@ -69,7 +69,7 @@ a `templates/` folder. Two agent persona stubs are drafted.
 | T3-14 | Draft `agents/sdd-snapshot-agent.yaml` | D | [x] |
 | T3-15 | Draft `agents/sdd-status-analyzer.yaml` | D | [x] |
 | T3-16 | Update SDD docs for Phase 3 | E | [x] |
-| T3-17 | Snapshot Phase 2 → `specs/phases/phase-02/` | E | [ ] |
+| T3-17 | Snapshot Phase 2 → `specs/phases/phase-02/` | E | [x] |
 | T3-18 | Update `specs/spec-index.md` and `specs/decisions.md` | E | [ ] |
 | T3-19 | Cut release `v1.3.0` | E | [ ] |
 
