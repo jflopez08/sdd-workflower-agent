@@ -65,7 +65,7 @@ a `templates/` folder. Two agent persona stubs are drafted.
 | T3-10 | Create `sdd-docs/templates/` files (supplemental 4) | C | [x] |
 | T3-11 | Create `rotate-phase-sdd/references/` files | C | [x] |
 | T3-12 | Create `status-sdd/references/` files | C | [x] |
-| T3-13 | Create `rotate-phase-sdd/templates/` files | C | [ ] |
+| T3-13 | Create `rotate-phase-sdd/templates/` files | C | [x] |
 | T3-14 | Draft `agents/sdd-snapshot-agent.yaml` | D | [ ] |
 | T3-15 | Draft `agents/sdd-status-analyzer.yaml` | D | [ ] |
 | T3-16 | Update SDD docs for Phase 3 | E | [x] |
