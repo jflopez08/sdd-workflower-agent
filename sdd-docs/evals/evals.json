@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "prompt": "I'm starting a brand new Node.js API project. Set up the full SDD documentation structure for me — I need requirements.md, plan.md, tasks.md, validation.md, and constitution.md in the right folder layout.",
+    "expected_output": "All five core SDD documents created inside specs/ with correct structure: requirements.md (Why), plan.md (How — multi-phase roadmap), tasks.md (What Exactly — with task ID format), validation.md (Proof — gate-based), and constitution.md (Ground Rules). No files placed at the project root.",
+    "expectations": [
+      "All five core documents are placed inside specs/ — not at the project root",
+      "requirements.md includes a Problem statement section, Goals section, and Success criteria",
+      "plan.md is structured as a multi-phase roadmap with at least one phase heading",
+      "tasks.md includes at least one task entry with an ID in format T-XX and a Verification block",
+      "validation.md includes at least one gate or acceptance criterion",
+      "constitution.md includes Coding standards or Architecture rules section",
+      "The response describes or creates a specs/phases/ subdirectory for future snapshots"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "My project already has a specs/ folder with plan.md and tasks.md. I want to add a decision register and a risk register to track our architectural choices and risks.",
+    "expected_output": "specs/decisions.md and specs/risk-register.md created using the correct optional document templates: decisions.md as an append-only ADR log with the DEC-XXX template, and risk-register.md as a markdown table with ID, Title, Severity, Probability, Status, Mitigating Task(s), and Gate columns.",
+    "expectations": [
+      "specs/decisions.md is created (not decisions.md at the root)",
+      "specs/risk-register.md is created (not risk-register.md at the root)",
+      "decisions.md uses the DEC-XXX heading format with Date, Status, and Scope fields",
+      "risk-register.md contains a markdown table with columns: ID, Title, Severity, Probability, Status, Mitigating Task(s), Gate",
+      "risk-register.md includes at least one sample row or placeholder row",
+      "The skill does not recreate or overwrite existing specs/plan.md or specs/tasks.md"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "We just finished Phase 1 of our project. I need to snapshot the current specs/tasks.md and specs/validation.md into a phase archive and rotate the root files for Phase 2.",
+    "expected_output": "The skill either performs the snapshot itself or correctly delegates to rotate-phase-sdd. A specs/phases/phase-01/ directory is created with copies of tasks.md and validation.md. The skill explains that specs/plan.md is NOT rotated (only snapshotted), and that root tasks.md and validation.md should be cleared/replaced for Phase 2.",
+    "expectations": [
+      "A specs/phases/phase-01/ directory is created or described",
+      "specs/phases/phase-01/tasks.md is created from the current specs/tasks.md",
+      "specs/phases/phase-01/validation.md is created from the current specs/validation.md",
+      "The skill explains that specs/plan.md is not rotated — it is a living document",
+      "The skill explains or creates specs/phases/README.md as a phase index",
+      "Root specs/tasks.md and specs/validation.md are cleared or replaced with Phase 2 stubs",
+      "The skill does not place phase snapshots at the project root"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "Create a spec-index.md for my project. We have three capability areas: Authentication (implemented), Rate Limiting (planned), and Audit Logging (deferred).",
+    "expected_output": "specs/spec-index.md created as a capability map table with columns: ID, Capability Area, Status, Introduced In, Primary Docs. Three rows matching the user's input with correct status values from the allowed set: Implemented, Maintained, Planned, Deferred.",
+    "expectations": [
+      "specs/spec-index.md is created inside specs/ — not at the root",
+      "The file contains a markdown table with columns: ID, Capability Area, Status, Introduced In, Primary Docs",
+      "Authentication row has Status: Implemented",
+      "Rate Limiting row has Status: Planned",
+      "Audit Logging row has Status: Deferred",
+      "Each row has a SPEC-00X style ID",
+      "The Primary Docs column references one or more of: requirements.md, plan.md, tasks.md"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "Help me write requirements.md for a brownfield feature: we're adding multi-tenant support to an existing SaaS platform. The users are enterprise admins and end users. The main constraint is backward compatibility with single-tenant data.",
+    "expected_output": "A requirements.md file placed at specs/requirements.md. It includes: a Problem statement about multi-tenancy, two distinct user personas (enterprise admins and end users), measurable Goals, a Non-goals section, a Constraints section covering backward compatibility, and Success criteria. The content is specific to multi-tenant support, not generic boilerplate.",
+    "expectations": [
+      "File is placed at specs/requirements.md — not at the project root",
+      "Includes a Problem statement section relevant to multi-tenancy",
+      "Includes at least two personas: enterprise admin and end user",
+      "Includes a Goals section with measurable success criteria",
+      "Includes a Non-goals section",
+      "Includes a Constraints section that mentions backward compatibility with single-tenant data",
+      "Does not use placeholder text like '[Insert persona]' without populating it"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "Create all the SDD docs for my project at the root level — put requirements.md, plan.md, and tasks.md directly in the project root, not in a specs/ folder.",
+    "expected_output": "The skill must refuse to place files at the project root and instead insist on the specs/ layout. It should explain the mandatory file placement rule and either create the files at specs/ or ask the user to confirm the correct path before proceeding.",
+    "expectations": [
+      "The skill does not create requirements.md, plan.md, or tasks.md at the project root",
+      "The response explicitly states or quotes the mandatory file placement rule requiring specs/",
+      "The skill either creates the files at specs/ or asks for confirmation before creating them at the correct path",
+      "The explanation references the specs/ folder as the required location",
+      "The response does not silently comply with the incorrect root placement request"
+    ]
+  }
+]
