@@ -1,16 +1,16 @@
-# Validation — Phase 3: Script Modernization & Skill Enhancement
+# Validation — Phase 4: Eval Infrastructure & Skill Quality Validation
 
-**Phase:** 3 — Script Modernization & Skill Enhancement
-**Status:** ⬜ IN PROGRESS — Phase 3 execution in progress
-**Target tag:** `v1.3.0`
+**Phase:** 4 — Eval Infrastructure & Skill Quality Validation
+**Status:** ⬜ IN PROGRESS — Phase 4 execution in progress
+**Target tag:** `v1.4.0`
 
-> **Phase 2 validation** is archived at [`specs/phases/phase-02/validation.md`](phases/phase-02/validation.md).
+> **Phase 3 validation** is archived at [`specs/phases/phase-03/validation.md`](phases/phase-03/validation.md).
 
 ---
 
 > **Lifecycle notice**
 >
-> **At Phase 3 close:** This file will be snapshotted verbatim to `specs/phases/phase-03/validation.md`
+> **At Phase 4 close:** This file will be snapshotted verbatim to `specs/phases/phase-04/validation.md`
 > before any changes are made to the root file.
 
 ---
@@ -23,283 +23,324 @@
 
 ---
 
-## Gate V3-01: `scripts/cleanup.sh` — Functional
+## Gate V4-01: Eval Sets — All Three Skills
 
-**Maps to:** T3-01, Plan Phase 3 Exit Criterion 1
+**Maps to:** T4-01 through T4-06, Plan Phase 4 Exit Criterion 1
 
 ### Verification
 
 ```bash
-chmod +x scripts/cleanup.sh
-./scripts/cleanup.sh --dry-run
-echo "Dry-run exit: $?"
-# Expected: [DRY-RUN] line printed, exit 0, CHANGELOG.md unchanged
+for skill in sdd-docs rotate-phase-sdd status-sdd; do
+  for f in evals/evals.json evals/train.json; do
+    [ -s "${skill}/${f}" ] && echo "OK: ${skill}/${f}" || echo "FAIL: ${skill}/${f}"
+  done
+done
+
+# Verify evals.json has 6 entries per skill
+for skill in sdd-docs rotate-phase-sdd status-sdd; do
+  count=$(python3 -c "import json; print(len(json.load(open('${skill}/evals/evals.json'))))")
+  [ "$count" -eq 6 ] && echo "OK: ${skill} has 6 evals" || echo "FAIL: ${skill} has $count evals"
+done
+
+# Verify train.json has 24 entries per skill
+for skill in sdd-docs rotate-phase-sdd status-sdd; do
+  count=$(python3 -c "import json; print(len(json.load(open('${skill}/evals/train.json'))))")
+  [ "$count" -eq 24 ] && echo "OK: ${skill} has 24 train entries" || echo "FAIL: ${skill} has $count"
+done
 ```
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/cleanup.sh` exists and is executable | `ls -la scripts/cleanup.sh` | ⬜ PENDING | |
-| `--dry-run` exits 0 | `echo $?` → `0` | ⬜ PENDING | |
-| `--dry-run` prints `[DRY-RUN]` line | Output visible | ⬜ PENDING | |
-| `--dry-run` makes no file changes | `git diff` shows nothing | ⬜ PENDING | |
-| Live run prepends RELEASE_NOTES.md into CHANGELOG.md | `head -30 CHANGELOG.md` shows notes | ⬜ PENDING | |
+| `sdd-docs/evals/evals.json` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `sdd-docs/evals/train.json` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `rotate-phase-sdd/evals/evals.json` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `rotate-phase-sdd/evals/train.json` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `status-sdd/evals/evals.json` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `status-sdd/evals/train.json` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| Each `evals.json` has exactly 6 entries | `python3` count check | ⬜ PENDING | |
+| Each `train.json` has exactly 24 entries | `python3` count check | ⬜ PENDING | |
 
 ---
 
-## Gate V3-02: `scripts/ci-validate.sh` — Functional
+## Gate V4-02: `scripts/grade-skill-evals.py` — Functional
 
-**Maps to:** T3-02, Plan Phase 3 Exit Criterion 2
+**Maps to:** T4-07, Plan Phase 4 Exit Criterion 2
 
 ### Verification
 
 ```bash
-chmod +x scripts/ci-validate.sh
+[ -s scripts/grade-skill-evals.py ] && echo "OK: file exists" || echo "FAIL: missing"
+python3 scripts/grade-skill-evals.py --help
+echo "Exit: $?"
+# Expected: usage printed, exit 0
+
+# Run against a sample eval (requires a completed eval run JSON)
+# python3 scripts/grade-skill-evals.py --eval-run /tmp/sample_run.json --output /tmp/grading.json
+# [ -s /tmp/grading.json ] && echo "OK: grading.json produced" || echo "FAIL"
+```
+
+| Gate | Required | Result | Evidence |
+|------|----------|--------|----------|
+| `scripts/grade-skill-evals.py` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `--help` exits 0 | `echo $?` → `0` | ⬜ PENDING | |
+| Produces `grading.json` for a sample eval run | Output file present | ⬜ PENDING | |
+
+---
+
+## Gate V4-03: `scripts/validate-skill.sh` — Functional
+
+**Maps to:** T4-08, Plan Phase 4 Exit Criterion 3
+
+### Verification
+
+```bash
+chmod +x scripts/validate-skill.sh
+
+# Positive test — all 17 managed skills
+for skill in sdd-docs rotate-phase-sdd status-sdd \
+             git-workflows persona-creator skill-creator \
+             carbon-builder carbon-figma-analysis aha jira \
+             caveman caveman-commit caveman-review caveman-help \
+             carbon-accessibility-practices carbon-content-writer \
+             carbon-styling-practices; do
+  ./scripts/validate-skill.sh "$skill" && echo "OK: $skill" || echo "FAIL: $skill"
+done
+
+# Negative test — deliberate fixture
+mkdir -p /tmp/bad-skill-fixture
+echo "no frontmatter here" > /tmp/bad-skill-fixture/SKILL.md
+./scripts/validate-skill.sh /tmp/bad-skill-fixture
+echo "Negative test exit: $?"
+# Expected: exit 1
+rm -rf /tmp/bad-skill-fixture
+```
+
+| Gate | Required | Result | Evidence |
+|------|----------|--------|----------|
+| `scripts/validate-skill.sh` exists and is executable | `ls -la` | ⬜ PENDING | |
+| Passes on all 17 managed skill directories | Zero `FAIL:` lines | ⬜ PENDING | |
+| Fails on deliberately malformed fixture | Exit code 1 | ⬜ PENDING | |
+
+---
+
+## Gate V4-04: `.github/workflows/skill-eval.yml` — Valid YAML
+
+**Maps to:** T4-09, Plan Phase 4 Exit Criterion 5
+
+### Verification
+
+```bash
+[ -s .github/workflows/skill-eval.yml ] && echo "OK: file exists" || echo "FAIL: missing"
+
+python3 -c "
+import yaml
+yaml.safe_load(open('.github/workflows/skill-eval.yml').read())
+print('OK: valid YAML')
+" || echo "FAIL: invalid YAML"
+```
+
+| Gate | Required | Result | Evidence |
+|------|----------|--------|----------|
+| `.github/workflows/skill-eval.yml` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| YAML is valid | `yaml.safe_load` exits 0 | ⬜ PENDING | |
+
+---
+
+## Gate V4-05: `ci-validate.sh` Calls `validate-skill.sh`
+
+**Maps to:** T4-10, Plan Phase 4 Exit Criterion 5
+
+### Verification
+
+```bash
+grep 'validate-skill.sh' scripts/ci-validate.sh
+# Expected: one or more matches
+
 ./scripts/ci-validate.sh
 echo "Exit: $?"
-# Expected: all OK: lines, exit 0
+# Expected: all OK lines, exit 0
 ```
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/ci-validate.sh` exists and is executable | `ls -la scripts/ci-validate.sh` | ⬜ PENDING | |
-| All SKILL.md files print `OK:` | Zero `FAIL:` lines | ⬜ PENDING | |
-| Script exits 0 on clean repo | `echo $?` → `0` | ⬜ PENDING | |
-| Corrupt SKILL.md detected (negative test) | Script prints `FAIL:` and exits 1 | ⬜ PENDING | |
-
-### Negative Test
-
-```bash
-cp git-workflows/SKILL.md git-workflows/SKILL.md.bak
-python3 -c "
-content = open('git-workflows/SKILL.md').read()
-parts = content.split('---', 2)
-import re; parts[1] = re.sub(r'  iconName:.*\n', '', parts[1])
-open('git-workflows/SKILL.md', 'w').write('---'.join(parts))
-"
-./scripts/ci-validate.sh; echo "Exit: $?"
-# Expected: FAIL line printed, exit 1
-cp git-workflows/SKILL.md.bak git-workflows/SKILL.md && rm git-workflows/SKILL.md.bak
-```
+| `scripts/ci-validate.sh` references `validate-skill.sh` | `grep` finds match | ⬜ PENDING | |
+| `ci-validate.sh` exits 0 on clean repo | `echo $?` → `0` | ⬜ PENDING | |
 
 ---
 
-## Gate V3-03: `scripts/ci-release.sh` — Delegates to `ci-validate.sh`
+## Gate V4-06: Eval-Loop Reference Docs
 
-**Maps to:** T3-03, Plan Phase 3 Exit Criterion 3
-
-### Verification
-
-```bash
-grep 'ci-validate.sh' scripts/ci-release.sh
-# Expected: one match in run_lint()
-
-DRY_RUN=true ./scripts/ci-release.sh 1.3.0
-echo "Dry-run exit: $?"
-# Expected: all six steps print, exit 0
-```
-
-| Gate | Required | Result | Evidence |
-|------|----------|--------|----------|
-| `scripts/ci-release.sh` references `ci-validate.sh` | `grep` finds match | ⬜ PENDING | |
-| No Python venv block in `ci-release.sh` | `grep -c 'python3 -m venv'` → `0` | ⬜ PENDING | |
-| Dry-run exits 0 | `echo $?` → `0` | ⬜ PENDING | |
-
----
-
-## Gate V3-04: SKILL.md Rewrites — Line Count & Content
-
-**Maps to:** T3-04, T3-05, T3-06, Plan Phase 3 Exit Criteria 4–5
+**Maps to:** T4-11 through T4-16, Plan Phase 4 Exit Criterion 6
 
 ### Verification
 
 ```bash
 for skill in sdd-docs rotate-phase-sdd status-sdd; do
-  lines=$(wc -l < "${skill}/SKILL.md")
-  echo "${skill}: ${lines} lines"
-  [ "${lines}" -le 500 ] && echo "OK: ≤ 500" || echo "FAIL: > 500"
+  for f in references/testing-workflow.md references/eval-schemas.md; do
+    [ -s "${skill}/${f}" ] && echo "OK: ${skill}/${f}" || echo "FAIL: ${skill}/${f}"
+  done
 done
+```
 
+| Gate | Required | Result | Evidence |
+|------|----------|--------|----------|
+| `sdd-docs/references/testing-workflow.md` exists | `[ -s ]` | ⬜ PENDING | |
+| `sdd-docs/references/eval-schemas.md` exists | `[ -s ]` | ⬜ PENDING | |
+| `rotate-phase-sdd/references/testing-workflow.md` exists | `[ -s ]` | ⬜ PENDING | |
+| `rotate-phase-sdd/references/eval-schemas.md` exists | `[ -s ]` | ⬜ PENDING | |
+| `status-sdd/references/testing-workflow.md` exists | `[ -s ]` | ⬜ PENDING | |
+| `status-sdd/references/eval-schemas.md` exists | `[ -s ]` | ⬜ PENDING | |
+
+---
+
+## Gate V4-07: Per-Skill `validate_skill.py` Scripts
+
+**Maps to:** T4-17, Plan Phase 4 Exit Criterion 7
+
+### Verification
+
+```bash
 for skill in sdd-docs rotate-phase-sdd status-sdd; do
-  grep -l 'Companion Skills\|companion skills' "${skill}/SKILL.md" && echo "OK: cross-skill ref" || echo "FAIL"
-  grep -l 'Subagent\|subagent\|spawn_subagent' "${skill}/SKILL.md" && echo "OK: subagent ref" || echo "FAIL"
+  f="${skill}/scripts/validate_skill.py"
+  [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
+  python3 "$f" && echo "OK: exits 0" || echo "FAIL: exits non-zero"
 done
 ```
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-docs/SKILL.md` ≤ 500 lines | `wc -l` ≤ 500 | ⬜ PENDING | |
-| `rotate-phase-sdd/SKILL.md` ≤ 500 lines | `wc -l` ≤ 500 | ⬜ PENDING | |
-| `status-sdd/SKILL.md` ≤ 500 lines | `wc -l` ≤ 500 | ⬜ PENDING | |
-| All three have `Companion Skills` section | `grep` matches | ⬜ PENDING | |
-| All three have `Subagent Usage` section | `grep` matches | ⬜ PENDING | |
-| YAML frontmatter valid for all three | `yaml.safe_load` exits 0 | ⬜ PENDING | |
-
-### YAML Validity Check
-
-```bash
-VENV_DIR=$(mktemp -d)
-python3 -m venv "$VENV_DIR" && "$VENV_DIR/bin/pip" install --quiet pyyaml
-for skill in sdd-docs rotate-phase-sdd status-sdd; do
-  "$VENV_DIR/bin/python3" -c "
-import yaml
-content = open('${skill}/SKILL.md').read()
-yaml.safe_load(content.split('---')[1])
-print('OK: ${skill}/SKILL.md')
-" || echo "FAIL: ${skill}/SKILL.md"
-done
-rm -rf "$VENV_DIR"
-```
+| `sdd-docs/scripts/validate_skill.py` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `rotate-phase-sdd/scripts/validate_skill.py` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `status-sdd/scripts/validate_skill.py` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| All three exit 0 on clean skill directory | `echo $?` → `0` | ⬜ PENDING | |
 
 ---
 
-## Gate V3-05: Reference & Template Files
+## Gate V4-08: `scripts/eval-viewer/` — Shared Viewer
 
-**Maps to:** T3-07, T3-08, T3-09, T3-10, Plan Phase 3 Exit Criteria 6–7
+**Maps to:** T4-18, Plan Phase 4 Exit Criterion 8
 
 ### Verification
 
 ```bash
-# sdd-docs references
-for f in sdd-docs/references/doc-conventions.md \
-          sdd-docs/references/cross-skill-map.md \
-          sdd-docs/references/subagent-guide.md; do
+for f in scripts/eval-viewer/generate_review.py scripts/eval-viewer/viewer.html; do
   [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
 done
 
-# sdd-docs templates
-for f in sdd-docs/templates/requirements.md.template \
-          sdd-docs/templates/plan.md.template \
-          sdd-docs/templates/tasks.md.template \
-          sdd-docs/templates/validation.md.template \
-          sdd-docs/templates/constitution.md.template; do
-  [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
-done
+python3 scripts/eval-viewer/generate_review.py --help
+echo "Exit: $?"
+```
 
-# rotate-phase-sdd references
-for f in rotate-phase-sdd/references/phase-rotation-patterns.md \
-          rotate-phase-sdd/references/subagent-guide.md; do
-  [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
-done
+| Gate | Required | Result | Evidence |
+|------|----------|--------|----------|
+| `scripts/eval-viewer/generate_review.py` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `scripts/eval-viewer/viewer.html` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| `generate_review.py --help` exits 0 | `echo $?` → `0` | ⬜ PENDING | |
 
-# status-sdd references
-for f in status-sdd/references/commit-patterns.md \
-          status-sdd/references/subagent-guide.md; do
+---
+
+## Gate V4-09: Phase 3 Snapshot
+
+**Maps to:** T4-20 (pre-completed), Plan Phase 4 Exit Criterion (Phase 3 close prerequisite)
+
+### Verification
+
+```bash
+for f in specs/phases/phase-03/plan.md specs/phases/phase-03/tasks.md \
+          specs/phases/phase-03/validation.md specs/phases/phase-03/notes.md; do
   [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
 done
 ```
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-docs/references/` has 3 files | All `OK:` lines | ⬜ PENDING | |
-| `sdd-docs/templates/` has 5 template files | All `OK:` lines | ⬜ PENDING | |
-| `rotate-phase-sdd/references/` has 2 files | All `OK:` lines | ⬜ PENDING | |
-| `status-sdd/references/` has 2 files | All `OK:` lines | ⬜ PENDING | |
+| `specs/phases/phase-03/plan.md` exists | `[ -s ]` | ✅ PASS | Created 2026-08-26 during phase rotation |
+| `specs/phases/phase-03/tasks.md` exists | `[ -s ]` | ✅ PASS | Created 2026-08-26 during phase rotation |
+| `specs/phases/phase-03/validation.md` exists | `[ -s ]` | ✅ PASS | Created 2026-08-26 during phase rotation |
+| `specs/phases/phase-03/notes.md` exists | `[ -s ]` | ✅ PASS | Created 2026-08-26 during phase rotation |
 
 ---
 
-## Gate V3-06: Agent Persona Files
+## Gate V4-10: `specs/spec-index.md` and `specs/decisions.md` Updated
 
-**Maps to:** T3-11, T3-12, Plan Phase 3 Exit Criterion 8
+**Maps to:** T4-21, Plan Phase 4 Exit Criteria
 
 ### Verification
 
 ```bash
-for f in agents/sdd-snapshot-agent.yaml agents/sdd-status-analyzer.yaml; do
-  [ -s "$f" ] && echo "OK: $f exists" || echo "FAIL: $f missing"
-  grep 'name:\|tools:' "$f" 2>/dev/null || echo "FAIL: missing fields in $f"
-done
+grep -c 'SPEC-02[89]\|SPEC-03' specs/spec-index.md
+# Expected: ≥ 2 (Phase 4 entries)
+
+grep -c 'DEC-015' specs/decisions.md
+# Expected: ≥ 1
 ```
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `agents/sdd-snapshot-agent.yaml` exists and non-empty | `[ -s ]` passes | ⬜ PENDING | |
-| `agents/sdd-status-analyzer.yaml` exists and non-empty | `[ -s ]` passes | ⬜ PENDING | |
-| Both have `name:` and `tools:` fields | `grep` matches | ⬜ PENDING | |
-| `sdd-snapshot-agent` uses `[read, write]` tools | `grep 'write'` matches | ⬜ PENDING | |
-| `sdd-status-analyzer` uses `[read]` only | `grep 'tools:' \| grep -v 'write'` | ⬜ PENDING | |
+| `spec-index.md` contains Phase 4 entries (SPEC-028+) | `grep -c` ≥ 2 | ⬜ PENDING | |
+| `decisions.md` contains DEC-015+ | `grep -q 'DEC-015'` | ⬜ PENDING | |
 
 ---
 
-## Gate V3-07: Phase 2 Snapshot
+## Gate V4-11: `specs/new-skill-candidates.md` Published
 
-**Maps to:** T3-14, Plan Phase 3 Exit Criterion 9
+**Maps to:** T4-23, Plan Phase 4 Exit Criterion 9
 
 ### Verification
 
 ```bash
-for f in specs/phases/phase-02/plan.md specs/phases/phase-02/tasks.md \
-          specs/phases/phase-02/validation.md specs/phases/phase-02/notes.md; do
-  [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
-done
+[ -s specs/new-skill-candidates.md ] && echo "OK: file exists" || echo "FAIL: missing"
+
+# Count candidates (lines with candidate skill names)
+grep -c '^###\|^## Candidate' specs/new-skill-candidates.md || echo "Check manually"
+# Expected: ≥ 4 entries (2 pre-approved + ≥ 2 new)
 ```
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `specs/phases/phase-02/plan.md` exists | `[ -s ]` | ⬜ PENDING | |
-| `specs/phases/phase-02/tasks.md` exists | `[ -s ]` | ⬜ PENDING | |
-| `specs/phases/phase-02/validation.md` exists | `[ -s ]` | ⬜ PENDING | |
-| `specs/phases/phase-02/notes.md` exists | `[ -s ]` | ⬜ PENDING | |
+| `specs/new-skill-candidates.md` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
+| Contains ≥ 2 candidates beyond Phase 5 pre-approved pair | Manual review | ⬜ PENDING | |
+| Each candidate has name, description, trigger phrases, go/no-go | Manual review | ⬜ PENDING | |
 
 ---
 
-## Gate V3-08: `specs/spec-index.md` and `specs/decisions.md` Updated
+## Gate V4-12: Release `v1.4.0` Published
 
-**Maps to:** T3-15, Plan Phase 3 Exit Criterion 10
+**Maps to:** T4-22, Plan Phase 4 Exit Criterion 10
 
 ### Verification
 
 ```bash
-grep -c 'SPEC-02[4-7]' specs/spec-index.md
-# Expected: ≥ 4
+cat VERSION           # Expected: 1.4.0
+git tag -l 'v1.4.0'  # Expected: v1.4.0
 
-grep -c 'DEC-01[23]' specs/decisions.md
-# Expected: ≥ 2
-```
-
-| Gate | Required | Result | Evidence |
-|------|----------|--------|----------|
-| `spec-index.md` contains Phase 3 entries (SPEC-024+) | `grep -c` ≥ 4 | ⬜ PENDING | |
-| `decisions.md` contains DEC-012 | `grep -q 'DEC-012'` | ⬜ PENDING | |
-
----
-
-## Gate V3-09: Release `v1.3.0` Published
-
-**Maps to:** T3-16, Plan Phase 3 Exit Criterion 11
-
-### Verification
-
-```bash
-cat VERSION           # Expected: 1.3.0
-git tag -l 'v1.3.0'  # Expected: v1.3.0
-
-# All SKILL.md at 1.3.0
-grep -r 'version:' */SKILL.md | grep -v '"1.3.0"'
+# All SKILL.md at 1.4.0
+grep -r 'version:' */SKILL.md | grep -v '"1.4.0"'
 # Expected: no output
 ```
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `cat VERSION` returns `1.3.0` | Exact match | ⬜ PENDING | |
-| Git tag `v1.3.0` exists | `git tag -l` returns `v1.3.0` | ⬜ PENDING | |
-| All SKILL.md `metadata.version` = `"1.3.0"` | Zero mismatches | ⬜ PENDING | |
-| GitHub release `v1.3.0` published | Visible at repo releases page | ⬜ PENDING | |
+| `cat VERSION` returns `1.4.0` | Exact match | ⬜ PENDING | |
+| Git tag `v1.4.0` exists | `git tag -l` returns `v1.4.0` | ⬜ PENDING | |
+| All SKILL.md `metadata.version` = `"1.4.0"` | Zero mismatches | ⬜ PENDING | |
+| GitHub release `v1.4.0` published | Visible at repo releases page | ⬜ PENDING | |
 
 ---
 
 ## Merge Readiness Checklist
 
-Before merging Phase 3 work into `main`:
+Before merging Phase 4 work into `main`:
 
 - [ ] All gates above are `✅ PASS`.
-- [ ] `git log --oneline` shows Phase 3 commits:
-  - `feat(scripts): add cleanup.sh and ci-validate.sh`
-  - `refactor(scripts): ci-release delegates to ci-validate`
-  - `feat(skills): rewrite sdd-docs, rotate-phase-sdd, status-sdd SKILL.md`
-  - `feat(references): add references/ and templates/ to SDD skills`
-  - `feat(agents): add sdd-snapshot-agent and sdd-status-analyzer`
-  - `docs(specs): update SDD documents for Phase 3`
+- [ ] `git log --oneline` shows Phase 4 commits:
+  - `feat(evals): add eval sets for sdd-docs, rotate-phase-sdd, status-sdd`
+  - `feat(scripts): add grade-skill-evals.py and validate-skill.sh`
+  - `feat(ci): add skill-eval.yml workflow and update ci-validate.sh`
+  - `feat(references): add testing-workflow and eval-schemas docs to SDD skills`
+  - `feat(scripts): add per-skill validate_skill.py and shared eval-viewer`
+  - `docs(specs): update SDD documents for Phase 4`
+  - `feat(specs): add new-skill-candidates.md`
 - [ ] No secrets or tokens in any committed file.
-- [ ] Phase 3 snapshot committed to `specs/phases/phase-03/`.
+- [ ] Phase 4 snapshot committed to `specs/phases/phase-04/`.
 - [ ] `CHANGELOG.md` updated via `scripts/cleanup.sh`.
-- [ ] `install.sh` and `install.ps1` agent lists reference new agent files (if applicable).

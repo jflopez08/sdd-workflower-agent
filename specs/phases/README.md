@@ -45,10 +45,27 @@ At the close of each phase:
 | Phase | Title | Status | Version | Snapshot |
 |-------|-------|--------|---------|---------|
 | Phase 1 | Skill Metadata Audit & Version Automation | ✅ Complete | v1.0.0 → v1.1.0 | `specs/phases/phase-01/` |
+| Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | ✅ Complete | v1.1.0 → v1.2.0 | `specs/phases/phase-02/` |
+| Phase 3 | Script Modernization & Skill Enhancement | ✅ Complete | v1.2.0 → v1.3.0 | `specs/phases/phase-03/` |
+| Phase 4 | Eval Infrastructure & Skill Quality Validation | 🔵 Active | v1.3.0 → v1.4.0 | — |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 3 — Script Modernization & Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-03/`
+- **Closed:** 2026-08-26
+- **Version:** v1.3.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
+
+### Phase 2 — CI/CD Integration, Install Scripts & Skill Distribution
+
+- **Snapshot:** `specs/phases/phase-02/`
+- **Closed:** 2025-08-14
+- **Version:** v1.2.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 1 — Skill Metadata Audit & Version Automation
 

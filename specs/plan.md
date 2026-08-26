@@ -6,8 +6,8 @@
 |-------|-------|--------|---------------|
 | Phase 1 | Skill Metadata Audit & Version Automation | ✅ Complete | v1.0.0 → v1.1.0 |
 | Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | ✅ Complete | v1.1.0 → v1.2.0 |
-| Phase 3 | Script Modernization & Skill Enhancement | 🔵 Active | v1.2.0 → v1.3.0 |
-| Phase 4 | Eval Infrastructure & Skill Quality Validation | 📋 Planned | v1.3.0 → v1.4.0 |
+| Phase 3 | Script Modernization & Skill Enhancement | ✅ Complete | v1.2.0 → v1.3.0 |
+| Phase 4 | Eval Infrastructure & Skill Quality Validation | 🔵 Active | v1.3.0 → v1.4.0 |
 | Phase 5 | New Skills, Subagent Personas & Workflow Completion | 📋 Planned | v1.4.0 → v1.5.0 |
 
 ### Phase Dependencies
