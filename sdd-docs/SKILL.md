@@ -25,43 +25,37 @@ metadata:
 
 # Spec‑Driven Development (SDD) Docs Skill
 
-Use this skill to produce and maintain a streamlined Spec‑Driven Development workflow with a
-canonical folder layout, five core documents, optional governance documents, and a phase
-snapshot/rotation scheme.
+Produce and maintain a streamlined SDD workflow with a canonical folder layout, five core
+documents, optional governance documents, and a phase snapshot/rotation scheme.
+
+For detailed file conventions, see [`references/doc-conventions.md`](references/doc-conventions.md).
+For a companion skills map, see [`references/cross-skill-map.md`](references/cross-skill-map.md).
+
+---
 
 ## Operating Assumptions
 
-- All SDD specification documents live in the **`specs/`** folder (not `docs/`).
-- User-facing reference documentation lives in the **`docs/`** folder.
-- Root-level files (`README.md`, `CONTRIBUTING.md`, `VERSION`, `CHANGELOG.md`) live at the project root.
-- `specs/plan.md` is a **single, multi‑phase roadmap** (living document).
-- Phase execution artifacts are **snapshotted** into `specs/phases/phase-xx/` to preserve history.
+- All SDD specification documents live in **`specs/`** (not `docs/`).
+- User-facing reference docs live in **`docs/`**.
+- Root-level files (`README.md`, `CONTRIBUTING.md`, `VERSION`, `CHANGELOG.md`) stay at the project root.
+- `specs/plan.md` is a **single, multi-phase roadmap** (living document).
+- Phase execution artifacts are **snapshotted** into `specs/phases/phase-xx/` — never rewrite history.
 - Root `specs/` files represent **current intent/work**.
-- `specs/phases/` contains **frozen snapshots** of executed phases — do not rewrite history.
-
-For detailed conventions on each folder, refer to:
-- [`specs/specs-folder-conventions.md`](../specs/specs-folder-conventions.md) — SDD documents
-- [`specs/docs-folder-conventions.md`](../specs/docs-folder-conventions.md) — Reference docs
-- [`specs/root-files-conventions.md`](../specs/root-files-conventions.md) — Root files
 
 ---
 
 ## ⚠️ Mandatory File Placement Rule
 
-**All SDD spec files MUST be created inside the `specs/` folder — never at the project root.**
-
-This rule is non-negotiable and applies to every agent action in this skill:
+**All SDD spec files MUST be created inside `specs/` — never at the project root.**
 
 | Action | Required path | ❌ Never do this |
 |--------|--------------|-----------------|
-| Create any core spec file | `specs/<file>.md` | `<file>.md` at project root |
-| Create optional docs | `specs/decisions.md`, `specs/risk-register.md`, `specs/spec-index.md` | at project root |
-| Create phase snapshots | `specs/phases/phase-xx/<file>.md` | `phases/phase-xx/<file>.md` at root |
-| Create phase index | `specs/phases/README.md` | `phases/README.md` at root |
+| Core spec file | `specs/<file>.md` | `<file>.md` at root |
+| Optional docs | `specs/decisions.md`, `specs/risk-register.md`, `specs/spec-index.md` | at root |
+| Phase snapshots | `specs/phases/phase-xx/<file>.md` | `phases/phase-xx/<file>.md` at root |
+| Phase index | `specs/phases/README.md` | `phases/README.md` at root |
 
-**Before writing any file in this skill, verify the path starts with `specs/`.** If the user's project does not yet have a `specs/` directory, create it first.
-
-The only files that legitimately live at the project root are: `README.md`, `CONTRIBUTING.md`, `VERSION`, `CHANGELOG.md`, and other non-spec files (`package.json`, `Makefile`, etc.).
+**Before writing any file, verify the path starts with `specs/`.**
 
 ---
 
@@ -69,165 +63,94 @@ The only files that legitimately live at the project root are: `README.md`, `CON
 
 ```text
 .
-├── README.md                    # Project overview, quick start, links to docs/
-├── CONTRIBUTING.md              # Version policy, release checklist, dev workflow
-├── VERSION                      # Single source of truth: e.g. "1.0.0" (no v prefix)
-├── CHANGELOG.md                 # Keep a Changelog format, updated by cleanup.sh
-├── specs/                       # All SDD specification documents
-│   ├── requirements.md          # "Why" — problem, goals, success criteria
-│   ├── plan.md                  # "How" — multi-phase roadmap, architecture
-│   ├── tasks.md                 # "What exactly" — current phase task breakdown
-│   ├── validation.md            # "Proof" — acceptance criteria, merge checklist
-│   ├── constitution.md          # "Ground rules" — standards, governance, agent rules
-│   ├── spec-index.md            # Optional: capability map
-│   ├── decisions.md             # Optional: decision register (ADR log)
-│   ├── risk-register.md         # Optional: risk tracking
+├── README.md / CONTRIBUTING.md / VERSION / CHANGELOG.md   ← root only
+├── specs/
+│   ├── requirements.md    # Why
+│   ├── plan.md            # How (multi-phase roadmap)
+│   ├── tasks.md           # What exactly (current phase)
+│   ├── validation.md      # Proof (acceptance gates)
+│   ├── constitution.md    # Ground rules (governance)
+│   ├── decisions.md       # Optional: ADR log
+│   ├── risk-register.md   # Optional: risk tracking
+│   ├── spec-index.md      # Optional: capability map
 │   └── phases/
-│       ├── README.md            # Phase history and snapshot policy
-│       ├── phase-01/
-│       │   ├── plan.md
-│       │   ├── tasks.md
-│       │   ├── validation.md
-│       │   └── notes.md
-│       └── phase-02/
-│           └── ...
-├── docs/                        # User-facing reference documentation
-│   ├── INSTALL.md
-│   ├── USAGE.md
-│   ├── TOOLS.md
-│   ├── ARCHITECTURE.md
-│   ├── INTEGRATION.md
-│   └── OPERATIONS.md
-└── scripts/                     # Release automation
-    ├── build.sh
-    ├── release.sh
-    ├── build-release.sh
-    └── cleanup.sh
+│       ├── README.md
+│       └── phase-xx/
+│           ├── plan.md / tasks.md / validation.md / notes.md
+├── docs/                  ← INSTALL, USAGE, TOOLS, ARCHITECTURE, INTEGRATION, OPERATIONS
+└── scripts/               ← release.sh, cleanup.sh, ci-validate.sh, ci-test.sh
 ```
 
 ---
 
-## Skill Outcomes
+## Core Documents
 
-By applying this skill, you will be able to:
-
-1. Define each SDD document with the right **scope, structure, and level of detail**.
-2. Keep contracts clear between the five core documents:
-   - **Why** (`specs/requirements.md`)
-   - **How** (`specs/plan.md`)
-   - **What exactly** (`specs/tasks.md`)
-   - **Proof** (`specs/validation.md`)
-   - **Ground rules** (`specs/constitution.md`)
-3. Create optional governance documents when needed:
-   - **Decision register** (`specs/decisions.md`)
-   - **Risk register** (`specs/risk-register.md`)
-   - **Capability map** (`specs/spec-index.md`)
-4. Execute clean phase boundaries through **snapshotting** and **rotation**.
-5. Preserve traceability and auditability without accumulating stale work.
-
----
-
-# Core Document Instructions
-
-## 1) `specs/requirements.md` — The "Why"
+### `specs/requirements.md` — The "Why"
 
 Defines the problem, goals, and success criteria from a user/business perspective.
 
-**Include:**
-- Problem statement / context
-- Users/personas (if relevant)
-- Goals (measurable where possible)
-- Non‑goals (explicitly out of scope)
-- Primary user flows / use cases
-- Constraints (platform, compliance, performance, operational)
-- High‑level success criteria
-- Open questions
+**Include:** Problem statement · Users/personas · Goals (measurable) · Non-goals ·
+Primary user flows · Constraints (platform, compliance, performance) · Success criteria ·
+Open questions
 
-**Rotation policy:** ❌ No | **Snapshot:** Optional at major scope changes
+**Rotation:** ❌ No · **Snapshot:** Optional at major scope changes
 
 ---
 
-## 2) `specs/plan.md` — The "How"
+### `specs/plan.md` — The "How"
 
 Translates requirements into a coherent multi-phase technical roadmap.
 
-**Include:**
-- Roadmap overview: phase list, objectives, dependencies
-- Architecture overview: components, responsibilities, data flow
-- Data model: entities, invariants, lifecycle, migration notes
-- Interfaces/API contracts: schemas, errors, authN/authZ, versioning
-- Failure modes: retries/timeouts, idempotency, partial failures
-- Security/privacy: sensitive data handling, logging rules
-- Observability: logs/metrics/traces required to operate safely
-- Risks & tradeoffs
+**Include:** Phase list with objectives + dependencies · Architecture overview ·
+Data model · Interfaces/API contracts · Failure modes · Security/privacy ·
+Observability · Risks & tradeoffs
 
-**Per-phase heading** (e.g. `## Phase 01 — Foundation`) must include:
-Objectives, Deliverables, Non-goals, Dependencies, Exit criteria
+**Per-phase heading** must include: Objectives, Deliverables, Non-goals, Dependencies, Exit criteria
 
-**Rotation policy:** ❌ No (root stays as evolving roadmap) | **Snapshot:** ✅ Each phase
+**Rotation:** ❌ No · **Snapshot:** ✅ Each phase
 
 ---
 
-## 3) `specs/tasks.md` — The "What Exactly"
+### `specs/tasks.md` — The "What Exactly"
 
 Breaks the plan into small, verifiable, ordered tasks.
 
-**Each task must include:**
-- ID (e.g. `T-01`)
-- One-sentence goal
-- Phase and requirement/validation links
-- Expected files/modules changed
-- Sequential steps
-- Verification block (commands + expected outcomes)
-- Dependencies
+**Each task must include:** ID (e.g. `T-01`) · One-sentence goal · Phase/requirement links ·
+Expected files changed · Sequential steps · Verification block · Dependencies
 
 **Recommended ordering:** Contracts → Core logic + tests → Integration → E2E → Hardening → Docs
 
-**Rotation policy:** ✅ Rotate at phase end | **Snapshot:** ✅ `phases/phase-xx/tasks.md`
+**Rotation:** ✅ Rotate at phase end · **Snapshot:** ✅ `phases/phase-xx/tasks.md`
 
 ---
 
-## 4) `specs/validation.md` — The "Proof"
+### `specs/validation.md` — The "Proof"
 
-Defines objective pass/fail criteria for requirements and phase exit criteria.
+Defines objective pass/fail criteria and phase exit gates.
 
-**Include:**
-- Requirement → validation mapping
-- Test cases (unit, integration, contract, e2e)
-- Edge cases, negative tests, abuse cases
-- Non-functional checks (performance, security, reliability)
-- Merge readiness checklist (CI gates, docs updated, no secrets in logs)
+**Include:** Requirement → validation mapping · Test cases (unit, integration, contract, e2e) ·
+Edge cases + negative tests · Non-functional checks · Merge readiness checklist
 
-**Rotation policy:** ✅ Rotate at phase end | **Snapshot:** ✅ `phases/phase-xx/validation.md`
+**Rotation:** ✅ Rotate at phase end · **Snapshot:** ✅ `phases/phase-xx/validation.md`
 
 ---
 
-## 5) `specs/constitution.md` — The "Ground Rules"
+### `specs/constitution.md` — The "Ground Rules"
 
 Non-negotiable standards for code style, architecture, security, and agent behavior.
 
-**Include:**
-- Coding standards (naming, formatting, error handling)
-- Architecture rules (layering, dependency direction, boundaries)
-- Dependency policy (allowed/disallowed/approval)
-- Security/privacy rules (secrets, logging redaction, PII)
-- Testing rules (expectations for behavior changes)
-- PR/review gates (traceability requirements)
-- Agent rules (no broad refactors, minimal diffs, update tests)
+**Include:** Coding standards · Architecture rules · Dependency policy · Security/privacy rules ·
+Testing rules · PR/review gates · Agent rules
 
-**Rotation policy:** ❌ No | **Snapshot:** Rare (audits or major policy rewrites only)
+**Rotation:** ❌ No · **Snapshot:** Rare (audits or major policy rewrites only)
 
 ---
 
-# Optional Document Instructions
+## Optional Documents
 
-## `specs/decisions.md` — Decision Register
+### `specs/decisions.md` — Decision Register
 
-An append-only log of architectural, process, and scope decisions. Preserves the *why* behind
-major choices. Add this document when the project has made at least one non-obvious decision
-that future contributors or agents should understand.
-
-**Each entry uses this template:**
+Append-only log of architectural, process, and scope decisions. Use this template:
 
 ```markdown
 ## DEC-XXX: Short Title
@@ -235,87 +158,52 @@ that future contributors or agents should understand.
 - **Date:** YYYY-MM-DD
 - **Status:** Accepted | Superseded | Deferred | Proposed
 - **Scope:** Architecture | Security | Testing | Operations | Product | Process
-- **Related Docs:** [requirements.md](requirements.md), [plan.md](plan.md)
 
-### Context
-What problem or constraint led to this decision?
-
-### Decision
-What was decided?
-
-### Alternatives Considered
-- Option A — why rejected
-
-### Consequences
-What does this decision enable or prevent?
+### Context / Decision / Alternatives Considered / Consequences
 ```
 
-**Status values:** Accepted, Superseded, Deferred, Proposed
+See [`templates/decisions.md.template`](templates/decisions.md.template) for a full annotated example.
 
 ---
 
-## `specs/risk-register.md` — Risk Tracking
+### `specs/risk-register.md` — Risk Tracking
 
-Tracks technical and project risks with severity, probability, status, and mitigating tasks.
-Add this document when the project has identified at least one non-trivial risk.
+| ID | Title | Severity | Probability | Status | Mitigating Task(s) | Gate |
+|----|-------|----------|-------------|--------|--------------------|------|
+| R-01 | … | H/M/L | H/M/L | 🟢/🟡/🔵/🔴/⏸ | T-XX | V-RXX |
 
-**Risk table format:**
+**Status:** 🟢 Mitigated · 🟡 Monitored · 🔵 Accepted · 🔴 Open · ⏸ Deferred
 
-```markdown
-| ID | Title | Severity | Probability | Status | Mitigating Task(s) | Validation Gate |
-|----|-------|----------|-------------|--------|--------------------|-----------------|
-| R-01 | ... | H/M/L | H/M/L | 🟢/🟡/🔵/🔴/⏸ | T-XX | V-RXX |
-```
-
-**Status icons:** 🟢 Mitigated, 🟡 Monitored, 🔵 Accepted, 🔴 Open, ⏸ Deferred
+See [`templates/risk-register.md.template`](templates/risk-register.md.template).
 
 ---
 
-## `specs/spec-index.md` — Capability Map
+### `specs/spec-index.md` — Capability Map
 
-A durable index mapping capability areas to phases, status, and documents. Most useful once
-the project has completed two or more phases.
-
-**Format:**
-
-```markdown
 | ID | Capability Area | Status | Introduced In | Primary Docs |
 |----|-----------------|--------|---------------|--------------|
-| SPEC-001 | ... | Maintained | Phase 1 | requirements.md, plan.md |
-```
+| SPEC-001 | … | Maintained | Phase 1 | requirements.md, plan.md |
 
-**Status values:** Implemented, Maintained, Planned, Deferred
+**Status:** Implemented · Maintained · Planned · Deferred
+
+See [`templates/spec-index.md.template`](templates/spec-index.md.template).
 
 ---
 
-# Phase Operations (Snapshotting + Rotation)
+## Phase Operations (Snapshot + Rotation)
 
-## End-of-phase snapshot procedure
-
-At phase close:
+### End-of-phase snapshot
 
 1. Create `specs/phases/phase-xx/`
 2. Copy executed plan content → `phases/phase-xx/plan.md`
 3. Copy executed tasks → `phases/phase-xx/tasks.md`
 4. Copy executed validation → `phases/phase-xx/validation.md`
-5. Write `phases/phase-xx/notes.md` capturing:
-   - Deviations from plan
-   - Lessons learned
-   - Risks discovered
-   - Follow-ups for the next phase
-6. Update `specs/phases/README.md` with the new phase entry
+5. Write `phases/phase-xx/notes.md` — deviations, lessons learned, risks, follow-ups
+6. Update `specs/phases/README.md`
 
-## Root file rotation after snapshot
+Use [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) to run this procedure end-to-end.
 
-- Clear root `specs/tasks.md` and `specs/validation.md` for the next phase.
-- Keep root `specs/plan.md` as the evolving roadmap; update phase status.
-- Do not rotate `specs/requirements.md` or `specs/constitution.md`.
-- Update `specs/spec-index.md` if present (mark phase capabilities as Implemented).
-- Update `specs/risk-register.md` if present (record mitigations and status changes).
-
----
-
-# Quick Reference — Rotation Matrix
+### Root file rotation after snapshot
 
 | Document | Rotate? | Snapshot? |
 |----------|---------|-----------|
@@ -324,6 +212,67 @@ At phase close:
 | `specs/tasks.md` | ✅ Yes | ✅ `phases/phase-xx/tasks.md` |
 | `specs/validation.md` | ✅ Yes | ✅ `phases/phase-xx/validation.md` |
 | `specs/constitution.md` | ❌ No | Rare |
-| `specs/decisions.md` | ❌ No (append) | ❌ No |
-| `specs/risk-register.md` | ❌ No (update) | ❌ No |
-| `specs/spec-index.md` | ❌ No (append) | ❌ No |
+| `specs/decisions.md` | ❌ Append | ❌ No |
+| `specs/risk-register.md` | ❌ Update | ❌ No |
+| `specs/spec-index.md` | ❌ Append | ❌ No |
+
+---
+
+## Templates
+
+Starter templates for all eight SDD documents are in the `templates/` folder:
+
+| Template | Purpose |
+|----------|---------|
+| [`requirements.md.template`](templates/requirements.md.template) | Full annotated requirements stub |
+| [`plan.md.template`](templates/plan.md.template) | Multi-phase roadmap starter |
+| [`tasks.md.template`](templates/tasks.md.template) | Task breakdown with sample task |
+| [`validation.md.template`](templates/validation.md.template) | Gate-based validation starter |
+| [`constitution.md.template`](templates/constitution.md.template) | Governance with all required sections |
+| [`decisions.md.template`](templates/decisions.md.template) | Decision register with sample entry |
+| [`risk-register.md.template`](templates/risk-register.md.template) | Risk tracking with sample row |
+| [`spec-index.md.template`](templates/spec-index.md.template) | Capability map with sample entry |
+
+Copy the relevant template and fill in the placeholders. Comments (`<!-- -->`) in each file explain what to put where.
+
+---
+
+## Companion Skills
+
+Use these skills alongside `sdd-docs` as the workflow progresses. For a full cross-reference table,
+see [`references/cross-skill-map.md`](references/cross-skill-map.md).
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) | Snapshot + rotate at phase close; delegates snapshot file creation to `sdd-snapshot-agent` |
+| [`status-sdd`](../status-sdd/SKILL.md) | Commit in-progress state mid-phase without full task completion |
+| [`task-implement`](../task-implement/SKILL.md) | Implement a single task from `tasks.md` step-by-step |
+| [`task-run`](../task-run/SKILL.md) | Full pipeline for a task — implement → verify → commit → PR |
+| [`task-verify`](../task-verify/SKILL.md) | Run verification commands for a completed task |
+| [`task-commit`](../task-commit/SKILL.md) | Stage and commit a completed task with a conventional commit message |
+| [`task-merge`](../task-merge/SKILL.md) | Review and merge a task PR into main |
+| [`quick-commit`](../quick-commit/SKILL.md) | Commit miscellaneous doc changes directly to main (no PR) |
+| [`release-prepare`](../release-prepare/SKILL.md) | Draft `release-notes/RELEASE_NOTES.md` before cutting a version |
+| [`release-publish`](../release-publish/SKILL.md) | Tag and publish a version; invoked at phase-close when the phase carries a release |
+| [`release-run`](../release-run/SKILL.md) | Full release pipeline end-to-end (prepare → publish → cleanup) |
+| [`git-workflows`](../git-workflows/SKILL.md) | Branch strategy decisions at phase boundaries or during active development |
+| [`github-cli`](../github-cli/SKILL.md) | Open PRs after a phase commit, tag pushes, or when creating GitHub releases |
+| [`release-notes`](../release-notes/SKILL.md) | Draft human-readable changelogs at phase close or before a version tag |
+
+---
+
+## Subagent Usage
+
+Spawning subagents is most useful in SDD workflows when:
+
+1. **Phase snapshot creation** — `rotate-phase-sdd` can delegate the writing of multiple frozen
+   artifact files to `sdd-snapshot-agent`, which runs in parallel and only writes inside
+   `specs/phases/phase-xx/`. This keeps the main context free for higher-level rotation steps.
+
+2. **Large task-list analysis** — when `tasks.md` has more than ~30 tasks, spawn
+   `sdd-status-analyzer` to count completions, surface blocked items, and return a structured
+   summary. The parent agent merges the summary into the status commit message without reading
+   every task line itself.
+
+For detailed patterns, call sequences, and output schemas, see
+[`references/subagent-guide.md`](references/subagent-guide.md).
