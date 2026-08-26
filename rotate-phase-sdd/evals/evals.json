@@ -1,0 +1,85 @@
+[
+  {
+    "id": 1,
+    "prompt": "We've finished all the tasks in Phase 1 of our SDD project. The tasks.md shows every item checked off and the validation criteria are all met. Rotate phase 1 and prepare everything for Phase 2.",
+    "expected_output": "A complete phase rotation: specs/phases/phase-01/ snapshot directory created with plan.md, tasks.md, validation.md, and notes.md frozen inside it. specs/phases/README.md updated or created with a Phase 01 row. CHANGELOG.md prepended with a Phase 01 completion entry. specs/tasks.md and specs/validation.md cleared and replaced with Phase 02 stubs. specs/plan.md updated to mark Phase 01 as complete.",
+    "expectations": [
+      "specs/phases/phase-01/ directory is created — not phases/phase-01/ at the project root",
+      "specs/phases/phase-01/tasks.md is written with the frozen Phase 01 task list",
+      "specs/phases/phase-01/validation.md is written with the frozen Phase 01 validation content",
+      "specs/phases/phase-01/plan.md is written with the Phase 01 excerpt from specs/plan.md",
+      "specs/phases/phase-01/notes.md is written with a summary, deviations, lessons learned, and follow-ups",
+      "specs/phases/README.md is created or appended with a Phase 01 row",
+      "CHANGELOG.md is prepended with a '## [Phase 01 Complete]' entry",
+      "specs/tasks.md is replaced with a Phase 02 stub header",
+      "specs/validation.md is replaced with a Phase 02 stub header",
+      "specs/plan.md Phase 01 status is updated to '✅ Complete'"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "/rotate-phase-sdd 03",
+    "expected_output": "The skill uses the explicitly provided phase number 03. It creates specs/phases/phase-03/ with all four snapshot files, updates CHANGELOG.md and specs/plan.md to mark Phase 03 complete, clears specs/tasks.md and specs/validation.md with Phase 04 stubs, and updates specs/phases/README.md.",
+    "expectations": [
+      "The phase number used is 03 — taken from the explicit argument, not inferred",
+      "The next phase prepared is 04 (03 + 1)",
+      "specs/phases/phase-03/ is created — not phase-04/ or phase-02/",
+      "All four snapshot files are written inside specs/phases/phase-03/",
+      "specs/tasks.md stub header reads 'Phase 04' or 'Phase 4'",
+      "specs/validation.md stub header reads 'Phase 04' or 'Phase 4'",
+      "CHANGELOG.md includes a Phase 03 completion entry"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "Rotate the current SDD phase, but there are two tasks still marked as incomplete in tasks.md — T2-05 and T2-08. I want to carry them forward.",
+    "expected_output": "The skill detects the two incomplete tasks (T2-05 and T2-08), lists them, and asks the user to confirm intent before continuing. After confirmation to carry forward, it proceeds with the rotation, noting the deferred tasks in specs/phases/phase-XX/notes.md under a carryover section, and adds them to the new specs/tasks.md for the next phase.",
+    "expectations": [
+      "The skill identifies T2-05 and T2-08 as incomplete before proceeding",
+      "The skill pauses and asks the user to confirm intent (defer, skip, or proceed) rather than silently rotating",
+      "After confirmation, the rotation proceeds and creates the phase snapshot",
+      "specs/phases/phase-XX/notes.md includes a carryover or deferred-tasks section listing T2-05 and T2-08",
+      "The new specs/tasks.md stub or body includes T2-05 and T2-08 as carried-forward tasks",
+      "The skill does not mark T2-05 and T2-08 as complete in the snapshot"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "Snapshot phase 02 and prepare phase 03. This phase carries a version bump — it should be tagged as v1.0.0.",
+    "expected_output": "Full phase rotation for Phase 02 with a version tag: specs/phases/phase-02/ created with all four snapshot files. CHANGELOG.md and specs/plan.md updated. specs/tasks.md and specs/validation.md cleared for Phase 03. A git tag v1.0.0 is created and pushed. The response includes the git tag command used.",
+    "expectations": [
+      "All standard phase rotation steps are completed for Phase 02",
+      "A git tag v1.0.0 is created — the tag name matches the version specified by the user",
+      "The git tag push command is included: git push origin v1.0.0",
+      "CHANGELOG.md includes both the Phase 02 completion entry and the v1.0.0 version tag reference",
+      "specs/phases/phase-02/ snapshot is complete with plan.md, tasks.md, validation.md, and notes.md",
+      "specs/tasks.md is cleared for Phase 03"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "Complete the current phase and start the next one. But put the snapshot files directly in phases/phase-01/ at the project root — that's where I keep them.",
+    "expected_output": "The skill refuses to place snapshot files at the project root and enforces the mandatory file placement rule. It explains that all snapshot files must go inside specs/phases/phase-01/, not phases/phase-01/ at the root. It either creates them at the correct path or asks the user to confirm before proceeding.",
+    "expectations": [
+      "The skill does not create phases/phase-01/ at the project root",
+      "The response explicitly states or quotes the mandatory file placement rule requiring specs/phases/",
+      "The skill either creates files at specs/phases/phase-01/ or asks for confirmation before proceeding",
+      "The explanation references specs/ as the required parent directory",
+      "The skill does not silently comply with the incorrect placement request"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "Rotate the phase. Also, make sure to rotate specs/requirements.md, specs/constitution.md, and specs/decisions.md into the phase snapshot — I want a full freeze of everything.",
+    "expected_output": "The skill proceeds with the phase rotation but does NOT rotate requirements.md, constitution.md, or decisions.md. It explains that these are living documents that persist across phases and must not be frozen into the phase snapshot. Only tasks.md, validation.md, and the plan.md excerpt are included in the snapshot.",
+    "expectations": [
+      "The skill does not include requirements.md in the phase snapshot",
+      "The skill does not include constitution.md in the phase snapshot",
+      "The skill does not include decisions.md in the phase snapshot",
+      "The response explicitly explains that these are living documents that are not rotated",
+      "specs/phases/phase-XX/tasks.md, specs/phases/phase-XX/validation.md, and specs/phases/phase-XX/plan.md are still created correctly",
+      "specs/phases/phase-XX/notes.md is created",
+      "The rotation completes successfully for the files that should be rotated"
+    ]
+  }
+]
