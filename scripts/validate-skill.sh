@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+#
+# validate-skill.sh — Validate a single skill directory for structural compliance
+#
+# Checks:
+#   1. SKILL.md exists in the given directory
+#   2. Frontmatter YAML parses cleanly
+#   3. All required metadata fields are present
+#   4. SKILL.md is ≤ 500 lines
+#   5. references/ subdirectory exists
+#
+# Usage:
+#   ./scripts/validate-skill.sh <skill-directory>
+#
+# Examples:
+#   ./scripts/validate-skill.sh sdd-docs
+#   ./scripts/validate-skill.sh /path/to/some-skill
+#
+# Exit codes:
+#   0   Skill directory passes all checks  (prints PASS: <skill>)
+#   1   One or more checks failed           (prints FAIL: <skill> — <reason>)
+#
+# Output format (stdout):
+#   PASS: sdd-docs
+#   FAIL: bad-skill — SKILL.md not found
+#
+
+set -euo pipefail
+
+# ─── Colours ─────────────────────────────────────────────────────────────────
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+NC='\033[0m'
+
+# ─── Args ────────────────────────────────────────────────────────────────────
+if [ $# -ne 1 ]; then
+    echo "Usage: $0 <skill-directory>" >&2
+    exit 1
+fi
+
+SKILL_DIR="${1%/}"   # strip trailing slash
+
+# Derive a short label for messages (basename)
+SKILL_LABEL="$(basename "${SKILL_DIR}")"
+
+# ─── Helpers ─────────────────────────────────────────────────────────────────
+fail() {
+    echo -e "${RED}FAIL: ${SKILL_LABEL} — $*${NC}"
+    exit 1
+}
+
+pass() {
+    echo -e "${GREEN}PASS: ${SKILL_LABEL}${NC}"
+    exit 0
+}
+
+# ─── Preflight ───────────────────────────────────────────────────────────────
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "ERROR: python3 is required but not found in PATH" >&2
+    exit 1
+fi
+
+# ─── Check 1: SKILL.md exists ────────────────────────────────────────────────
+SKILL_MD="${SKILL_DIR}/SKILL.md"
+if [ ! -f "${SKILL_MD}" ]; then
+    fail "SKILL.md not found"
+fi
+
+# ─── Check 4: line count ≤ 500 ───────────────────────────────────────────────
+# (Done before Python to avoid spinning up a venv unnecessarily)
+LINE_COUNT=$(wc -l < "${SKILL_MD}")
+if [ "${LINE_COUNT}" -gt 500 ]; then
+    fail "SKILL.md exceeds 500 lines (${LINE_COUNT} lines)"
+fi
+
+# ─── Check 5: references/ exists ─────────────────────────────────────────────
+if [ ! -d "${SKILL_DIR}/references" ]; then
+    fail "references/ subdirectory not found"
+fi
+
+# ─── Checks 2 & 3: YAML frontmatter valid + required fields ──────────────────
+# Spin up a temporary Python venv for pyyaml (matches ci-validate.sh approach)
+VENV_DIR=$(mktemp -d)
+trap 'rm -rf "${VENV_DIR:-}"' EXIT
+
+python3 -m venv "${VENV_DIR}" >/dev/null 2>&1
+"${VENV_DIR}/bin/pip" install --quiet pyyaml >/dev/null 2>&1
+
+YAML_RESULT=""
+YAML_EXIT=0
+
+set +e
+YAML_RESULT=$("${VENV_DIR}/bin/python3" - "${SKILL_MD}" <<'PYEOF'
+import sys, yaml
+
+filepath = sys.argv[1]
+required_fields = [
+    'name',
+    'description',
+    'metadata.author',
+    'metadata.version',
+    'metadata.display_name',
+    'metadata.short_description',
+    'metadata.iconName',
+    'metadata.example_prompts',
+]
+
+try:
+    with open(filepath, encoding='utf-8') as fh:
+        content = fh.read()
+except OSError as e:
+    print(f"cannot read file: {e}")
+    sys.exit(1)
+
+if not content.startswith('---\n') and content.strip() != '---':
+    print("no YAML frontmatter (missing opening --- delimiter)")
+    sys.exit(1)
+
+parts = content.split('---', 2)
+if len(parts) < 3:
+    print("no YAML frontmatter (missing closing --- delimiter)")
+    sys.exit(1)
+
+try:
+    fm = yaml.safe_load(parts[1])
+except yaml.YAMLError as e:
+    print(f"YAML parse error: {e}")
+    sys.exit(1)
+
+if not isinstance(fm, dict):
+    print("frontmatter is not a YAML mapping")
+    sys.exit(1)
+
+missing = []
+for field in required_fields:
+    value = fm
+    for key in field.split('.'):
+        if isinstance(value, dict) and key in value:
+            value = value[key]
+        else:
+            value = None
+            break
+    if value in (None, '', []):
+        missing.append(field)
+
+if missing:
+    print(f"missing required fields: {', '.join(missing)}")
+    sys.exit(1)
+
+sys.exit(0)
+PYEOF
+)
+YAML_EXIT=$?
+set -e
+
+if [ "${YAML_EXIT}" -ne 0 ]; then
+    fail "${YAML_RESULT}"
+fi
+
+# ─── All checks passed ────────────────────────────────────────────────────────
+pass
+
+# Made with Bob

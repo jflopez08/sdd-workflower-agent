@@ -73,7 +73,7 @@ gaps found during eval runs and proposes ≥ 2 new skill candidates beyond the P
 | T4-05 | Create `status-sdd/evals/evals.json` | A | [x] |
 | T4-06 | Create `status-sdd/evals/train.json` | A | [x] |
 | T4-07 | Write `scripts/grade-skill-evals.py` | B | [x] |
-| T4-08 | Write `scripts/validate-skill.sh` | B | [ ] |
+| T4-08 | Write `scripts/validate-skill.sh` | B | [x] |
 | T4-09 | Create `.github/workflows/skill-eval.yml` | C | [ ] |
 | T4-10 | Update `scripts/ci-validate.sh` to call `validate-skill.sh` | C | [ ] |
 | T4-11 | Create `sdd-docs/references/testing-workflow.md` | E | [ ] |
