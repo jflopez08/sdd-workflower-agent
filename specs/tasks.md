@@ -53,7 +53,7 @@ a `templates/` folder. Two agent persona stubs are drafted.
 
 | Task ID | Title | Workstream | Status |
 |---------|-------|-----------|--------|
-| T3-01 | Write `scripts/cleanup.sh` | A | [ ] |
+| T3-01 | Write `scripts/cleanup.sh` | A | [x] |
 | T3-02 | Write `scripts/ci-validate.sh` | A | [ ] |
 | T3-03 | Replace `scripts/ci-release.sh` with composable `scripts/release.sh` + thin orchestrator | A | [ ] |
 | T3-04 | Write `scripts/ci-test.sh` | A | [ ] |
