@@ -10,7 +10,7 @@ metadata:
   user-invocable: true
   disable-model-invocation: false
   author: Product Excellence Office
-  version: "1.2.0"
+  version: "1.3.0"
   display_name: Status (SDD)
   short_description: Updates project status, syncs SDD documentation, and commits progress in a spec-driven development project.
   iconName: status
@@ -25,6 +25,12 @@ metadata:
 # Status Update (SDD)
 
 Sync the current state of the SDD project, update documentation, and commit progress.
+
+For commit message conventions and scope guidance, see
+[`references/commit-patterns.md`](references/commit-patterns.md).
+
+For subagent delegation with large task lists, see
+[`references/subagent-guide.md`](references/subagent-guide.md).
 
 ## Usage
 
@@ -43,7 +49,9 @@ Or with an optional commit message:
 ## Step 1 — Analyze Current State
 
 1. Run `git status --short` to identify uncommitted changes.
-2. Read `specs/tasks.md` to determine which phase is active and which tasks are in progress or complete.
+2. Read `specs/tasks.md` to determine which phase is active and which tasks are in progress or
+   complete. If the task list has **> 30 tasks**, spawn `sdd-status-analyzer` — see
+   [Subagent Usage](#subagent-usage) below.
 3. Read the last few lines of `CHANGELOG.md` to understand what the last logged entry was.
 
 ---
@@ -73,6 +81,7 @@ Or with an optional commit message:
    - Determine the primary scope from the task IDs completed (e.g. `feat(auth)`, `fix(search)`).
    - Use the task goal as the subject line, trimmed to 72 characters.
    - Example: `feat(jira): implement rate limiter token bucket`
+   - For full scope and type guidance, see [`references/commit-patterns.md`](references/commit-patterns.md).
 
 3. Commit:
    ```bash
@@ -83,6 +92,8 @@ Or with an optional commit message:
    ```bash
    git push
    ```
+   If working on a **feature branch** and the status commit should be visible for review, use
+   [`github-cli`](../github-cli/SKILL.md) to open a PR after pushing.
 
 ---
 
@@ -112,3 +123,61 @@ Phase:    Phase XX — <N> tasks complete, <M> in progress, <P> remaining
 | `test(<scope>)` | Test-only changes |
 
 The scope should be the primary module, package, or feature area touched.
+
+For multi-scope commits and workstream-specific examples, see
+[`references/commit-patterns.md`](references/commit-patterns.md).
+
+---
+
+## Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`sdd-docs`](../sdd-docs/SKILL.md) | Understand or set up the full SDD document layout |
+| [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) | Snapshot + rotate at phase close (not just a status commit) |
+| [`task-implement`](../task-implement/SKILL.md) | Implement a single task from `tasks.md` step-by-step |
+| [`task-run`](../task-run/SKILL.md) | Full pipeline for a task — implement → verify → commit → PR |
+| [`task-commit`](../task-commit/SKILL.md) | Preferred alternative when a task is **fully complete** rather than in progress |
+| [`quick-commit`](../quick-commit/SKILL.md) | Commit miscellaneous changes directly to `main` without a PR |
+| [`git-workflows`](../git-workflows/SKILL.md) | Branch strategy decisions during active development |
+| [`github-cli`](../github-cli/SKILL.md) | Open a PR after a status commit when working on a feature branch |
+
+> **status-sdd vs task-commit:** Use `status-sdd` for in-progress checkpoints. Switch to
+> `task-commit` once the task passes all verification gates and is ready for review.
+> `github-cli` is the right follow-up when the commit lands on a feature branch and needs a PR.
+
+---
+
+## Subagent Usage
+
+Spawn `sdd-status-analyzer` when `specs/tasks.md` has **> 30 tasks** and reading it inline
+would inflate the main context with task-list noise:
+
+```python
+spawn_subagent(
+    name="explore",
+    description="""
+Read specs/tasks.md. For each task extract id, title, status ([ ]=pending, [-]=in-progress,
+[x]=complete), and workstream. Return a JSON array + a plain-text summary:
+  Phase X: N complete, M in-progress, P pending
+  In-progress: T3-XX, T3-YY
+  Next pending: T3-ZZ
+No file modifications.
+"""
+)
+```
+
+Use the subagent's JSON output to update `specs/tasks.md` and its plain-text summary as the
+`Phase:` line in the Step 4 report.
+
+For the full input/output contract and merge guidance, see
+[`references/subagent-guide.md`](references/subagent-guide.md).
+
+---
+
+## References
+
+| Document | Contents |
+|----------|----------|
+| [`references/commit-patterns.md`](references/commit-patterns.md) | Conventional commit format, scope examples per SDD workstream, type guide, multi-scope guidance |
+| [`references/subagent-guide.md`](references/subagent-guide.md) | When to spawn `sdd-status-analyzer`, input/output contract, merge guidance |
