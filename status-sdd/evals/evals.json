@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "prompt": "I've been working on T3-04 for the last hour. It's about halfway done — the API layer is complete but tests aren't written yet. Commit what I have so far and update the project status.",
+    "expected_output": "The skill reads git status, marks T3-04 as in-progress ([-]) in specs/tasks.md, appends an In Progress entry to CHANGELOG.md, stages all changes with git add ., commits with a conventional message (e.g. feat(api): partial T3-04 — API layer complete, tests pending), and pushes. The final report shows branch, commit SHA, changed files, and phase summary.",
+    "expectations": [
+      "The skill runs git status --short before making changes",
+      "specs/tasks.md is updated to mark the in-progress task as [-] not [x]",
+      "CHANGELOG.md receives an 'In Progress' entry under the current phase heading",
+      "The commit message uses conventional commit format with a relevant scope",
+      "The commit subject does not exceed 72 characters",
+      "git add . is used to stage all pending changes",
+      "git push is executed after the commit",
+      "The final report includes branch name, short commit SHA, list of changed files, and phase task counts"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "/status-sdd",
+    "expected_output": "The skill runs git status and tasks.md analysis, updates task markers and CHANGELOG.md as needed, generates a conventional commit message derived from the in-progress task IDs, commits, pushes, and prints the Step 4 summary report. No user input beyond the invocation is needed.",
+    "expectations": [
+      "The skill handles the bare /status-sdd invocation without asking for additional input",
+      "The skill reads specs/tasks.md to identify the active phase and in-progress tasks",
+      "The commit message is derived from the in-progress task goal, not a generic placeholder",
+      "git add . is called before git commit",
+      "git push is called after git commit",
+      "The output report uses the exact format: Branch, Commit, Modified, Phase"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "/status-sdd \"docs(evals): add status-sdd eval scaffolding\"",
+    "expected_output": "The skill uses the user-supplied commit message verbatim. It still performs all documentation steps (tasks.md markers, CHANGELOG.md update) before committing, but the commit subject line is exactly 'docs(evals): add status-sdd eval scaffolding'.",
+    "expectations": [
+      "The commit message subject line is exactly the string provided by the user",
+      "The skill does not override or modify the user-supplied message",
+      "specs/tasks.md in-progress markers are still updated before committing",
+      "CHANGELOG.md is still updated before committing",
+      "git add . is called before committing",
+      "git push is executed after the commit"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "I've got changes across specs/tasks.md, CHANGELOG.md, and three new source files added during T3-07. Push a status commit so the team can see where things stand.",
+    "expected_output": "The skill identifies all changed files via git status, stages them with git add ., performs the documentation consistency check, generates a commit message scoped to T3-07's goal, commits, and pushes. The final report lists all five changed files explicitly.",
+    "expectations": [
+      "The skill calls git status --short to enumerate all changed files",
+      "All changed files are staged via git add .",
+      "The commit message scope reflects the active task (T3-07 or equivalent)",
+      "The final Modified list in the report enumerates every changed file individually",
+      "The consistency check verifies that Expected changes files for completed tasks exist",
+      "Any discrepancy found in the consistency check is reported but does not block the commit"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "We're on a feature branch working on the search module. Commit progress and open a PR so the team can review it.",
+    "expected_output": "The skill performs the standard status commit steps, then invokes github-cli (or outputs the equivalent gh CLI command) to open a PR from the current feature branch against main. The PR title matches the commit subject and the body references the active task ID.",
+    "expectations": [
+      "The skill detects that the current branch is not main",
+      "The skill invokes github-cli or outputs a gh pr create command after pushing",
+      "The PR title matches the conventional commit subject line",
+      "The PR body references the active task ID",
+      "The PR base branch is main (or master if main does not exist)",
+      "git push is called before attempting to open the PR"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "Run /status-sdd, but I haven't actually changed anything since the last commit.",
+    "expected_output": "The skill runs git status, finds a clean working tree, and reports that there is nothing to commit. It does not run git add, git commit, or git push. It may still read tasks.md and print the phase summary, but it exits cleanly without creating an empty commit.",
+    "expectations": [
+      "The skill runs git status --short and detects a clean working tree",
+      "git add and git commit are NOT called when there are no changes",
+      "git push is NOT called when there are no changes",
+      "The skill reports to the user that nothing has changed since the last commit",
+      "The skill may still print the current phase and task counts as informational output",
+      "No error is thrown — the skill exits cleanly"
+    ]
+  }
+]
