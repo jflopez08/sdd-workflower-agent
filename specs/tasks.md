@@ -71,7 +71,7 @@ gaps found during eval runs and proposes ≥ 2 new skill candidates beyond the P
 | T4-03 | Create `rotate-phase-sdd/evals/evals.json` | A | [x] |
 | T4-04 | Create `rotate-phase-sdd/evals/train.json` | A | [x] |
 | T4-05 | Create `status-sdd/evals/evals.json` | A | [x] |
-| T4-06 | Create `status-sdd/evals/train.json` | A | [ ] |
+| T4-06 | Create `status-sdd/evals/train.json` | A | [x] |
 | T4-07 | Write `scripts/grade-skill-evals.py` | B | [ ] |
 | T4-08 | Write `scripts/validate-skill.sh` | B | [ ] |
 | T4-09 | Create `.github/workflows/skill-eval.yml` | C | [ ] |

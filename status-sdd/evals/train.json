@@ -1,0 +1,98 @@
+[
+  {
+    "query": "/status-sdd",
+    "trigger": true
+  },
+  {
+    "query": "Update the project status and commit progress",
+    "trigger": true
+  },
+  {
+    "query": "Sync SDD docs and push a status commit",
+    "trigger": true
+  },
+  {
+    "query": "Commit my SDD progress with a status update",
+    "trigger": true
+  },
+  {
+    "query": "I finished a couple of steps on T3-04 — update tasks.md and push a progress checkpoint",
+    "trigger": true
+  },
+  {
+    "query": "Checkpoint the current work and sync CHANGELOG.md",
+    "trigger": true
+  },
+  {
+    "query": "Mark T4-02 as in-progress, update CHANGELOG, and commit",
+    "trigger": true
+  },
+  {
+    "query": "Push a status snapshot so the team can see where we are",
+    "trigger": true
+  },
+  {
+    "query": "/status-sdd \"feat(api): partial T3-07 — endpoint wired, tests pending\"",
+    "trigger": true
+  },
+  {
+    "query": "Sync the spec-driven docs and cut a progress commit",
+    "trigger": true
+  },
+  {
+    "query": "I've made changes to three source files while working on T4-05. Commit and push so others can pull.",
+    "trigger": true
+  },
+  {
+    "query": "Update project status, mark current task in-progress, and push",
+    "trigger": true
+  },
+  {
+    "query": "Run task T4-06 end to end",
+    "trigger": false
+  },
+  {
+    "query": "Complete the full task-run workflow for T3A-01",
+    "trigger": false
+  },
+  {
+    "query": "Rotate the current SDD phase and snapshot the docs",
+    "trigger": false
+  },
+  {
+    "query": "Create a new skill for analyzing customer feedback",
+    "trigger": false
+  },
+  {
+    "query": "Review my pull request and suggest improvements",
+    "trigger": false
+  },
+  {
+    "query": "Write a Python script to parse CSV files",
+    "trigger": false
+  },
+  {
+    "query": "What is the difference between a skill and a mode in Bob?",
+    "trigger": false
+  },
+  {
+    "query": "Generate a PowerPoint presentation from these bullet points",
+    "trigger": false
+  },
+  {
+    "query": "Search IBM documentation for QRadar upgrade procedures",
+    "trigger": false
+  },
+  {
+    "query": "Implement task T4-07 — write the grade-skill-evals.py script",
+    "trigger": false
+  },
+  {
+    "query": "Create a Jira ticket for this bug",
+    "trigger": false
+  },
+  {
+    "query": "Draft a PR description for the feature branch",
+    "trigger": false
+  }
+]
