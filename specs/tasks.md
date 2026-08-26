@@ -71,7 +71,7 @@ a `templates/` folder. Two agent persona stubs are drafted.
 | T3-16 | Update SDD docs for Phase 3 | E | [x] |
 | T3-17 | Snapshot Phase 2 → `specs/phases/phase-02/` | E | [x] |
 | T3-18 | Update `specs/spec-index.md` and `specs/decisions.md` | E | [x] |
-| T3-19 | Cut release `v1.3.0` | E | [ ] |
+| T3-19 | Cut release `v1.3.0` | E | [x] |
 
 > **Phase 4 forward-reference:** Full eval-loop consistency with `persona-creator` (per-skill
 > `references/testing-workflow.md`, `references/eval-schemas.md`, per-skill `scripts/validate_skill.py`,

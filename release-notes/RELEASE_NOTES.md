@@ -1,22 +1,18 @@
-## [v1.2.0] - 2025-08-14
+## [v1.3.0] - 2026-08-26
 
 ### Added
-
-- **`scripts/ci-lint.sh`** — standalone skill metadata linter for local and CI environments. Validates required frontmatter fields and YAML syntax across all skills using a temporary pyyaml virtual environment. (T2-01)
-- **`scripts/ci-release.sh`** — release pipeline orchestrator supporting dry runs, preflight checks, metadata linting, version synchronization, tag creation, push, and GitHub release generation. (T2-02)
-- **`.github/workflows/skill-lint.yml`** — GitHub Actions workflow running `scripts/ci-lint.sh` on pull requests to `main`. (T2-03)
-- **`.github/workflows/release.yml`** — GitHub Actions workflow triggering on `v*` tags to automate GitHub release publication. (T2-04)
-- **`install.sh`** — one-command installer for macOS and Linux supporting automatic version resolution, directory overrides, PAT/GH_TOKEN authentication, and clean idempotent installation of all 17 skills. (T2-05)
-- **`install.ps1`** — PowerShell installer for Windows (PowerShell 5.1+) mirroring `install.sh` functionality and directory structures. (T2-06)
-- **`docs/INSTALL.md`** — comprehensive user installation guide covering prerequisites, quick start, version pinning, authentication, upgrade, uninstall, and troubleshooting. (T2-07)
-- **`specs/phases/phase-02/`** — phase snapshot containing `plan.md`, `tasks.md`, `validation.md`, and `notes.md` documenting Phase 2 completion and lessons learned. (T2-10)
+- **`scripts/cleanup.sh`** — post-release cleanup script to prepend release notes to `CHANGELOG.md` (T3-01).
+- **`scripts/ci-validate.sh`** — metadata linter for all skill and persona directories (T3-02).
+- **`scripts/release.sh`** — composable release runner extracted from `ci-release.sh` (T3-03).
+- **`scripts/ci-test.sh`** — CI test runner script for the test suite (T3-04).
+- **`sdd-docs/` core and supplemental templates** — core templates (plan.md, requirements.md, tasks.md, validation.md, decisions.md) and reference guides (T3-08, T3-09, T3-10).
+- **`rotate-phase-sdd/` and `status-sdd/` templates and references** — template stubs, references, and `notes.md.template` for phase transitions and updates (T3-11, T3-12, T3-13).
+- **`agents/sdd-snapshot-agent.yaml`** — subagent persona for automating phase snapshots (T3-14).
+- **`agents/sdd-status-analyzer.yaml`** — subagent persona for automating status analysis (T3-15).
 
 ### Changed
-
-- **`VERSION`** — updated from `1.1.0` to `1.2.0`. (T2-11)
-- **All `SKILL.md` files** — synchronized `metadata.version` to `1.2.0` across all 17 managed skills via `scripts/sync-skill-versions.sh`. (T2-11)
-- **`specs/plan.md`**, **`specs/requirements.md`**, **`specs/tasks.md`**, **`specs/validation.md`** — updated for Phase 2 scope, deliverables, and validation criteria. (T2-08, T2-09)
-- **`install.ps1`** — hardened Windows environment-variable handling; corrected `GH_HOST` default and added `GH_TOKEN` auth support.
-- **`docs/INSTALL.md`** — expanded PAT permissions table, dual token options (fine-grained vs classic), and operational tips.
-
----
+- **`sdd-docs/SKILL.md`** — rewritten with companion skill links, explicit validation gates, and subagent guidelines (T3-05).
+- **`rotate-phase-sdd/SKILL.md`** — rewritten with companion skill links, explicit validation gates, and subagent guidelines (T3-06).
+- **`status-sdd/SKILL.md`** — rewritten with companion skill links, explicit validation gates, and subagent guidelines (T3-07).
+- **`specs/` SDD documentation** — updated specification files, created `specs/phases/phase-02/` snapshot, and updated decisions/index (T3-16, T3-17, T3-18).
+- **Installer configurations** — removed `release-notes` from the managed installer list in `install.sh` and `install.ps1`.
