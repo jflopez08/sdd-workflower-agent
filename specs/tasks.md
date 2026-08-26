@@ -47,7 +47,7 @@ and `references/eval-schemas.md` so the evals directories are actionable in prac
 gaps found during eval runs and proposes ≥ 2 new skill candidates beyond the Phase 5 pair.
 
 **Phase 4 drivers:**
-- Phase 3 delivered SKILL.md rewrites and `references/` directories but no eval sets;
+- Phase 4 delivered SKILL.md rewrites and `references/` directories but no eval sets;
   skill quality is currently unvalidated.
 - `scripts/ci-validate.sh` does not yet call a structure validator; per-skill directory
   compliance is checked manually.
@@ -85,12 +85,12 @@ gaps found during eval runs and proposes ≥ 2 new skill candidates beyond the P
 | T4-17 | Write per-skill `scripts/validate_skill.py` (all 3 skills) | E | [ ] |
 | T4-18 | Write `scripts/eval-viewer/generate_review.py` and `viewer.html` | E | [ ] |
 | T4-19 | Update SDD docs for Phase 4 | D | [ ] |
-| T4-20 | Snapshot Phase 3 → `specs/phases/phase-03/` | D | [x] |
+| T4-20 | Snapshot Phase 4 → `specs/phases/phase-03/` | D | [x] |
 | T4-21 | Update `specs/spec-index.md` and `specs/decisions.md` | D | [ ] |
 | T4-22 | Cut release `v1.4.0` | D | [ ] |
 | T4-23 | Write `specs/new-skill-candidates.md` | F | [ ] |
 
-> **T4-20 pre-completed:** Phase 3 snapshot was created during phase rotation on 2026-08-26.
+> **T4-20 pre-completed:** Phase 4 snapshot was created during phase rotation on 2026-08-26.
 
 ---
 
@@ -642,13 +642,13 @@ done
 
 ---
 
-### T4-20 — Snapshot Phase 3 → `specs/phases/phase-03/` ✅
+### T4-20 — Snapshot Phase 4 → `specs/phases/phase-03/` ✅
 
-**Objective:** Freeze the Phase 3 artifacts as an auditable snapshot.
+**Objective:** Freeze the Phase 4 artifacts as an auditable snapshot.
 
 **Expected changes:** `specs/phases/phase-03/` (plan.md, tasks.md, validation.md, notes.md)
 
-**Dependencies:** All Phase 3 gates pass
+**Dependencies:** All Phase 4 gates pass
 
 *(Pre-completed during phase rotation on 2026-08-26.)*
 Snapshot files committed: `plan.md`, `tasks.md`, `validation.md`, `notes.md`.
