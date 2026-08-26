@@ -28,29 +28,21 @@ metadata:
 Complete the current SDD phase, freeze its artifacts into `specs/phases/phase-XX/`, and
 prepare `specs/tasks.md` and `specs/validation.md` for the next phase.
 
-## Usage
+For common rotation scenarios (incomplete tasks, version tags, multi-workstream phases),
+see [`references/phase-rotation-patterns.md`](references/phase-rotation-patterns.md).
 
-```
-/rotate-phase-sdd
-```
-
-Or with optional phase number:
-
-```
-/rotate-phase-sdd 01
-```
+For subagent delegation patterns, see [`references/subagent-guide.md`](references/subagent-guide.md).
 
 ---
 
 ## ⚠️ Mandatory File Placement Rule
 
-**All snapshot files and rotated spec files MUST be written inside `specs/` — never at the project root.**
+**All snapshot files and rotated spec files MUST be written inside `specs/` — never at the
+project root.**
 
-This rule applies to every file operation performed during a phase rotation:
-
-| Action | Required path | ❌ Never do this |
-|--------|--------------|-----------------|
-| Phase snapshot folder | `specs/phases/phase-XX/` | `phases/phase-XX/` at project root |
+| Action | Required path | ❌ Never |
+|--------|--------------|---------|
+| Phase snapshot folder | `specs/phases/phase-XX/` | `phases/phase-XX/` at root |
 | Frozen plan | `specs/phases/phase-XX/plan.md` | `phases/phase-XX/plan.md` at root |
 | Frozen tasks | `specs/phases/phase-XX/tasks.md` | `phases/phase-XX/tasks.md` at root |
 | Frozen validation | `specs/phases/phase-XX/validation.md` | `phases/phase-XX/validation.md` at root |
@@ -59,71 +51,72 @@ This rule applies to every file operation performed during a phase rotation:
 | Rotated tasks (next phase) | `specs/tasks.md` | `tasks.md` at project root |
 | Rotated validation (next phase) | `specs/validation.md` | `validation.md` at project root |
 
-**Before writing any file during this rotation, verify the path starts with `specs/`.** If `specs/phases/` does not yet exist, create it before proceeding.
-
-The only files that legitimately live outside `specs/` during a rotation are: `CHANGELOG.md` (root) and git commands that stage or tag.
+Files legitimately outside `specs/` during rotation: `CHANGELOG.md` (root) and git commands.
 
 ---
 
-## Step 0 — Determine the Current Phase Number
+## Step 0 — Determine Phase Numbers
 
-1. Read `specs/tasks.md` (or `specs/plan.md` if tasks is empty) to identify the current phase.
-2. If the user passed a phase number (e.g. `/rotate-phase-sdd 02`), use that; otherwise infer it
-   from the phase heading in `specs/tasks.md`.
-3. Determine the next phase number: `current + 1`, zero-padded (e.g. `01` → `02`).
+1. Read `specs/tasks.md` (or `specs/plan.md`) to identify the current phase.
+2. If the user passed a phase number (e.g. `/rotate-phase-sdd 02`), use that; otherwise infer
+   from the phase heading.
+3. Compute next phase: `current + 1`, zero-padded (e.g. `01` → `02`).
 
 ---
 
 ## Step 1 — Validate Phase Completion
 
-Before snapshotting, verify the phase is actually done:
-
-1. Read `specs/tasks.md` — confirm every task is marked `[x]` (completed).
-   If any task is `[ ]` or `[-]`, list the incomplete tasks and ask the user to confirm
-   they want to rotate anyway.
-2. Read `specs/validation.md` — confirm exit criteria and merge readiness checklist are checked.
-3. Read the current phase section in `specs/plan.md` — verify exit criteria are satisfied.
-4. Check `specs/risk-register.md` (if present) — note any 🔴 Open risks that should be
-   addressed before rotating.
+1. Read `specs/tasks.md` — confirm every task is `[x]`. If any are `[ ]` or `[-]`, list them
+   and ask the user to confirm intent before continuing.
+   See [`references/phase-rotation-patterns.md`](references/phase-rotation-patterns.md) §2 for
+   the incomplete-task decision tree.
+2. Read `specs/validation.md` — confirm exit criteria and merge checklist are checked.
+3. Read `specs/plan.md` — verify phase exit criteria are satisfied.
+4. Check `specs/risk-register.md` (if present) — note any 🔴 Open risks.
 
 ---
 
 ## Step 2 — Update Progress Documents
 
-1. **`CHANGELOG.md`** (root) — prepend a new entry for the phase completion:
+1. **`CHANGELOG.md`** — prepend a new phase-completion entry:
    ```markdown
    ## [Phase XX Complete] - YYYY-MM-DD
 
    ### Phase XX Deliverables
-   - <key deliverable from tasks.md>
-   - <key deliverable from tasks.md>
+   - <key deliverable>
    ```
    Insert after the file header, before the first existing `## [` entry.
+   For drafting richer release notes, use [`release-notes`](../release-notes/SKILL.md).
 
-2. **`specs/plan.md`** — mark the current phase as `✅ Complete` in the phase status table and
-   update the phase's section with a completion note.
+2. **`specs/plan.md`** — mark the current phase as `✅ Complete` in the phase status table
+   and add a completion note to the phase section.
 
-3. **`specs/phases/README.md`** (create if absent) — append a row to the phase history table:
+3. **`specs/phases/README.md`** (create if absent) — append a row:
    ```markdown
-   | Phase XX | YYYY-MM-DD | <one-line summary of deliverables> |
+   | Phase XX | YYYY-MM-DD | <one-line summary> |
    ```
 
-4. **`specs/spec-index.md`** (if present) — update any capabilities introduced in this phase
-   from `Planned` to `Implemented`.
+4. **`specs/spec-index.md`** (if present) — update capabilities introduced this phase from
+   `Planned` to `Implemented`.
 
-5. **`specs/risk-register.md`** (if present) — update risk statuses based on mitigations delivered
-   in this phase.
+5. **`specs/risk-register.md`** (if present) — update risk statuses based on mitigations
+   delivered.
 
 ---
 
 ## Step 3 — Create Phase Snapshot
 
-1. Create `specs/phases/phase-XX/` (where `XX` = current phase, zero-padded).
-2. **Freeze executed artifacts** (copy, do not move — preserve root files until rotation is confirmed):
-   - `cp specs/plan.md specs/phases/phase-XX/plan.md` (or the relevant phase section excerpt)
-   - `cp specs/tasks.md specs/phases/phase-XX/tasks.md`
-   - `cp specs/validation.md specs/phases/phase-XX/validation.md`
-3. **Write `specs/phases/phase-XX/notes.md`** capturing:
+> **Subagent tip:** Delegate all four file writes to `sdd-snapshot-agent` in a single
+> `spawn_subagent` call so they run while the main context handles Steps 2 and 4.
+> See [`references/subagent-guide.md`](references/subagent-guide.md) for the call pattern,
+> output schema, and verification commands.
+
+1. Create `specs/phases/phase-XX/`.
+2. **Freeze executed artifacts** (copy — preserve root files until rotation is confirmed):
+   - `specs/plan.md` → `specs/phases/phase-XX/plan.md` (phase section excerpt)
+   - `specs/tasks.md` → `specs/phases/phase-XX/tasks.md`
+   - `specs/validation.md` → `specs/phases/phase-XX/validation.md`
+3. **Write `specs/phases/phase-XX/notes.md`** — include:
    - Summary of what was delivered
    - Deviations from the original plan and why
    - Lessons learned
@@ -134,9 +127,7 @@ Before snapshotting, verify the phase is actually done:
 
 ## Step 4 — Rotate Root Files for the Next Phase
 
-After snapshot is confirmed:
-
-1. **Clear `specs/tasks.md`** — replace with a fresh header for phase `NN+1`:
+1. **Clear `specs/tasks.md`** — replace with a fresh header:
    ```markdown
    # Tasks — Phase NN+1
 
@@ -146,7 +137,7 @@ After snapshot is confirmed:
    <!-- Tasks will be added here as planning for Phase NN+1 proceeds -->
    ```
 
-2. **Clear `specs/validation.md`** — replace with a fresh header for phase `NN+1`:
+2. **Clear `specs/validation.md`** — replace with a fresh header:
    ```markdown
    # Validation — Phase NN+1
 
@@ -156,8 +147,9 @@ After snapshot is confirmed:
    <!-- Validation criteria will be added here as planning proceeds -->
    ```
 
-3. **Do NOT rotate** `specs/requirements.md`, `specs/constitution.md`, `specs/decisions.md`,
-   `specs/risk-register.md`, or `specs/spec-index.md` — these are living documents.
+3. **Do NOT rotate** `specs/requirements.md`, `specs/constitution.md`,
+   `specs/decisions.md`, `specs/risk-register.md`, or `specs/spec-index.md` — these are
+   living documents.
 
 ---
 
@@ -167,25 +159,28 @@ After snapshot is confirmed:
    ```bash
    git add specs/ CHANGELOG.md
    ```
-2. Create a phase completion commit:
+2. Commit:
    ```bash
    git commit -m "chore(phase-XX): complete phase XX — rotate to phase NN+1"
    ```
-3. If this phase corresponds to a version tag (per `specs/plan.md`), tag it:
+3. If this phase carries a version tag (per `specs/plan.md`):
    ```bash
    git tag -a v<version> -m "Phase XX complete — v<version>"
    git push origin v<version>
    ```
+   For the full tag + publish pipeline, use [`release-publish`](../release-publish/SKILL.md).
+   For creating the GitHub Release, use [`github-cli`](../github-cli/SKILL.md).
 4. Push the commit:
    ```bash
    git push origin <branch>
    ```
+   For branch strategy decisions at phase boundaries, see [`git-workflows`](../git-workflows/SKILL.md).
+   To open a phase-completion PR, use [`github-cli`](../github-cli/SKILL.md).
 
 ---
 
 ## Step 6 — Report Summary
 
-Print a summary:
 ```
 ✅ Phase XX complete
 
@@ -205,8 +200,6 @@ Next steps:
 
 ## Phase Completion Checklist
 
-Before rotating, ensure:
-
 - ✅ All tasks in `specs/tasks.md` marked `[x]`
 - ✅ All validation criteria in `specs/validation.md` checked
 - ✅ Exit criteria in `specs/plan.md` phase section satisfied
@@ -215,3 +208,56 @@ Before rotating, ensure:
 - ✅ `CHANGELOG.md` updated with phase summary
 - ✅ `specs/plan.md` phase status updated to ✅ Complete
 - ✅ Phase completion commit pushed
+
+---
+
+## Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`sdd-docs`](../sdd-docs/SKILL.md) | Understand or set up the full SDD document layout |
+| [`status-sdd`](../status-sdd/SKILL.md) | Commit in-progress state mid-phase without rotating |
+| [`task-implement`](../task-implement/SKILL.md) | Implement remaining tasks before rotation |
+| [`task-run`](../task-run/SKILL.md) | Full pipeline (implement → verify → commit → PR) for a task |
+| [`release-prepare`](../release-prepare/SKILL.md) | Draft `RELEASE_NOTES.md` before tagging at rotation |
+| [`release-publish`](../release-publish/SKILL.md) | Tag + publish a version when the phase carries a release |
+| [`release-run`](../release-run/SKILL.md) | Full release pipeline end-to-end (prepare → publish → cleanup) |
+| [`release-notes`](../release-notes/SKILL.md) | Draft human-readable changelogs before the version tag |
+| [`git-workflows`](../git-workflows/SKILL.md) | Branch strategy at phase boundaries |
+| [`github-cli`](../github-cli/SKILL.md) | Create a phase-completion PR or GitHub Release after the tag |
+
+---
+
+## Subagent Usage
+
+Spawn `sdd-snapshot-agent` when all four snapshot files need to be written at once. This keeps
+the main context free for CHANGELOG updates, root file clearing, and git operations.
+
+```javascript
+spawn_subagent({
+  name: "general",
+  description: `Write four snapshot files for Phase XX into specs/phases/phase-XX/. ...`
+})
+```
+
+The subagent must return:
+
+```json
+{
+  "files_written": ["specs/phases/phase-XX/plan.md", "..."],
+  "notes_summary": "one-sentence summary for phases/README.md",
+  "warnings": []
+}
+```
+
+For the full call pattern, output schema, and failure-mode guidance, see
+[`references/subagent-guide.md`](references/subagent-guide.md).
+
+---
+
+## References
+
+| Document | Contents |
+|----------|----------|
+| [`references/phase-rotation-patterns.md`](references/phase-rotation-patterns.md) | Common rotation scenarios: clean phase, incomplete tasks, version bump, multi-workstream, no-tag phases |
+| [`references/subagent-guide.md`](references/subagent-guide.md) | `sdd-snapshot-agent` call pattern, output schema, verification, failure modes |
