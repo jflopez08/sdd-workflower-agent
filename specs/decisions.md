@@ -606,3 +606,86 @@ structural gate. New skills in Phase 5 must have an eval set as part of their De
 - Every new skill added after Phase 4 must include `evals/evals.json` and `evals/train.json`.
 - The `validate-skill.sh` script checks for evals presence as a structural gate.
 
+
+## DEC-015: Shared eval-viewer instead of per-skill copies
+
+- **Date:** Phase 4
+- **Status:** Accepted
+- **Scope:** Architecture
+- **Related Docs:** [`plan.md §Phase 4 Workstream E`](plan.md), [`spec-index.md SPEC-030`](spec-index.md), [`tasks.md T4-18`](tasks.md)
+
+### Context
+
+Each SDD skill produces an eval run that a reviewer needs to inspect. The `persona-creator`
+reference had its viewer bundled inside the skill directory. As Phase 4 extends evals to three
+skills (`sdd-docs`, `rotate-phase-sdd`, `status-sdd`), three per-skill viewer copies would
+diverge immediately — any fix to the viewer template would require three identical patches.
+
+### Decision
+
+A single shared viewer lives at `scripts/eval-viewer/` (two files: `generate_review.py` and
+`viewer.html`). Each skill's `references/testing-workflow.md` documents the path to the shared
+viewer. Per-skill `scripts/validate_skill.py` wrappers delegate to `scripts/validate-skill.sh`
+but do not embed viewer logic.
+
+### Alternatives Considered
+
+- **Per-skill viewer copies** — Rejected; immediately creates three divergence points with no
+  functional benefit. Any bug or template improvement requires three identical edits.
+- **Viewer as a standalone installable CLI** — Rejected; over-engineering for a local-review
+  tool that is not part of the CI gate.
+
+### Consequences
+
+- All reviewer docs must reference `scripts/eval-viewer/` rather than a skill-local path.
+- The shared viewer is the single source of truth; all three skills benefit from any improvement
+  without additional patching.
+- Phase 5 new skills will also use the shared viewer by convention.
+
+---
+
+## DEC-016: `grading.json` uses flat per-case records with a `pass` boolean
+
+- **Date:** Phase 4
+- **Status:** Accepted
+- **Scope:** Data model
+- **Related Docs:** [`plan.md §Phase 4 Workstream B`](plan.md), [`spec-index.md SPEC-027`](spec-index.md), [`tasks.md T4-07`](tasks.md)
+
+### Context
+
+`scripts/grade-skill-evals.py` needs to emit results in a format that is both human-readable
+and machine-parseable by the eval-viewer and CI. Two competing shapes were considered: a summary
+object (aggregate pass rate + list of failures) and a flat array of per-case records.
+
+### Decision
+
+`grading.json` is a flat JSON array where every element is a per-case record:
+
+```json
+{
+  "id": "string",
+  "prompt": "string",
+  "pass": true,
+  "score": 0.0,
+  "rationale": "string"
+}
+```
+
+A top-level `summary` object (total cases, passed, failed, pass rate) is appended as the final
+element with `"id": "__summary__"` so the file remains a single valid JSON array.
+
+### Alternatives Considered
+
+- **Summary object at top level + cases array nested inside** — Rejected; makes the file
+  harder to stream and requires two separate parse passes for most consumers.
+- **One JSON file per case** — Rejected; multiplies the number of files and complicates the
+  viewer's file-discovery logic.
+
+### Consequences
+
+- The eval-viewer and any future CI integration can consume `grading.json` with a single
+  `json.load()`.
+- Adding new fields to case records is backward-compatible; readers ignore unknown keys.
+- The `__summary__` sentinel ID is reserved and must not be used as a real case ID.
+
+---

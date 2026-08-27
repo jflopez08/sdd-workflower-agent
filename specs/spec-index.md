@@ -62,9 +62,13 @@ Use this file to quickly answer:
 | SPEC-024 | Modular script suite (`cleanup.sh`, `ci-validate.sh`) | Active | Phase 3 (v1.3.0) | [`tasks.md`](tasks.md), [`plan.md`](plan.md) |
 | SPEC-025 | SDD skill enhancement (references/, templates/, ≤500 lines) | Planned | Phase 3 (v1.3.0) | [`tasks.md`](tasks.md), [`plan.md`](plan.md) |
 | SPEC-026 | Agent persona stubs (`sdd-snapshot-agent`, `sdd-status-analyzer`) | Planned | Phase 3 (v1.3.0) | [`tasks.md`](tasks.md), [`agents/`](../agents/) |
-| SPEC-027 | Skill eval infrastructure (eval sets + grading scripts) | Planned | Phase 4 (v1.4.0) | [`plan.md`](plan.md) |
-| SPEC-028 | New SDD skills (`sdd-validate`, `sdd-plan-next-phase`) | Planned | Phase 5 (v1.5.0) | [`plan.md`](plan.md) |
-| SPEC-029 | Subagent integration for rotate-phase-sdd and status-sdd | Planned | Phase 5 (v1.5.0) | [`plan.md`](plan.md) |
+| SPEC-027 | Skill eval sets and grading script (`grade-skill-evals.py`, `validate-skill.sh`) | Implemented | Phase 4 (v1.4.0) | [`plan.md §Phase 4`](plan.md), [`tasks.md`](tasks.md) |
+| SPEC-028 | Eval-loop reference docs per SDD skill (`testing-workflow.md`, `eval-schemas.md`) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-11–T4-16`](tasks.md) |
+| SPEC-029 | Per-skill eval runner scripts (`scripts/validate_skill.py`) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-17`](tasks.md) |
+| SPEC-030 | Shared eval-viewer (`scripts/eval-viewer/`) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-18`](tasks.md), [`decisions.md DEC-015`](decisions.md) |
+| SPEC-031 | CI eval gate (`.github/workflows/skill-eval.yml`, `ci-validate.sh` integration) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-09–T4-10`](tasks.md) |
+| SPEC-032 | New SDD skills (`sdd-validate`, `sdd-plan-next-phase`) | Planned | Phase 5 (v1.5.0) | [`plan.md §Phase 5`](plan.md) |
+| SPEC-033 | Subagent integration for rotate-phase-sdd and status-sdd | Planned | Phase 5 (v1.5.0) | [`plan.md §Phase 5`](plan.md) |
 
 ---
 
@@ -205,3 +209,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 - **v1.6** (Phase 3 baseline): Added SPEC-024 (modular scripts, Active), SPEC-025 (skill
   enhancement, Planned), SPEC-026 (agent personas, Planned), SPEC-027 (eval infrastructure,
   Planned), SPEC-028 (new SDD skills, Planned), SPEC-029 (subagent integration, Planned).
+- **v1.7** (Phase 4 close): Promoted SPEC-027 to Implemented with expanded scope description.
+  Added SPEC-028 (eval-loop reference docs, Implemented), SPEC-029 (per-skill eval runner
+  scripts, Implemented), SPEC-030 (shared eval-viewer, Implemented), SPEC-031 (CI eval gate,
+  Implemented). Renumbered former SPEC-028/SPEC-029 (Phase 5 planned items) to SPEC-032/SPEC-033.
