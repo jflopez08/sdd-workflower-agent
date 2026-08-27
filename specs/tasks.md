@@ -59,7 +59,7 @@ new skills, bringing the total managed skill count to 19.
 
 | Task ID | Title | Workstream | Status |
 |---------|-------|-----------|--------|
-| T5-01 | Author `sdd-validate/SKILL.md` | A | [ ] |
+| T5-01 | Author `sdd-validate/SKILL.md` | A | [x] |
 | T5-02 | Author `sdd-plan-next-phase/SKILL.md` | A | [ ] |
 | T5-03 | Activate subagent calls in `rotate-phase-sdd/SKILL.md` | B | [ ] |
 | T5-04 | Activate subagent calls in `status-sdd/SKILL.md` | B | [ ] |
