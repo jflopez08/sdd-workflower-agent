@@ -1,7 +1,7 @@
 # Validation — Phase 5: New Skills, Subagent Personas & Workflow Completion
 
 **Phase:** 5 — New Skills, Subagent Personas & Workflow Completion
-**Status:** 🔵 IN PROGRESS — Phase 5 just started; no gates completed yet
+**Status:** 🔵 IN PROGRESS — T5-01 through T5-06 complete; T5-08 and T5-09 remaining
 **Target tag:** `v1.5.0`
 
 > **Phase 4 validation** is archived at [`specs/phases/phase-04/validation.md`](phases/phase-04/validation.md).
@@ -42,10 +42,10 @@ wc -l sdd-validate/SKILL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-validate/SKILL.md` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
-| Line count ≤ 500 | `wc -l` | ⬜ PENDING | |
-| `validate-skill.sh` exits 0 | Exit code 0 | ⬜ PENDING | |
-| `sdd-validate/references/` subdirectory present | `[ -d ]` | ⬜ PENDING | |
+| `sdd-validate/SKILL.md` exists and non-empty | `[ -s ]` | ✅ PASS | Created in T5-01; 272 lines |
+| Line count ≤ 500 | `wc -l` | ✅ PASS | `wc -l` = 272 |
+| `validate-skill.sh` exits 0 | Exit code 0 | ✅ PASS | `./scripts/validate-skill.sh sdd-validate` exits 0 |
+| `sdd-validate/references/` subdirectory present | `[ -d ]` | ✅ PASS | `sdd-validate/references/quick-reference.md` present |
 
 ---
 
@@ -68,10 +68,10 @@ wc -l sdd-plan-next-phase/SKILL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-plan-next-phase/SKILL.md` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
-| Line count ≤ 500 | `wc -l` | ⬜ PENDING | |
-| `validate-skill.sh` exits 0 | Exit code 0 | ⬜ PENDING | |
-| `sdd-plan-next-phase/references/` subdirectory present | `[ -d ]` | ⬜ PENDING | |
+| `sdd-plan-next-phase/SKILL.md` exists and non-empty | `[ -s ]` | ✅ PASS | Created in T5-02; 246 lines |
+| Line count ≤ 500 | `wc -l` | ✅ PASS | `wc -l` = 246 |
+| `validate-skill.sh` exits 0 | Exit code 0 | ✅ PASS | `./scripts/validate-skill.sh sdd-plan-next-phase` exits 0 |
+| `sdd-plan-next-phase/references/` subdirectory present | `[ -d ]` | ✅ PASS | `sdd-plan-next-phase/references/quick-reference.md` present |
 
 ---
 
@@ -90,8 +90,8 @@ grep 'spawn_subagent\|sdd-snapshot-agent' rotate-phase-sdd/SKILL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `spawn_subagent` or `sdd-snapshot-agent` referenced in SKILL.md | `grep` finds match | ⬜ PENDING | |
-| `validate-skill.sh` still exits 0 after modification | Exit code 0 | ⬜ PENDING | |
+| `spawn_subagent` or `sdd-snapshot-agent` referenced in SKILL.md | `grep` finds match | ✅ PASS | Both `sdd-snapshot-agent` and `spawn_subagent` present in T5-03 |
+| `validate-skill.sh` still exits 0 after modification | Exit code 0 | ✅ PASS | `./scripts/validate-skill.sh rotate-phase-sdd` exits 0 |
 
 ---
 
@@ -110,8 +110,8 @@ grep 'spawn_subagent\|sdd-status-analyzer' status-sdd/SKILL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `spawn_subagent` or `sdd-status-analyzer` referenced in SKILL.md | `grep` finds match | ⬜ PENDING | |
-| `validate-skill.sh` still exits 0 after modification | Exit code 0 | ⬜ PENDING | |
+| `spawn_subagent` or `sdd-status-analyzer` referenced in SKILL.md | `grep` finds match | ✅ PASS | Both `sdd-status-analyzer` and `spawn_subagent` present in T5-04 |
+| `validate-skill.sh` still exits 0 after modification | Exit code 0 | ✅ PASS | `./scripts/validate-skill.sh status-sdd` exits 0 |
 
 ---
 
@@ -134,9 +134,9 @@ grep 'sdd-validate\|sdd-plan-next-phase' docs/INSTALL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `install.sh` contains both new skill names | `grep` finds both | ⬜ PENDING | |
-| `install.ps1` contains both new skill names | `grep` finds both | ⬜ PENDING | |
-| `docs/INSTALL.md` skills table updated to 19 skills | Manual review | ⬜ PENDING | |
+| `install.sh` contains both new skill names | `grep` finds both | ✅ PASS | `sdd-validate` and `sdd-plan-next-phase` in install.sh (T5-05) |
+| `install.ps1` contains both new skill names | `grep` finds both | ✅ PASS | Both skill names present in install.ps1 (T5-05) |
+| `docs/INSTALL.md` skills table updated to 19 skills | Manual review | ✅ PASS | Updated in T5-05 |
 
 ---
 

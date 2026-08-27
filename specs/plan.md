@@ -7,8 +7,8 @@
 | Phase 1 | Skill Metadata Audit & Version Automation | ✅ Complete | v1.0.0 → v1.1.0 |
 | Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | ✅ Complete | v1.1.0 → v1.2.0 |
 | Phase 3 | Script Modernization & Skill Enhancement | ✅ Complete | v1.2.0 → v1.3.0 |
-| Phase 4 | Eval Infrastructure & Skill Quality Validation | 🔵 Active | v1.3.0 → v1.4.0 |
-| Phase 5 | New Skills, Subagent Personas & Workflow Completion | 📋 Planned | v1.4.0 → v1.5.0 |
+| Phase 4 | Eval Infrastructure & Skill Quality Validation | ✅ Complete | v1.3.0 → v1.4.0 |
+| Phase 5 | New Skills, Subagent Personas & Workflow Completion | 🔵 Active | v1.4.0 → v1.5.0 |
 
 ### Phase Dependencies
 
@@ -864,8 +864,8 @@ recommendation document for new skills that would enhance the SDD workflow.
 - [x] Each of the three SDD skills has `references/testing-workflow.md` and `references/eval-schemas.md`.
 - [x] Each of the three SDD skills has a `scripts/validate_skill.py`.
 - [x] `scripts/eval-viewer/generate_review.py` and `scripts/eval-viewer/viewer.html` exist and are non-empty.
-- [ ] `specs/new-skill-candidates.md` exists with ≥ 2 new candidates beyond the Phase 5 pre-approved pair, each with a name, description, trigger phrases, and go/no-go rationale.
-- [ ] Git tag `v1.4.0` created and pushed; GitHub release published.
+- [x] `specs/new-skill-candidates.md` exists with ≥ 2 new candidates beyond the Phase 5 pre-approved pair, each with a name, description, trigger phrases, and go/no-go rationale.
+- [x] Git tag `v1.4.0` created and pushed; GitHub release published.
 
 ---
 
@@ -916,9 +916,9 @@ recommendation document for new skills that would enhance the SDD workflow.
 
 ### Exit Criteria
 
-- [ ] `sdd-validate/SKILL.md` exists with correct frontmatter and ≤ 500 lines.
-- [ ] `sdd-plan-next-phase/SKILL.md` exists with correct frontmatter and ≤ 500 lines.
-- [ ] Subagent calls work end-to-end for `rotate-phase-sdd` and `status-sdd`.
-- [ ] Install scripts updated with all 19 skill names.
+- [x] `sdd-validate/SKILL.md` exists with correct frontmatter and ≤ 500 lines.
+- [x] `sdd-plan-next-phase/SKILL.md` exists with correct frontmatter and ≤ 500 lines.
+- [x] Subagent calls work end-to-end for `rotate-phase-sdd` and `status-sdd`.
+- [x] Install scripts updated with all 19 skill names.
 - [ ] Git tag `v1.5.0` published.
 
