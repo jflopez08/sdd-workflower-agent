@@ -151,24 +151,43 @@ For multi-scope commits and workstream-specific examples, see
 ## Subagent Usage
 
 Spawn `sdd-status-analyzer` when `specs/tasks.md` has **> 30 tasks** and reading it inline
-would inflate the main context with task-list noise:
+would inflate the main context with task-list noise.
 
-```python
-spawn_subagent(
-    name="explore",
-    description="""
-Read specs/tasks.md. For each task extract id, title, status ([ ]=pending, [-]=in-progress,
-[x]=complete), and workstream. Return a JSON array + a plain-text summary:
-  Phase X: N complete, M in-progress, P pending
-  In-progress: T3-XX, T3-YY
-  Next pending: T3-ZZ
-No file modifications.
-"""
-)
+```javascript
+spawn_subagent({
+  name: "general",
+  description: `
+    You are sdd-status-analyzer. Read specs/tasks.md and return a structured progress summary.
+
+    For each task, extract:
+    - Task ID (e.g. T5-01)
+    - Short title
+    - Status: [ ] pending | [-] in-progress | [x] complete | [!] blocked
+    - Workstream
+
+    Return a JSON array followed by a plain-text summary block:
+
+    JSON array:
+    [
+      { "id": "T5-01", "title": "...", "status": "complete", "workstream": "A" },
+      ...
+    ]
+
+    Plain-text summary:
+      Phase X: N complete, M in-progress, P pending
+      In-progress: T5-XX, T5-YY
+      Next pending: T5-ZZ
+
+    Constraints:
+    - Read-only. Do NOT write or modify any file.
+    - Derive all statuses exclusively from checkbox characters in the file.
+    - Never infer status from surrounding prose.
+  `
+})
 ```
 
-Use the subagent's JSON output to update `specs/tasks.md` and its plain-text summary as the
-`Phase:` line in the Step 4 report.
+Use the subagent's JSON array to determine which tasks to mark `[-]` or `[x]` in `specs/tasks.md`
+and its plain-text summary as the `Phase:` line in the Step 4 report.
 
 For the full input/output contract and merge guidance, see
 [`references/subagent-guide.md`](references/subagent-guide.md).
