@@ -83,7 +83,7 @@ gaps found during eval runs and proposes ≥ 2 new skill candidates beyond the P
 | T4-15 | Create `status-sdd/references/testing-workflow.md` | E | [x] |
 | T4-16 | Create `status-sdd/references/eval-schemas.md` | E | [x] |
 | T4-17 | Write per-skill `scripts/validate_skill.py` (all 3 skills) | E | [x] |
-| T4-18 | Write `scripts/eval-viewer/generate_review.py` and `viewer.html` | E | [ ] |
+| T4-18 | Write `scripts/eval-viewer/generate_review.py` and `viewer.html` | E | [x] |
 | T4-19 | Update SDD docs for Phase 4 | D | [ ] |
 | T4-20 | Snapshot Phase 4 → `specs/phases/phase-03/` | D | [x] |
 | T4-21 | Update `specs/spec-index.md` and `specs/decisions.md` | D | [ ] |
