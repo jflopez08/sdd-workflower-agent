@@ -1,24 +1,18 @@
-## [v1.4.0] - 2026-08-27
+## [v1.5.0] - 2025-01-27
 
 ### Added
-- **`sdd-docs/evals/evals.json`** — 6 execution-quality eval prompts for the `sdd-docs` skill (T4-01).
-- **`sdd-docs/evals/train.json`** — 24-entry trigger-training eval set for the `sdd-docs` skill (T4-02).
-- **`rotate-phase-sdd/evals/evals.json`** — 6 execution-quality eval prompts for the `rotate-phase-sdd` skill (T4-03).
-- **`rotate-phase-sdd/evals/train.json`** — trigger-training eval set for the `rotate-phase-sdd` skill (T4-04).
-- **`status-sdd/evals/evals.json`** — execution-quality eval prompts for the `status-sdd` skill (T4-05).
-- **`status-sdd/evals/train.json`** — trigger-training eval set for the `status-sdd` skill (T4-06).
-- **`scripts/grade-skill-evals.py`** — deterministic grader producing `grading.json` output for all three SDD skill eval sets (T4-07).
-- **`scripts/validate-skill.sh`** — skill directory validator enforcing required file structure and SKILL.md metadata rules (T4-08).
-- **`.github/workflows/skill-eval.yml`** — GitHub Actions workflow running SKILL.md eval validation on pull requests (T4-09).
-- **`sdd-docs/references/testing-workflow.md`** — eval-loop reference document for the `sdd-docs` skill (T4-11).
-- **`sdd-docs/references/eval-schemas.md`** — `evals.json` and `train.json` schema reference for the `sdd-docs` skill (T4-12).
-- **`rotate-phase-sdd/references/testing-workflow.md`** — eval-loop reference document for the `rotate-phase-sdd` skill (T4-13).
-- **`rotate-phase-sdd/references/eval-schemas.md`** — eval schema reference for the `rotate-phase-sdd` skill (T4-14).
-- **`status-sdd/references/testing-workflow.md`** — eval-loop reference document for the `status-sdd` skill (T4-15).
-- **`status-sdd/references/eval-schemas.md`** — eval schema reference for the `status-sdd` skill (T4-16).
-- **`scripts/validate_skill.py` (per-skill wrappers)** — Python validation wrappers for all three SDD skills (T4-17).
-- **`scripts/eval-viewer/generate_review.py` and `viewer.html`** — eval review viewer for inspecting grading output (T4-18).
+- **`sdd-validate/SKILL.md`** — new skill that validates all SDD documents in a `specs/` folder against the structural rules in `specs/constitution.md`; reports gaps, missing required sections, and policy violations (T5-01).
+- **`sdd-validate/references/quick-reference.md`** — validation checklist reference for the `sdd-validate` skill (T5-01).
+- **`sdd-plan-next-phase/SKILL.md`** — new skill that guides drafting the next phase section in `specs/plan.md` based on current phase exit status from `specs/tasks.md` and `specs/validation.md` (T5-02).
+- **`sdd-plan-next-phase/references/quick-reference.md`** — phase-planning checklist reference for the `sdd-plan-next-phase` skill (T5-02).
+- **`specs/new-skill-candidates.md`** — gap analysis document identifying new skill candidates from Phase 4 survey (pre-cursor to T5-01/T5-02).
 
 ### Changed
-- **`scripts/ci-validate.sh`** — updated to call `validate-skill.sh` for each skill directory (T4-10).
-- **`specs/`** — updated for Phase 4 close: `spec-index.md` (SPEC-028+), `decisions.md` (DEC-015+), and Phase 3 snapshot in `specs/phases/phase-03/` (T4-19, T4-20, T4-21).
+- **`rotate-phase-sdd/SKILL.md`** — activated `spawn_subagent` call delegating parallel snapshot file creation to the `sdd-snapshot-agent` persona; replaced placeholder comment with production-ready subagent invocation (T5-03).
+- **`rotate-phase-sdd/references/subagent-guide.md`** — updated to document the activated `spawn_subagent` call for snapshot delegation (T5-03).
+- **`status-sdd/SKILL.md`** — activated `spawn_subagent` call delegating large task list progress analysis to the `sdd-status-analyzer` persona; replaced placeholder comment with production-ready subagent invocation (T5-04).
+- **`status-sdd/references/subagent-guide.md`** — updated to document the activated `spawn_subagent` call for status analysis delegation (T5-04).
+- **`install.sh`** — added `sdd-validate` and `sdd-plan-next-phase` to the skills array, bringing the total managed skill count to 19 (T5-05).
+- **`install.ps1`** — added `sdd-validate` and `sdd-plan-next-phase` to the skills array (T5-05).
+- **`docs/INSTALL.md`** — updated skills table and count to reflect 19 managed skills (T5-05).
+- **`specs/`** — updated for Phase 5 close: `spec-index.md` (SPEC-030+), `decisions.md` (DEC-016+), Phase 4 snapshot in `specs/phases/phase-04/` (T5-06, T5-07, T5-08).

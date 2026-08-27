@@ -67,7 +67,7 @@ new skills, bringing the total managed skill count to 19.
 | T5-06 | Update SDD docs for Phase 5 | D | [x] |
 | T5-07 | Snapshot Phase 4 → `specs/phases/phase-04/` | D | [x] |
 | T5-08 | Update `specs/spec-index.md` and `specs/decisions.md` | D | [x] |
-| T5-09 | Cut release `v1.5.0` | D | [ ] |
+| T5-09 | Cut release `v1.5.0` | D | [x] |
 
 > **T5-07 pre-completed:** Phase 4 snapshot was created during phase rotation on 2025-01-26.
 
