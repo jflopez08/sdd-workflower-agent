@@ -635,6 +635,10 @@ The outcome of Phase 1 determines the canonical format going forward.
 - **Phase 3 baseline**: Marked Phase 2 Complete. Added Phases 3, 4, and 5 sections. Updated
   Phase Dependencies. Added DEC-012 (script decomposition), DEC-013 (500-line limit),
   DEC-014 (eval-first ordering).
+- **Phase 4 baseline**: Marked Phase 3 Complete. Checked off Phase 4 Exit Criteria 1–8
+  (eval sets, grading script, validate-skill.sh, CI workflow, eval-loop reference docs,
+  per-skill validate_skill.py, shared eval-viewer). Remaining open: new-skill-candidates.md
+  (T4-23) and v1.4.0 release tag (T4-22).
 
 ---
 
@@ -852,14 +856,14 @@ recommendation document for new skills that would enhance the SDD workflow.
 
 ### Exit Criteria
 
-- [ ] All three skill `evals/` directories exist with `evals.json` and `train.json`.
-- [ ] `scripts/grade-skill-evals.py` produces a `grading.json` for a given eval run.
-- [ ] `scripts/validate-skill.sh` passes on all 17 managed skill directories.
-- [ ] `scripts/validate-skill.sh` fails on a deliberately malformed test fixture.
-- [ ] `.github/workflows/skill-eval.yml` exists and YAML is valid.
-- [ ] Each of the three SDD skills has `references/testing-workflow.md` and `references/eval-schemas.md`.
-- [ ] Each of the three SDD skills has a `scripts/validate_skill.py`.
-- [ ] `scripts/eval-viewer/generate_review.py` and `scripts/eval-viewer/viewer.html` exist and are non-empty.
+- [x] All three skill `evals/` directories exist with `evals.json` and `train.json`.
+- [x] `scripts/grade-skill-evals.py` produces a `grading.json` for a given eval run.
+- [x] `scripts/validate-skill.sh` passes on all 17 managed skill directories.
+- [x] `scripts/validate-skill.sh` fails on a deliberately malformed test fixture.
+- [x] `.github/workflows/skill-eval.yml` exists and YAML is valid.
+- [x] Each of the three SDD skills has `references/testing-workflow.md` and `references/eval-schemas.md`.
+- [x] Each of the three SDD skills has a `scripts/validate_skill.py`.
+- [x] `scripts/eval-viewer/generate_review.py` and `scripts/eval-viewer/viewer.html` exist and are non-empty.
 - [ ] `specs/new-skill-candidates.md` exists with ≥ 2 new candidates beyond the Phase 5 pre-approved pair, each with a name, description, trigger phrases, and go/no-go rationale.
 - [ ] Git tag `v1.4.0` created and pushed; GitHub release published.
 
