@@ -206,10 +206,40 @@ PYEOF
 
     echo ""
 
+    # ─── Structure validation via validate-skill.sh ───────────────────────────
+    log_info "Running structure validation (validate-skill.sh) for each skill..."
+    echo ""
+
+    local struct_failed=0
+
+    for f in "${skill_files[@]}"; do
+        local skill_dir
+        skill_dir="$(dirname "${f#./}")"
+
+        local struct_result
+        local struct_exit
+        set +e
+        struct_result=$("${SCRIPT_DIR}/validate-skill.sh" "${skill_dir}" 2>&1)
+        struct_exit=$?
+        set -e
+
+        if [ "${struct_exit}" -ne 0 ]; then
+            echo -e "${RED}${struct_result}${NC}"
+            ((struct_failed++)) || true
+            ((failed++)) || true
+        else
+            echo -e "${GREEN}${struct_result}${NC}"
+        fi
+    done
+
+    echo ""
+
     # Summary
     local total="${#skill_files[@]}"
-    local passed=$((total - failed))
-    log_info "Results: ${passed}/${total} passed, ${failed} failed."
+    local yaml_passed=$((total - (failed - struct_failed)))
+    local struct_passed=$((total - struct_failed))
+    log_info "YAML lint:   ${yaml_passed}/${total} passed."
+    log_info "Structure:   ${struct_passed}/${total} passed."
 
     if [ "${failed}" -gt 0 ]; then
         # If --fix and all failures are version-only, attempt auto-fix
