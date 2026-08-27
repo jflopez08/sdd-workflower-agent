@@ -67,8 +67,8 @@ Use this file to quickly answer:
 | SPEC-029 | Per-skill eval runner scripts (`scripts/validate_skill.py`) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-17`](tasks.md) |
 | SPEC-030 | Shared eval-viewer (`scripts/eval-viewer/`) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-18`](tasks.md), [`decisions.md DEC-015`](decisions.md) |
 | SPEC-031 | CI eval gate (`.github/workflows/skill-eval.yml`, `ci-validate.sh` integration) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-09–T4-10`](tasks.md) |
-| SPEC-032 | New SDD skills (`sdd-validate`, `sdd-plan-next-phase`) | Planned | Phase 5 (v1.5.0) | [`plan.md §Phase 5`](plan.md) |
-| SPEC-033 | Subagent integration for rotate-phase-sdd and status-sdd | Planned | Phase 5 (v1.5.0) | [`plan.md §Phase 5`](plan.md) |
+| SPEC-032 | New SDD skills (`sdd-validate`, `sdd-plan-next-phase`) | Implemented | Phase 5 (v1.5.0) | [`sdd-validate/SKILL.md`](../sdd-validate/SKILL.md), [`sdd-plan-next-phase/SKILL.md`](../sdd-plan-next-phase/SKILL.md) |
+| SPEC-033 | Subagent integration for rotate-phase-sdd and status-sdd | Implemented | Phase 5 (v1.5.0) | [`rotate-phase-sdd/SKILL.md`](../rotate-phase-sdd/SKILL.md), [`status-sdd/SKILL.md`](../status-sdd/SKILL.md), [`decisions.md DEC-017`](decisions.md) |
 
 ---
 
@@ -192,6 +192,40 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 
 ---
 
+### SPEC-032: New SDD skills (`sdd-validate`, `sdd-plan-next-phase`)
+
+- **Status:** Implemented
+- **Summary:** Two new skills identified during the Phase 4 gap analysis (`specs/new-skill-candidates.md`)
+  and delivered in Phase 5:
+  - **`sdd-validate`** — validates all SDD documents in a `specs/` folder against the structural
+    rules in `specs/constitution.md`; reports missing required sections, gap entries, and policy
+    violations in a structured checklist.
+  - **`sdd-plan-next-phase`** — guides the user through drafting the next-phase section in
+    `specs/plan.md` by reading the current phase's exit status from `specs/tasks.md` and
+    `specs/validation.md`, then scaffolding objectives, deliverables, and exit criteria.
+- **Current State:** Both skills delivered in Phase 5 (v1.5.0). Each lives in its own
+  managed directory with a `references/quick-reference.md` companion file.
+- **Scope decision:** DEC-018 records why both skills are scoped to `specs/` path inspection
+  and structured scaffolding output rather than acting as general-purpose validators or planners.
+
+---
+
+### SPEC-033: Subagent integration for `rotate-phase-sdd` and `status-sdd`
+
+- **Status:** Implemented
+- **Summary:** Two existing SDD skills upgraded in Phase 5 to issue real `spawn_subagent`
+  calls using the agent personas drafted in Phase 3:
+  - **`rotate-phase-sdd`** — delegates parallel snapshot file creation to `sdd-snapshot-agent`,
+    reducing sequential I/O in the phase-rotation workflow.
+  - **`status-sdd`** — delegates large task list progress analysis to `sdd-status-analyzer`,
+    returning a structured summary (completed / in-progress / blocked counts).
+- **Current State:** Both skills updated in Phase 5 (v1.5.0). Subagent calls documented in
+  the per-skill `references/subagent-guide.md` companion files.
+- **Architecture decision:** DEC-017 records the subagent delegation strategy (when to spawn,
+  what context to pass, how to handle failures).
+
+---
+
 ## Version History
 
 - **v1.0** (Phase 1 baseline): Initial specification index for `sdd-workflow` repository.
@@ -213,3 +247,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   Added SPEC-028 (eval-loop reference docs, Implemented), SPEC-029 (per-skill eval runner
   scripts, Implemented), SPEC-030 (shared eval-viewer, Implemented), SPEC-031 (CI eval gate,
   Implemented). Renumbered former SPEC-028/SPEC-029 (Phase 5 planned items) to SPEC-032/SPEC-033.
+- **v1.8** (Phase 5 close): Promoted SPEC-032 and SPEC-033 from Planned to Implemented
+  (Phase 5 complete, v1.5.0). Updated primary doc links; added detailed notes for both.
+  Added DEC-017 (subagent delegation strategy) and DEC-018 (new SDD skill scope boundaries)
+  to `decisions.md`.

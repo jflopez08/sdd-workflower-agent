@@ -689,3 +689,104 @@ element with `"id": "__summary__"` so the file remains a single valid JSON array
 - The `__summary__` sentinel ID is reserved and must not be used as a real case ID.
 
 ---
+
+## DEC-017: Subagent delegation strategy for SDD skills
+
+- **Date:** Phase 5
+- **Status:** Accepted
+- **Scope:** Architecture — subagent integration
+- **Related Docs:** [`plan.md §Phase 5 Workstream B`](plan.md), [`spec-index.md SPEC-033`](spec-index.md), [`tasks.md T5-03–T5-04`](tasks.md)
+
+### Context
+
+Phase 5 activates real `spawn_subagent` calls in `rotate-phase-sdd` and `status-sdd`. The agent
+personas were drafted as stubs in Phase 3 but never wired up. Two design questions arose:
+(1) when should the skill spawn rather than execute inline, and (2) what context must be passed
+to give the subagent enough signal to succeed without duplicating the parent's full conversation
+history.
+
+### Decision
+
+A skill spawns a subagent when **all** of the following apply:
+
+1. The work is self-contained — the subagent can complete it with the description alone (no
+   back-and-forth with the parent is needed).
+2. The work is non-trivial — the subagent output would add significant irrelevant content to
+   the parent context if done inline.
+3. A summary of the result is sufficient for the parent to continue — the parent does not need
+   raw intermediate data.
+
+Context passed to a subagent must include: the target file paths, the operation to perform, and
+any key invariants (e.g., destination directory, file name conventions). It must **not** include
+the full parent conversation history unless `fork_context: true` is justified by a shared
+decision the subagent must honour.
+
+Failure handling: if a subagent returns a non-zero exit code or an error summary, the parent
+skill surfaces the error to the user and stops — it does not silently retry.
+
+### Alternatives Considered
+
+- **Always fork context** — Rejected; passes unnecessary tokens to every subagent and inflates
+  cost even for purely mechanical file operations.
+- **Inline execution always** — Rejected; defeats the purpose of subagents for long snapshot or
+  analysis tasks that would clog the parent context.
+
+### Consequences
+
+- Subagent invocations are predictable: callers know exactly when a spawn will happen and what
+  information is needed.
+- The rule is conservative — when in doubt, execute inline. Subagents are an optimisation, not
+  the default.
+- Both `rotate-phase-sdd` and `status-sdd` document their spawn calls in the per-skill
+  `references/subagent-guide.md` companion files.
+
+---
+
+## DEC-018: New SDD skill scope boundaries (`sdd-validate`, `sdd-plan-next-phase`)
+
+- **Date:** Phase 5
+- **Status:** Accepted
+- **Scope:** Skill design — new skill scope
+- **Related Docs:** [`plan.md §Phase 5 Workstream A`](plan.md), [`spec-index.md SPEC-032`](spec-index.md), [`tasks.md T5-01–T5-02`](tasks.md), [`specs/new-skill-candidates.md`](new-skill-candidates.md)
+
+### Context
+
+Phase 4 gap analysis (`specs/new-skill-candidates.md`) identified two high-value skills for
+Phase 5. Before authoring began, the scope of each skill needed to be bounded so they did not
+overlap with existing skills (`sdd-docs`, `status-sdd`) or grow unbounded.
+
+### Decision
+
+**`sdd-validate`** is scoped exclusively to structural validation of the `specs/` document set:
+
+- Checks presence of required sections in each SDD document (per `constitution.md` §4–§5).
+- Reports gaps and policy violations in a structured checklist; it does not fix them.
+- Does not re-implement `ci-validate.sh` checks (frontmatter lint, line counts) — those belong
+  to the CI layer.
+
+**`sdd-plan-next-phase`** is scoped to scaffolding the next-phase section in `specs/plan.md`:
+
+- Reads only `specs/tasks.md` and `specs/validation.md` to determine current phase exit status.
+- Produces a structured draft (objectives, deliverables, exit criteria) for human review.
+- Does not modify `specs/plan.md` directly — output is presented for the user to paste or apply.
+- Does not plan across multiple future phases; scope is exactly one phase forward.
+
+### Alternatives Considered
+
+- **Merged into `sdd-docs`** — Rejected; `sdd-docs` covers creation and rotation of the five
+  core documents. Validation and planning are distinct activation patterns with different trigger
+  conditions and different output formats.
+- **`sdd-validate` as an auto-fix tool** — Rejected; auto-fixing structural violations risks
+  overwriting intentional deviations. Report-only is safer and sufficient for the target use case.
+- **`sdd-plan-next-phase` writing directly to `plan.md`** — Rejected; the skill produces a draft
+  that a human must review. Writes would skip the review gate and could corrupt multi-phase
+  roadmap history.
+
+### Consequences
+
+- Both skills remain under 500 lines because their scope is bounded.
+- Neither skill overlaps with `sdd-docs`, `status-sdd`, or `rotate-phase-sdd`.
+- Users who want to act on validation findings or apply the draft plan must do so manually — this
+  is a feature, not a limitation.
+
+---
