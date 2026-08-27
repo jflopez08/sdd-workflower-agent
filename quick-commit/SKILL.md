@@ -8,7 +8,7 @@ description: >
 metadata:
   disable-model-invocation: false
   author: Product Excellence Office
-  version: "1.3.0"
+  version: "1.4.0"
   display_name: Quick Commit
   short_description: Stages miscellaneous changes, writes a conventional commit message, and pushes directly to main — no PR opened.
   iconName: upload
