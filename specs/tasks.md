@@ -77,7 +77,7 @@ gaps found during eval runs and proposes ≥ 2 new skill candidates beyond the P
 | T4-09 | Create `.github/workflows/skill-eval.yml` | C | [x] |
 | T4-10 | Update `scripts/ci-validate.sh` to call `validate-skill.sh` | C | [x] |
 | T4-11 | Create `sdd-docs/references/testing-workflow.md` | E | [x] |
-| T4-12 | Create `sdd-docs/references/eval-schemas.md` | E | [ ] |
+| T4-12 | Create `sdd-docs/references/eval-schemas.md` | E | [x] |
 | T4-13 | Create `rotate-phase-sdd/references/testing-workflow.md` | E | [ ] |
 | T4-14 | Create `rotate-phase-sdd/references/eval-schemas.md` | E | [ ] |
 | T4-15 | Create `status-sdd/references/testing-workflow.md` | E | [ ] |
