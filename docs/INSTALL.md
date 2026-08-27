@@ -7,7 +7,7 @@ into your local Bob environment. For usage after installation see the [README](.
 
 ## Overview
 
-The `sdd-workflow` repository ships 17 Bob skills that guide spec-driven development,
+The `sdd-workflow` repository ships 19 Bob skills that guide spec-driven development,
 release automation, code quality workflows, and more. The install scripts copy each skill
 directory into `~/.bob/skills/` and any agent persona YAML files into `~/.bob/agents/`.
 
@@ -203,25 +203,27 @@ bash install.sh
 
 ### Skills (`~/.bob/skills/`)
 
-| Skill               | Description                                                             |
-|---------------------|-------------------------------------------------------------------------|
-| `git-workflows`     | Git operations: branching, commits, rebases, and repository maintenance  |
-| `go-qa`             | Go code quality: `go test`, `go vet`, `golangci-lint`, and `gofmt`     |
-| `python-qa`         | Python code quality: `pytest`, `ruff`, `mypy`/`pyright`, and fixtures   |
-| `quick-commit`      | Commit and push miscellaneous changes directly to main                  |
-| `release-notes`     | Draft and format `RELEASE_NOTES.md` from git history                   |
-| `release-prepare`   | Analyze git log, propose version bump, and write release notes          |
-| `release-publish`   | Tag the repo, run sync script, create GitHub release                    |
-| `release-run`       | Orchestrate full prepare → review → publish pipeline end-to-end         |
-| `rotate-phase-sdd`  | Complete current SDD phase, snapshot docs, prepare for next phase       |
-| `rust-qa`           | Rust code quality: `cargo test`, `clippy`, `rustfmt`, and `cargo audit` |
-| `sdd-docs`          | Create and maintain spec-driven development documents                   |
-| `status-sdd`        | Update project status, commit progress, sync SDD documentation          |
-| `task-commit`       | Commit and push a completed `tasks.md` task, open a PR                  |
-| `task-implement`    | Implement a task from `tasks.md` step by step                           |
-| `task-merge`        | Review and merge a PR created by `task-run` or `task-commit`            |
-| `task-run`          | Run a full task end-to-end: implement → verify → commit → PR            |
-| `task-verify`       | Verify and test that a completed task is working correctly               |
+| Skill                  | Description                                                             |
+|------------------------|-------------------------------------------------------------------------|
+| `git-workflows`        | Git operations: branching, commits, rebases, and repository maintenance  |
+| `go-qa`                | Go code quality: `go test`, `go vet`, `golangci-lint`, and `gofmt`     |
+| `python-qa`            | Python code quality: `pytest`, `ruff`, `mypy`/`pyright`, and fixtures   |
+| `quick-commit`         | Commit and push miscellaneous changes directly to main                  |
+| `release-notes`        | Draft and format `RELEASE_NOTES.md` from git history                   |
+| `release-prepare`      | Analyze git log, propose version bump, and write release notes          |
+| `release-publish`      | Tag the repo, run sync script, create GitHub release                    |
+| `release-run`          | Orchestrate full prepare → review → publish pipeline end-to-end         |
+| `rotate-phase-sdd`     | Complete current SDD phase, snapshot docs, prepare for next phase       |
+| `rust-qa`              | Rust code quality: `cargo test`, `clippy`, `rustfmt`, and `cargo audit` |
+| `sdd-docs`             | Create and maintain spec-driven development documents                   |
+| `sdd-plan-next-phase`  | Draft the next phase section in `specs/plan.md` from current exit status |
+| `sdd-validate`         | Validate `specs/` documents against structural rules in `constitution.md` |
+| `status-sdd`           | Update project status, commit progress, sync SDD documentation          |
+| `task-commit`          | Commit and push a completed `tasks.md` task, open a PR                  |
+| `task-implement`       | Implement a task from `tasks.md` step by step                           |
+| `task-merge`           | Review and merge a PR created by `task-run` or `task-commit`            |
+| `task-run`             | Run a full task end-to-end: implement → verify → commit → PR            |
+| `task-verify`          | Verify and test that a completed task is working correctly               |
 
 ### Agents (`~/.bob/agents/`)
 
@@ -260,8 +262,8 @@ To remove all installed skills and agents:
 # Remove all sdd-workflow skills
 for skill in git-workflows go-qa python-qa quick-commit release-notes \
              release-prepare release-publish release-run rotate-phase-sdd \
-             rust-qa sdd-docs status-sdd task-commit task-implement \
-             task-merge task-run task-verify; do
+             rust-qa sdd-docs sdd-plan-next-phase sdd-validate status-sdd \
+             task-commit task-implement task-merge task-run task-verify; do
   rm -rf "${HOME}/.bob/skills/${skill}"
   echo "Removed: ${skill}"
 done
@@ -277,8 +279,8 @@ done
 $skills = @(
     "git-workflows", "go-qa", "python-qa", "quick-commit", "release-notes",
     "release-prepare", "release-publish", "release-run", "rotate-phase-sdd",
-    "rust-qa", "sdd-docs", "status-sdd", "task-commit", "task-implement",
-    "task-merge", "task-run", "task-verify"
+    "rust-qa", "sdd-docs", "sdd-plan-next-phase", "sdd-validate", "status-sdd",
+    "task-commit", "task-implement", "task-merge", "task-run", "task-verify"
 )
 foreach ($skill in $skills) {
     $path = Join-Path $HOME ".bob\skills\$skill"
