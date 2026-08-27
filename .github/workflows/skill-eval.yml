@@ -1,0 +1,77 @@
+name: Skill Eval
+
+# Run structure validation for any skill directory whose SKILL.md was changed
+# by a pull request. The job is optional (continue-on-error at the step level)
+# but the job itself fails if any skill validation fails, making it a reviewable
+# check rather than a hard block on merge.
+
+on:
+  pull_request:
+    paths:
+      - "*/SKILL.md"
+
+jobs:
+  validate-skills:
+    name: Validate changed skill directories
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history needed for git diff against base branch
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Make validate-skill.sh executable
+        run: chmod +x scripts/validate-skill.sh
+
+      - name: Detect changed skill directories
+        id: changed
+        run: |
+          # List files changed relative to the PR base branch
+          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+
+          # Extract unique skill directory names (first path component) whose
+          # SKILL.md was modified — e.g. "sdd-docs/SKILL.md" → "sdd-docs"
+          SKILL_DIRS=$(echo "${CHANGED_FILES}" \
+            | grep '/SKILL\.md$' \
+            | sed 's|/SKILL\.md$||' \
+            | sort -u)
+
+          echo "skill_dirs<<EOF" >> "$GITHUB_OUTPUT"
+          echo "${SKILL_DIRS}" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+          echo "Detected changed skill directories:"
+          echo "${SKILL_DIRS:-  (none)"}"
+
+      - name: Validate each changed skill directory
+        if: steps.changed.outputs.skill_dirs != ''
+        run: |
+          FAILED=0
+
+          while IFS= read -r skill_dir; do
+            # Skip blank lines that may appear in the heredoc output
+            [ -z "${skill_dir}" ] && continue
+
+            if [ ! -d "${skill_dir}" ]; then
+              echo "SKIP: ${skill_dir} — directory not present in this checkout"
+              continue
+            fi
+
+            if ./scripts/validate-skill.sh "${skill_dir}"; then
+              : # validate-skill.sh already printed PASS
+            else
+              FAILED=$((FAILED + 1))
+            fi
+          done <<< "${{ steps.changed.outputs.skill_dirs }}"
+
+          if [ "${FAILED}" -gt 0 ]; then
+            echo ""
+            echo "::error::${FAILED} skill validation(s) failed. See output above for details."
+            exit 1
+          fi
