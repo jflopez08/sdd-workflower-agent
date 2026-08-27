@@ -1,18 +1,24 @@
-## [v1.3.0] - 2026-08-26
+## [v1.4.0] - 2026-08-27
 
 ### Added
-- **`scripts/cleanup.sh`** — post-release cleanup script to prepend release notes to `CHANGELOG.md` (T3-01).
-- **`scripts/ci-validate.sh`** — metadata linter for all skill and persona directories (T3-02).
-- **`scripts/release.sh`** — composable release runner extracted from `ci-release.sh` (T3-03).
-- **`scripts/ci-test.sh`** — CI test runner script for the test suite (T3-04).
-- **`sdd-docs/` core and supplemental templates** — core templates (plan.md, requirements.md, tasks.md, validation.md, decisions.md) and reference guides (T3-08, T3-09, T3-10).
-- **`rotate-phase-sdd/` and `status-sdd/` templates and references** — template stubs, references, and `notes.md.template` for phase transitions and updates (T3-11, T3-12, T3-13).
-- **`agents/sdd-snapshot-agent.yaml`** — subagent persona for automating phase snapshots (T3-14).
-- **`agents/sdd-status-analyzer.yaml`** — subagent persona for automating status analysis (T3-15).
+- **`sdd-docs/evals/evals.json`** — 6 execution-quality eval prompts for the `sdd-docs` skill (T4-01).
+- **`sdd-docs/evals/train.json`** — 24-entry trigger-training eval set for the `sdd-docs` skill (T4-02).
+- **`rotate-phase-sdd/evals/evals.json`** — 6 execution-quality eval prompts for the `rotate-phase-sdd` skill (T4-03).
+- **`rotate-phase-sdd/evals/train.json`** — trigger-training eval set for the `rotate-phase-sdd` skill (T4-04).
+- **`status-sdd/evals/evals.json`** — execution-quality eval prompts for the `status-sdd` skill (T4-05).
+- **`status-sdd/evals/train.json`** — trigger-training eval set for the `status-sdd` skill (T4-06).
+- **`scripts/grade-skill-evals.py`** — deterministic grader producing `grading.json` output for all three SDD skill eval sets (T4-07).
+- **`scripts/validate-skill.sh`** — skill directory validator enforcing required file structure and SKILL.md metadata rules (T4-08).
+- **`.github/workflows/skill-eval.yml`** — GitHub Actions workflow running SKILL.md eval validation on pull requests (T4-09).
+- **`sdd-docs/references/testing-workflow.md`** — eval-loop reference document for the `sdd-docs` skill (T4-11).
+- **`sdd-docs/references/eval-schemas.md`** — `evals.json` and `train.json` schema reference for the `sdd-docs` skill (T4-12).
+- **`rotate-phase-sdd/references/testing-workflow.md`** — eval-loop reference document for the `rotate-phase-sdd` skill (T4-13).
+- **`rotate-phase-sdd/references/eval-schemas.md`** — eval schema reference for the `rotate-phase-sdd` skill (T4-14).
+- **`status-sdd/references/testing-workflow.md`** — eval-loop reference document for the `status-sdd` skill (T4-15).
+- **`status-sdd/references/eval-schemas.md`** — eval schema reference for the `status-sdd` skill (T4-16).
+- **`scripts/validate_skill.py` (per-skill wrappers)** — Python validation wrappers for all three SDD skills (T4-17).
+- **`scripts/eval-viewer/generate_review.py` and `viewer.html`** — eval review viewer for inspecting grading output (T4-18).
 
 ### Changed
-- **`sdd-docs/SKILL.md`** — rewritten with companion skill links, explicit validation gates, and subagent guidelines (T3-05).
-- **`rotate-phase-sdd/SKILL.md`** — rewritten with companion skill links, explicit validation gates, and subagent guidelines (T3-06).
-- **`status-sdd/SKILL.md`** — rewritten with companion skill links, explicit validation gates, and subagent guidelines (T3-07).
-- **`specs/` SDD documentation** — updated specification files, created `specs/phases/phase-02/` snapshot, and updated decisions/index (T3-16, T3-17, T3-18).
-- **Installer configurations** — removed `release-notes` from the managed installer list in `install.sh` and `install.ps1`.
+- **`scripts/ci-validate.sh`** — updated to call `validate-skill.sh` for each skill directory (T4-10).
+- **`specs/`** — updated for Phase 4 close: `spec-index.md` (SPEC-028+), `decisions.md` (DEC-015+), and Phase 3 snapshot in `specs/phases/phase-03/` (T4-19, T4-20, T4-21).

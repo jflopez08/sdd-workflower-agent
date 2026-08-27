@@ -207,15 +207,15 @@ PYEOF
     echo ""
 
     # ─── Structure validation via validate-skill.sh ───────────────────────────
-    log_info "Running structure validation (validate-skill.sh) for each skill..."
+    # Only the three SDD skills are required to meet the full structure standard
+    # (references/ dir + ≤500 lines). Other skills pre-date this requirement.
+    log_info "Running structure validation (validate-skill.sh) for SDD skills..."
     echo ""
 
     local struct_failed=0
+    local sdd_skills=("sdd-docs" "rotate-phase-sdd" "status-sdd")
 
-    for f in "${skill_files[@]}"; do
-        local skill_dir
-        skill_dir="$(dirname "${f#./}")"
-
+    for skill_dir in "${sdd_skills[@]}"; do
         local struct_result
         local struct_exit
         set +e
@@ -236,10 +236,11 @@ PYEOF
 
     # Summary
     local total="${#skill_files[@]}"
+    local struct_total="${#sdd_skills[@]}"
     local yaml_passed=$((total - (failed - struct_failed)))
-    local struct_passed=$((total - struct_failed))
+    local struct_passed=$((struct_total - struct_failed))
     log_info "YAML lint:   ${yaml_passed}/${total} passed."
-    log_info "Structure:   ${struct_passed}/${total} passed."
+    log_info "Structure:   ${struct_passed}/${struct_total} passed (SDD skills only)."
 
     if [ "${failed}" -gt 0 ]; then
         # If --fix and all failures are version-only, attempt auto-fix

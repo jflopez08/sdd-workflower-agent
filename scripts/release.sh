@@ -50,7 +50,7 @@ VERSION="${VERSION#v}"
 TAG="v${VERSION}"
 
 DRY_RUN="${DRY_RUN:-false}"
-GH_HOST="${GH_HOST:-github.com}"
+GH_HOST="${GH_HOST:-github.ibm.com}"
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
 log_info()    { echo -e "${BLUE}[INFO]${NC}    $*"; }
@@ -108,21 +108,22 @@ preflight() {
     log_success "Preflight passed"
 }
 
-# ─── Step 1: Validate ────────────────────────────────────────────────────────
-run_validate() {
-    log_step "Step 1 / 5 — Metadata validation (ci-validate.sh)"
-    "${SCRIPT_DIR}/ci-validate.sh"
-    log_success "ci-validate.sh passed — all SKILL.md files are valid"
-}
-
-# ─── Step 2: Version sync ────────────────────────────────────────────────────
+# ─── Step 1: Version sync ────────────────────────────────────────────────────
+# Version sync runs before validate so that validate sees up-to-date versions.
 run_sync() {
-    log_step "Step 2 / 5 — Version sync"
+    log_step "Step 1 / 5 — Version sync"
     "${SCRIPT_DIR}/sync-skill-versions.sh" || {
         log_error "sync-skill-versions.sh failed"
         exit 2
     }
     log_success "sync-skill-versions.sh finished — all SKILL.md files updated to ${VERSION}"
+}
+
+# ─── Step 2: Validate ────────────────────────────────────────────────────────
+run_validate() {
+    log_step "Step 2 / 5 — Metadata validation (ci-validate.sh)"
+    "${SCRIPT_DIR}/ci-validate.sh"
+    log_success "ci-validate.sh passed — all SKILL.md files are valid"
 }
 
 # ─── Step 3: Commit ──────────────────────────────────────────────────────────
@@ -254,8 +255,8 @@ main() {
     cd "${PROJECT_ROOT}"
 
     preflight
-    run_validate
     run_sync
+    run_validate
     commit_sync
     create_tag
     push_tag

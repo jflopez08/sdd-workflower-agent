@@ -87,7 +87,7 @@ gaps found during eval runs and proposes ≥ 2 new skill candidates beyond the P
 | T4-19 | Update SDD docs for Phase 4 | D | [x] |
 | T4-20 | Snapshot Phase 4 → `specs/phases/phase-03/` | D | [x] |
 | T4-21 | Update `specs/spec-index.md` and `specs/decisions.md` | D | [x] |
-| T4-22 | Cut release `v1.4.0` | D | [ ] |
+| T4-22 | Cut release `v1.4.0` | D | [x] |
 | T4-23 | Write `specs/new-skill-candidates.md` | F | [ ] |
 
 > **T4-20 pre-completed:** Phase 4 snapshot was created during phase rotation on 2026-08-26.
