@@ -61,7 +61,7 @@
 
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
-| T6-01 | Create `release-prepare/references/script-reference.md` | A | ⬜ Pending |
+| T6-01 | Create `release-prepare/references/script-reference.md` | A | ✅ Complete |
 | T6-02 | Create `release-prepare/references/project-detection.md` | A | ⬜ Pending |
 | T6-03 | Update `release-prepare/SKILL.md` | A | ⬜ Pending |
 | T6-04 | Create `release-publish/references/script-reference.md` | B | ⬜ Pending |
