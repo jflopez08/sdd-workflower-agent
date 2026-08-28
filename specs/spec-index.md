@@ -59,16 +59,25 @@ Use this file to quickly answer:
 | SPEC-021 | Automated release pipeline (`ci-release.sh`) | Implemented | Phase 2 (v1.2.0) | [`phases/phase-02/tasks.md`](phases/phase-02/tasks.md), [`plan.md`](plan.md) |
 | SPEC-022 | Skill-creator consultation for managed skill directories | Maintained | Phase 1 (v1.1.0) | [`constitution.md §7.5`](constitution.md), [`decisions.md DEC-007`](decisions.md) |
 | SPEC-023 | Persona-creator consultation for `agents/` directory | Maintained | Phase 1 (v1.1.0) | [`constitution.md §7.6`](constitution.md), [`decisions.md DEC-008`](decisions.md) |
-| SPEC-024 | Modular script suite (`cleanup.sh`, `ci-validate.sh`) | Active | Phase 3 (v1.3.0) | [`tasks.md`](tasks.md), [`plan.md`](plan.md) |
-| SPEC-025 | SDD skill enhancement (references/, templates/, ≤500 lines) | Planned | Phase 3 (v1.3.0) | [`tasks.md`](tasks.md), [`plan.md`](plan.md) |
-| SPEC-026 | Agent persona stubs (`sdd-snapshot-agent`, `sdd-status-analyzer`) | Planned | Phase 3 (v1.3.0) | [`tasks.md`](tasks.md), [`agents/`](../agents/) |
-| SPEC-027 | Skill eval sets and grading script (`grade-skill-evals.py`, `validate-skill.sh`) | Implemented | Phase 4 (v1.4.0) | [`plan.md §Phase 4`](plan.md), [`tasks.md`](tasks.md) |
-| SPEC-028 | Eval-loop reference docs per SDD skill (`testing-workflow.md`, `eval-schemas.md`) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-11–T4-16`](tasks.md) |
-| SPEC-029 | Per-skill eval runner scripts (`scripts/validate_skill.py`) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-17`](tasks.md) |
-| SPEC-030 | Shared eval-viewer (`scripts/eval-viewer/`) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-18`](tasks.md), [`decisions.md DEC-015`](decisions.md) |
-| SPEC-031 | CI eval gate (`.github/workflows/skill-eval.yml`, `ci-validate.sh` integration) | Implemented | Phase 4 (v1.4.0) | [`tasks.md T4-09–T4-10`](tasks.md) |
+| SPEC-024 | Modular script suite (`cleanup.sh`, `ci-validate.sh`) | Implemented | Phase 3 (v1.3.0) | [`phases/phase-03/tasks.md`](phases/phase-03/tasks.md), [`plan.md`](plan.md) |
+| SPEC-025 | SDD skill enhancement (references/, templates/, ≤500 lines) | Implemented | Phase 3 (v1.3.0) | [`phases/phase-03/tasks.md`](phases/phase-03/tasks.md), [`plan.md`](plan.md) |
+| SPEC-026 | Agent persona stubs (`sdd-snapshot-agent`, `sdd-status-analyzer`) | Implemented | Phase 3 (v1.3.0) | [`phases/phase-03/tasks.md`](phases/phase-03/tasks.md), [`agents/`](../agents/) |
+| SPEC-027 | Skill eval sets and grading script (`grade-skill-evals.py`, `validate-skill.sh`) | Implemented | Phase 4 (v1.4.0) | [`plan.md §Phase 4`](plan.md), [`phases/phase-04/tasks.md`](phases/phase-04/tasks.md) |
+| SPEC-028 | Eval-loop reference docs per SDD skill (`testing-workflow.md`, `eval-schemas.md`) | Implemented | Phase 4 (v1.4.0) | [`phases/phase-04/tasks.md`](phases/phase-04/tasks.md) |
+| SPEC-029 | Per-skill eval runner scripts (`scripts/validate_skill.py`) | Implemented | Phase 4 (v1.4.0) | [`phases/phase-04/tasks.md`](phases/phase-04/tasks.md) |
+| SPEC-030 | Shared eval-viewer (`scripts/eval-viewer/`) | Implemented | Phase 4 (v1.4.0) | [`phases/phase-04/tasks.md`](phases/phase-04/tasks.md), [`decisions.md DEC-015`](decisions.md) |
+| SPEC-031 | CI eval gate (`.github/workflows/skill-eval.yml`, `ci-validate.sh` integration) | Implemented | Phase 4 (v1.4.0) | [`phases/phase-04/tasks.md`](phases/phase-04/tasks.md) |
 | SPEC-032 | New SDD skills (`sdd-validate`, `sdd-plan-next-phase`) | Implemented | Phase 5 (v1.5.0) | [`sdd-validate/SKILL.md`](../sdd-validate/SKILL.md), [`sdd-plan-next-phase/SKILL.md`](../sdd-plan-next-phase/SKILL.md) |
 | SPEC-033 | Subagent integration for rotate-phase-sdd and status-sdd | Implemented | Phase 5 (v1.5.0) | [`rotate-phase-sdd/SKILL.md`](../rotate-phase-sdd/SKILL.md), [`status-sdd/SKILL.md`](../status-sdd/SKILL.md), [`decisions.md DEC-017`](decisions.md) |
+| SPEC-035 | `release-prepare` enhancement (references/, adaptive Step 0, project detection) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-01–T6-03`](tasks.md), [`plan.md §Phase 6`](plan.md) |
+| SPEC-036 | `release-publish` enhancement (references/, corrected cleanup, language-agnostic paths) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-04–T6-05`](tasks.md), [`plan.md §Phase 6`](plan.md) |
+| SPEC-037 | `release-run` enhancement (references/, project-type context passing to subagents) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-06–T6-07`](tasks.md), [`plan.md §Phase 6`](plan.md) |
+| SPEC-038 | CHANGELOG format enforcement (`references/changelog-format.md`, `validate-changelog.sh`) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream A`](plan.md) |
+| SPEC-039 | Release skill eval infrastructure (`evals/`, `eval-viewer/`, `scripts/validate_skill.py` for all three release skills) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream B`](plan.md) |
+| SPEC-040 | Release skill eval reference docs (`references/testing-workflow.md`, `references/eval-schemas.md` per release skill) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream C`](plan.md) |
+| SPEC-041 | Release skill subagent personas (`release-changelog-validator`, `release-notes-formatter`, `release-qa-reviewer` — pending go/no-go evaluation) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream A`](plan.md) |
+| SPEC-042 | `sdd-populate-tasks` new skill (translate `plan.md` deliverables into populated `tasks.md`) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream B`](plan.md) |
+| SPEC-043 | Deferred skill candidate re-evaluation (`sdd-eval-runner`, `sdd-review-pr`, `sdd-risk-update`) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream C`](plan.md), [`new-skill-candidates.md`](new-skill-candidates.md) |
 
 ---
 
@@ -251,3 +260,16 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   (Phase 5 complete, v1.5.0). Updated primary doc links; added detailed notes for both.
   Added DEC-017 (subagent delegation strategy) and DEC-018 (new SDD skill scope boundaries)
   to `decisions.md`.
+- **v1.9** (Phase 5/6 baseline): Corrected SPEC-024 (Active → Implemented), SPEC-025
+  (Planned → Implemented), SPEC-026 (Planned → Implemented) — all were Phase 3 deliverables
+  already shipped. Updated primary doc links for SPEC-027–031 to point at archived phase
+  snapshots. Roadmap Overview table updated to reflect Phase 5 Complete and Phase 6 Active.
+- **v2.0** (Phase 6 baseline): Replaced placeholder SPEC-034 with SPEC-035, SPEC-036,
+  SPEC-037 (release skill enhancements — Planned, Phase 6 v1.6.0). Each maps to the
+  three workstreams in `plan.md §Phase 6`.
+- **v2.1** (Phase 7/8 baseline): Added SPEC-038 (CHANGELOG format enforcement), SPEC-039
+  (release skill eval infrastructure), SPEC-040 (release skill eval reference docs) as
+  Planned Phase 7 items. Added SPEC-041 (release skill subagent personas — pending
+  go/no-go evaluation), SPEC-042 (`sdd-populate-tasks` new skill), SPEC-043 (deferred
+  skill candidate re-evaluation) as Planned Phase 8 items. Updated Roadmap Overview to
+  include Phase 7 and Phase 8 with target releases v1.7.0 and v1.8.0 respectively.

@@ -49,9 +49,9 @@ At the close of each phase:
 | Phase 3 | Script Modernization & Skill Enhancement | ✅ Complete | v1.2.0 → v1.3.0 | `specs/phases/phase-03/` |
 | Phase 4 | Eval Infrastructure & Skill Quality Validation | ✅ Complete | v1.3.0 → v1.4.0 | `specs/phases/phase-04/` |
 | Phase 5 | New Skills, Subagent Personas & Workflow Completion | ✅ Complete | v1.4.0 → v1.5.0 | `specs/phases/phase-05/` |
-| Phase 6 | TBD | 📋 Pending | v1.5.0 → TBD | — |
-| Phase 7 | TBD | 📋 Pending | TBD | — |
-| Phase 8 | TBD | 📋 Pending | TBD | — |
+| Phase 6 | Release Skill Enhancement & Script Templates | 🔵 Active | v1.5.0 → v1.6.0 | — |
+| Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | 📋 Planned | v1.6.0 → v1.7.0 | — |
+| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | 📋 Planned | v1.7.0 → v1.8.0 | — |
 
 ---
 

@@ -8,7 +8,10 @@
 | Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | ✅ Complete | v1.1.0 → v1.2.0 |
 | Phase 3 | Script Modernization & Skill Enhancement | ✅ Complete | v1.2.0 → v1.3.0 |
 | Phase 4 | Eval Infrastructure & Skill Quality Validation | ✅ Complete | v1.3.0 → v1.4.0 |
-| Phase 5 | New Skills, Subagent Personas & Workflow Completion | 🔵 Active | v1.4.0 → v1.5.0 |
+| Phase 5 | New Skills, Subagent Personas & Workflow Completion | ✅ Complete | v1.4.0 → v1.5.0 |
+| Phase 6 | Release Skill Enhancement & Script Templates | 🔵 Active | v1.5.0 → v1.6.0 |
+| Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | 📋 Planned | v1.6.0 → v1.7.0 |
+| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | 📋 Planned | v1.7.0 → v1.8.0 |
 
 ### Phase Dependencies
 
@@ -19,6 +22,10 @@
 - Phase 4 depends on Phase 3: skill SKILL.md enhancements must be complete before eval sets
   can be written against the stabilized content.
 - Phase 5 depends on Phase 4: new skills must pass the eval infrastructure before shipping.
+- Phase 7 depends on Phase 6: release skill `references/` subdirectories must be complete
+  before eval sets can be written and CI validation added.
+- Phase 8 depends on Phase 7: Phase 7 eval results are the primary evidence for go/no-go
+  decisions on agent personas and deferred skill candidates.
 
 ---
 
@@ -639,6 +646,10 @@ The outcome of Phase 1 determines the canonical format going forward.
   (eval sets, grading script, validate-skill.sh, CI workflow, eval-loop reference docs,
   per-skill validate_skill.py, shared eval-viewer). Remaining open: new-skill-candidates.md
   (T4-23) and v1.4.0 release tag (T4-22).
+- **Phase 5 close**: Marked Phase 5 Complete (v1.5.0 released 2025-07-07). Updated Roadmap
+  Overview table; promoted Phase 5 status from Active → Complete. Added Phase 6 row (Active,
+  TBD). Snapshot archived in `specs/phases/phase-05/`. Root `tasks.md` and `validation.md`
+  rotated for Phase 6.
 
 ---
 
@@ -926,73 +937,407 @@ recommendation document for new skills that would enhance the SDD workflow.
 
 ---
 
-## Phase 6 — TBD
+## Phase 6 — Release Skill Enhancement & Script Templates
 
-> ⚠️ Phase not yet planned. Use the `sdd-docs` skill to draft this phase.
-
-**Target Release:** TBD
+**Target Release:** `v1.6.0`
 
 ### Objectives
 
-- [ ] To be defined
+1. **Enhance the three release skills** (`release-prepare`, `release-publish`, `release-run`)
+   with `references/` companion documents that catalog the actual scripts in `scripts/`
+   and provide authoritative, language-agnostic guidance for adapting the release workflow
+   to different project types (skill repos, Go binaries, Node.js, Python, docs-only).
+2. **Make the skills dynamically adaptive** — each skill's SKILL.md is updated to consult
+   its `references/` files at runtime so the workflow adjusts based on detected project
+   signals rather than assuming a single pipeline.
+3. **Add generic install script template references** — produce `references/install-script-guide.md`
+   for `release-publish` documenting `install.sh` and `install.ps1` as parameterizable templates
+   that work across binary projects, skill repos, and markdown-document codebases. Both scripts
+   must always be placed at the repository root. The reference teaches the publish skill how to
+   detect whether the project has install scripts and what guidance to give the user post-release.
 
 ### Deliverables
 
-- [ ] To be defined
+#### Workstream A — `release-prepare` Enhancement
+
+- `release-prepare/references/script-reference.md` — catalog of all scripts in `scripts/`
+  with interface, environment variables, exit codes, and the correct execution order
+- `release-prepare/references/project-detection.md` — detection algorithm for determining
+  project type (skill-repo, Go binary, Node.js, Python, docs-only, unknown); adaptation
+  table per type; version file priority rules
+- Update `release-prepare/SKILL.md` — rewrite Step 0 to use the detection algorithm from
+  `references/project-detection.md`; add a `## References` section linking both companion files
+
+#### Workstream B — `release-publish` Enhancement
+
+- `release-publish/references/script-reference.md` — execution path decision tree
+  (release.sh path vs. manual path); per-script interface for all scripts used during
+  publish; corrected cleanup.sh description (this repo has no `dist/`/`release/` removal);
+  project-type adaptation table for publish steps
+- `release-publish/references/install-script-guide.md` — generic template reference for
+  `install.sh` (bash, macOS/Linux) and `install.ps1` (PowerShell, Windows); documents the
+  configurable variables (`REPO`, `GH_HOST`, `VERSION`, `INSTALL_DIR`/`SKILLS_DIR`/`AGENTS_DIR`,
+  auth token), the two canonical patterns (binary installer vs. skill/file installer), placement
+  rule (always at repository root), and per-project-type adaptation guidance
+- Update `release-publish/SKILL.md` — fix stale Path B description (remove Go-only
+  assumptions); add project-type adaptive table; add install script awareness section that
+  detects `install.sh`/`install.ps1` at root and provides post-release guidance; add
+  `## References` section
+
+#### Workstream C — `release-run` Enhancement
+
+- `release-run/references/script-reference.md` — orchestration model diagram; Phase 0
+  detection check commands (now including `install.sh`/`install.ps1` presence at root);
+  subagent context template with project-type fields; script quick-reference table
+- Update `release-run/SKILL.md` — update Phase 0 to capture project type and pass it
+  via structured context to both subagents; include `install.sh`/`install.ps1` presence
+  in detected context; add `## References` section
+
+#### Workstream D — SDD Docs Phase 6
+
+- Update `specs/plan.md` with Phase 6 section (this entry)
+- Update `specs/tasks.md` with Phase 6 task list
+- Update `specs/validation.md` with Phase 6 validation gates
+- Update `specs/spec-index.md` with SPEC-035, SPEC-036, SPEC-037
 
 ### Non-Goals for Phase 6
 
-- To be defined
+- No new skills authored in Phase 6.
+- No changes to any existing `scripts/` files or existing `install.sh`/`install.ps1` — reference
+  docs describe them as templates to be adapted, not modified.
+- No eval sets for the release skills (not in scope for this phase).
+
+### Dependencies
+
+- Phase 5 complete (v1.5.0 released).
+- The three release skills (`release-prepare`, `release-publish`, `release-run`) are
+  in their current v1.5.0 state (no prior rewrites needed).
+- `external-references/install.sh` and `external-references/install.ps1` serve as the
+  canonical template source for the install script guide.
 
 ### Exit Criteria
 
-- [ ] To be defined
+- [ ] `release-prepare/references/script-reference.md` exists and accurately documents all scripts in `scripts/`.
+- [ ] `release-prepare/references/project-detection.md` exists with detection algorithm and per-type adaptation table.
+- [ ] `release-prepare/SKILL.md` Step 0 references `references/project-detection.md` and adapts the workflow per detected type.
+- [ ] `release-publish/references/script-reference.md` exists with corrected cleanup.sh description (no `dist/` removal for this repo).
+- [ ] `release-publish/references/install-script-guide.md` exists and documents both `install.sh` and `install.ps1` with configurable variables and the two canonical installer patterns.
+- [ ] `release-publish/SKILL.md` detects `install.sh`/`install.ps1` at root and provides post-release guidance.
+- [ ] `release-publish/SKILL.md` Path B updated to be language-agnostic (not Go-only).
+- [ ] `release-run/references/script-reference.md` includes `install.sh`/`install.ps1` presence in Phase 0 detection.
+- [ ] `release-run/SKILL.md` Phase 0 captures project type and passes it to both subagents.
+- [ ] All three updated SKILL.md files remain ≤ 500 lines and pass `scripts/ci-validate.sh`.
+- [ ] Git tag `v1.6.0` created and pushed; GitHub release published.
 
 ---
 
-## Phase 7 — TBD
+## Phase 7 — CHANGELOG Format Enforcement & Release Skill Eval Infrastructure
 
-> ⚠️ Phase not yet planned. Use the `sdd-docs` skill to draft this phase.
-
-**Target Release:** TBD
+**Target Release:** v1.7.0
+**Status:** 📋 Planned
+**Depends On:** Phase 6 complete (v1.6.0 released)
 
 ### Objectives
 
-- [ ] To be defined
+- Ensure that every time release notes are appended to `CHANGELOG.md`, the result
+  strictly conforms to the established Keep a Changelog format already present in
+  `CHANGELOG.md` (version heading, standard section headings, blank-line discipline).
+- Bring `release-prepare/`, `release-publish/`, and `release-run/` directory structures
+  to full parity with the mature `persona-creator` reference layout:
+  `SKILL.md` + `references/` + `evals/` + `eval-viewer/` + `scripts/`.
+- Integrate the three release skills into the CI eval gate so format regressions are
+  caught automatically.
 
 ### Deliverables
 
-- [ ] To be defined
+#### Workstream A — CHANGELOG Format Enforcement
+
+- **A1 — `release-prepare/references/changelog-format.md`** — canonical reference
+  document describing the `CHANGELOG.md` format: Keep a Changelog header block, version
+  heading pattern (`## [vX.Y.Z] - YYYY-MM-DD`), allowed section headings
+  (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`), blank-line rules,
+  and examples of conforming vs. non-conforming entries. Used by `release-prepare`,
+  `cleanup.sh`, and future agents.
+
+- **A2 — `scripts/validate-changelog.sh`** — idempotent shell script that:
+  - Accepts a release notes file and the target CHANGELOG as arguments.
+  - Validates that the release notes file conforms to the CHANGELOG format:
+    - Starts with a `## [vX.Y.Z] - YYYY-MM-DD` heading.
+    - Contains only allowed `### <Section>` headings.
+    - Has no trailing blank lines before the next `## [` entry.
+  - Exits non-zero with a human-readable error if any check fails.
+  - Supports `--dry-run` for preview without mutation.
+  - Integrates as a pre-step in `cleanup.sh` (called before `prepend_changelog()`).
+
+- **A3 — Update `scripts/cleanup.sh`** — add a call to `validate-changelog.sh` as
+  a pre-flight gate before prepending. If validation fails, `cleanup.sh` exits non-zero
+  and prints remediation guidance rather than silently writing a malformed CHANGELOG.
+
+- **A4 — Update `release-prepare/SKILL.md`** — activate the `skill-creator` skill
+  before making any changes (§7.5 of `constitution.md`). Add a "RELEASE_NOTES.md
+  format requirements" section referencing `references/changelog-format.md` so the
+  agent always drafts conforming release notes. Add the `validate-changelog.sh`
+  invocation to the pre-publish checklist. Verify `wc -l release-prepare/SKILL.md` ≤ 500.
+
+#### Workstream B — Release Skill Eval Infrastructure
+
+- **B1 — `release-prepare/evals/evals.json`** — 6 execution-quality eval prompts
+  covering: (1) first-time prepare on a skill-repo, (2) Go binary project with existing
+  tag, (3) Node.js project, (4) Python project, (5) malformed VERSION file (error path),
+  (6) unknown/mixed project type (fallback to `ask_followup_question`).
+
+- **B2 — `release-prepare/evals/train.json`** — trigger-training eval set with at least
+  20 entries covering all documented trigger phrases and near-miss variants (e.g.,
+  "prepare release" vs. "cut a release" — should route to `release-run`, not just
+  `release-prepare`).
+
+- **B3 — `release-publish/evals/evals.json`** — 6 execution-quality eval prompts
+  covering: (1) Path A (`release.sh` present), (2) Path B (manual, skill-repo),
+  (3) Path B (manual, binary project), (4) install script absent (fallback guidance),
+  (5) cleanup.sh validation failure path, (6) version tag already exists (abort path).
+
+- **B4 — `release-publish/evals/train.json`** — trigger-training eval set.
+
+- **B5 — `release-run/evals/evals.json`** — 6 execution-quality eval prompts covering:
+  (1) happy-path skill-repo release, (2) Go binary release with subagent delegation,
+  (3) user aborts at review pause, (4) prepare subagent returns error, (5) publish
+  subagent returns error, (6) project type unknown (detection fallback).
+
+- **B6 — `release-run/evals/train.json`** — trigger-training eval set.
+
+- **B7 — `release-prepare/eval-viewer/`, `release-publish/eval-viewer/`,
+  `release-run/eval-viewer/`** — copy the shared eval-viewer pattern
+  (`scripts/eval-viewer/generate_review.py` and `viewer.html`) into each skill's
+  `eval-viewer/` subdirectory (or symlink to the shared path — decision to be made at
+  implementation time; document in `decisions.md`).
+
+- **B8 — `release-prepare/scripts/validate_skill.py`**,
+  **`release-publish/scripts/validate_skill.py`**,
+  **`release-run/scripts/validate_skill.py`** — per-skill Python validation wrappers
+  matching the pattern in `sdd-docs/scripts/validate_skill.py`.
+
+- **B9 — Update `scripts/ci-validate.sh`** — add the three release skill directories
+  to the eval validation pass so the CI eval gate covers them.
+
+#### Workstream C — Eval Reference Docs
+
+- **C1 — `release-prepare/references/testing-workflow.md`** — eval-loop reference
+  document for `release-prepare`: how to author prompts, run the grader, interpret
+  scores, and iterate on the SKILL.md.
+
+- **C2 — `release-prepare/references/eval-schemas.md`** — `evals.json` and
+  `train.json` schema reference for `release-prepare`.
+
+- **C3 — `release-publish/references/testing-workflow.md`** — eval-loop reference
+  for `release-publish`.
+
+- **C4 — `release-publish/references/eval-schemas.md`** — schema reference for
+  `release-publish`.
+
+- **C5 — `release-run/references/testing-workflow.md`** — eval-loop reference for
+  `release-run`.
+
+- **C6 — `release-run/references/eval-schemas.md`** — schema reference for
+  `release-run`.
+
+#### Workstream D — SDD Docs Phase 7
+
+- Update `specs/spec-index.md` with SPEC-038–SPEC-042.
+- Update `specs/tasks.md` with Phase 7 tasks (T7-01 through T7-XX).
+- Update `specs/validation.md` with Phase 7 validation gates.
+- Snapshot Phase 6 → `specs/phases/phase-06/` and rotate root files.
+- Cut `v1.7.0` release.
 
 ### Non-Goals for Phase 7
 
-- To be defined
+- Do **not** rewrite the CHANGELOG from scratch or change its historical entries.
+- Do **not** add new section headings to the Keep a Changelog format beyond the six
+  standard ones already used in `CHANGELOG.md` (`Added`, `Changed`, `Deprecated`,
+  `Removed`, `Fixed`, `Security`).
+- Do **not** add agent personas or subagent delegation in this phase (deferred to Phase 8).
+- Do **not** add `LICENSE.txt` files to release skill directories (not required by
+  the `persona-creator` pattern for internal skills).
+- Do **not** change the SKILL.md content of release skills beyond adding the
+  format-requirements section (deeper SKILL.md rewrites are Phase 6 scope).
+
+### Dependencies
+
+- Phase 6 must be complete: `release-prepare/`, `release-publish/`, `release-run/` must
+  each have their `references/` subdirectory populated (T6-01 through T6-08).
+- `scripts/validate-skill.sh` (SPEC-027) must be passing for all three skills before adding
+  them to the CI eval gate.
+- **`skill-creator` skill** must be activated before any SKILL.md in `release-prepare/`,
+  `release-publish/`, or `release-run/` is modified (constitution.md §7.5). This applies
+  to deliverable A4 and any SKILL.md edits that arise from eval iteration in Workstream B/C.
 
 ### Exit Criteria
 
-- [ ] To be defined
+- [ ] `scripts/validate-changelog.sh` exists, passes with a conforming `RELEASE_NOTES.md`,
+      and fails with a non-conforming one (automated test via eval gate).
+- [ ] `scripts/cleanup.sh` calls `validate-changelog.sh` before prepending; a malformed
+      release notes file causes `cleanup.sh` to exit non-zero.
+- [ ] `release-prepare/SKILL.md` references `references/changelog-format.md` and includes
+      the `validate-changelog.sh` pre-publish step.
+- [ ] `release-prepare/`, `release-publish/`, `release-run/` each contain:
+      `SKILL.md`, `references/` (≥2 files), `evals/evals.json`, `evals/train.json`,
+      `eval-viewer/` (viewer files), `scripts/validate_skill.py`.
+- [ ] `scripts/ci-validate.sh` includes all three release skill directories in its pass.
+- [ ] All six `evals.json` eval sets contain at least 6 prompts covering the required
+      scenario dimensions.
+- [ ] `v1.7.0` tag published and GitHub release visible.
 
 ---
 
-## Phase 8 — TBD
+## Phase 8 — Subagent Personas for Release Skills & Deferred Skill Candidates
 
-> ⚠️ Phase not yet planned. Use the `sdd-docs` skill to draft this phase.
-
-**Target Release:** TBD
+**Target Release:** v1.8.0
+**Status:** 📋 Planned
+**Depends On:** Phase 7 complete (v1.7.0 released)
 
 ### Objectives
 
-- [ ] To be defined
+- Evaluate and, where justified, introduce agent personas that can be delegated to by the
+  release skills via `spawn_subagent`, making release workflows more robust and composable.
+- Deliver the highest-priority deferred skill candidate from `specs/new-skill-candidates.md`:
+  `sdd-populate-tasks` (P1 — translate `plan.md` deliverables into a populated `tasks.md`).
+- Evaluate the remaining deferred candidates (`sdd-eval-runner`, `sdd-review-pr`,
+  `sdd-risk-update`) and produce a go/no-go disposition for each, updating
+  `specs/new-skill-candidates.md`.
+
+### Subagent Evaluation Framework
+
+Before introducing any new agent persona, each candidate must be assessed against three
+criteria derived from DEC-017 (subagent delegation strategy):
+
+1. **Isolation benefit** — is the work sufficiently self-contained that a summary back
+   to the parent skill is all that's needed (no deep context sharing required)?
+2. **Context size savings** — would delegating reduce parent-skill context length
+   meaningfully (e.g., large file reads, multi-step loops)?
+3. **Idempotency** — can the subagent be retried on failure without side effects?
+
+#### Candidate Personas for Evaluation
+
+| Persona | Delegated By | Delegation Rationale |
+|---------|-------------|---------------------|
+| `release-changelog-validator` | `release-prepare`, `cleanup.sh` integration | Validates `RELEASE_NOTES.md` format against `references/changelog-format.md`; returns structured pass/fail with line-level errors. Isolated — reads two files, produces a report. |
+| `release-notes-formatter` | `release-prepare` | Given raw commit log or partial notes, drafts a conforming `RELEASE_NOTES.md` section. Self-contained — input is a commit range, output is formatted markdown. |
+| `release-qa-reviewer` | `release-run` | Post-publish QA check: verifies tag pushed, GitHub release visible, `CHANGELOG.md` updated, install scripts reference the new version. Read-only; can be retried safely. |
+
+#### Disposition Rules
+
+- A persona is **Go** if it passes all three criteria AND its absence creates a measurable
+  gap in the release skill eval set results (from Phase 7 eval runs).
+- A persona is **Conditional Go** if two of three criteria pass; implement as a reference
+  doc first (e.g., `references/subagent-guide.md`) and activate the `spawn_subagent`
+  call only after an eval-loop iteration confirms improvement.
+- A persona is **Deferred** if it fails the isolation-benefit criterion — the work is
+  better done inline in the parent skill.
 
 ### Deliverables
 
-- [ ] To be defined
+#### Workstream A — Subagent Persona Creation (post-evaluation)
+
+- **A1** — Disposition table in `specs/decisions.md` (DEC-019 or next available) recording
+  the go/no-go verdict for each candidate persona with evidence from Phase 7 eval results.
+
+- **A2** — For each persona assessed as **Go**:
+  - Create `agents/<persona-name>.yaml` — activate the `persona-creator` skill
+    (`use_skill("persona-creator")`) before authoring (constitution.md §7.6).
+  - Create `release-<skill>/references/subagent-guide.md` documenting the delegation
+    contract: when to spawn, what context to pass, how to handle failure, expected output
+    schema (following the pattern in `rotate-phase-sdd/references/subagent-guide.md`).
+  - Update the parent SKILL.md to include the `spawn_subagent` call — activate the
+    `skill-creator` skill (`use_skill("skill-creator")`) before making changes (§7.5).
+
+- **A3** — For each persona assessed as **Conditional Go**:
+  - Create the `references/subagent-guide.md` companion file only.
+  - Leave `spawn_subagent` activation as a follow-up task in the next phase.
+
+#### Workstream B — `sdd-populate-tasks` New Skill
+
+- **B1 — `sdd-populate-tasks/SKILL.md`** — new skill (activate `skill-creator` before
+  authoring) that reads a completed `## Phase N` section in `specs/plan.md` and generates
+  a full `specs/tasks.md` task list. Must:
+  - Extract Deliverables and Exit Criteria from the target phase section.
+  - Generate task entries with IDs (`T<N>-XX`), goals (one sentence), sequential steps,
+    verification blocks, expected file changes, and dependency chains.
+  - Prepend a task index table.
+  - Respect the `tasks.md` format defined in `sdd-docs/SKILL.md`.
+  - Stay ≤ 500 lines.
+
+- **B2 — `sdd-populate-tasks/references/quick-reference.md`** — condensed one-page
+  reference for the task decomposition algorithm and output format rules.
+
+- **B3 — `sdd-populate-tasks/evals/evals.json`** — 6 execution-quality eval prompts
+  covering: (1) single-workstream phase with 3 deliverables, (2) multi-workstream phase
+  with 5+ workstreams, (3) phase with deferred tasks carried forward from prior phase,
+  (4) phase with explicit dependency chains between deliverables, (5) phase with exit
+  criteria that map 1:N to tasks, (6) edge case where plan.md phase section is incomplete
+  (error path: must ask for missing information rather than hallucinate).
+
+- **B4 — `sdd-populate-tasks/evals/train.json`** — trigger-training eval set.
+
+- **B5 — Update `install.sh` and `install.ps1`** — add `sdd-populate-tasks` to the
+  managed skills array.
+
+- **B6 — Update `docs/INSTALL.md`** — update skill count and table.
+
+#### Workstream C — Deferred Candidate Re-evaluation
+
+- **C1** — Re-evaluate `sdd-eval-runner` against the expanded eval corpus (which now
+  includes `release-prepare`, `release-publish`, `release-run` from Phase 7). If the
+  combined corpus size exceeds 10 skill directories with eval sets, promote to **Go**.
+
+- **C2** — Re-evaluate `sdd-review-pr` using Phase 7 `task-merge` usage data from
+  eval runs. If `task-merge` eval pass rate on SDD-specific PRs is below 85%, promote
+  to **Go**.
+
+- **C3** — Re-evaluate `sdd-risk-update` against current `specs/risk-register.md` row
+  count. Promote to **Go** if row count exceeds 10 active rows by Phase 8 start.
+
+- **C4** — Update `specs/new-skill-candidates.md` with Phase 8 disposition verdicts.
+
+#### Workstream D — SDD Docs Phase 8
+
+- Update `specs/spec-index.md` with SPEC-043–SPEC-047 (or next available).
+- Update `specs/tasks.md` with Phase 8 tasks.
+- Update `specs/validation.md` with Phase 8 validation gates.
+- Snapshot Phase 7 → `specs/phases/phase-07/` and rotate root files.
+- Cut `v1.8.0` release.
 
 ### Non-Goals for Phase 8
 
-- To be defined
+- Do **not** create agent personas that are assessed as **Deferred** under the evaluation
+  framework above — defer to the next phase with updated evidence.
+- Do **not** change the SKILL.md content of `release-prepare/`, `release-publish/`, or
+  `release-run/` beyond the targeted `spawn_subagent` additions for activated personas.
+- Do **not** create `sdd-eval-runner`, `sdd-review-pr`, or `sdd-risk-update` in this phase
+  unless the re-evaluation criteria in Workstream C are met.
+- Do **not** add new project-type support to the release skills (that is Phase 6 scope).
+
+### Dependencies
+
+- Phase 7 must be complete: all three release skill `evals/` sets must exist and have
+  been run at least once through the CI eval gate.
+- DEC-017 (subagent delegation strategy) from `decisions.md` governs persona authoring;
+  all new agents must pass the three-criterion evaluation before being created.
+- **`skill-creator` skill** must be activated (`use_skill("skill-creator")`) before any
+  SKILL.md file in a managed skill directory is created or modified — this includes
+  `sdd-populate-tasks/SKILL.md` and any parent SKILL.md updated in Workstream A
+  (constitution.md §7.5).
+- **`persona-creator` skill** must be activated (`use_skill("persona-creator")`) before
+  any agent persona YAML file in `agents/` is created or modified (constitution.md §7.6).
 
 ### Exit Criteria
 
-- [ ] To be defined
+- [ ] `specs/decisions.md` contains a DEC entry recording go/no-go verdicts for all three
+      candidate personas with evidence from Phase 7 eval results.
+- [ ] For each persona rated **Go**: `agents/<name>.yaml` exists, `references/subagent-guide.md`
+      exists, parent SKILL.md updated with active `spawn_subagent` call.
+- [ ] `sdd-populate-tasks/SKILL.md` exists, passes `./scripts/ci-validate.sh`, and is ≤ 500 lines.
+- [ ] `sdd-populate-tasks/evals/evals.json` contains 6 prompts and all pass the grader.
+- [ ] `install.sh` and `install.ps1` include `sdd-populate-tasks`.
+- [ ] `specs/new-skill-candidates.md` updated with Phase 8 disposition verdicts for
+      `sdd-eval-runner`, `sdd-review-pr`, and `sdd-risk-update`.
+- [ ] `v1.8.0` tag published and GitHub release visible.
 
