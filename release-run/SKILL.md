@@ -27,16 +27,82 @@ in sequence, with an explicit review pause between the two phases.
 
 ## Phase 0 — Detect Release Scripts and Version Infrastructure
 
-Before doing anything else, check which scripts and files exist so both phases can reference them:
+Before doing anything else, run all detection commands and record every result. This information
+is assembled once here and passed as structured context to both subagents.
+
+### Script presence checks
 
 ```bash
-ls scripts/build.sh scripts/release.sh scripts/build-release.sh scripts/cleanup.sh scripts/ci-test.sh 2>/dev/null
+ls scripts/build-release.sh scripts/build.sh scripts/release.sh \
+   scripts/cleanup.sh scripts/ci-test.sh 2>/dev/null
+```
+
+For each script, record `present` or `absent`.
+
+### Install script presence check
+
+```bash
+ls install.sh install.ps1 2>/dev/null
+```
+
+Record `INSTALL_SH_PRESENT` and `INSTALL_PS1_PRESENT` as `true` or `false` based on output.
+
+### Project type signals
+
+```bash
+# Skill repository signal
+ls */SKILL.md 2>/dev/null | head -1
+
+# Go binary signal
+cat go.mod 2>/dev/null | head -1
+
+# Node.js signal
+cat package.json 2>/dev/null | head -1
+
+# Python signal
+cat pyproject.toml 2>/dev/null | head -1
+```
+
+Also read the VERSION file:
+
+```bash
 cat VERSION 2>/dev/null || echo "VERSION file absent"
 ```
 
-Record the results and carry them through both phases. In particular:
-- Note whether `scripts/build-release.sh` is present — this is the **preferred** pipeline.
-- Note the current `VERSION` value (the base for the version bump proposal).
+### Determine PROJECT_TYPE
+
+Apply rules in priority order — use the **first** match:
+
+| Priority | Signal | `PROJECT_TYPE` |
+|----------|--------|----------------|
+| 1 | One or more `*/SKILL.md` files at depth 1 | `skill-repo` |
+| 2 | `go.mod` at repo root | `go-binary` |
+| 3 | `package.json` at repo root | `nodejs` |
+| 4 | `pyproject.toml` at repo root | `python` |
+| 5 | None of the above, but markdown / docs present | `docs-only` |
+| 6 | None match | `unknown` — use `ask_followup_question` to confirm |
+
+### Record for subagents
+
+After all detection commands complete, record the following values. Both subagent messages
+receive this exact block to guarantee consistency:
+
+```
+PROJECT_TYPE: <value>
+
+Script presence:
+- scripts/build-release.sh: <present | absent>
+- scripts/build.sh:         <present | absent>
+- scripts/release.sh:       <present | absent>
+- scripts/cleanup.sh:       <present | absent>
+- scripts/ci-test.sh:       <present | absent>
+
+Install script presence:
+- install.sh (repo root):   INSTALL_SH_PRESENT=<true | false>
+- install.ps1 (repo root):  INSTALL_PS1_PRESENT=<true | false>
+
+VERSION file: <current version string, e.g. 1.5.0 | absent>
+```
 
 ---
 
@@ -44,17 +110,38 @@ Record the results and carry them through both phases. In particular:
 
 Delegate the preparation phase to a subagent for clean context separation.
 
-Spawn a subagent with the following task:
+Spawn a subagent using the template from
+[`references/script-reference.md §Subagent context template — Phase 1`](references/script-reference.md),
+filling in each placeholder with the values recorded in Phase 0:
 
 ```
-Run the release-prepare workflow in full:
-- Read git log since the last tag
-- Read VERSION file if present
-- Analyze specs/tasks.md and specs/plan.md (fall back to docs/ or git log if absent)
-- Propose a version bump based on semantic versioning
-- Draft and write release-notes/RELEASE_NOTES.md in Keep a Changelog format
-- Update VERSION file with the new version (no v prefix)
-- Update README.md version row if a VERSION file exists
+Run the release-prepare workflow in full.
+
+## Project context (from Phase 0 detection)
+
+PROJECT_TYPE: <value>
+
+Script presence:
+- scripts/build-release.sh: <present | absent>
+- scripts/build.sh:         <present | absent>
+- scripts/release.sh:       <present | absent>
+- scripts/cleanup.sh:       <present | absent>
+- scripts/ci-test.sh:       <present | absent>
+
+Install script presence:
+- install.sh (repo root):   INSTALL_SH_PRESENT=<true | false>
+- install.ps1 (repo root):  INSTALL_PS1_PRESENT=<true | false>
+
+VERSION file: <current version string, e.g. 1.5.0 | absent>
+
+## Instructions
+
+- Read git log since the last tag.
+- Analyze specs/tasks.md and specs/plan.md (fall back to docs/ or git log if absent).
+- Propose a version bump based on semantic versioning.
+- Draft and write release-notes/RELEASE_NOTES.md in Keep a Changelog format.
+- Update VERSION file with the new version (no v prefix).
+- Update README.md version row if a VERSION table row exists.
 
 If the user provided a version argument (e.g. /release-run v1.9.0), use it to
 pre-select the version in the confirmation step rather than proposing one.
@@ -87,33 +174,44 @@ Wait for explicit confirmation. Do not auto-advance.
 
 ## Phase 2 — Publish (via subagent)
 
-Spawn a second subagent to execute the full release-publish workflow:
-
-> **Note:** The `release-publish` pipeline includes a **skill version sync step** that runs
-> `scripts/sync-skill-versions.sh` to stamp all `SKILL.md` `metadata.version` fields with the
-> new version number before tagging and publishing. This sync runs automatically as part of the
-> publish sequence; no manual action is needed here.
+Spawn a second subagent using the template from
+[`references/script-reference.md §Subagent context template — Phase 2`](references/script-reference.md),
+filling in each placeholder with the Phase 0 values and the version from Phase 1:
 
 ```
 Run the release-publish workflow for version <VERSION>.
 
-Script presence from Phase 0:
-- scripts/build-release.sh: <present/absent>
-- scripts/build.sh: <present/absent>
-- scripts/release.sh: <present/absent>
-- scripts/cleanup.sh: <present/absent>
-- scripts/ci-test.sh: <present/absent>
-- VERSION file: <present/absent>
+## Project context (from Phase 0 detection)
 
-Preferred path: If scripts/build-release.sh is present, use it as the single pipeline command.
-Otherwise execute the manual steps (preflight → tag → build → package → gh release → cleanup).
+PROJECT_TYPE: <value>
 
-Execute all steps in sequence:
-1. Confirmation gate — show release summary and ask user to confirm
-2. Skill version sync — run ./scripts/sync-skill-versions.sh <VERSION> to stamp all SKILL.md files
-3. Run ./scripts/build-release.sh <VERSION_WITHOUT_V>  (or manual steps if absent)
-4. Run ./scripts/cleanup.sh after the GitHub release is confirmed  (or manual cleanup)
-5. Completion summary
+Script presence:
+- scripts/build-release.sh: <present | absent>
+- scripts/build.sh:         <present | absent>
+- scripts/release.sh:       <present | absent>
+- scripts/cleanup.sh:       <present | absent>
+- scripts/ci-test.sh:       <present | absent>
+
+Install script presence:
+- install.sh (repo root):   INSTALL_SH_PRESENT=<true | false>
+- install.ps1 (repo root):  INSTALL_PS1_PRESENT=<true | false>
+
+VERSION file: <version string, e.g. 1.6.0 | absent>
+
+## Instructions
+
+Preferred path: if scripts/build-release.sh is present, use it as the single
+pipeline command. Otherwise execute the manual steps in sequence.
+
+Execute all steps:
+1. Confirmation gate — show release summary, ask user to confirm before proceeding.
+2. Skill version sync — run ./scripts/sync-skill-versions.sh (skill-repo only; skip
+   for other project types where SKILL.md files are not present).
+3. Run ./scripts/build-release.sh <VERSION_WITHOUT_V>  (or manual steps if absent).
+4. Run ./scripts/cleanup.sh after the GitHub release is confirmed.
+5. If INSTALL_SH_PRESENT=false and INSTALL_PS1_PRESENT=false, note the absence and
+   offer guidance from release-publish/references/install-script-guide.md.
+6. Completion summary.
 
 Set fork_context=true to inherit current repository context.
 ```
@@ -134,3 +232,10 @@ If either Phase 1 or Phase 2 subagent fails:
 3. Provide guidance to resume:
    - Phase 1 failure → "Run `/release-prepare` to try again"
    - Phase 2 failure → "Run `/release-publish <VERSION>` after fixing the issue"
+
+---
+
+## References
+
+- [`references/script-reference.md`](references/script-reference.md) — Full Phase 0 detection
+  commands, project type detection rules, and subagent context templates for Phase 1 and Phase 2.
