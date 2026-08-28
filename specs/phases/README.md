@@ -48,11 +48,21 @@ At the close of each phase:
 | Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | ✅ Complete | v1.1.0 → v1.2.0 | `specs/phases/phase-02/` |
 | Phase 3 | Script Modernization & Skill Enhancement | ✅ Complete | v1.2.0 → v1.3.0 | `specs/phases/phase-03/` |
 | Phase 4 | Eval Infrastructure & Skill Quality Validation | ✅ Complete | v1.3.0 → v1.4.0 | `specs/phases/phase-04/` |
-| Phase 5 | New Skills, Subagent Personas & Workflow Completion | 🔵 Active | v1.4.0 → v1.5.0 | — |
+| Phase 5 | New Skills, Subagent Personas & Workflow Completion | ✅ Complete | v1.4.0 → v1.5.0 | `specs/phases/phase-05/` |
+| Phase 6 | TBD | 📋 Pending | v1.5.0 → TBD | — |
+| Phase 7 | TBD | 📋 Pending | TBD | — |
+| Phase 8 | TBD | 📋 Pending | TBD | — |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 5 — New Skills, Subagent Personas & Workflow Completion
+
+- **Snapshot:** `specs/phases/phase-05/`
+- **Closed:** 2025-07-07
+- **Version:** v1.5.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 4 — Eval Infrastructure & Skill Quality Validation
 

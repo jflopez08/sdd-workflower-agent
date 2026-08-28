@@ -920,5 +920,79 @@ recommendation document for new skills that would enhance the SDD workflow.
 - [x] `sdd-plan-next-phase/SKILL.md` exists with correct frontmatter and ≤ 500 lines.
 - [x] Subagent calls work end-to-end for `rotate-phase-sdd` and `status-sdd`.
 - [x] Install scripts updated with all 19 skill names.
-- [ ] Git tag `v1.5.0` published.
+- [x] Git tag `v1.5.0` published.
+
+**Status:** ✅ Complete — 2025-07-07 — Snapshot: `specs/phases/phase-05/`
+
+---
+
+## Phase 6 — TBD
+
+> ⚠️ Phase not yet planned. Use the `sdd-docs` skill to draft this phase.
+
+**Target Release:** TBD
+
+### Objectives
+
+- [ ] To be defined
+
+### Deliverables
+
+- [ ] To be defined
+
+### Non-Goals for Phase 6
+
+- To be defined
+
+### Exit Criteria
+
+- [ ] To be defined
+
+---
+
+## Phase 7 — TBD
+
+> ⚠️ Phase not yet planned. Use the `sdd-docs` skill to draft this phase.
+
+**Target Release:** TBD
+
+### Objectives
+
+- [ ] To be defined
+
+### Deliverables
+
+- [ ] To be defined
+
+### Non-Goals for Phase 7
+
+- To be defined
+
+### Exit Criteria
+
+- [ ] To be defined
+
+---
+
+## Phase 8 — TBD
+
+> ⚠️ Phase not yet planned. Use the `sdd-docs` skill to draft this phase.
+
+**Target Release:** TBD
+
+### Objectives
+
+- [ ] To be defined
+
+### Deliverables
+
+- [ ] To be defined
+
+### Non-Goals for Phase 8
+
+- To be defined
+
+### Exit Criteria
+
+- [ ] To be defined
 
