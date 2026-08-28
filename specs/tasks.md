@@ -43,7 +43,7 @@ to each skill directory. Workstream C adds eval reference docs (`testing-workflo
 |---------|-------|------------|--------|
 | T7-01 | Create `release-prepare/references/changelog-format.md` | A | [x] |
 | T7-02 | Create `scripts/validate-changelog.sh` | A | [x] |
-| T7-03 | Update `scripts/cleanup.sh` to call `validate-changelog.sh` | A | [ ] |
+| T7-03 | Update `scripts/cleanup.sh` to call `validate-changelog.sh` | A | [x] |
 | T7-04 | Update `release-prepare/SKILL.md` with format requirements section | A | [ ] |
 | T7-05 | Create `release-prepare/evals/evals.json` | B | [ ] |
 | T7-06 | Create `release-prepare/evals/train.json` | B | [ ] |

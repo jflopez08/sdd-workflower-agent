@@ -87,6 +87,12 @@ main() {
     fi
     echo ""
 
+    # Pre-flight: validate release notes format before touching CHANGELOG.md
+    if ! "${SCRIPT_DIR}/validate-changelog.sh" "${NOTES_FILE}" "${CHANGELOG}"; then
+        echo "CHANGELOG validation failed. Fix the release notes format before running cleanup.sh. See release-prepare/references/changelog-format.md for the required format." >&2
+        exit 1
+    fi
+
     prepend_changelog
 
     echo ""
