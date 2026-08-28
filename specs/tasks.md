@@ -4,9 +4,9 @@
 
 **Version:** v1.5.0 → v1.6.0
 
-**Target Release:** v1.6.0
+**Target Release:** `v1.6.0`
 
-**Status:** 🔵 Active — Phase 5 complete (v1.5.0 released); Phase 6 in planning
+**Status:** 🔵 Active — Phase 5 complete (v1.5.0 released); Phase 6 execution in progress
 
 ---
 
@@ -19,16 +19,48 @@
 
 ---
 
-## Upcoming Phases
+## Phase 6 — Release Skill Enhancement & Script Templates
 
-| Phase | Title | Target Release |
-|-------|-------|----------------|
-| Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | **v1.7.0** |
-| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | **v1.8.0** |
+### Overview
 
-> See [`plan.md §Phase 7`](plan.md) and [`plan.md §Phase 8`](plan.md) for objectives,
-> deliverables, and exit criteria. Tasks for each phase will be populated here when
-> Phase 6 is closed and the root file is rotated.
+Phase 6 enriches the three release skills with authoritative reference documents and
+project-type-adaptive logic. Each skill gains a `references/` subdirectory containing
+script interface catalogs, project detection algorithms, and installer pattern guides.
+The skill bodies are updated to consume those references rather than embedding
+assumptions inline.
+
+**New reference documents:**
+- **`release-prepare/references/`** — script catalog and project detection algorithm,
+  consumed by an updated Step 0 that captures `PROJECT_TYPE` for downstream steps.
+- **`release-publish/references/`** — publish-phase execution decision tree and
+  installer pattern guide covering binary and file/skill installer patterns.
+- **`release-run/references/`** — orchestration model and subagent context template
+  that carries `PROJECT_TYPE` and install script presence flags to both subagents.
+
+**Skill body updates:** Three existing SKILL.md files are revised to branch on
+`PROJECT_TYPE`, remove stale Go-only assumptions, correct `cleanup.sh` documentation,
+and add a `## References` section.
+
+**Workstreams:**
+- **A**: `release-prepare` enhancement — 3 tasks
+- **B**: `release-publish` enhancement — 3 tasks
+- **C**: `release-run` enhancement — 2 tasks
+- **D**: SDD Docs & Phase Close — 2 tasks
+
+### Task Index
+
+| Task ID | Title | Workstream | Status |
+|---------|-------|------------|--------|
+| T6-01 | Create `release-prepare/references/script-reference.md` | A | [x] |
+| T6-02 | Create `release-prepare/references/project-detection.md` | A | [ ] |
+| T6-03 | Update `release-prepare/SKILL.md` | A | [x] |
+| T6-04 | Create `release-publish/references/script-reference.md` | B | [x] |
+| T6-05 | Create `release-publish/references/install-script-guide.md` | B | [x] |
+| T6-06 | Update `release-publish/SKILL.md` | B | [x] |
+| T6-07 | Create `release-run/references/script-reference.md` | C | [x] |
+| T6-08 | Update `release-run/SKILL.md` | C | [x] |
+| T6-09 | Update `specs/spec-index.md` with SPEC-035–037 | D | [x] |
+| T6-10 | Cut `v1.6.0` release | D | [ ] |
 
 ---
 
@@ -55,37 +87,32 @@
 
 ---
 
-## Phase 6 — Release Skill Enhancement & Script Templates
+## Upcoming Phases
 
-### Task Index
+| Phase | Title | Target Release |
+|-------|-------|----------------|
+| Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | **v1.7.0** |
+| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | **v1.8.0** |
 
-| Task ID | Title | Workstream | Status |
-|---------|-------|------------|--------|
-| T6-01 | Create `release-prepare/references/script-reference.md` | A | ✅ Complete |
-| T6-02 | Create `release-prepare/references/project-detection.md` | A | ⬜ Pending |
-| T6-03 | Update `release-prepare/SKILL.md` | A | ✅ Complete |
-| T6-04 | Create `release-publish/references/script-reference.md` | B | ✅ Done |
-| T6-05 | Create `release-publish/references/install-script-guide.md` | B | ✅ Done |
-| T6-06 | Update `release-publish/SKILL.md` | B | ✅ Done |
-| T6-07 | Create `release-run/references/script-reference.md` | C | ✅ Complete |
-| T6-08 | Update `release-run/SKILL.md` | C | ✅ Complete |
-| T6-09 | Update `specs/spec-index.md` with SPEC-035–037 | D | ✅ Complete |
-| T6-10 | Cut `v1.6.0` release | D | ⬜ Pending |
+> See [`plan.md §Phase 7`](plan.md) and [`plan.md §Phase 8`](plan.md) for objectives,
+> deliverables, and exit criteria. Tasks for each phase will be populated here when
+> Phase 6 is closed and the root file is rotated.
 
 ---
 
+## Workstream A — `release-prepare` Enhancement
+
 ### T6-01 — Create `release-prepare/references/script-reference.md`
 
-**Goal:** Produce a reference document cataloging every script in `scripts/` with its
+**Objective:** Produce a reference document cataloging every script in `scripts/` with its
 interface, environment variables, and exit codes, as seen from the prepare phase.
 
-**Phase:** 6 — Workstream A
-**Links:** [`plan.md §Phase 6 Workstream A`](plan.md)
-
 **Expected changes:**
-- Create `release-prepare/references/script-reference.md` (new file)
+- `release-prepare/references/script-reference.md` (new file)
 
-**Steps:**
+**Dependencies:** None
+
+**Implementation Steps:**
 1. Read every script in `scripts/` (`release.sh`, `ci-release.sh`, `cleanup.sh`,
    `ci-validate.sh`, `ci-test.sh`, `sync-skill-versions.sh`) to extract interface,
    env vars, and exit codes.
@@ -94,27 +121,26 @@ interface, environment variables, and exit codes, as seen from the prepare phase
    table showing which scripts are expected in skill-repo vs Go vs Node.js vs Python vs docs.
 3. Include the `VERSION` file and `release-notes/` directory conventions.
 
-**Verification:**
-- `release-prepare/references/script-reference.md` exists and is non-empty.
-- All scripts listed in `scripts/` are documented.
-- The script presence matrix covers all five project types.
+**Validation:**
+```bash
+[ -s release-prepare/references/script-reference.md ] && echo OK || echo FAIL
+```
 
-**Dependencies:** None
+**Gate:** File exists and is non-empty; all scripts in `scripts/` are documented; script presence matrix covers all five project types.
 
 ---
 
 ### T6-02 — Create `release-prepare/references/project-detection.md`
 
-**Goal:** Document the algorithm for detecting project type and the resulting workflow
+**Objective:** Document the algorithm for detecting project type and the resulting workflow
 adaptations — the authoritative reference for Step 0 detection logic.
 
-**Phase:** 6 — Workstream A
-**Links:** [`plan.md §Phase 6 Workstream A`](plan.md)
-
 **Expected changes:**
-- Create `release-prepare/references/project-detection.md` (new file)
+- `release-prepare/references/project-detection.md` (new file)
 
-**Steps:**
+**Dependencies:** T6-01 (script names must match what's documented in `script-reference.md`)
+
+**Implementation Steps:**
 1. Define detection signals for each project type (skill-repo, Go binary, Node.js,
    Python, docs-only, unknown/mixed).
 2. Write a detection algorithm section: ordered checks, first-match wins.
@@ -123,35 +149,36 @@ adaptations — the authoritative reference for Step 0 detection logic.
 4. Document version file priority rules (when multiple version sources exist).
 5. Document the fallback for unknown/mixed projects (use `ask_followup_question`).
 
-**Verification:**
-- `release-prepare/references/project-detection.md` exists and is non-empty.
-- Detection signals are documented for all five project types.
-- The adaptation table covers all columns: test command, version file, build, archive,
-  release script, skill version sync, post-release cleanup.
+**Validation:**
+```bash
+[ -s release-prepare/references/project-detection.md ] && echo OK || echo FAIL
+grep -c 'skill-repo\|go.mod\|package.json\|pyproject' \
+  release-prepare/references/project-detection.md
+# Expected: ≥ 4 matches
+```
 
-**Dependencies:** T6-01 (script names must match what's documented in script-reference.md)
+**Gate:** File exists and is non-empty; detection signals documented for all five project types; adaptation table covers all columns (test command, version file, build, archive, release script, skill version sync, post-release cleanup).
 
 ---
 
 ### T6-03 — Update `release-prepare/SKILL.md`
 
-**Goal:** Rewrite Step 0 to use the project-detection algorithm from `references/`
+**Objective:** Rewrite Step 0 to use the project-detection algorithm from `references/`
 and add a `## References` section at the bottom.
 
-**Phase:** 6 — Workstream A
-**Links:** [`plan.md §Phase 6 Workstream A`](plan.md)
-
 **Expected changes:**
-- Modify `release-prepare/SKILL.md`
+- `release-prepare/SKILL.md` (modified)
 
-**Steps:**
+**Dependencies:** T6-01, T6-02
+
+**Implementation Steps:**
 1. Activate the `skill-creator` skill before making changes.
 2. Rewrite the existing Step 0 block to:
-   - Check for project type signals (SKILL.md files, go.mod, package.json, pyproject.toml)
+   - Check for project type signals (`SKILL.md` files, `go.mod`, `package.json`, `pyproject.toml`)
      in addition to the existing script presence check.
    - Record `PROJECT_TYPE` and carry it through subsequent steps.
    - Reference `references/project-detection.md` for the detection algorithm.
-3. Update Steps 2–8 to branch on `PROJECT_TYPE` where the behavior differs (e.g. Step 6
+3. Update Steps 2–8 to branch on `PROJECT_TYPE` where the behavior differs (e.g., Step 6
    VERSION update varies by project type; Step 7 SKILL.md sync is skill-repo only).
 4. Add a `## References` section at the end:
    ```
@@ -160,29 +187,38 @@ and add a `## References` section at the bottom.
    ```
 5. Verify SKILL.md remains ≤ 500 lines.
 
-**Verification:**
-- `release-prepare/SKILL.md` contains "PROJECT_TYPE" in Step 0.
-- `release-prepare/SKILL.md` contains a `## References` section.
-- `wc -l release-prepare/SKILL.md` returns ≤ 500.
-- `./scripts/ci-validate.sh` passes for `release-prepare/SKILL.md`.
+**Validation:**
+```bash
+grep 'PROJECT_TYPE' release-prepare/SKILL.md
+# Expected: at least one match
 
-**Dependencies:** T6-01, T6-02
+grep '## References' release-prepare/SKILL.md
+# Expected: one match
+
+wc -l release-prepare/SKILL.md
+# Expected: ≤ 500
+
+./scripts/ci-validate.sh && echo PASS || echo FAIL
+```
+
+**Gate:** `PROJECT_TYPE` present in Step 0; `## References` section present; line count ≤ 500; `ci-validate.sh` exits 0.
 
 ---
 
+## Workstream B — `release-publish` Enhancement
+
 ### T6-04 — Create `release-publish/references/script-reference.md`
 
-**Goal:** Produce a reference document focused on the publish phase: execution path
-decision tree, per-script interface for scripts used during publish, and the
-corrected cleanup.sh behavior (this repo has no `dist/`/`release/` removal).
-
-**Phase:** 6 — Workstream B
-**Links:** [`plan.md §Phase 6 Workstream B`](plan.md)
+**Objective:** Produce a reference document focused on the publish phase: execution path
+decision tree, per-script interface for scripts used during publish, and the corrected
+`cleanup.sh` behavior (this repo has no `dist/`/`release/` removal).
 
 **Expected changes:**
-- Create `release-publish/references/script-reference.md` (new file)
+- `release-publish/references/script-reference.md` (new file)
 
-**Steps:**
+**Dependencies:** None
+
+**Implementation Steps:**
 1. Read `scripts/release.sh`, `scripts/cleanup.sh`, `scripts/ci-validate.sh`, and
    `scripts/sync-skill-versions.sh` to verify their actual behavior.
 2. Write an execution path decision tree: `release.sh` path vs. manual path, and
@@ -193,28 +229,30 @@ corrected cleanup.sh behavior (this repo has no `dist/`/`release/` removal).
    directories — only the changelog update applies.
 5. Write a project-type adaptation table for the publish phase.
 
-**Verification:**
-- `release-publish/references/script-reference.md` exists and is non-empty.
-- The cleanup.sh section explicitly states it does NOT remove `dist/` or `release/`.
-- The execution path decision tree covers both `release.sh` present and absent cases.
+**Validation:**
+```bash
+[ -s release-publish/references/script-reference.md ] && echo OK || echo FAIL
+grep 'does not\|does NOT\|no.*dist\|no.*release' \
+  release-publish/references/script-reference.md
+# Expected: at least one match confirming the cleanup.sh correction
+```
 
-**Dependencies:** None
+**Gate:** File exists and is non-empty; `cleanup.sh` section explicitly states it does NOT remove `dist/` or `release/`; execution path decision tree covers both `release.sh` present and absent cases.
 
 ---
 
 ### T6-05 — Create `release-publish/references/install-script-guide.md`
 
-**Goal:** Document `install.sh` and `install.ps1` as generic, parameterizable templates
+**Objective:** Document `install.sh` and `install.ps1` as generic, parameterizable templates
 that work across binary projects, skill repos, and markdown-document codebases. Both files
 must always live at the repository root.
 
-**Phase:** 6 — Workstream B
-**Links:** [`plan.md §Phase 6 Workstream B`](plan.md)
-
 **Expected changes:**
-- Create `release-publish/references/install-script-guide.md` (new file)
+- `release-publish/references/install-script-guide.md` (new file)
 
-**Steps:**
+**Dependencies:** T6-04 (script-reference.md must be written first so terminology is consistent)
+
+**Implementation Steps:**
 1. Read `external-references/install.sh` and `external-references/install.ps1` (binary
    installer pattern — downloads platform archives, verifies SHA256, extracts binary).
 2. Read `install.sh` and `install.ps1` at the repo root (skill/file installer pattern —
@@ -236,32 +274,34 @@ must always live at the repository root.
 6. Write a per-project-type adaptation table showing which pattern applies and what
    variables to customize for: binary project, skill repo, docs repo, mixed (skills + agent YAML).
 7. Include a "when no install scripts exist" section — guidance the skill gives post-release
-   if neither `install.sh` nor `install.ps1` is found at root (e.g., suggest creating them
-   from the template, or manually document install steps in README.md).
+   if neither `install.sh` nor `install.ps1` is found at root.
 
-**Verification:**
-- `release-publish/references/install-script-guide.md` exists and is non-empty.
-- File documents both the binary installer and file/skill installer patterns.
-- File explicitly states the placement rule (root of repository).
-- Per-project-type adaptation table covers at least: binary, skill-repo, docs-only.
-- "When no install scripts exist" section is present.
+**Validation:**
+```bash
+[ -s release-publish/references/install-script-guide.md ] && echo OK || echo FAIL
+grep 'binary installer\|file.*installer\|skill installer' \
+  release-publish/references/install-script-guide.md
+# Expected: matches for both installer patterns
+grep 'repository root\|repo root' \
+  release-publish/references/install-script-guide.md
+# Expected: at least one match for the placement rule
+```
 
-**Dependencies:** T6-04 (script-reference.md must be written first so terminology is consistent)
+**Gate:** File exists and is non-empty; both installer patterns documented; placement rule (root of repository) stated; per-project-type table covers binary, skill-repo, and docs-only; "when no install scripts exist" section present.
 
 ---
 
 ### T6-06 — Update `release-publish/SKILL.md`
 
-**Goal:** Fix stale Path B (Go-only assumptions), add project-type adaptive guidance,
+**Objective:** Fix stale Path B (Go-only assumptions), add project-type adaptive guidance,
 add install script awareness, and add a `## References` section.
 
-**Phase:** 6 — Workstream B
-**Links:** [`plan.md §Phase 6 Workstream B`](plan.md)
-
 **Expected changes:**
-- Modify `release-publish/SKILL.md`
+- `release-publish/SKILL.md` (modified)
 
-**Steps:**
+**Dependencies:** T6-04, T6-05
+
+**Implementation Steps:**
 1. Activate the `skill-creator` skill before making changes.
 2. Fix Path B (manual steps): replace Go-specific build fallback with a project-type
    adaptive section covering non-binary projects (docs, skills, Python, Node.js).
@@ -277,29 +317,40 @@ add install script awareness, and add a `## References` section.
 6. Add a `## References` section at the end linking all three companion files.
 7. Verify SKILL.md remains ≤ 500 lines.
 
-**Verification:**
-- `release-publish/SKILL.md` does not contain "dist/ and release/" in the cleanup section.
-- `release-publish/SKILL.md` contains install script detection (checks for `install.sh`/`install.ps1` at root).
-- `release-publish/SKILL.md` contains a `## References` section.
-- `wc -l release-publish/SKILL.md` returns ≤ 500.
-- `./scripts/ci-validate.sh` passes.
+**Validation:**
+```bash
+grep 'dist/ and release/\|dist/.*release/' release-publish/SKILL.md
+# Expected: no matches (stale claim removed)
 
-**Dependencies:** T6-04, T6-05
+grep 'install.sh\|install.ps1' release-publish/SKILL.md
+# Expected: at least one match
+
+grep '## References' release-publish/SKILL.md
+# Expected: one match
+
+wc -l release-publish/SKILL.md
+# Expected: ≤ 500
+
+./scripts/ci-validate.sh && echo PASS || echo FAIL
+```
+
+**Gate:** No stale `dist/`/`release/` claim in cleanup section; install script detection present; `## References` section present; line count ≤ 500; `ci-validate.sh` exits 0.
 
 ---
 
+## Workstream C — `release-run` Enhancement
+
 ### T6-07 — Create `release-run/references/script-reference.md`
 
-**Goal:** Document the orchestration model: how Phase 0 detection results are structured
+**Objective:** Document the orchestration model: how Phase 0 detection results are structured
 and passed to both subagents via a canonical context template — including install script presence.
 
-**Phase:** 6 — Workstream C
-**Links:** [`plan.md §Phase 6 Workstream C`](plan.md)
-
 **Expected changes:**
-- Create `release-run/references/script-reference.md` (new file)
+- `release-run/references/script-reference.md` (new file)
 
-**Steps:**
+**Dependencies:** T6-01, T6-05
+
+**Implementation Steps:**
 1. Write the orchestration model (release-run delegates to prepare subagent → pause →
    publish subagent).
 2. Document the Phase 0 detection checks (exact commands to run), including:
@@ -311,31 +362,34 @@ and passed to both subagents via a canonical context template — including inst
 4. Include a project type detection rules table.
 5. Include a script quick-reference table (role in release-run, which subagent calls it).
 
-**Verification:**
-- `release-run/references/script-reference.md` exists and is non-empty.
-- The file contains a Phase 1 and Phase 2 subagent context template.
-- The context template includes `INSTALL_SH_PRESENT` and `INSTALL_PS1_PRESENT` fields.
-- All five project types are covered in the detection rules table.
+**Validation:**
+```bash
+[ -s release-run/references/script-reference.md ] && echo OK || echo FAIL
+grep 'INSTALL_SH_PRESENT\|INSTALL_PS1_PRESENT' \
+  release-run/references/script-reference.md
+# Expected: at least one match
+grep 'Phase 1\|Phase 2' release-run/references/script-reference.md
+# Expected: both subagent context templates present
+```
 
-**Dependencies:** T6-01, T6-05
+**Gate:** File exists and is non-empty; Phase 1 and Phase 2 subagent context templates present; `INSTALL_SH_PRESENT` and `INSTALL_PS1_PRESENT` fields included; all five project types covered in the detection rules table.
 
 ---
 
 ### T6-08 — Update `release-run/SKILL.md`
 
-**Goal:** Update Phase 0 to capture `PROJECT_TYPE` and pass it as structured context
+**Objective:** Update Phase 0 to capture `PROJECT_TYPE` and pass it as structured context
 to both subagents; add a `## References` section.
 
-**Phase:** 6 — Workstream C
-**Links:** [`plan.md §Phase 6 Workstream C`](plan.md)
-
 **Expected changes:**
-- Modify `release-run/SKILL.md`
+- `release-run/SKILL.md` (modified)
 
-**Steps:**
+**Dependencies:** T6-07
+
+**Implementation Steps:**
 1. Activate the `skill-creator` skill before making changes.
 2. Expand Phase 0 detection to capture `PROJECT_TYPE` alongside the existing script
-   presence checks (add: SKILL.md glob, go.mod, package.json, pyproject.toml checks).
+   presence checks (add: SKILL.md glob, `go.mod`, `package.json`, `pyproject.toml` checks).
 3. Add install script presence check: `ls install.sh install.ps1 2>/dev/null`.
 4. Add a "Record for subagents" block after Phase 0 listing all values to carry forward,
    including `INSTALL_SH_PRESENT` and `INSTALL_PS1_PRESENT`.
@@ -345,48 +399,58 @@ to both subagents; add a `## References` section.
 7. Add a `## References` section at the end.
 8. Verify SKILL.md remains ≤ 500 lines.
 
-**Verification:**
-- `release-run/SKILL.md` contains `PROJECT_TYPE` in the Phase 0 section.
-- `release-run/SKILL.md` Phase 0 checks for `install.sh`/`install.ps1` at root.
-- `release-run/SKILL.md` contains a `## References` section.
-- `wc -l release-run/SKILL.md` returns ≤ 500.
-- `./scripts/ci-validate.sh` passes.
+**Validation:**
+```bash
+grep 'PROJECT_TYPE' release-run/SKILL.md
+# Expected: at least one match
 
-**Dependencies:** T6-07
+grep 'install.sh\|install.ps1\|INSTALL_SH_PRESENT' release-run/SKILL.md
+# Expected: at least one match
+
+grep '## References' release-run/SKILL.md
+# Expected: one match
+
+wc -l release-run/SKILL.md
+# Expected: ≤ 500
+
+./scripts/ci-validate.sh && echo PASS || echo FAIL
+```
+
+**Gate:** `PROJECT_TYPE` present in Phase 0 section; install script presence check present; `## References` section present; line count ≤ 500; `ci-validate.sh` exits 0.
 
 ---
 
+## Workstream D — SDD Docs & Phase Close
+
 ### T6-09 — Update `specs/spec-index.md` with SPEC-035–037
 
-**Goal:** Register the three workstream deliverables as new capability areas.
-
-**Phase:** 6 — Workstream D
-**Links:** [`plan.md §Phase 6 Workstream D`](plan.md)
+**Objective:** Register the three workstream deliverables as new capability areas.
 
 **Expected changes:**
-- Modify `specs/spec-index.md`
+- `specs/spec-index.md` (modified)
 
-**Steps:**
+**Dependencies:** None (can run in parallel with T6-01 through T6-08)
+
+**Implementation Steps:**
 1. Add three rows to the Capability Index table:
    - SPEC-035: `release-prepare` enhancement (references/ + adaptive Step 0) — Planned, Phase 6
    - SPEC-036: `release-publish` enhancement (references/ + corrected paths) — Planned, Phase 6
    - SPEC-037: `release-run` enhancement (references/ + project-type context passing) — Planned, Phase 6
 2. Add a `v2.0` version history entry.
 
-**Verification:**
-- `specs/spec-index.md` contains SPEC-035, SPEC-036, SPEC-037 rows.
-- Version history contains a Phase 6 baseline entry.
+**Validation:**
+```bash
+grep 'SPEC-035\|SPEC-036\|SPEC-037' specs/spec-index.md
+# Expected: three matches
+```
 
-**Dependencies:** None (can run in parallel with T6-01 through T6-08)
+**Gate:** `spec-index.md` contains SPEC-035, SPEC-036, SPEC-037 rows; version history contains a Phase 6 baseline entry.
 
 ---
 
-### T6-10 — Cut `v1.6.0` Release
+### T6-10 — Cut Release `v1.6.0`
 
-**Goal:** Tag and publish the `v1.6.0` release after all workstreams are complete.
-
-**Phase:** 6 — Workstream D
-**Links:** [`plan.md §Phase 6 Exit Criteria`](plan.md)
+**Objective:** Tag and publish the `v1.6.0` release after all workstreams are complete.
 
 **Expected changes:**
 - `VERSION` file updated to `1.6.0`
@@ -395,16 +459,20 @@ to both subagents; add a `## References` section.
 - Git tag `v1.6.0` created and pushed
 - GitHub release published
 
-**Steps:**
+**Dependencies:** T6-01 through T6-09 all complete
+
+**Implementation Steps:**
 1. Run `/release-prepare` to draft `release-notes/RELEASE_NOTES.md` and bump VERSION.
 2. Review and confirm the release notes.
 3. Run `/release-publish v1.6.0` to tag, sync, validate, and publish.
 4. Run `./scripts/cleanup.sh` to update `CHANGELOG.md`.
 5. Snapshot Phase 6 → `specs/phases/phase-06/`.
 
-**Verification:**
-- `git tag --list v1.6.0` returns `v1.6.0`.
-- GitHub release `v1.6.0` is visible and has release notes.
-- `./scripts/ci-validate.sh` passes on the tagged commit.
+**Validation:**
+```bash
+cat VERSION            # Expected: 1.6.0
+git tag | grep v1.6.0  # Expected: v1.6.0
+./scripts/ci-validate.sh && echo PASS || echo FAIL
+```
 
-**Dependencies:** T6-01 through T6-09 all complete
+**Gate:** `VERSION` = `1.6.0`; git tag `v1.6.0` exists; GitHub release `v1.6.0` published with release notes; `ci-validate.sh` passes on the tagged commit.
