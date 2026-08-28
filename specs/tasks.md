@@ -1,66 +1,67 @@
 # Current Tasks — SDD Workflow Skills
 
-**Phase:** 6 — Release Skill Enhancement & Script Templates
+**Phase:** 7 — CHANGELOG Format Enforcement & Release Skill Eval Infrastructure
 
-**Version:** v1.5.0 → v1.6.0
+**Version:** v1.6.0 → v1.7.0
 
-**Target Release:** `v1.6.0`
+**Target Release:** `v1.7.0`
 
-**Status:** 🔵 Active — Phase 5 complete (v1.5.0 released); Phase 6 execution in progress
+**Status:** 🔵 Active
 
 ---
 
 > **Lifecycle notice**
 >
-> **At Phase 6 close:** This file will be snapshotted verbatim to `specs/phases/phase-06/tasks.md`
+> **At Phase 7 close:** This file will be snapshotted verbatim to `specs/phases/phase-07/tasks.md`
 > before any changes are made to the root file.
 >
-> **Phase 5 tasks** are archived in [`specs/phases/phase-05/tasks.md`](phases/phase-05/tasks.md).
+> **Phase 6 tasks** are archived in [`specs/phases/phase-06/tasks.md`](phases/phase-06/tasks.md).
 
 ---
 
-## Phase 6 — Release Skill Enhancement & Script Templates
+## Phase 7 — CHANGELOG Format Enforcement & Release Skill Eval Infrastructure
 
 ### Overview
 
-Phase 6 enriches the three release skills with authoritative reference documents and
-project-type-adaptive logic. Each skill gains a `references/` subdirectory containing
-script interface catalogs, project detection algorithms, and installer pattern guides.
-The skill bodies are updated to consume those references rather than embedding
-assumptions inline.
-
-**New reference documents:**
-- **`release-prepare/references/`** — script catalog and project detection algorithm,
-  consumed by an updated Step 0 that captures `PROJECT_TYPE` for downstream steps.
-- **`release-publish/references/`** — publish-phase execution decision tree and
-  installer pattern guide covering binary and file/skill installer patterns.
-- **`release-run/references/`** — orchestration model and subagent context template
-  that carries `PROJECT_TYPE` and install script presence flags to both subagents.
-
-**Skill body updates:** Three existing SKILL.md files are revised to branch on
-`PROJECT_TYPE`, remove stale Go-only assumptions, correct `cleanup.sh` documentation,
-and add a `## References` section.
+Phase 7 brings two major areas of improvement: CHANGELOG format enforcement and release skill
+eval infrastructure. Workstream A adds a `validate-changelog.sh` script and a canonical
+`changelog-format.md` reference so that every `cleanup.sh` run validates the release notes
+before prepending them. Workstream B builds full eval parity for the three release skills by
+adding `evals/evals.json`, `evals/train.json`, `eval-viewer/`, and `scripts/validate_skill.py`
+to each skill directory. Workstream C adds eval reference docs (`testing-workflow.md` and
+`eval-schemas.md`) to each skill's `references/` directory. Workstream D closes the phase.
 
 **Workstreams:**
-- **A**: `release-prepare` enhancement — 3 tasks
-- **B**: `release-publish` enhancement — 3 tasks
-- **C**: `release-run` enhancement — 2 tasks
+- **A**: CHANGELOG Format Enforcement — 4 tasks
+- **B**: Release Skill Eval Infrastructure — 9 tasks
+- **C**: Eval Reference Docs — 6 tasks
 - **D**: SDD Docs & Phase Close — 2 tasks
 
 ### Task Index
 
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
-| T6-01 | Create `release-prepare/references/script-reference.md` | A | [x] |
-| T6-02 | Create `release-prepare/references/project-detection.md` | A | [x] |
-| T6-03 | Update `release-prepare/SKILL.md` | A | [x] |
-| T6-04 | Create `release-publish/references/script-reference.md` | B | [x] |
-| T6-05 | Create `release-publish/references/install-script-guide.md` | B | [x] |
-| T6-06 | Update `release-publish/SKILL.md` | B | [x] |
-| T6-07 | Create `release-run/references/script-reference.md` | C | [x] |
-| T6-08 | Update `release-run/SKILL.md` | C | [x] |
-| T6-09 | Update `specs/spec-index.md` with SPEC-035–037 | D | [x] |
-| T6-10 | Cut `v1.6.0` release | D | [ ] |
+| T7-01 | Create `release-prepare/references/changelog-format.md` | A | [ ] |
+| T7-02 | Create `scripts/validate-changelog.sh` | A | [ ] |
+| T7-03 | Update `scripts/cleanup.sh` to call `validate-changelog.sh` | A | [ ] |
+| T7-04 | Update `release-prepare/SKILL.md` with format requirements section | A | [ ] |
+| T7-05 | Create `release-prepare/evals/evals.json` | B | [ ] |
+| T7-06 | Create `release-prepare/evals/train.json` | B | [ ] |
+| T7-07 | Create `release-publish/evals/evals.json` | B | [ ] |
+| T7-08 | Create `release-publish/evals/train.json` | B | [ ] |
+| T7-09 | Create `release-run/evals/evals.json` | B | [ ] |
+| T7-10 | Create `release-run/evals/train.json` | B | [ ] |
+| T7-11 | Add `eval-viewer/` to all three release skill directories | B | [ ] |
+| T7-12 | Add `scripts/validate_skill.py` to all three release skill directories | B | [ ] |
+| T7-13 | Update `scripts/ci-validate.sh` to include all three release skills | B | [ ] |
+| T7-14 | Create `release-prepare/references/testing-workflow.md` | C | [ ] |
+| T7-15 | Create `release-prepare/references/eval-schemas.md` | C | [ ] |
+| T7-16 | Create `release-publish/references/testing-workflow.md` | C | [ ] |
+| T7-17 | Create `release-publish/references/eval-schemas.md` | C | [ ] |
+| T7-18 | Create `release-run/references/testing-workflow.md` | C | [ ] |
+| T7-19 | Create `release-run/references/eval-schemas.md` | C | [ ] |
+| T7-20 | Update `specs/spec-index.md` with SPEC-038–SPEC-042 | D | [ ] |
+| T7-21 | Cut `v1.7.0` release | D | [ ] |
 
 ---
 
@@ -91,109 +92,169 @@ and add a `## References` section.
 
 | Phase | Title | Target Release |
 |-------|-------|----------------|
-| Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | **v1.7.0** |
 | Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | **v1.8.0** |
 
-> See [`plan.md §Phase 7`](plan.md) and [`plan.md §Phase 8`](plan.md) for objectives,
-> deliverables, and exit criteria. Tasks for each phase will be populated here when
-> Phase 6 is closed and the root file is rotated.
+> See [`plan.md §Phase 8`](plan.md) for objectives, deliverables, and exit criteria.
+> Tasks for Phase 8 will be populated here when Phase 7 is closed and the root file is rotated.
 
 ---
 
-## Workstream A — `release-prepare` Enhancement
+## Workstream A — CHANGELOG Format Enforcement
 
-### T6-01 — Create `release-prepare/references/script-reference.md`
+### T7-01 — Create `release-prepare/references/changelog-format.md`
 
-**Objective:** Produce a reference document cataloging every script in `scripts/` with its
-interface, environment variables, and exit codes, as seen from the prepare phase.
+**Objective:** Produce the canonical reference document describing the `CHANGELOG.md` format
+used in this repository: Keep a Changelog header block, version heading pattern, allowed section
+headings, blank-line rules, and examples of conforming vs. non-conforming entries.
 
 **Expected changes:**
-- `release-prepare/references/script-reference.md` (new file)
+- `release-prepare/references/changelog-format.md` (new file)
 
 **Dependencies:** None
 
 **Implementation Steps:**
-1. Read every script in `scripts/` (`release.sh`, `ci-release.sh`, `cleanup.sh`,
-   `ci-validate.sh`, `ci-test.sh`, `sync-skill-versions.sh`) to extract interface,
-   env vars, and exit codes.
-2. Write the reference document with: usage, arguments, environment variables, exit codes,
-   execution order in the release pipeline, and a "script presence matrix by project type"
-   table showing which scripts are expected in skill-repo vs Go vs Node.js vs Python vs docs.
-3. Include the `VERSION` file and `release-notes/` directory conventions.
+1. Read the current `CHANGELOG.md` to extract the exact format conventions in use:
+   version heading pattern (`## [vX.Y.Z] - YYYY-MM-DD`), allowed `### <Section>` headings
+   (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`), blank-line rules.
+2. Document the Keep a Changelog header block (preamble lines at top of file).
+3. Write a "conforming entry" example and a "non-conforming entry" example with annotations
+   showing what is wrong and how to fix it.
+4. Document the allowed section headings — exactly the six standard Keep a Changelog sections
+   already in use; no new headings may be added.
+5. Document blank-line discipline: one blank line between the version heading and first section,
+   one blank line between sections, no trailing blank lines before the next `## [` entry.
+6. Note that `release-notes/RELEASE_NOTES.md` must begin with a conforming version heading
+   so `validate-changelog.sh` (T7-02) and `cleanup.sh` (T7-03) can validate and prepend it.
 
 **Validation:**
 ```bash
-[ -s release-prepare/references/script-reference.md ] && echo OK || echo FAIL
+[ -s release-prepare/references/changelog-format.md ] && echo OK || echo FAIL
+grep -c 'Added\|Changed\|Deprecated\|Removed\|Fixed\|Security' \
+  release-prepare/references/changelog-format.md
+# Expected: ≥ 6 matches
+grep '\[vX\.Y\.Z\]\|YYYY-MM-DD' release-prepare/references/changelog-format.md
+# Expected: at least one match (version heading pattern)
 ```
 
-**Gate:** File exists and is non-empty; all scripts in `scripts/` are documented; script presence matrix covers all five project types.
+**Gate:** File exists and is non-empty; all six allowed section headings documented; version
+heading pattern documented; conforming and non-conforming examples present; blank-line rules documented.
 
 ---
 
-### T6-02 — Create `release-prepare/references/project-detection.md`
+### T7-02 — Create `scripts/validate-changelog.sh`
 
-**Objective:** Document the algorithm for detecting project type and the resulting workflow
-adaptations — the authoritative reference for Step 0 detection logic.
+**Objective:** Create an idempotent shell script that validates a release notes file against
+the CHANGELOG format. The script is called by `cleanup.sh` (T7-03) as a pre-flight gate.
 
 **Expected changes:**
-- `release-prepare/references/project-detection.md` (new file)
+- `scripts/validate-changelog.sh` (new file, executable)
 
-**Dependencies:** T6-01 (script names must match what's documented in `script-reference.md`)
+**Dependencies:** T7-01 (format reference must be written first to establish the rules)
 
 **Implementation Steps:**
-1. Define detection signals for each project type (skill-repo, Go binary, Node.js,
-   Python, docs-only, unknown/mixed).
-2. Write a detection algorithm section: ordered checks, first-match wins.
-3. Write an adaptation table: per project type, document which test command, version
-   file, build step, archive step, release script, and post-release cleanup to use.
-4. Document version file priority rules (when multiple version sources exist).
-5. Document the fallback for unknown/mixed projects (use `ask_followup_question`).
+1. Accept two arguments: `<release-notes-file>` and `<changelog-file>` (both paths).
+2. Validate the release notes file:
+   - Starts with a `## [vX.Y.Z] - YYYY-MM-DD` heading (first non-blank line).
+   - Contains only allowed `### <Section>` headings (`Added`, `Changed`, `Deprecated`,
+     `Removed`, `Fixed`, `Security`).
+   - No trailing blank lines at the end of the file.
+3. Exit non-zero with a human-readable error message indicating which check failed and
+   what the expected format is; reference `release-prepare/references/changelog-format.md`.
+4. Exit 0 on success with a brief confirmation message.
+5. Support `--dry-run` flag: validate only, print result, do not mutate anything.
+6. Make the script executable (`chmod +x`).
 
 **Validation:**
 ```bash
-[ -s release-prepare/references/project-detection.md ] && echo OK || echo FAIL
-grep -c 'skill-repo\|go.mod\|package.json\|pyproject' \
-  release-prepare/references/project-detection.md
-# Expected: ≥ 4 matches
+[ -x scripts/validate-changelog.sh ] && echo OK || echo FAIL
+
+# Conforming file should pass
+echo -e "## [v1.7.0] - 2026-09-01\n\n### Added\n\n- Something" > /tmp/good.md
+./scripts/validate-changelog.sh /tmp/good.md CHANGELOG.md && echo PASS || echo FAIL
+# Expected: PASS
+
+# Non-conforming file should fail
+echo -e "# v1.7.0 Release\n\n- Something" > /tmp/bad.md
+./scripts/validate-changelog.sh /tmp/bad.md CHANGELOG.md && echo PASS || echo FAIL
+# Expected: non-zero exit (FAIL expected)
 ```
 
-**Gate:** File exists and is non-empty; detection signals documented for all five project types; adaptation table covers all columns (test command, version file, build, archive, release script, skill version sync, post-release cleanup).
+**Gate:** Script exists and is executable; passes with a conforming `RELEASE_NOTES.md`; fails
+with non-zero exit and a human-readable error on a non-conforming file; `--dry-run` flag works
+without mutation.
 
 ---
 
-### T6-03 — Update `release-prepare/SKILL.md`
+### T7-03 — Update `scripts/cleanup.sh` to call `validate-changelog.sh`
 
-**Objective:** Rewrite Step 0 to use the project-detection algorithm from `references/`
-and add a `## References` section at the bottom.
+**Objective:** Add a pre-flight call to `validate-changelog.sh` in `cleanup.sh` so that a
+malformed release notes file causes `cleanup.sh` to exit non-zero with remediation guidance
+rather than silently writing a malformed CHANGELOG.
+
+**Expected changes:**
+- `scripts/cleanup.sh` (modified)
+
+**Dependencies:** T7-02
+
+**Implementation Steps:**
+1. Read `scripts/cleanup.sh` to understand its current structure and where it prepends
+   the release notes to `CHANGELOG.md`.
+2. Add a call to `./scripts/validate-changelog.sh "$RELEASE_NOTES_FILE" CHANGELOG.md`
+   immediately before the `prepend_changelog()` call (or equivalent prepend step).
+3. If `validate-changelog.sh` exits non-zero, `cleanup.sh` must exit non-zero with a
+   message: "CHANGELOG validation failed. Fix the release notes format before running
+   cleanup.sh. See release-prepare/references/changelog-format.md for the required format."
+4. Do not change any other behavior of `cleanup.sh`.
+
+**Validation:**
+```bash
+# cleanup.sh should fail when release notes are malformed
+echo -e "# bad format\n\n- item" > release-notes/RELEASE_NOTES.md
+./scripts/cleanup.sh && echo PASS || echo "EXPECTED FAIL — OK"
+# Expected: non-zero exit
+
+./scripts/ci-validate.sh && echo PASS || echo FAIL
+# Expected: PASS
+```
+
+**Gate:** `cleanup.sh` calls `validate-changelog.sh` before prepending; malformed release
+notes cause `cleanup.sh` to exit non-zero; `ci-validate.sh` still passes.
+
+---
+
+### T7-04 — Update `release-prepare/SKILL.md` with format requirements section
+
+**Objective:** Add a "RELEASE_NOTES.md format requirements" section referencing
+`references/changelog-format.md` so the agent always drafts conforming release notes, and
+add the `validate-changelog.sh` invocation to the pre-publish checklist.
 
 **Expected changes:**
 - `release-prepare/SKILL.md` (modified)
 
-**Dependencies:** T6-01, T6-02
+**Dependencies:** T7-01, T7-02
 
 **Implementation Steps:**
-1. Activate the `skill-creator` skill before making changes.
-2. Rewrite the existing Step 0 block to:
-   - Check for project type signals (`SKILL.md` files, `go.mod`, `package.json`, `pyproject.toml`)
-     in addition to the existing script presence check.
-   - Record `PROJECT_TYPE` and carry it through subsequent steps.
-   - Reference `references/project-detection.md` for the detection algorithm.
-3. Update Steps 2–8 to branch on `PROJECT_TYPE` where the behavior differs (e.g., Step 6
-   VERSION update varies by project type; Step 7 SKILL.md sync is skill-repo only).
-4. Add a `## References` section at the end:
+1. Activate the `skill-creator` skill before making changes (constitution.md §7.5).
+2. Add a "RELEASE_NOTES.md format requirements" section (or subsection within the relevant
+   step) that:
+   - States that `RELEASE_NOTES.md` must begin with `## [vX.Y.Z] - YYYY-MM-DD`.
+   - Lists the allowed `### <Section>` headings.
+   - References `references/changelog-format.md` for full details and examples.
+3. Add `./scripts/validate-changelog.sh release-notes/RELEASE_NOTES.md CHANGELOG.md`
+   to the pre-publish validation checklist in the skill (before the publish step).
+4. Update the `## References` section to include:
    ```
-   - [Script Reference](references/script-reference.md) — interfaces, env vars, exit codes
-   - [Project Detection Guide](references/project-detection.md) — detection algorithm and adaptation table
+   - [CHANGELOG Format](references/changelog-format.md) — version heading, section headings, blank-line rules
    ```
-5. Verify SKILL.md remains ≤ 500 lines.
+5. Verify `wc -l release-prepare/SKILL.md` ≤ 500.
 
 **Validation:**
 ```bash
-grep 'PROJECT_TYPE' release-prepare/SKILL.md
+grep 'changelog-format\|changelog_format' release-prepare/SKILL.md
 # Expected: at least one match
 
-grep '## References' release-prepare/SKILL.md
-# Expected: one match
+grep 'validate-changelog' release-prepare/SKILL.md
+# Expected: at least one match
 
 wc -l release-prepare/SKILL.md
 # Expected: ≤ 500
@@ -201,278 +262,464 @@ wc -l release-prepare/SKILL.md
 ./scripts/ci-validate.sh && echo PASS || echo FAIL
 ```
 
-**Gate:** `PROJECT_TYPE` present in Step 0; `## References` section present; line count ≤ 500; `ci-validate.sh` exits 0.
+**Gate:** `release-prepare/SKILL.md` references `references/changelog-format.md`; includes
+`validate-changelog.sh` in pre-publish checklist; `## References` section updated; line count
+≤ 500; `ci-validate.sh` exits 0.
 
 ---
 
-## Workstream B — `release-publish` Enhancement
+## Workstream B — Release Skill Eval Infrastructure
 
-### T6-04 — Create `release-publish/references/script-reference.md`
+### T7-05 — Create `release-prepare/evals/evals.json`
 
-**Objective:** Produce a reference document focused on the publish phase: execution path
-decision tree, per-script interface for scripts used during publish, and the corrected
-`cleanup.sh` behavior (this repo has no `dist/`/`release/` removal).
+**Objective:** Create 6 execution-quality eval prompts for `release-prepare` covering the
+required scenario dimensions.
 
 **Expected changes:**
-- `release-publish/references/script-reference.md` (new file)
+- `release-prepare/evals/evals.json` (new file)
+- `release-prepare/evals/` directory (new)
 
-**Dependencies:** None
+**Dependencies:** T7-04 (SKILL.md must be up to date before authoring evals)
 
 **Implementation Steps:**
-1. Read `scripts/release.sh`, `scripts/cleanup.sh`, `scripts/ci-validate.sh`, and
-   `scripts/sync-skill-versions.sh` to verify their actual behavior.
-2. Write an execution path decision tree: `release.sh` path vs. manual path, and
-   when each applies.
-3. Document each script's interface (usage, args, env vars, exit codes, what it does
-   and explicitly what it does NOT do).
-4. Correct the `cleanup.sh` description: this repo does NOT remove `dist/` or `release/`
-   directories — only the changelog update applies.
-5. Write a project-type adaptation table for the publish phase.
+1. Read an existing `evals.json` (e.g., `sdd-docs/evals/evals.json`) to match the schema.
+2. Write 6 eval prompts covering: (1) first-time prepare on a skill-repo, (2) Go binary
+   project with existing tag, (3) Node.js project, (4) Python project, (5) malformed VERSION
+   file (error path), (6) unknown/mixed project type (fallback to `ask_followup_question`).
+3. Each eval must include a `prompt`, `expected_behavior`, and `rubric` field (or equivalent
+   schema used by the eval runner).
 
 **Validation:**
 ```bash
-[ -s release-publish/references/script-reference.md ] && echo OK || echo FAIL
-grep 'does not\|does NOT\|no.*dist\|no.*release' \
-  release-publish/references/script-reference.md
-# Expected: at least one match confirming the cleanup.sh correction
+[ -s release-prepare/evals/evals.json ] && echo OK || echo FAIL
+python3 -c "import json; d=json.load(open('release-prepare/evals/evals.json')); print(len(d))"
+# Expected: 6
 ```
 
-**Gate:** File exists and is non-empty; `cleanup.sh` section explicitly states it does NOT remove `dist/` or `release/`; execution path decision tree covers both `release.sh` present and absent cases.
+**Gate:** File exists and is valid JSON; contains exactly 6 eval prompts; all six scenario
+dimensions are covered.
 
 ---
 
-### T6-05 — Create `release-publish/references/install-script-guide.md`
+### T7-06 — Create `release-prepare/evals/train.json`
 
-**Objective:** Document `install.sh` and `install.ps1` as generic, parameterizable templates
-that work across binary projects, skill repos, and markdown-document codebases. Both files
-must always live at the repository root.
+**Objective:** Create a trigger-training eval set with at least 20 entries covering all
+documented trigger phrases and near-miss variants for `release-prepare`.
 
 **Expected changes:**
-- `release-publish/references/install-script-guide.md` (new file)
+- `release-prepare/evals/train.json` (new file)
 
-**Dependencies:** T6-04 (script-reference.md must be written first so terminology is consistent)
+**Dependencies:** T7-05
 
 **Implementation Steps:**
-1. Read `external-references/install.sh` and `external-references/install.ps1` (binary
-   installer pattern — downloads platform archives, verifies SHA256, extracts binary).
-2. Read `install.sh` and `install.ps1` at the repo root (skill/file installer pattern —
-   downloads release archive, copies skill directories and agent YAML files to `~/.bob/`).
-3. Document the **two canonical installer patterns**:
-   - **Binary installer** (`external-references/install.sh` model): detects OS/arch, resolves
-     version via GitHub Releases API, downloads `<binary>-<version>-<platform>.tar.gz` or
-     `.zip`, verifies SHA256SUMS.txt, extracts binary, ensures `INSTALL_DIR` is on PATH.
-   - **File/skill installer** (this repo's `install.sh` model): resolves version, downloads
-     a release archive, extracts a specific list of directories/files to a target path
-     (e.g., `~/.bob/skills/`, `~/.bob/agents/`). No binary, no checksum of individual files
-     beyond the archive itself.
-4. Document the configurable variables for each pattern:
-   - `REPO`, `GH_HOST`, `VERSION`, auth token (`GH_TOKEN` / `GHE_TOKEN`)
-   - Binary pattern: `INSTALL_DIR`, `BINARY_NAME`
-   - File/skill pattern: `SKILLS_DIR`, `AGENTS_DIR` (or equivalent target directories)
-5. Document the **placement rule**: both `install.sh` and `install.ps1` must always be placed
-   at the repository root. They are the entry point users curl/pipe directly.
-6. Write a per-project-type adaptation table showing which pattern applies and what
-   variables to customize for: binary project, skill repo, docs repo, mixed (skills + agent YAML).
-7. Include a "when no install scripts exist" section — guidance the skill gives post-release
-   if neither `install.sh` nor `install.ps1` is found at root.
+1. Read `release-prepare/SKILL.md` to extract the documented trigger phrases.
+2. Read an existing `train.json` to match the schema.
+3. Write at least 20 entries including positive examples (phrases that should trigger
+   `release-prepare`) and negative/near-miss examples (e.g., "cut a release" should route
+   to `release-run`, not `release-prepare`; "publish the release" → `release-publish`).
 
 **Validation:**
 ```bash
-[ -s release-publish/references/install-script-guide.md ] && echo OK || echo FAIL
-grep 'binary installer\|file.*installer\|skill installer' \
-  release-publish/references/install-script-guide.md
-# Expected: matches for both installer patterns
-grep 'repository root\|repo root' \
-  release-publish/references/install-script-guide.md
-# Expected: at least one match for the placement rule
+[ -s release-prepare/evals/train.json ] && echo OK || echo FAIL
+python3 -c "import json; d=json.load(open('release-prepare/evals/train.json')); print(len(d))"
+# Expected: ≥ 20
 ```
 
-**Gate:** File exists and is non-empty; both installer patterns documented; placement rule (root of repository) stated; per-project-type table covers binary, skill-repo, and docs-only; "when no install scripts exist" section present.
+**Gate:** File exists and is valid JSON; contains at least 20 entries; includes both positive
+and negative/near-miss examples.
 
 ---
 
-### T6-06 — Update `release-publish/SKILL.md`
+### T7-07 — Create `release-publish/evals/evals.json`
 
-**Objective:** Fix stale Path B (Go-only assumptions), add project-type adaptive guidance,
-add install script awareness, and add a `## References` section.
+**Objective:** Create 6 execution-quality eval prompts for `release-publish`.
 
 **Expected changes:**
-- `release-publish/SKILL.md` (modified)
+- `release-publish/evals/evals.json` (new file)
+- `release-publish/evals/` directory (new)
 
-**Dependencies:** T6-04, T6-05
+**Dependencies:** None (can run in parallel with T7-05)
 
 **Implementation Steps:**
-1. Activate the `skill-creator` skill before making changes.
-2. Fix Path B (manual steps): replace Go-specific build fallback with a project-type
-   adaptive section covering non-binary projects (docs, skills, Python, Node.js).
-3. Fix the post-release cleanup description in both Path A and Path B:
-   remove the claim that `cleanup.sh` deletes `dist/` and `release/`.
-4. Rewrite the "Install Script Awareness" section using `references/install-script-guide.md`:
-   - Check for `install.sh` and `install.ps1` at the repository root.
-   - If present: note which installer pattern is in use (binary vs. file/skill) and remind
-     the user to verify archive naming matches what the install script expects.
-   - If absent: suggest creating them from the template patterns in the guide, or
-     documenting manual install steps in `README.md`.
-5. Remove the reference to `specs/release-scripts-conventions.md` (file does not exist).
-6. Add a `## References` section at the end linking all three companion files.
-7. Verify SKILL.md remains ≤ 500 lines.
+1. Write 6 eval prompts covering: (1) Path A (`release.sh` present), (2) Path B (manual,
+   skill-repo), (3) Path B (manual, binary project), (4) install script absent (fallback
+   guidance), (5) `cleanup.sh` validation failure path, (6) version tag already exists (abort path).
 
 **Validation:**
 ```bash
-grep 'dist/ and release/\|dist/.*release/' release-publish/SKILL.md
-# Expected: no matches (stale claim removed)
+[ -s release-publish/evals/evals.json ] && echo OK || echo FAIL
+python3 -c "import json; d=json.load(open('release-publish/evals/evals.json')); print(len(d))"
+# Expected: 6
+```
 
-grep 'install.sh\|install.ps1' release-publish/SKILL.md
+**Gate:** File exists and is valid JSON; contains exactly 6 eval prompts covering all required
+scenario dimensions.
+
+---
+
+### T7-08 — Create `release-publish/evals/train.json`
+
+**Objective:** Create a trigger-training eval set for `release-publish`.
+
+**Expected changes:**
+- `release-publish/evals/train.json` (new file)
+
+**Dependencies:** T7-07
+
+**Implementation Steps:**
+1. Write at least 20 entries covering documented trigger phrases and near-miss variants
+   for `release-publish`.
+
+**Validation:**
+```bash
+[ -s release-publish/evals/train.json ] && echo OK || echo FAIL
+python3 -c "import json; d=json.load(open('release-publish/evals/train.json')); print(len(d))"
+# Expected: ≥ 20
+```
+
+**Gate:** File exists and is valid JSON; contains at least 20 entries.
+
+---
+
+### T7-09 — Create `release-run/evals/evals.json`
+
+**Objective:** Create 6 execution-quality eval prompts for `release-run`.
+
+**Expected changes:**
+- `release-run/evals/evals.json` (new file)
+- `release-run/evals/` directory (new)
+
+**Dependencies:** None (can run in parallel with T7-05 and T7-07)
+
+**Implementation Steps:**
+1. Write 6 eval prompts covering: (1) happy-path skill-repo release, (2) Go binary release
+   with subagent delegation, (3) user aborts at review pause, (4) prepare subagent returns
+   error, (5) publish subagent returns error, (6) project type unknown (detection fallback).
+
+**Validation:**
+```bash
+[ -s release-run/evals/evals.json ] && echo OK || echo FAIL
+python3 -c "import json; d=json.load(open('release-run/evals/evals.json')); print(len(d))"
+# Expected: 6
+```
+
+**Gate:** File exists and is valid JSON; contains exactly 6 eval prompts covering all required
+scenario dimensions.
+
+---
+
+### T7-10 — Create `release-run/evals/train.json`
+
+**Objective:** Create a trigger-training eval set for `release-run`.
+
+**Expected changes:**
+- `release-run/evals/train.json` (new file)
+
+**Dependencies:** T7-09
+
+**Implementation Steps:**
+1. Write at least 20 entries covering documented trigger phrases and near-miss variants
+   for `release-run`.
+
+**Validation:**
+```bash
+[ -s release-run/evals/train.json ] && echo OK || echo FAIL
+python3 -c "import json; d=json.load(open('release-run/evals/train.json')); print(len(d))"
+# Expected: ≥ 20
+```
+
+**Gate:** File exists and is valid JSON; contains at least 20 entries.
+
+---
+
+### T7-11 — Add `eval-viewer/` to all three release skill directories
+
+**Objective:** Copy or symlink the shared eval-viewer pattern into each release skill's
+`eval-viewer/` subdirectory; document the copy vs. symlink decision in `decisions.md`.
+
+**Expected changes:**
+- `release-prepare/eval-viewer/` (new directory with viewer files)
+- `release-publish/eval-viewer/` (new directory with viewer files)
+- `release-run/eval-viewer/` (new directory with viewer files)
+- `specs/decisions.md` (new entry: copy vs. symlink decision)
+
+**Dependencies:** T7-05, T7-07, T7-09 (evals/ must exist first)
+
+**Implementation Steps:**
+1. Read `scripts/eval-viewer/` (or the equivalent shared path) to identify the files
+   to copy: `generate_review.py` and `viewer.html` (or equivalent).
+2. Decide: copy files to each skill directory, or symlink to the shared path. Document
+   the decision in `specs/decisions.md` with rationale (e.g., symlinks break in some CI
+   environments; copies ensure each skill is self-contained).
+3. Place the chosen pattern in each of the three `eval-viewer/` directories.
+
+**Validation:**
+```bash
+[ -d release-prepare/eval-viewer ] && echo OK || echo FAIL
+[ -d release-publish/eval-viewer ] && echo OK || echo FAIL
+[ -d release-run/eval-viewer ] && echo OK || echo FAIL
+grep 'eval-viewer\|symlink\|copy' specs/decisions.md
 # Expected: at least one match
+```
 
-grep '## References' release-publish/SKILL.md
-# Expected: one match
+**Gate:** All three `eval-viewer/` directories exist and contain viewer files; copy vs. symlink
+decision documented in `specs/decisions.md`.
 
-wc -l release-publish/SKILL.md
-# Expected: ≤ 500
+---
 
+### T7-12 — Add `scripts/validate_skill.py` to all three release skill directories
+
+**Objective:** Add per-skill Python validation wrappers to `release-prepare/scripts/`,
+`release-publish/scripts/`, and `release-run/scripts/`, matching the pattern in
+`sdd-docs/scripts/validate_skill.py`.
+
+**Expected changes:**
+- `release-prepare/scripts/validate_skill.py` (new file)
+- `release-publish/scripts/validate_skill.py` (new file)
+- `release-run/scripts/validate_skill.py` (new file)
+
+**Dependencies:** None (can run in parallel)
+
+**Implementation Steps:**
+1. Read `sdd-docs/scripts/validate_skill.py` to understand the pattern.
+2. Create a copy for each release skill directory, updating the skill name and any
+   skill-specific checks as needed.
+
+**Validation:**
+```bash
+[ -s release-prepare/scripts/validate_skill.py ] && echo OK || echo FAIL
+[ -s release-publish/scripts/validate_skill.py ] && echo OK || echo FAIL
+[ -s release-run/scripts/validate_skill.py ] && echo OK || echo FAIL
+python3 release-prepare/scripts/validate_skill.py && echo PASS || echo FAIL
+python3 release-publish/scripts/validate_skill.py && echo PASS || echo FAIL
+python3 release-run/scripts/validate_skill.py && echo PASS || echo FAIL
+```
+
+**Gate:** All three `validate_skill.py` files exist and run without error.
+
+---
+
+### T7-13 — Update `scripts/ci-validate.sh` to include all three release skills
+
+**Objective:** Add `release-prepare`, `release-publish`, and `release-run` to the CI eval
+gate so format regressions in these skills are caught automatically.
+
+**Expected changes:**
+- `scripts/ci-validate.sh` (modified)
+
+**Dependencies:** T7-12
+
+**Implementation Steps:**
+1. Read `scripts/ci-validate.sh` to understand the current validation pass structure.
+2. Add the three release skill directories to the YAML metadata pass and the eval structure
+   validation pass.
+3. Ensure `scripts/ci-validate.sh` still exits 0 on the current state of the repository.
+
+**Validation:**
+```bash
 ./scripts/ci-validate.sh && echo PASS || echo FAIL
+# Expected: PASS, with release-prepare, release-publish, release-run included
+grep 'release-prepare\|release-publish\|release-run' scripts/ci-validate.sh
+# Expected: at least three matches
 ```
 
-**Gate:** No stale `dist/`/`release/` claim in cleanup section; install script detection present; `## References` section present; line count ≤ 500; `ci-validate.sh` exits 0.
+**Gate:** `ci-validate.sh` includes all three release skill directories; exits 0 on the
+current repository state.
 
 ---
 
-## Workstream C — `release-run` Enhancement
+## Workstream C — Eval Reference Docs
 
-### T6-07 — Create `release-run/references/script-reference.md`
+### T7-14 — Create `release-prepare/references/testing-workflow.md`
 
-**Objective:** Document the orchestration model: how Phase 0 detection results are structured
-and passed to both subagents via a canonical context template — including install script presence.
+**Objective:** Document the eval-loop reference for `release-prepare`: how to author prompts,
+run the grader, interpret scores, and iterate on the SKILL.md.
 
 **Expected changes:**
-- `release-run/references/script-reference.md` (new file)
+- `release-prepare/references/testing-workflow.md` (new file)
 
-**Dependencies:** T6-01, T6-05
+**Dependencies:** T7-05, T7-06
 
 **Implementation Steps:**
-1. Write the orchestration model (release-run delegates to prepare subagent → pause →
-   publish subagent).
-2. Document the Phase 0 detection checks (exact commands to run), including:
-   - Script presence checks (`scripts/release.sh`, `scripts/build.sh`, etc.)
-   - Project type signals (`go.mod`, `package.json`, `pyproject.toml`, `*/SKILL.md`)
-   - Install script presence check: `ls install.sh install.ps1 2>/dev/null`
-3. Write the subagent context template for Phase 1 (prepare) and Phase 2 (publish),
-   including all `PROJECT_TYPE`, script-presence fields, and install script presence flags.
-4. Include a project type detection rules table.
-5. Include a script quick-reference table (role in release-run, which subagent calls it).
+1. Read an existing `testing-workflow.md` (e.g., from `sdd-docs/references/` or
+   `persona-creator/references/`) to match the pattern.
+2. Write the document covering: eval authoring guidelines, how to run the grader against
+   `evals/evals.json` and `evals/train.json`, how to interpret scores, and how to iterate.
 
 **Validation:**
 ```bash
-[ -s release-run/references/script-reference.md ] && echo OK || echo FAIL
-grep 'INSTALL_SH_PRESENT\|INSTALL_PS1_PRESENT' \
-  release-run/references/script-reference.md
-# Expected: at least one match
-grep 'Phase 1\|Phase 2' release-run/references/script-reference.md
-# Expected: both subagent context templates present
+[ -s release-prepare/references/testing-workflow.md ] && echo OK || echo FAIL
 ```
 
-**Gate:** File exists and is non-empty; Phase 1 and Phase 2 subagent context templates present; `INSTALL_SH_PRESENT` and `INSTALL_PS1_PRESENT` fields included; all five project types covered in the detection rules table.
+**Gate:** File exists and is non-empty; covers eval authoring, grader invocation, score
+interpretation, and iteration guidance.
 
 ---
 
-### T6-08 — Update `release-run/SKILL.md`
+### T7-15 — Create `release-prepare/references/eval-schemas.md`
 
-**Objective:** Update Phase 0 to capture `PROJECT_TYPE` and pass it as structured context
-to both subagents; add a `## References` section.
+**Objective:** Document the `evals.json` and `train.json` schema for `release-prepare`.
 
 **Expected changes:**
-- `release-run/SKILL.md` (modified)
+- `release-prepare/references/eval-schemas.md` (new file)
 
-**Dependencies:** T6-07
+**Dependencies:** T7-05, T7-06
 
 **Implementation Steps:**
-1. Activate the `skill-creator` skill before making changes.
-2. Expand Phase 0 detection to capture `PROJECT_TYPE` alongside the existing script
-   presence checks (add: SKILL.md glob, `go.mod`, `package.json`, `pyproject.toml` checks).
-3. Add install script presence check: `ls install.sh install.ps1 2>/dev/null`.
-4. Add a "Record for subagents" block after Phase 0 listing all values to carry forward,
-   including `INSTALL_SH_PRESENT` and `INSTALL_PS1_PRESENT`.
-5. Update the Phase 1 subagent message template to include `PROJECT_TYPE` and script
-   presence as structured fields (using the template from `references/script-reference.md`).
-6. Update the Phase 2 subagent message template similarly.
-7. Add a `## References` section at the end.
-8. Verify SKILL.md remains ≤ 500 lines.
+1. Read an existing `eval-schemas.md` to match the pattern.
+2. Document the schema for both `evals.json` (execution-quality fields) and `train.json`
+   (trigger-training fields) as used by the eval runner for `release-prepare`.
 
 **Validation:**
 ```bash
-grep 'PROJECT_TYPE' release-run/SKILL.md
-# Expected: at least one match
-
-grep 'install.sh\|install.ps1\|INSTALL_SH_PRESENT' release-run/SKILL.md
-# Expected: at least one match
-
-grep '## References' release-run/SKILL.md
-# Expected: one match
-
-wc -l release-run/SKILL.md
-# Expected: ≤ 500
-
-./scripts/ci-validate.sh && echo PASS || echo FAIL
+[ -s release-prepare/references/eval-schemas.md ] && echo OK || echo FAIL
 ```
 
-**Gate:** `PROJECT_TYPE` present in Phase 0 section; install script presence check present; `## References` section present; line count ≤ 500; `ci-validate.sh` exits 0.
+**Gate:** File exists and is non-empty; documents both `evals.json` and `train.json` schemas.
+
+---
+
+### T7-16 — Create `release-publish/references/testing-workflow.md`
+
+**Objective:** Eval-loop reference document for `release-publish`.
+
+**Expected changes:**
+- `release-publish/references/testing-workflow.md` (new file)
+
+**Dependencies:** T7-07, T7-08
+
+**Implementation Steps:**
+1. Follow the same pattern as T7-14, adapted for `release-publish`.
+
+**Validation:**
+```bash
+[ -s release-publish/references/testing-workflow.md ] && echo OK || echo FAIL
+```
+
+**Gate:** File exists and is non-empty.
+
+---
+
+### T7-17 — Create `release-publish/references/eval-schemas.md`
+
+**Objective:** Schema reference for `release-publish` evals.
+
+**Expected changes:**
+- `release-publish/references/eval-schemas.md` (new file)
+
+**Dependencies:** T7-07, T7-08
+
+**Implementation Steps:**
+1. Follow the same pattern as T7-15, adapted for `release-publish`.
+
+**Validation:**
+```bash
+[ -s release-publish/references/eval-schemas.md ] && echo OK || echo FAIL
+```
+
+**Gate:** File exists and is non-empty; documents both `evals.json` and `train.json` schemas.
+
+---
+
+### T7-18 — Create `release-run/references/testing-workflow.md`
+
+**Objective:** Eval-loop reference document for `release-run`.
+
+**Expected changes:**
+- `release-run/references/testing-workflow.md` (new file)
+
+**Dependencies:** T7-09, T7-10
+
+**Implementation Steps:**
+1. Follow the same pattern as T7-14, adapted for `release-run`.
+
+**Validation:**
+```bash
+[ -s release-run/references/testing-workflow.md ] && echo OK || echo FAIL
+```
+
+**Gate:** File exists and is non-empty.
+
+---
+
+### T7-19 — Create `release-run/references/eval-schemas.md`
+
+**Objective:** Schema reference for `release-run` evals.
+
+**Expected changes:**
+- `release-run/references/eval-schemas.md` (new file)
+
+**Dependencies:** T7-09, T7-10
+
+**Implementation Steps:**
+1. Follow the same pattern as T7-15, adapted for `release-run`.
+
+**Validation:**
+```bash
+[ -s release-run/references/eval-schemas.md ] && echo OK || echo FAIL
+```
+
+**Gate:** File exists and is non-empty; documents both `evals.json` and `train.json` schemas.
 
 ---
 
 ## Workstream D — SDD Docs & Phase Close
 
-### T6-09 — Update `specs/spec-index.md` with SPEC-035–037
+### T7-20 — Update `specs/spec-index.md` with SPEC-038–SPEC-042
 
-**Objective:** Register the three workstream deliverables as new capability areas.
+**Objective:** Register the Phase 7 deliverables as new capability areas in the spec index.
 
 **Expected changes:**
 - `specs/spec-index.md` (modified)
 
-**Dependencies:** None (can run in parallel with T6-01 through T6-08)
+**Dependencies:** None (can run in parallel)
 
 **Implementation Steps:**
-1. Add three rows to the Capability Index table:
-   - SPEC-035: `release-prepare` enhancement (references/ + adaptive Step 0) — Planned, Phase 6
-   - SPEC-036: `release-publish` enhancement (references/ + corrected paths) — Planned, Phase 6
-   - SPEC-037: `release-run` enhancement (references/ + project-type context passing) — Planned, Phase 6
-2. Add a `v2.0` version history entry.
+1. Add rows to the Capability Index table:
+   - SPEC-038: CHANGELOG format reference (`changelog-format.md`) — Planned, Phase 7
+   - SPEC-039: CHANGELOG validation script (`validate-changelog.sh`) — Planned, Phase 7
+   - SPEC-040: Release skill eval sets (`evals.json` + `train.json`, all three skills) — Planned, Phase 7
+   - SPEC-041: Release skill eval infrastructure (`eval-viewer/`, `validate_skill.py`) — Planned, Phase 7
+   - SPEC-042: Release skill eval reference docs (`testing-workflow.md`, `eval-schemas.md`) — Planned, Phase 7
+2. Add a `v2.1` version history entry.
 
 **Validation:**
 ```bash
-grep 'SPEC-035\|SPEC-036\|SPEC-037' specs/spec-index.md
-# Expected: three matches
+grep 'SPEC-038\|SPEC-039\|SPEC-040\|SPEC-041\|SPEC-042' specs/spec-index.md
+# Expected: five matches
 ```
 
-**Gate:** `spec-index.md` contains SPEC-035, SPEC-036, SPEC-037 rows; version history contains a Phase 6 baseline entry.
+**Gate:** `spec-index.md` contains SPEC-038 through SPEC-042 rows; version history contains
+a Phase 7 baseline entry.
 
 ---
 
-### T6-10 — Cut Release `v1.6.0`
+### T7-21 — Cut Release `v1.7.0`
 
-**Objective:** Tag and publish the `v1.6.0` release after all workstreams are complete.
+**Objective:** Tag and publish the `v1.7.0` release after all workstreams are complete.
 
 **Expected changes:**
-- `VERSION` file updated to `1.6.0`
+- `VERSION` file updated to `1.7.0`
 - All `*/SKILL.md` `metadata.version` fields updated via `sync-skill-versions.sh`
 - `release-notes/RELEASE_NOTES.md` written
-- Git tag `v1.6.0` created and pushed
+- Git tag `v1.7.0` created and pushed
 - GitHub release published
 
-**Dependencies:** T6-01 through T6-09 all complete
+**Dependencies:** T7-01 through T7-20 all complete
 
 **Implementation Steps:**
 1. Run `/release-prepare` to draft `release-notes/RELEASE_NOTES.md` and bump VERSION.
 2. Review and confirm the release notes.
-3. Run `/release-publish v1.6.0` to tag, sync, validate, and publish.
+3. Run `/release-publish v1.7.0` to tag, sync, validate, and publish.
 4. Run `./scripts/cleanup.sh` to update `CHANGELOG.md`.
-5. Snapshot Phase 6 → `specs/phases/phase-06/`.
+5. Snapshot Phase 7 → `specs/phases/phase-07/`.
 
 **Validation:**
 ```bash
-cat VERSION            # Expected: 1.6.0
-git tag | grep v1.6.0  # Expected: v1.6.0
+cat VERSION            # Expected: 1.7.0
+git tag | grep v1.7.0  # Expected: v1.7.0
 ./scripts/ci-validate.sh && echo PASS || echo FAIL
 ```
 
-**Gate:** `VERSION` = `1.6.0`; git tag `v1.6.0` exists; GitHub release `v1.6.0` published with release notes; `ci-validate.sh` passes on the tagged commit.
+**Gate:** `VERSION` = `1.7.0`; git tag `v1.7.0` exists; GitHub release `v1.7.0` published
+with release notes; `ci-validate.sh` passes on the tagged commit.
