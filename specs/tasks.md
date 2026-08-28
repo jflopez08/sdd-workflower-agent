@@ -6,7 +6,7 @@
 
 **Target Release:** `v1.6.0`
 
-**Status:** 🔵 Active — Phase 5 complete (v1.5.0 released); Phase 6 execution in progress
+**Status:** ✅ Complete — v1.6.0 released (2026-08-28)
 
 ---
 
@@ -60,7 +60,7 @@ and add a `## References` section.
 | T6-07 | Create `release-run/references/script-reference.md` | C | [x] |
 | T6-08 | Update `release-run/SKILL.md` | C | [x] |
 | T6-09 | Update `specs/spec-index.md` with SPEC-035–037 | D | [x] |
-| T6-10 | Cut `v1.6.0` release | D | [ ] |
+| T6-10 | Cut `v1.6.0` release | D | [x] |
 
 ---
 

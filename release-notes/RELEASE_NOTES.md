@@ -1,20 +1,14 @@
-## [v1.5.0] - 2026-08-27
+## [v1.6.0] - 2026-08-28
 
 ### Added
-- **`sdd-validate/SKILL.md`** — new skill that validates all SDD documents in a `specs/` folder against the structural rules in `specs/constitution.md`; reports gaps, missing required sections, and policy violations (`sdd-validate/`, T5-01).
-- **`sdd-validate/references/quick-reference.md`** — validation checklist reference for the `sdd-validate` skill (`sdd-validate/references/`, T5-01).
-- **`sdd-plan-next-phase/SKILL.md`** — new skill that guides drafting the next phase section in `specs/plan.md` based on current phase exit status from `specs/tasks.md` and `specs/validation.md` (`sdd-plan-next-phase/`, T5-02).
-- **`sdd-plan-next-phase/references/quick-reference.md`** — phase-planning checklist reference for the `sdd-plan-next-phase` skill (`sdd-plan-next-phase/references/`, T5-02).
-- **`specs/new-skill-candidates.md`** — gap analysis document identifying new skill candidates from Phase 4 survey (pre-cursor to T5-01/T5-02).
+- **`release-prepare/references/script-reference.md`** — authoritative catalog of all scripts called during prepare phase (`release-prepare/references/`, T6-01).
+- **`release-prepare/references/project-detection.md`** — project-type detection algorithm (Go binary vs file/skill installer) consumed by `release-prepare/SKILL.md` Step 0 (`release-prepare/references/`, T6-02).
+- **`release-publish/references/script-reference.md`** — publish-phase execution decision tree covering script presence checks and fallback paths (`release-publish/references/`, T6-04).
+- **`release-publish/references/install-script-guide.md`** — installer pattern guide covering binary and file/skill installer patterns for adaptive Path B logic (`release-publish/references/`, T6-05).
+- **`release-run/references/script-reference.md`** — orchestration model and subagent context template that carries `PROJECT_TYPE` and install script presence flags to both subagents (`release-run/references/`, T6-07).
 
 ### Changed
-- **`rotate-phase-sdd/SKILL.md`** — activated `spawn_subagent` call delegating parallel snapshot file creation to the `sdd-snapshot-agent` persona; replaced placeholder stub with production-ready subagent invocation including inline source content, variable table, post-call verification block, and JSON output schema (`rotate-phase-sdd/`, T5-03).
-- **`agents/sdd-snapshot-agent.yaml`** — updated agent definition to clarify Mode A (`spawn_subagent`) vs Mode B (interactive) and align return schema to match the activated skill call (`agents/`, T5-03).
-- **`rotate-phase-sdd/references/subagent-guide.md`** — updated to document the activated `spawn_subagent` call for snapshot delegation (`rotate-phase-sdd/references/`, T5-03).
-- **`status-sdd/SKILL.md`** — activated `spawn_subagent` call delegating large task list progress analysis to the `sdd-status-analyzer` persona; replaced placeholder stub with production-ready call including explicit persona reference and JSON array + plain-text summary output contract (`status-sdd/`, T5-04).
-- **`agents/sdd-status-analyzer.yaml`** — updated agent definition to clarify Mode A (`spawn_subagent`) vs Mode B (interactive) and align return schema (`agents/`, T5-04).
-- **`status-sdd/references/subagent-guide.md`** — updated to document the activated `spawn_subagent` call for status analysis delegation (`status-sdd/references/`, T5-04).
-- **`install.sh`** — added `sdd-validate` and `sdd-plan-next-phase` to the skills array, bringing the total managed skill count to 19 (`install.sh`, T5-05).
-- **`install.ps1`** — added `sdd-validate` and `sdd-plan-next-phase` to the skills array (`install.ps1`, T5-05).
-- **`docs/INSTALL.md`** — updated skills table and count to reflect 19 managed skills (`docs/INSTALL.md`, T5-05).
-- **`specs/`** — updated for Phase 5 close: `plan.md` advances Phase 5 to Active and marks exit criteria met, `validation.md` gates V5-01 through V5-05 set to PASS, `spec-index.md` promotes SPEC-032 and SPEC-033 to Implemented, `decisions.md` adds DEC-017 (subagent delegation strategy) and DEC-018 (scope boundaries for new skills), Phase 4 snapshot archived to `specs/phases/phase-04/` (`specs/`, T5-06–T5-08).
+- **`release-prepare/SKILL.md`** — Step 0 now detects `PROJECT_TYPE` (Go binary vs file/skill installer) via `project-detection.md` algorithm and surfaces it to downstream steps; added `## References` section (`release-prepare/`, T6-03).
+- **`release-publish/SKILL.md`** — adaptive Path B now branches on `PROJECT_TYPE`, corrects `cleanup.sh` documentation, adds install script presence checks, and references `install-script-guide.md`; added `## References` section (`release-publish/`, T6-06).
+- **`release-run/SKILL.md`** — orchestration logic updated to carry structured subagent context including `PROJECT_TYPE` and install script flags; added `## References` section (`release-run/`, T6-08).
+- **`specs/spec-index.md`** — promoted SPEC-035 (`release-prepare/references/`), SPEC-036 (`release-publish/references/`), and SPEC-037 (`release-run/references/`) to Implemented status (`specs/`, T6-09).

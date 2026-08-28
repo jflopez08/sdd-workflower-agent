@@ -1017,17 +1017,17 @@ recommendation document for new skills that would enhance the SDD workflow.
 
 ### Exit Criteria
 
-- [ ] `release-prepare/references/script-reference.md` exists and accurately documents all scripts in `scripts/`.
-- [ ] `release-prepare/references/project-detection.md` exists with detection algorithm and per-type adaptation table.
-- [ ] `release-prepare/SKILL.md` Step 0 references `references/project-detection.md` and adapts the workflow per detected type.
-- [ ] `release-publish/references/script-reference.md` exists with corrected cleanup.sh description (no `dist/` removal for this repo).
-- [ ] `release-publish/references/install-script-guide.md` exists and documents both `install.sh` and `install.ps1` with configurable variables and the two canonical installer patterns.
-- [ ] `release-publish/SKILL.md` detects `install.sh`/`install.ps1` at root and provides post-release guidance.
-- [ ] `release-publish/SKILL.md` Path B updated to be language-agnostic (not Go-only).
-- [ ] `release-run/references/script-reference.md` includes `install.sh`/`install.ps1` presence in Phase 0 detection.
-- [ ] `release-run/SKILL.md` Phase 0 captures project type and passes it to both subagents.
-- [ ] All three updated SKILL.md files remain ≤ 500 lines and pass `scripts/ci-validate.sh`.
-- [ ] Git tag `v1.6.0` created and pushed; GitHub release published.
+- [x] `release-prepare/references/script-reference.md` exists and accurately documents all scripts in `scripts/`.
+- [x] `release-prepare/references/project-detection.md` exists with detection algorithm and per-type adaptation table.
+- [x] `release-prepare/SKILL.md` Step 0 references `references/project-detection.md` and adapts the workflow per detected type.
+- [x] `release-publish/references/script-reference.md` exists with corrected cleanup.sh description (no `dist/` removal for this repo).
+- [x] `release-publish/references/install-script-guide.md` exists and documents both `install.sh` and `install.ps1` with configurable variables and the two canonical installer patterns.
+- [x] `release-publish/SKILL.md` detects `install.sh`/`install.ps1` at root and provides post-release guidance.
+- [x] `release-publish/SKILL.md` Path B updated to be language-agnostic (not Go-only).
+- [x] `release-run/references/script-reference.md` includes `install.sh`/`install.ps1` presence in Phase 0 detection.
+- [x] `release-run/SKILL.md` Phase 0 captures project type and passes it to both subagents.
+- [x] All three updated SKILL.md files remain ≤ 500 lines and pass `scripts/ci-validate.sh`.
+- [x] Git tag `v1.6.0` created and pushed; GitHub release published.
 
 ---
 
