@@ -183,6 +183,33 @@ Rules:
 **Write `release-notes/RELEASE_NOTES.md` with the same structure** — a single entry for the
 new version. Use today's date. Populate bullets from git log commits and `specs/tasks.md` deliverables.
 
+### RELEASE_NOTES.md Format Requirements
+
+`release-notes/RELEASE_NOTES.md` must conform to the rules in
+[`references/changelog-format.md`](references/changelog-format.md). Key constraints:
+
+- The file must begin with a conforming version heading — no preamble, no `# Changelog` header:
+  ```
+  ## [vX.Y.Z] - YYYY-MM-DD
+  ```
+- Only these six `### <Section>` headings are permitted: `Added`, `Changed`, `Deprecated`,
+  `Removed`, `Fixed`, `Security`. Omit sections that have no entries.
+- One blank line between the version heading and the first section; one blank line between
+  consecutive sections; no blank line between a section heading and its first bullet.
+- Each bullet follows the `` **`path/to/file`** — description (scope, T-ID). `` pattern.
+
+Refer to [`references/changelog-format.md`](references/changelog-format.md) for the full
+rules, conforming/non-conforming examples, and the quick-validation checklist.
+
+**Before running `release-publish`, validate the file:**
+
+```bash
+./scripts/validate-changelog.sh release-notes/RELEASE_NOTES.md CHANGELOG.md
+```
+
+This script exits non-zero if the heading is malformed or the version already exists in
+`CHANGELOG.md`. Fix any reported issues before proceeding.
+
 ### Example RELEASE_NOTES.md
 
 ```markdown
@@ -271,3 +298,4 @@ Print the proposed version prominently so it is easy to copy.
 
 - [Script Reference](references/script-reference.md) — interfaces, env vars, and exit codes for every script in `scripts/`
 - [Project Detection Guide](references/project-detection.md) — detection algorithm and adaptation table
+- [CHANGELOG Format](references/changelog-format.md) — version heading, section headings, blank-line rules
