@@ -28,9 +28,9 @@
 | V6-07 | T6-03 | `release-prepare/SKILL.md` contains `PROJECT_TYPE` in Step 0 | ⬜ PENDING | |
 | V6-08 | T6-03 | `release-prepare/SKILL.md` contains `## References` section | ⬜ PENDING | |
 | V6-09 | T6-03 | `wc -l release-prepare/SKILL.md` ≤ 500 | ⬜ PENDING | |
-| V6-10 | T6-04 | `release-publish/references/script-reference.md` exists and is non-empty | ⬜ PENDING | |
-| V6-11 | T6-04 | cleanup.sh section explicitly states it does NOT remove `dist/` or `release/` | ⬜ PENDING | |
-| V6-12 | T6-04 | Execution path decision tree covers `release.sh` present and absent cases | ⬜ PENDING | |
+| V6-10 | T6-04 | `release-publish/references/script-reference.md` exists and is non-empty | ✅ PASS | |
+| V6-11 | T6-04 | cleanup.sh section explicitly states it does NOT remove `dist/` or `release/` | ✅ PASS | |
+| V6-12 | T6-04 | Execution path decision tree covers `release.sh` present and absent cases | ✅ PASS | |
 | V6-13 | T6-05 | `release-publish/references/install-script-guide.md` exists and is non-empty | ⬜ PENDING | |
 | V6-14 | T6-05 | File documents both binary installer and file/skill installer patterns | ⬜ PENDING | |
 | V6-15 | T6-05 | File explicitly states placement rule (root of repository) | ⬜ PENDING | |
