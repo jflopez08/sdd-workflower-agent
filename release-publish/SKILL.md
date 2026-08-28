@@ -106,7 +106,7 @@ release is confirmed:
 ```
 
 This prepends `release-notes/RELEASE_NOTES.md` into `CHANGELOG.md` (see CHANGELOG format below)
-and removes `dist/` and `release/`. The `release-notes/RELEASE_NOTES.md` file is preserved.
+and removes any generated build artifacts. The `release-notes/RELEASE_NOTES.md` file is preserved.
 
 ### Step A5 — Report Completion
 
@@ -166,19 +166,20 @@ git tag -a <VERSION> -m "Release <VERSION>"
 git push origin <VERSION>
 ```
 
-### Step B5 — Build Binaries
+### Step B5 — Build / Package Artifacts
 
 ```bash
 ./scripts/build.sh <VERSION>
 ```
-**Fallback (no build.sh):** Build manually per the project language. For Go:
-```bash
-mkdir -p dist
-go build -ldflags "-X main.serverVersion=${VERSION#v}" -o dist/<binary>-<VERSION>-$(go env GOOS)-$(go env GOARCH) ./cmd/<binary>
-```
 
-For non-binary projects (docs, Python, Node.js), adapt accordingly.
-See `specs/release-scripts-conventions.md` for language-specific guidance.
+**Fallback (no build.sh):** Build or package manually based on project type:
+
+| Project type | What to do |
+|---|---|
+| **Binary (Go, Rust, C)** | `mkdir -p dist && go build -ldflags "-X main.serverVersion=${VERSION#v}" -o dist/<binary>-<VERSION>-$(go env GOOS)-$(go env GOARCH) ./cmd/<binary>` |
+| **Python** | `pip install build && python -m build` — produces `dist/*.whl` and `dist/*.tar.gz` |
+| **Node.js** | `npm pack` — produces a `.tgz` in the project root; move to `dist/` |
+| **Docs / Skill repo** | No build step — release assets are the repository files themselves; proceed directly to Step B6 |
 
 ### Step B6 — Package Release Archives
 
@@ -205,7 +206,7 @@ If `gh` is not available, print the manual steps and stop.
 ```
 
 **Fallback (no cleanup.sh):** Manually prepend release notes into `CHANGELOG.md` and
-`rm -rf dist/ release/`.
+remove any generated build artifact directories created in the previous steps.
 
 ---
 
@@ -279,16 +280,52 @@ confirmation prompt) if they differ.
 
 ## Install Script Awareness
 
-After publishing, the `install.sh` and `install.ps1` scripts in the project root will allow
-end-users to install the new release. They work by:
-1. Fetching the latest release tag from the GitHub API (or using `$VERSION`/`$env:VERSION`).
-2. Downloading the platform-appropriate archive from the release assets.
-3. Verifying the SHA-256 checksum against `SHA256SUMS.txt`.
-4. Extracting and installing the binary.
+Before creating the GitHub release, check whether installer scripts are present at the
+**repository root** (not in `scripts/`):
 
-Ensure the release archives are named correctly:
-- Linux/macOS: `<binary>-<version>-<os>-<arch>.tar.gz`
-- Windows: `<binary>-<version>-windows-<arch>.zip`
-- Checksums: `SHA256SUMS.txt`
+```bash
+ls install.sh install.ps1 2>/dev/null
+```
 
-See `specs/release-scripts-conventions.md` for the full installer contract.
+### If install scripts are present
+
+Identify which pattern is in use:
+
+| Pattern | Signals | Archive naming requirement |
+|---|---|---|
+| **Binary installer** | Downloads a platform archive, verifies SHA256, installs a binary | `<binary>-<version>-<os>-<arch>.tar.gz` (Linux/macOS), `<binary>-<version>-windows-<arch>.zip` (Windows), plus `SHA256SUMS.txt` |
+| **File / skill installer** | Clones the repo at the release tag or downloads a source tarball; copies directories | Source tarball naming via GitHub API — no special archive naming required |
+
+Verify that the release assets produced in Step B6 (or by `build-release.sh`) match what the
+install script expects. A mismatch in archive naming will silently break the installer for users.
+
+See [`references/install-script-guide.md`](references/install-script-guide.md) for the full
+archive naming convention, configurable variables, and per-project-type adaptation table.
+
+### If install scripts are absent
+
+Note the absence and suggest one of:
+
+**Option A — Create from template**
+Copy the appropriate reference installer and adapt the configuration block:
+- **Binary project:** copy from `external-references/install.sh` / `external-references/install.ps1`
+  and update `REPO`, `GHE_HOST`, `BINARY_NAME`, and `INSTALL_DIR`.
+- **Skill / docs repo:** copy from this repository's root `install.sh` / `install.ps1`
+  and update `REPO`, `GH_HOST`, `SKILLS_DIR`, `AGENTS_DIR`, and `SKILL_DIRS`.
+
+Place both files at the **repository root** before creating the GitHub release.
+
+**Option B — Document manual install steps in `README.md`**
+Add an `## Installation` heading that includes the release download URL or
+`gh release download` command, the exact files or directories to copy, and any post-install steps.
+
+---
+
+## References
+
+- [`references/script-reference.md`](references/script-reference.md) — Execution path decision tree,
+  per-script interfaces, and cleanup behavior.
+- [`references/install-script-guide.md`](references/install-script-guide.md) — Installer patterns,
+  archive naming conventions, configurable variables, and per-project-type adaptation.
+- [`external-references/`](../external-references/) — Reference implementations of `install.sh`
+  and `install.ps1` for binary projects.

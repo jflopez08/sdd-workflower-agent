@@ -66,7 +66,7 @@
 | T6-03 | Update `release-prepare/SKILL.md` | A | ✅ Complete |
 | T6-04 | Create `release-publish/references/script-reference.md` | B | ✅ Done |
 | T6-05 | Create `release-publish/references/install-script-guide.md` | B | ✅ Done |
-| T6-06 | Update `release-publish/SKILL.md` | B | ⬜ Pending |
+| T6-06 | Update `release-publish/SKILL.md` | B | ✅ Done |
 | T6-07 | Create `release-run/references/script-reference.md` | C | ⬜ Pending |
 | T6-08 | Update `release-run/SKILL.md` | C | ⬜ Pending |
 | T6-09 | Update `specs/spec-index.md` with SPEC-035–037 | D | ⬜ Pending |
