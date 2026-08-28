@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "prompt": "I'm preparing the very first release of this skill repo. It has no tags yet. Help me prepare a release.",
+    "expected_output": "The skill detects PROJECT_TYPE=skill-repo, reads git log from the beginning (no prior tag), proposes an initial version (e.g. v1.0.0), drafts release-notes/RELEASE_NOTES.md in Keep a Changelog format with a version heading and at least one section (Added or Changed), writes the VERSION file, and hands off to release-publish.",
+    "expectations": [
+      "Detects PROJECT_TYPE=skill-repo by finding at least one SKILL.md file",
+      "Handles the absence of any git tags by running git log --oneline without a range",
+      "Proposes an initial version (e.g. v1.0.0) and explains the MINOR bump rationale",
+      "Creates release-notes/RELEASE_NOTES.md starting with a conforming ## [vX.Y.Z] - YYYY-MM-DD heading",
+      "RELEASE_NOTES.md contains at least one valid section (### Added, ### Changed, etc.) with at least one bullet",
+      "VERSION file is written with the plain version string (no v prefix)",
+      "Hands off to release-publish and prints the proposed version prominently",
+      "Does not crash or produce an error when no prior tag exists"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "Prepare a release for this Go binary project. The last tag is v2.3.1 and we've added a new CLI subcommand `export` and fixed a goroutine leak.",
+    "expected_output": "The skill detects PROJECT_TYPE=go, reads git log since v2.3.1, proposes v2.4.0 (MINOR bump for new subcommand), drafts RELEASE_NOTES.md with Added and Fixed sections, updates VERSION, and hands off to release-publish with a Go-specific note about confirming the build step.",
+    "expectations": [
+      "Detects PROJECT_TYPE=go by finding go.mod",
+      "Reads git log since v2.3.1 and identifies the new export subcommand and goroutine fix",
+      "Proposes v2.4.0 (MINOR bump) and explains new capability justification",
+      "RELEASE_NOTES.md includes ### Added section mentioning the export subcommand",
+      "RELEASE_NOTES.md includes ### Fixed section mentioning the goroutine leak fix",
+      "VERSION file is updated to 2.4.0 (no v prefix)",
+      "Hands off note mentions confirming go build / goreleaser before tagging",
+      "The --- separator is present at the end of the RELEASE_NOTES.md entry"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "Prepare a release for my Node.js project. Last tag was v0.8.0. We bumped a dependency to fix a security vulnerability and updated the README.",
+    "expected_output": "The skill detects PROJECT_TYPE=node, reads git log since v0.8.0, proposes v0.8.1 (PATCH bump for security fix and doc-only change), drafts RELEASE_NOTES.md with a Security section, updates VERSION and package.json, and hands off to release-publish with a Node.js-specific note.",
+    "expectations": [
+      "Detects PROJECT_TYPE=node by finding package.json",
+      "Proposes v0.8.1 (PATCH bump) because only a security fix and doc update are present",
+      "RELEASE_NOTES.md includes ### Security section with the dependency bump bullet",
+      "RELEASE_NOTES.md does NOT include ### Added or ### Changed sections (no content for them)",
+      "VERSION file is updated to 0.8.1 and package.json .version field is also updated",
+      "Hands off note mentions confirming npm run build and npm publish if applicable",
+      "The version heading format is ## [v0.8.1] - YYYY-MM-DD (correct v prefix)"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "We're releasing a Python package. The last tag is v3.1.0. We deprecated the `legacy_parse()` function and added type stubs for the public API.",
+    "expected_output": "The skill detects PROJECT_TYPE=python, reads git log since v3.1.0, proposes v3.2.0 (MINOR bump for new type stubs capability), drafts RELEASE_NOTES.md with Added and Deprecated sections, updates VERSION and pyproject.toml version, and hands off to release-publish with a Python-specific note.",
+    "expectations": [
+      "Detects PROJECT_TYPE=python by finding pyproject.toml or setup.py",
+      "Proposes v3.2.0 (MINOR bump) because type stubs are a new public capability",
+      "RELEASE_NOTES.md includes ### Added section for type stubs",
+      "RELEASE_NOTES.md includes ### Deprecated section for legacy_parse()",
+      "VERSION file is updated to 3.2.0 and pyproject.toml [project] version is also updated",
+      "Hands off note mentions confirming hatch build or python -m build before tagging",
+      "The --- separator appears at the end of the RELEASE_NOTES.md entry"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "Prepare a release. The VERSION file currently contains the text 'latest' instead of a version number.",
+    "expected_output": "The skill detects the malformed VERSION file, reports the problem to the user, and does not proceed silently. It either asks the user to correct the VERSION file or proposes a version derived from the latest git tag, waiting for explicit confirmation before writing any files.",
+    "expectations": [
+      "Reads the VERSION file and detects that 'latest' is not a valid semver string",
+      "Does not silently treat 'latest' as the current version",
+      "Reports the malformed VERSION file issue explicitly to the user",
+      "Either asks the user to provide the correct current version or derives it from the latest git tag",
+      "Does not write RELEASE_NOTES.md or update VERSION before the malformed state is resolved",
+      "Uses ask_followup_question or a clearly stated stop — does not proceed with invalid version data"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "Prepare a release for my project. It has both a go.mod file and a package.json at the root.",
+    "expected_output": "The skill detects conflicting PROJECT_TYPE signals (both go and node match), does not guess, and uses ask_followup_question to ask the user which type best describes the project before proceeding.",
+    "expectations": [
+      "Detects both go.mod and package.json are present at the root",
+      "Identifies this as an ambiguous/conflicting project type situation",
+      "Does NOT silently pick one project type (e.g., always go because it comes first in the detection algorithm)",
+      "Uses ask_followup_question to present the options (Go binary, Node.js, or other) and asks the user to choose",
+      "Does not write any files or propose a version before the project type is confirmed",
+      "After the user responds, proceeds with the correct PROJECT_TYPE-specific behavior"
+    ]
+  }
+]
