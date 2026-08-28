@@ -25,23 +25,50 @@ metadata:
 Guide the user through deciding the next version and producing a `release-notes/RELEASE_NOTES.md`
 ready for `release-publish` to consume.
 
-## Step 0 — Detect Release Scripts and VERSION File
+## Step 0 — Detect Project Type, Scripts, and VERSION File
 
-Check whether this workspace has the standard release scripts and version infrastructure:
+Run the detection algorithm from [`references/project-detection.md`](references/project-detection.md)
+(first-match wins) to assign `PROJECT_TYPE`:
 
 ```bash
-ls scripts/build.sh scripts/release.sh scripts/build-release.sh scripts/cleanup.sh scripts/ci-test.sh 2>/dev/null && echo "scripts present" || echo "scripts absent"
+# 1. Skill repo — wins if any SKILL.md exists outside .git/
+find . -name 'SKILL.md' -not -path './.git/*' | grep -q . && echo "PROJECT_TYPE=skill-repo"
+
+# 2. Go binary
+[ -f go.mod ] && echo "PROJECT_TYPE=go"
+
+# 3. Node.js
+[ -f package.json ] && echo "PROJECT_TYPE=node"
+
+# 4. Python
+{ [ -f pyproject.toml ] || [ -f setup.py ] || [ -f setup.cfg ]; } && echo "PROJECT_TYPE=python"
+
+# 5. Docs-only / fallback (none of the above)
+echo "PROJECT_TYPE=docs-only"
 ```
 
-Also check for the `VERSION` file:
+If two or more signals of equal priority conflict, do not guess — use `ask_followup_question`
+to ask the user which type best describes the project (see
+[`references/project-detection.md §Fallback`](references/project-detection.md#fallback-for-unknownmixed-projects)).
+
+Record `PROJECT_TYPE` and carry it through Steps 1–8.
+
+Also check for the standard release scripts and `VERSION` file:
+
 ```bash
+ls scripts/release.sh scripts/ci-release.sh scripts/cleanup.sh scripts/ci-test.sh \
+   scripts/sync-skill-versions.sh 2>/dev/null
 cat VERSION 2>/dev/null || echo "VERSION file absent"
 ```
 
 Record:
+- `PROJECT_TYPE` (set above — used to branch behavior in Steps 2–8)
 - Which scripts are present (used conditionally in steps below)
 - Whether a `VERSION` file exists and its current value
-- If `scripts/build-release.sh` is present — this is the **preferred** release pipeline
+- If `scripts/release.sh` is present — this is the **primary** release pipeline entry point
+
+See [`references/script-reference.md`](references/script-reference.md) for each script's
+interface, environment variables, and exit codes.
 
 ## Step 1 — Read the Last Tag and Git Log
 
@@ -72,11 +99,21 @@ If no SDD docs exist at all, derive the scope from the git log only.
 For large docs or slow filesystems, spawn subagents to read `specs/tasks.md` and `specs/plan.md`
 in parallel, then combine results.
 
-## Step 3 — Read the VERSION File
+## Step 3 — Read the Current Version
 
-If `VERSION` exists, read it:
+The source of truth for the current version depends on `PROJECT_TYPE`
+(see [`references/project-detection.md §Version file priority rules`](references/project-detection.md#version-file-priority-rules)):
+
+| PROJECT_TYPE | Version source |
+|---|---|
+| `skill-repo` | `VERSION` file (plain text, repo root) |
+| `go` | `VERSION` file if present; otherwise latest `git tag` |
+| `node` | `VERSION` file if present; otherwise `package.json` `.version` |
+| `python` | `VERSION` file if present; otherwise `pyproject.toml` `[project] version` |
+| `docs-only` | `VERSION` file if present; otherwise latest `git tag` |
+
 ```bash
-cat VERSION
+cat VERSION 2>/dev/null || git describe --tags --abbrev=0
 ```
 
 The version in `VERSION` is the **current** version (no `v` prefix, e.g. `1.8.2`).
@@ -165,9 +202,17 @@ new version. Use today's date. Populate bullets from git log commits and `specs/
 ---
 ```
 
-## Step 6 — Update VERSION File (if present)
+## Step 6 — Update the Version Source
 
-If a `VERSION` file exists, it should be updated to the new version before tagging:
+Update the version before tagging. The correct target depends on `PROJECT_TYPE`:
+
+| PROJECT_TYPE | Action |
+|---|---|
+| `skill-repo` | `echo "<VERSION>" > VERSION` |
+| `go` | `echo "<VERSION>" > VERSION` (if present); ensure the tag itself is the Go version |
+| `node` | `echo "<VERSION>" > VERSION` (if present) **and** update `package.json` `.version` to keep them in sync |
+| `python` | `echo "<VERSION>" > VERSION` (if present) **and** update `pyproject.toml` `[project] version` |
+| `docs-only` | `echo "<VERSION>" > VERSION` (if present); otherwise the tag alone is sufficient |
 
 ```bash
 echo "<NEW_VERSION_WITHOUT_V>" > VERSION
@@ -178,14 +223,21 @@ For example, for release `v1.9.0`: `echo "1.9.0" > VERSION`
 Also update any version references in `README.md` (the `| **Current Version** |` table row)
 to match `v<VERSION>`. See `specs/root-files-conventions.md` for the CI consistency requirement.
 
-## Step 7 — Update Skill Metadata Versions (SDD Workspace only)
+## Step 7 — Sync Skill Metadata Versions (skill-repo only)
 
-If this project is the SDD skills workspace, update the `metadata.version` field in every
-`SKILL.md` to the new MAJOR.MINOR version (strip the patch segment):
+Skip this step if `PROJECT_TYPE` is not `skill-repo`.
+
+For skill-repo projects, update the `metadata.version` field in every `SKILL.md` to the new
+MAJOR.MINOR version (strip the patch segment):
 - Tag `v1.9.0` → metadata version `"1.9"`
 - Tag `v2.0.0` → metadata version `"2.0"`
 
-Use `search_and_replace` across all `*/SKILL.md` files:
+If `scripts/sync-skill-versions.sh` is present, run it (it reads `VERSION` automatically):
+```bash
+./scripts/sync-skill-versions.sh
+```
+
+Otherwise use `search_and_replace` across all `*/SKILL.md` files:
 ```
 search:  version: "1.8"
 replace: version: "1.9"
@@ -200,10 +252,22 @@ Tell the user:
 > Release notes are at `release-notes/RELEASE_NOTES.md`. Review and edit them if needed,
 > then run `/release-publish <VERSION>` to tag, build, and publish.
 >
-> If `scripts/build-release.sh` is present, `/release-publish` will use it as the canonical
-> pipeline (build → package → tag → push → GitHub release → cleanup) in a single command.
+> If `scripts/release.sh` is present, `/release-publish` will use it as the canonical
+> pipeline (version sync → validate → commit → tag → push → GitHub release) in a single command.
 
-If `scripts/build.sh` was **not** found in Step 0, warn the user that the publish step will
-need to build manually.
+Include a `PROJECT_TYPE`-specific note:
+
+| PROJECT_TYPE | Note for the user |
+|---|---|
+| `skill-repo` | `release.sh` handles everything including `sync-skill-versions.sh` and `ci-validate.sh`. |
+| `go` | The publish step will need `go build` / `goreleaser` — confirm the build step before tagging. |
+| `node` | Confirm `npm run build` (if applicable) and `npm publish` (if publishing to a registry) before tagging. |
+| `python` | Confirm `hatch build` / `python -m build` and any registry publish step before tagging. |
+| `docs-only` | No build step required; the tag + GitHub release with notes is the full publish. |
 
 Print the proposed version prominently so it is easy to copy.
+
+## References
+
+- [Script Reference](references/script-reference.md) — interfaces, env vars, and exit codes for every script in `scripts/`
+- [Project Detection Guide](references/project-detection.md) — detection algorithm and adaptation table
