@@ -52,7 +52,7 @@ and add a `## References` section.
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
 | T6-01 | Create `release-prepare/references/script-reference.md` | A | [x] |
-| T6-02 | Create `release-prepare/references/project-detection.md` | A | [ ] |
+| T6-02 | Create `release-prepare/references/project-detection.md` | A | [x] |
 | T6-03 | Update `release-prepare/SKILL.md` | A | [x] |
 | T6-04 | Create `release-publish/references/script-reference.md` | B | [x] |
 | T6-05 | Create `release-publish/references/install-script-guide.md` | B | [x] |
