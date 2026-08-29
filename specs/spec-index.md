@@ -72,11 +72,11 @@ Use this file to quickly answer:
 | SPEC-035 | `release-prepare` enhancement (references/, adaptive Step 0, project detection) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-01–T6-03`](tasks.md), [`plan.md §Phase 6`](plan.md) |
 | SPEC-036 | `release-publish` enhancement (references/, corrected cleanup, language-agnostic paths) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-04–T6-05`](tasks.md), [`plan.md §Phase 6`](plan.md) |
 | SPEC-037 | `release-run` enhancement (references/, project-type context passing to subagents) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-06–T6-07`](tasks.md), [`plan.md §Phase 6`](plan.md) |
-| SPEC-038 | CHANGELOG format enforcement (`references/changelog-format.md`, `validate-changelog.sh`) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream A`](plan.md) |
-| SPEC-039 | Release skill eval infrastructure (`evals/`, `eval-viewer/`, `scripts/validate_skill.py` for all three release skills) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream B`](plan.md) |
-| SPEC-040 | Release skill eval reference docs (`references/testing-workflow.md`, `references/eval-schemas.md` per release skill) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream C`](plan.md) |
-| SPEC-041 | Release skill subagent personas (`release-changelog-validator`, `release-notes-formatter`, `release-qa-reviewer` — pending go/no-go evaluation) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream A`](plan.md) |
-| SPEC-042 | `sdd-populate-tasks` new skill (translate `plan.md` deliverables into populated `tasks.md`) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream B`](plan.md) |
+| SPEC-038 | CHANGELOG format reference (`changelog-format.md`) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream A`](plan.md) |
+| SPEC-039 | CHANGELOG validation script (`validate-changelog.sh`) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream A`](plan.md) |
+| SPEC-040 | Release skill eval sets (`evals.json` + `train.json`, all three skills) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream B`](plan.md) |
+| SPEC-041 | Release skill eval infrastructure (`eval-viewer/`, `validate_skill.py`) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream B`](plan.md) |
+| SPEC-042 | Release skill eval reference docs (`testing-workflow.md`, `eval-schemas.md`) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream C`](plan.md) |
 | SPEC-043 | Deferred skill candidate re-evaluation (`sdd-eval-runner`, `sdd-review-pr`, `sdd-risk-update`) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream C`](plan.md), [`new-skill-candidates.md`](new-skill-candidates.md) |
 
 ---
@@ -267,9 +267,8 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 - **v2.0** (Phase 6 baseline): Replaced placeholder SPEC-034 with SPEC-035, SPEC-036,
   SPEC-037 (release skill enhancements — Planned, Phase 6 v1.6.0). Each maps to the
   three workstreams in `plan.md §Phase 6`.
-- **v2.1** (Phase 7/8 baseline): Added SPEC-038 (CHANGELOG format enforcement), SPEC-039
-  (release skill eval infrastructure), SPEC-040 (release skill eval reference docs) as
-  Planned Phase 7 items. Added SPEC-041 (release skill subagent personas — pending
-  go/no-go evaluation), SPEC-042 (`sdd-populate-tasks` new skill), SPEC-043 (deferred
-  skill candidate re-evaluation) as Planned Phase 8 items. Updated Roadmap Overview to
-  include Phase 7 and Phase 8 with target releases v1.7.0 and v1.8.0 respectively.
+- **v2.1** (Phase 7 baseline): Added SPEC-038 (CHANGELOG format reference), SPEC-039
+  (CHANGELOG validation script), SPEC-040 (release skill eval sets), SPEC-041 (release
+  skill eval infrastructure), SPEC-042 (release skill eval reference docs) as Planned
+  Phase 7 items. Added SPEC-043 (deferred skill candidate re-evaluation) as a Planned
+  Phase 8 item.
