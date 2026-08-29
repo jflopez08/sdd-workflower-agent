@@ -1,0 +1,122 @@
+[
+  {
+    "query": "/release-publish v1.9.0",
+    "trigger": true
+  },
+  {
+    "query": "Cut the release for v2.0.0",
+    "trigger": true
+  },
+  {
+    "query": "Tag and publish the release binaries",
+    "trigger": true
+  },
+  {
+    "query": "Run the release pipeline for v1.9.0",
+    "trigger": true
+  },
+  {
+    "query": "Publish the release to GitHub",
+    "trigger": true
+  },
+  {
+    "query": "Cut the release",
+    "trigger": true
+  },
+  {
+    "query": "Push the release tag",
+    "trigger": true
+  },
+  {
+    "query": "Release-notes are ready — publish the release",
+    "trigger": true
+  },
+  {
+    "query": "Tag and publish v2.1.0",
+    "trigger": true
+  },
+  {
+    "query": "Run the release pipeline",
+    "trigger": true
+  },
+  {
+    "query": "Push the version tag and create the GitHub release",
+    "trigger": true
+  },
+  {
+    "query": "Create a GitHub release for v1.10.0",
+    "trigger": true
+  },
+  {
+    "query": "release-prepare is done, now publish the release",
+    "trigger": true
+  },
+  {
+    "query": "RELEASE_NOTES.md is ready, go ahead and publish",
+    "trigger": true
+  },
+  {
+    "query": "Build, tag, and ship v3.0.0",
+    "trigger": true
+  },
+  {
+    "query": "Run build-release.sh for version 1.9.0",
+    "trigger": true
+  },
+  {
+    "query": "Execute the release pipeline for v2.0.0",
+    "trigger": true
+  },
+  {
+    "query": "Cut and ship the v1.8.2 patch release",
+    "trigger": true
+  },
+  {
+    "query": "Push the git tag and upload the release assets",
+    "trigger": true
+  },
+  {
+    "query": "Publish and deploy v1.9.0 to GitHub",
+    "trigger": true
+  },
+  {
+    "query": "Prepare a release",
+    "trigger": false
+  },
+  {
+    "query": "What should the next version be?",
+    "trigger": false
+  },
+  {
+    "query": "Draft release notes for v2.0.0",
+    "trigger": false
+  },
+  {
+    "query": "/release-prepare",
+    "trigger": false
+  },
+  {
+    "query": "What's changed since the last tag?",
+    "trigger": false
+  },
+  {
+    "query": "Run the full release workflow end-to-end",
+    "trigger": false
+  },
+  {
+    "query": "/release-run",
+    "trigger": false
+  },
+  {
+    "query": "Do the full release — prepare notes and publish",
+    "trigger": false
+  },
+  {
+    "query": "Write a PR description for the release branch",
+    "trigger": false
+  },
+  {
+    "query": "Create a Jira ticket for the v2.0.0 release",
+    "trigger": false
+  }
+]
