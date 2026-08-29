@@ -58,7 +58,7 @@ to each skill directory. Workstream C adds eval reference docs (`testing-workflo
 | T7-15 | Create `release-prepare/references/eval-schemas.md` | C | [x] |
 | T7-16 | Create `release-publish/references/testing-workflow.md` | C | [x] |
 | T7-17 | Create `release-publish/references/eval-schemas.md` | C | [x] |
-| T7-18 | Create `release-run/references/testing-workflow.md` | C | [ ] |
+| T7-18 | Create `release-run/references/testing-workflow.md` | C | [x] |
 | T7-19 | Create `release-run/references/eval-schemas.md` | C | [ ] |
 | T7-20 | Update `specs/spec-index.md` with SPEC-038–SPEC-042 | D | [ ] |
 | T7-21 | Cut `v1.7.0` release | D | [ ] |
