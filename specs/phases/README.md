@@ -49,13 +49,27 @@ At the close of each phase:
 | Phase 3 | Script Modernization & Skill Enhancement | ✅ Complete | v1.2.0 → v1.3.0 | `specs/phases/phase-03/` |
 | Phase 4 | Eval Infrastructure & Skill Quality Validation | ✅ Complete | v1.3.0 → v1.4.0 | `specs/phases/phase-04/` |
 | Phase 5 | New Skills, Subagent Personas & Workflow Completion | ✅ Complete | v1.4.0 → v1.5.0 | `specs/phases/phase-05/` |
-| Phase 6 | Release Skill Enhancement & Script Templates | 🔵 Active | v1.5.0 → v1.6.0 | — |
-| Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | 📋 Planned | v1.6.0 → v1.7.0 | — |
-| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | 📋 Planned | v1.7.0 → v1.8.0 | — |
+| Phase 6 | Release Skill Enhancement & Script Templates | ✅ Complete | v1.5.0 → v1.6.0 | `specs/phases/phase-06/` |
+| Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | ✅ Complete | v1.6.0 → v1.7.0 | `specs/phases/phase-07/` |
+| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | 🔵 Active | v1.7.0 → v1.8.0 | — |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 7 — CHANGELOG Format Enforcement & Release Skill Eval Infrastructure
+
+- **Snapshot:** `specs/phases/phase-07/`
+- **Closed:** 2025-07-14
+- **Version:** v1.7.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
+
+### Phase 6 — Release Skill Enhancement & Script Templates
+
+- **Snapshot:** `specs/phases/phase-06/`
+- **Closed:** 2025-07-07
+- **Version:** v1.6.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 5 — New Skills, Subagent Personas & Workflow Completion
 

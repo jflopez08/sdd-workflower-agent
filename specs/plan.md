@@ -1034,7 +1034,7 @@ recommendation document for new skills that would enhance the SDD workflow.
 ## Phase 7 — CHANGELOG Format Enforcement & Release Skill Eval Infrastructure
 
 **Target Release:** v1.7.0
-**Status:** 📋 Planned
+**Status:** ✅ Complete (2025-07-14)
 **Depends On:** Phase 6 complete (v1.6.0 released)
 
 ### Objectives
@@ -1191,7 +1191,7 @@ recommendation document for new skills that would enhance the SDD workflow.
 ## Phase 8 — Subagent Personas for Release Skills & Deferred Skill Candidates
 
 **Target Release:** v1.8.0
-**Status:** 📋 Planned
+**Status:** 🔧 In Progress
 **Depends On:** Phase 7 complete (v1.7.0 released)
 
 ### Objectives
