@@ -1,0 +1,102 @@
+[
+  {
+    "query": "Prepare a release",
+    "trigger": true
+  },
+  {
+    "query": "What should the next version be?",
+    "trigger": true
+  },
+  {
+    "query": "Draft release notes for everything since v1.8.0",
+    "trigger": true
+  },
+  {
+    "query": "We finished a workstream, time to tag a release",
+    "trigger": true
+  },
+  {
+    "query": "What's changed since the last tag?",
+    "trigger": true
+  },
+  {
+    "query": "/release-prepare",
+    "trigger": true
+  },
+  {
+    "query": "I need to prepare for a release — what version bump do we need?",
+    "trigger": true
+  },
+  {
+    "query": "Draft the release notes before we publish",
+    "trigger": true
+  },
+  {
+    "query": "What work has accumulated since the last tag?",
+    "trigger": true
+  },
+  {
+    "query": "Help me decide whether this should be a minor or patch release",
+    "trigger": true
+  },
+  {
+    "query": "Write release-notes/RELEASE_NOTES.md for v2.1.0",
+    "trigger": true
+  },
+  {
+    "query": "We finished Phase 7 — prepare the release notes and propose a version",
+    "trigger": true
+  },
+  {
+    "query": "What commits have landed since v1.9.0?",
+    "trigger": true
+  },
+  {
+    "query": "Identify what's changed since the last release and propose a semver bump",
+    "trigger": true
+  },
+  {
+    "query": "Time to prep a release — analyze git history and draft the changelog entry",
+    "trigger": true
+  },
+  {
+    "query": "cut a release",
+    "trigger": false
+  },
+  {
+    "query": "Run the full release pipeline for v2.0.0",
+    "trigger": false
+  },
+  {
+    "query": "/release-run",
+    "trigger": false
+  },
+  {
+    "query": "Tag and publish the release",
+    "trigger": false
+  },
+  {
+    "query": "Publish the release",
+    "trigger": false
+  },
+  {
+    "query": "/release-publish v1.9.0",
+    "trigger": false
+  },
+  {
+    "query": "Push the git tag and create the GitHub release",
+    "trigger": false
+  },
+  {
+    "query": "Run the release pipeline — tag, build, and publish",
+    "trigger": false
+  },
+  {
+    "query": "Create a Jira ticket for the upcoming release",
+    "trigger": false
+  },
+  {
+    "query": "Write a PR description for the feature branch",
+    "trigger": false
+  }
+]
