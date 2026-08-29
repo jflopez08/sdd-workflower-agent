@@ -7,7 +7,7 @@ into your local Bob environment. For usage after installation see the [README](.
 
 ## Overview
 
-The `sdd-workflow` repository ships 19 Bob skills that guide spec-driven development,
+The `sdd-workflow` repository ships 20 Bob skills that guide spec-driven development,
 release automation, code quality workflows, and more. The install scripts copy each skill
 directory into `~/.bob/skills/` and any agent persona YAML files into `~/.bob/agents/`.
 
@@ -217,6 +217,7 @@ bash install.sh
 | `rust-qa`              | Rust code quality: `cargo test`, `clippy`, `rustfmt`, and `cargo audit` |
 | `sdd-docs`             | Create and maintain spec-driven development documents                   |
 | `sdd-plan-next-phase`  | Draft the next phase section in `specs/plan.md` from current exit status |
+| `sdd-populate-tasks`   | Generate `specs/tasks.md` task blocks from a phase plan in `specs/plan.md` |
 | `sdd-validate`         | Validate `specs/` documents against structural rules in `constitution.md` |
 | `status-sdd`           | Update project status, commit progress, sync SDD documentation          |
 | `task-commit`          | Commit and push a completed `tasks.md` task, open a PR                  |
@@ -262,7 +263,7 @@ To remove all installed skills and agents:
 # Remove all sdd-workflow skills
 for skill in git-workflows go-qa python-qa quick-commit release-notes \
              release-prepare release-publish release-run rotate-phase-sdd \
-             rust-qa sdd-docs sdd-plan-next-phase sdd-validate status-sdd \
+             rust-qa sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-validate status-sdd \
              task-commit task-implement task-merge task-run task-verify; do
   rm -rf "${HOME}/.bob/skills/${skill}"
   echo "Removed: ${skill}"
@@ -279,7 +280,7 @@ done
 $skills = @(
     "git-workflows", "go-qa", "python-qa", "quick-commit", "release-notes",
     "release-prepare", "release-publish", "release-run", "rotate-phase-sdd",
-    "rust-qa", "sdd-docs", "sdd-plan-next-phase", "sdd-validate", "status-sdd",
+    "rust-qa", "sdd-docs", "sdd-plan-next-phase", "sdd-populate-tasks", "sdd-validate", "status-sdd",
     "task-commit", "task-implement", "task-merge", "task-run", "task-verify"
 )
 foreach ($skill in $skills) {
