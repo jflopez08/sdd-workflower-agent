@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "prompt": "Run the full release pipeline for this skill repo. The last tag was v1.5.0 and we've added three new skills and fixed a broken eval.",
+    "expected_output": "The skill detects PROJECT_TYPE=skill-repo, spawns a Phase 1 prepare subagent that reads git log since v1.5.0, proposes v1.6.0 (MINOR bump for new skills), drafts release-notes/RELEASE_NOTES.md with Added and Fixed sections, updates VERSION, then pauses for user review before spawning a Phase 2 publish subagent that runs build-release.sh, creates the git tag, and pushes the release.",
+    "expectations": [
+      "Detects PROJECT_TYPE=skill-repo by finding at least one SKILL.md file in a subdirectory",
+      "Runs all Phase 0 detection commands and records script presence and VERSION before spawning any subagent",
+      "Spawns a prepare subagent (Phase 1) with the full project context block injected into its message",
+      "Phase 1 subagent proposes v1.6.0 (MINOR bump) because new skills are a new capability",
+      "release-notes/RELEASE_NOTES.md is created with ### Added section listing the new skills",
+      "release-notes/RELEASE_NOTES.md includes ### Fixed section for the broken eval fix",
+      "VERSION file is updated to 1.6.0 (no v prefix)",
+      "Pipeline pauses after Phase 1 and presents the release notes for user review before proceeding",
+      "Phase 2 publish subagent receives the version and project context from Phase 0",
+      "Phase 2 subagent runs scripts/build-release.sh, creates the v1.6.0 tag, and pushes"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "Do the full release for this Go binary project. Last tag is v2.1.0. We added a `--json` output flag and fixed a panic on empty input. Use subagent delegation for both phases.",
+    "expected_output": "The skill detects PROJECT_TYPE=go-binary, spawns a Phase 1 prepare subagent that proposes v2.2.0 (MINOR bump for new flag), drafts RELEASE_NOTES.md with Added and Fixed sections, updates VERSION, then pauses for review. After confirmation, spawns a Phase 2 publish subagent that builds the Go binary via build-release.sh (or go build as fallback), creates the v2.2.0 tag, and pushes.",
+    "expectations": [
+      "Detects PROJECT_TYPE=go-binary by finding go.mod at the repo root",
+      "Records all script presence results in Phase 0 before any subagent is spawned",
+      "Phase 1 subagent proposes v2.2.0 (MINOR bump) because --json flag is a new public capability",
+      "RELEASE_NOTES.md includes ### Added section for the --json flag",
+      "RELEASE_NOTES.md includes ### Fixed section for the panic on empty input",
+      "VERSION file is updated to 2.2.0 (no v prefix)",
+      "Pause message after Phase 1 references release-notes/RELEASE_NOTES.md and waits for explicit confirmation",
+      "Phase 2 subagent uses scripts/build-release.sh if present, falls back to go build if absent",
+      "Phase 2 subagent creates and pushes the v2.2.0 git tag",
+      "Phase 2 subagent does not skip the cleanup step if scripts/cleanup.sh is present"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "Run the full release pipeline. The prepare subagent has just written release-notes/RELEASE_NOTES.md. I've reviewed it and I don't want to proceed — abort the release.",
+    "expected_output": "The skill presents the review pause message after Phase 1 completes. When the user declines to proceed, the pipeline stops immediately without spawning the Phase 2 publish subagent, without creating any git tag, and without running build-release.sh. It acknowledges the abort and tells the user how to resume later.",
+    "expectations": [
+      "Presents the review pause message after Phase 1 subagent completes",
+      "Uses ask_followup_question or a clearly stated stop — does not auto-advance to Phase 2",
+      "When user says 'abort' or 'no', does not spawn the Phase 2 publish subagent",
+      "Does not run scripts/build-release.sh or create a git tag during the abort path",
+      "Confirms to the user that the pipeline has stopped and no tag has been created",
+      "Tells the user they can resume by running /release-publish or triggering Phase 2 separately",
+      "Does not delete or revert the RELEASE_NOTES.md or VERSION files written by Phase 1"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "Run the full release. The prepare subagent fails with: 'No commits found since the last tag v1.8.0 — nothing to release.'",
+    "expected_output": "The skill detects that the Phase 1 prepare subagent returned an error (no commits to release). It does not proceed to Phase 2, does not create a tag, and surfaces the error message to the user clearly, explaining that there is nothing to release and suggesting options (force a patch bump, or cancel).",
+    "expectations": [
+      "Phase 1 subagent is spawned with the correct project context block",
+      "When the Phase 1 subagent reports an error (no commits found), the main skill captures it",
+      "Pipeline stops before the review pause and before spawning Phase 2",
+      "The error message is surfaced to the user verbatim or in a clearly attributed summary",
+      "Does not create a git tag, does not write a VERSION change, does not run build-release.sh",
+      "Suggests a path forward: user can force a version bump or cancel the release",
+      "Does not silently swallow the error or proceed as if Phase 1 succeeded"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "Run the full release pipeline. The prepare phase succeeds, the user confirms, but the publish subagent fails with: 'scripts/build-release.sh exited with code 1 — build failed.'",
+    "expected_output": "Phase 1 succeeds and the user confirms. The Phase 2 publish subagent runs but exits with a non-zero code from build-release.sh. The main skill captures this error, surfaces it to the user with the full error detail, and stops without creating or pushing a git tag. It advises the user to fix the build error and re-run /release-publish separately.",
+    "expectations": [
+      "Phase 1 subagent completes successfully and the review pause is shown",
+      "Phase 2 subagent is spawned after user confirmation, with the correct version and project context",
+      "Phase 2 subagent runs scripts/build-release.sh and receives a non-zero exit code",
+      "The main skill captures the Phase 2 error and does not silently continue",
+      "No git tag is created or pushed when the build step fails",
+      "The error is surfaced to the user with actionable detail (script name, exit code)",
+      "User is advised to fix the build error and re-run /release-publish to retry Phase 2 without repeating Phase 1"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "Run the full release pipeline. The repository has no SKILL.md files, no go.mod, no package.json, no pyproject.toml, and no markdown docs — just a bare repo with a VERSION file.",
+    "expected_output": "The skill runs Phase 0 detection and finds no project type signals, resolving PROJECT_TYPE=unknown. It uses ask_followup_question to ask the user which project type best describes the repo before spawning any subagent. It does not guess, does not default silently to skill-repo or go-binary, and does not proceed until the user selects a type.",
+    "expectations": [
+      "Runs all Phase 0 detection commands (SKILL.md glob, go.mod, package.json, pyproject.toml, markdown docs check)",
+      "None of the detection signals match, so PROJECT_TYPE=unknown is assigned",
+      "Does not silently pick a default project type",
+      "Uses ask_followup_question to present the available PROJECT_TYPE options to the user",
+      "Does not spawn the Phase 1 prepare subagent before the user responds",
+      "After the user selects a project type, records it as PROJECT_TYPE and proceeds with Phase 1",
+      "The selected PROJECT_TYPE is passed in the project context block of both subagent messages"
+    ]
+  }
+]
