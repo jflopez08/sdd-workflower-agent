@@ -44,6 +44,7 @@ SKILL_DIRS=(
     "rotate-phase-sdd"
     "rust-qa"
     "sdd-docs"
+    "sdd-populate-tasks"
     "sdd-plan-next-phase"
     "sdd-validate"
     "status-sdd"
