@@ -40,7 +40,7 @@
 | V8-19 | T8-08 | Both install scripts are syntactically valid | ⬜ PENDING | |
 | V8-20 | T8-09 | `docs/INSTALL.md` includes `sdd-populate-tasks` in the skills table | ⬜ PENDING | |
 | V8-21 | T8-10 | `sdd-eval-runner` re-evaluation completed with evidence | ⬜ PENDING | |
-| V8-22 | T8-11 | `sdd-review-pr` re-evaluation completed with evidence | ⬜ PENDING | |
+| V8-22 | T8-11 | `sdd-review-pr` re-evaluation completed with evidence | ✅ PASS | Deferred; no task-merge eval corpus in repo; promotion condition unmet |
 | V8-23 | T8-12 | `sdd-risk-update` re-evaluation completed with evidence | ⬜ PENDING | |
 | V8-24 | T8-13 | `specs/new-skill-candidates.md` contains Phase 8 disposition entries for all three candidates | ⬜ PENDING | |
 | V8-25 | T8-14 | `specs/spec-index.md` contains SPEC-043 through SPEC-047 | ⬜ PENDING | |

@@ -26,7 +26,7 @@ eval failure modes and trigger analysis.
 | 2 | `sdd-plan-next-phase` | P0 | ✅ Yes | **Go** |
 | 3 | `sdd-populate-tasks` | P1 | No | **Go** |
 | 4 | `sdd-eval-runner` | P2 | No | **Deferred** |
-| 5 | `sdd-review-pr` | P2 | No | **Conditional Go** |
+| 5 | `sdd-review-pr` | P2 | No | **Deferred** |
 | 6 | `sdd-risk-update` | P3 | No | **Deferred** |
 
 ---
@@ -211,12 +211,17 @@ in an inconsistent state.
 references task ID, constitution constraints satisfied, verification commands passing.
 Either approves the PR or lists specific required changes before merge.
 
-**Go/No-Go rationale:** **Conditional Go.** The gap is real but partially covered by
-`task-merge` + `task-verify`. The incremental value is the SDD-specific constitution check
-and task-marker verification. Recommend authoring this as a lightweight extension to
-`task-merge` (via a `--sdd` flag or reference doc) rather than a separate skill, unless
-Phase 5 eval results show that `task-merge` is frequently used without the SDD checks.
-Revisit at Phase 5 retrospective.
+**Go/No-Go rationale:** **Deferred** (re-evaluated T8-11). The original **Conditional Go**
+verdict was contingent on Phase 7 `task-merge` usage data showing an SDD-specific PR pass
+rate below 85%. As of the T8-11 re-evaluation, `task-merge` has no eval corpus in this
+repository — it is an external platform skill not tracked by the SDD project's CI eval gate.
+The 7 skill directories with `evals/evals.json` files (threshold reached after Phase 8:
+`release-prepare`, `release-run`, `rotate-phase-sdd`, `sdd-docs`, `sdd-populate-tasks`,
+`status-sdd`, and `external-references/persona-creator`) do not include `task-merge`.
+Without an SDD-specific PR pass-rate signal, the promotion condition cannot be satisfied.
+The gap remains real but is partially mitigated by the existing `task-merge` + `task-verify`
+combination. Revisit when a `task-merge` eval set covering SDD PR scenarios is available —
+likely Phase 9 or later.
 
 ---
 
