@@ -1,14 +1,25 @@
-## [v1.6.0] - 2026-08-28
+## [v1.7.0] - 2026-08-28
 
 ### Added
-- **`release-prepare/references/script-reference.md`** — catalogs all 8 `scripts/` scripts with usage, arguments, environment variables, exit codes, pipeline execution order, a script-presence matrix for 5 project types, and `VERSION`/`release-notes/` conventions (T6-01).
-- **`release-publish/references/script-reference.md`** — documents the Path A / Path B execution-path decision tree, per-script interfaces for `release.sh`, `cleanup.sh`, `ci-validate.sh`, and `sync-skill-versions.sh`, and a project-type adaptation table; explicitly records that `cleanup.sh` does not remove `dist/` or `release/` in this repo (T6-04).
-- **`release-publish/references/install-script-guide.md`** — documents both canonical installer patterns (binary model and file/skill model) with configurable variable tables, placement rules, per-project-type adaptation table, and a "when no install scripts exist" section (T6-05).
-- **`release-run/references/script-reference.md`** — documents the orchestration model, Phase 0 detection commands (including `install.sh`/`install.ps1` presence checks), subagent context templates for Phase 1 (prepare) and Phase 2 (publish), a project-type detection rules table covering all five project types, and a script quick-reference table (T6-07).
-- **`release-prepare/references/project-detection.md`** — restored reference doc for project-type detection logic (T6-03).
+- **`release-prepare/references/changelog-format.md`** — canonical Keep a Changelog format reference, used by `validate-changelog.sh` and as an authoritative guide for release notes authors (T7-01).
+- **`scripts/validate-changelog.sh`** — validates `release-notes/RELEASE_NOTES.md` for correct Keep a Changelog structure before prepending to `CHANGELOG.md`; called automatically by `cleanup.sh` (T7-02).
+- **`release-prepare/evals/evals.json`** — 6 execution-quality eval prompts covering the full release-prepare workflow (T7-05).
+- **`release-prepare/evals/train.json`** — trigger-training eval set for release-prepare skill activation (T7-06).
+- **`release-publish/evals/evals.json`** — 6 execution-quality eval prompts covering the full release-publish workflow (T7-07).
+- **`release-publish/evals/train.json`** — trigger-training eval set for release-publish skill activation (T7-08).
+- **`release-run/evals/evals.json`** — 6 execution-quality eval prompts covering the full release-run orchestration workflow (T7-09).
+- **`release-run/evals/train.json`** — trigger-training eval set for release-run skill activation (T7-10).
+- **`*/eval-viewer/`** — interactive eval result viewer added to all three release skill directories (`release-prepare/`, `release-publish/`, `release-run/`) (T7-11).
+- **`*/scripts/validate_skill.py`** — skill validation script added to all three release skill directories (T7-12).
+- **`release-prepare/references/testing-workflow.md`** — eval testing workflow reference for release-prepare (T7-14).
+- **`release-prepare/references/eval-schemas.md`** — eval schema reference for release-prepare (T7-15).
+- **`release-publish/references/testing-workflow.md`** — eval testing workflow reference for release-publish (T7-16).
+- **`release-publish/references/eval-schemas.md`** — eval schema reference for release-publish (T7-17).
+- **`release-run/references/testing-workflow.md`** — eval testing workflow reference for release-run (T7-18).
+- **`release-run/references/eval-schemas.md`** — eval schema reference for release-run (T7-19).
+- **`specs/spec-index.md`** — SPEC-038–SPEC-042 registered covering eval infrastructure and CHANGELOG format enforcement (T7-20).
 
 ### Changed
-- **`release-prepare/SKILL.md`** — Step 0 rewritten with a first-match project detection algorithm that assigns `PROJECT_TYPE` (`skill-repo` / `go` / `node` / `python` / `docs-only`) and carries it through Steps 3, 6, 7, and 8 where behavior differs by project type; `## References` section added linking `project-detection.md` and `script-reference.md` (T6-03).
-- **`release-publish/SKILL.md`** — Path B build fallback replaced with a project-type adaptive table covering Binary (Go/Rust/C), Python, Node.js, and Docs/Skill repos; Install Script Awareness section rewritten to detect `install.sh`/`install.ps1`, distinguish binary vs. file/skill patterns, verify archive naming alignment, and suggest creation from template when absent; broken `specs/release-scripts-conventions.md` reference removed; `## References` section added (T6-05, T6-06).
-- **`release-run/SKILL.md`** — Phase 0 expanded with project-type detection (SKILL.md glob, `go.mod`, `package.json`, `pyproject.toml`) and install script presence check; "Record for subagents" block added to assemble full context in Phase 0 and pass it verbatim to Phase 1 and Phase 2 subagent messages; `## References` section added (T6-08).
-- **`specs/`** — Phase 6 tasks and roadmap populated; Phase 5 snapshot rotated to `specs/phases/phase-05/`; Phase 6 validation gates V6-01–V6-35 set to ✅ PASS; Phase 6 snapshot committed to `specs/phases/phase-06/` (T6-09, T6-10).
+- **`scripts/cleanup.sh`** — now calls `validate-changelog.sh` as a pre-flight check before prepending `release-notes/RELEASE_NOTES.md` to `CHANGELOG.md`; aborts with a non-zero exit code if validation fails (T7-03).
+- **`release-prepare/SKILL.md`** — `## Format Requirements` section added documenting the mandatory Keep a Changelog structure, valid section headings, and linking to `changelog-format.md` (T7-04).
+- **`scripts/ci-validate.sh`** — structure validation extended to cover all three release skill directories (`release-prepare/`, `release-publish/`, `release-run/`), including their `evals/`, `eval-viewer/`, and `scripts/` sub-directories (T7-13).
