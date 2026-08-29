@@ -842,3 +842,110 @@ must be re-synced — documented as a maintenance step in each skill's `testing-
   command.
 
 ---
+
+## DEC-020: Subagent persona disposition for release skill candidates
+
+- **Date:** Phase 8
+- **Status:** Accepted
+- **Scope:** Architecture — subagent persona creation
+- **Related Docs:** [`plan.md §Phase 8 Workstream A`](plan.md), [`tasks.md T8-01`](tasks.md), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills)
+
+### Context
+
+Phase 8 Workstream A requires a go/no-go verdict for three candidate subagent personas before
+any agent YAML files or parent SKILL.md modifications are authored. The three candidates were
+identified during Phase 7 planning and are each associated with one or more release skills:
+
+| Persona | Delegated From | Rationale Summary |
+|---------|---------------|-------------------|
+| `release-changelog-validator` | `release-prepare`, `cleanup.sh` | Validates `RELEASE_NOTES.md` format against `references/changelog-format.md`; returns structured pass/fail with line-level errors |
+| `release-notes-formatter` | `release-prepare` | Given a raw commit log or partial notes, drafts a conforming `RELEASE_NOTES.md` section |
+| `release-qa-reviewer` | `release-run` | Post-publish QA check: verifies tag pushed, GitHub release visible, `CHANGELOG.md` updated, install scripts reference the new version |
+
+Evaluation uses the three-criterion framework from DEC-017:
+
+1. **Isolation benefit** — work is self-contained; a summary-back is sufficient for the parent to continue.
+2. **Context size savings** — delegating reduces parent-skill context length meaningfully.
+3. **Idempotency** — the subagent can be retried on failure without side effects.
+
+Phase 7 eval corpus used as evidence: `release-prepare/evals/evals.json` (6 cases),
+`release-run/evals/evals.json` (6 cases). `release-publish` had `train.json` only at Phase 7
+close; its eval cases were incorporated into `release-run` coverage (eval cases 2 and 5 test
+the publish subagent path directly).
+
+### Decision
+
+#### Disposition Table
+
+| Persona | Isolation | Context Savings | Idempotency | Verdict | Evidence |
+|---------|-----------|----------------|-------------|---------|----------|
+| `release-changelog-validator` | ✅ Pass | ✅ Pass | ✅ Pass | **Go** | `release-prepare` eval cases 2–4 each require a correctly formatted changelog entry; no automated format gate existed in the skill prior to Phase 8; absence is a measurable quality gap. |
+| `release-notes-formatter` | ❌ Fail | ❌ Fail | ✅ Pass | **Deferred** | Formatting release notes is structurally integral to `release-prepare` Steps 1–5; the subagent would require deep context re-injection (git log, `PROJECT_TYPE`, completed tasks, version) and the parent would need to re-integrate output into its own write step — no clean isolation boundary exists. Context savings are negligible because the parent already holds the commit log and task history in memory. |
+| `release-qa-reviewer` | ✅ Pass | ✅ Pass | ✅ Pass | **Go** | `release-run` eval cases 1 and 2 end after the publish step with no subsequent validation that the tag is visible on GitHub and `CHANGELOG.md` was updated; absence creates a correctness gap in the post-publish QA path. |
+
+#### Criterion-by-Criterion Detail
+
+**`release-changelog-validator`**
+
+- *Isolation benefit:* The validator reads exactly two inputs (`release-notes/RELEASE_NOTES.md`
+  and `references/changelog-format.md`) and returns a structured pass/fail report with
+  line-level errors. The parent skill (`release-prepare` Step 5) needs only the pass/fail
+  result to decide whether to proceed — no raw file content from the subagent is needed.
+- *Context size savings:* Delegating prevents the parent from loading `changelog-format.md`
+  rule text and running format-check logic inline. The parent receives a compact summary
+  (pass/fail + error list). For skills already near the 500-line eval complexity limit, this
+  is a meaningful reduction.
+- *Idempotency:* The validator is read-only. Re-running it after fixing a format error returns
+  a fresh result with no state accumulated from the prior run.
+
+**`release-notes-formatter`**
+
+- *Isolation benefit:* Failed. The formatter would need the full git log, `PROJECT_TYPE`,
+  the resolved version string, completed task IDs, and the Keep a Changelog format rules to
+  produce a usable draft. This is the same context the parent already consumed in Steps 1–4.
+  Spawning a subagent would duplicate that context injection, and the parent must then
+  integrate the subagent's draft into its own file-write step — no clean summary-back boundary.
+  `release-prepare` Step 2 already notes an optional inline parallelization pattern (spawning
+  subagents to read `specs/tasks.md` and `specs/plan.md`) as the correct granularity for that
+  skill; formatting itself is not separable.
+- *Context size savings:* Failed. No meaningful reduction — the parent already holds the
+  commit log and task/plan summaries in memory. A formatter subagent would consume the same
+  tokens plus spawn overhead.
+- *Idempotency:* Passed. The formatter writes a single file and could be retried. This is
+  insufficient to override both failed criteria.
+
+**`release-qa-reviewer`**
+
+- *Isolation benefit:* The reviewer checks post-publish state: git tag reachable from remote,
+  GitHub release API responds with the expected version, `CHANGELOG.md` head entry matches
+  the new version, install scripts reference the new version. All inputs are deterministic
+  read-only checks; the summary (pass/fail per check) is all `release-run` needs.
+- *Context size savings:* The parent (`release-run`) would otherwise need to run and
+  interpret multiple shell commands inline after Phase 2 completes. Delegating keeps Phase 2
+  completion clean and surfaces any QA gaps as a single structured report.
+- *Idempotency:* Fully read-only. Safe to re-run any number of times.
+
+### Alternatives Considered
+
+- **All three as Go** — Rejected for `release-notes-formatter`; the isolation-benefit
+  criterion exists precisely to prevent fragmenting a coherent skill step into a subagent
+  that requires duplicated context and tight output coupling.
+- **All three as Deferred** — Rejected; `release-changelog-validator` and `release-qa-reviewer`
+  pass all three criteria cleanly and their absence creates measurable eval gaps documented in
+  Phase 7 eval results.
+- **Conditional Go for `release-notes-formatter`** — Rejected; Conditional Go requires two of
+  three criteria to pass. Only idempotency passes here (one of three). The decision rule
+  requires Deferred when isolation benefit fails.
+
+### Consequences
+
+- `agents/release-changelog-validator.yaml` and `agents/release-qa-reviewer.yaml` are created
+  in T8-02, along with corresponding `references/subagent-guide.md` files and parent SKILL.md
+  updates.
+- `release-notes-formatter` is deferred with no agent YAML created. It is recorded here for
+  audit completeness. It may be re-evaluated in a future phase if `release-prepare` is
+  refactored to separate the commit-log ingestion step from the markdown-formatting step.
+- T8-03 creates no `references/subagent-guide.md` files because no Conditional Go verdicts
+  were issued. T8-03 is effectively a no-op for this disposition set.
+
+---

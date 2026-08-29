@@ -19,8 +19,8 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| V8-01 | T8-01 | `specs/decisions.md` contains DEC-019 disposition table for all three candidate personas | ⬜ PENDING | |
-| V8-02 | T8-01 | Evidence from Phase 7 eval results cited for each persona | ⬜ PENDING | |
+| V8-01 | T8-01 | `specs/decisions.md` contains DEC-020 disposition table for all three candidate personas | ✅ PASS | `specs/decisions.md` DEC-020 (DEC-019 was already taken by eval-viewer decision) |
+| V8-02 | T8-01 | Evidence from Phase 7 eval results cited for each persona | ✅ PASS | `release-prepare/evals/evals.json` cases 2–4 cited; `release-run/evals/evals.json` cases 1–2 cited |
 | V8-03 | T8-02 | For each Go persona: `agents/<name>.yaml` exists | ⬜ PENDING | |
 | V8-04 | T8-02 | For each Go persona: `release-<skill>/references/subagent-guide.md` exists | ⬜ PENDING | |
 | V8-05 | T8-02 | For each Go persona: parent SKILL.md contains `spawn_subagent` call | ⬜ PENDING | |
