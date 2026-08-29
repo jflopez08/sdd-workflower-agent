@@ -223,6 +223,44 @@ resume (e.g. "Run `/release-publish <VERSION>` directly after fixing the issue")
 
 ---
 
+## Phase 3 — Post-Publish QA (via subagent)
+
+After Phase 2 completes successfully, spawn `release-qa-reviewer` to verify that the tag,
+GitHub release, CHANGELOG.md, and install scripts are all consistent with the new version.
+See [`references/subagent-guide.md`](references/subagent-guide.md) for the full call pattern,
+output schema, and failure modes.
+
+```javascript
+spawn_subagent({
+  name: "general",
+  description: `
+    You are release-qa-reviewer. Run post-publish QA checks for the release just completed.
+
+    ## Project context (from Phase 0 detection)
+
+    VERSION: ${VERSION}
+    PROJECT_TYPE: ${PROJECT_TYPE}
+
+    Install script presence:
+    - install.sh: INSTALL_SH_PRESENT=${INSTALL_SH_PRESENT}
+    - install.ps1: INSTALL_PS1_PRESENT=${INSTALL_PS1_PRESENT}
+
+    Run all four QA checks and return all three canonical output schema sections:
+    - Check Results
+    - Summary
+    - Failures
+  `
+})
+```
+
+**Await subagent completion.** Then:
+
+- If **Summary** shows all checks passed: present the final success message to the user.
+- If **Failures** is non-empty: surface each failure with its remediation. Do not mark the
+  release as complete until the user confirms the failures are resolved or explicitly accepts them.
+
+---
+
 ## Error Handling
 
 If either Phase 1 or Phase 2 subagent fails:
@@ -239,3 +277,5 @@ If either Phase 1 or Phase 2 subagent fails:
 
 - [`references/script-reference.md`](references/script-reference.md) — Full Phase 0 detection
   commands, project type detection rules, and subagent context templates for Phase 1 and Phase 2.
+- [`references/subagent-guide.md`](references/subagent-guide.md) — When and how to spawn
+  `release-qa-reviewer`; output schema and failure modes for Phase 3 QA checks.

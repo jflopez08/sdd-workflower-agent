@@ -43,7 +43,7 @@ Workstream D closes the phase.
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
 | T8-01 | Disposition table for candidate personas (DEC-020) | A | [x] |
-| T8-02 | Create Go-verdict persona agents and guides | A | [ ] |
+| T8-02 | Create Go-verdict persona agents and guides | A | [x] |
 | T8-03 | Create Conditional-Go reference guides | A | [ ] |
 | T8-04 | Create `sdd-populate-tasks/SKILL.md` | B | [ ] |
 | T8-05 | Create `sdd-populate-tasks/references/quick-reference.md` | B | [ ] |

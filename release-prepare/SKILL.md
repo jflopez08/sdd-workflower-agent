@@ -201,7 +201,31 @@ new version. Use today's date. Populate bullets from git log commits and `specs/
 Refer to [`references/changelog-format.md`](references/changelog-format.md) for the full
 rules, conforming/non-conforming examples, and the quick-validation checklist.
 
-**Before running `release-publish`, validate the file:**
+**Before running `release-publish`, validate the file using the `release-changelog-validator`
+subagent.** See [`references/subagent-guide.md`](references/subagent-guide.md) for the full
+call pattern, output schema, and failure modes.
+
+```javascript
+// Spawn the validator after writing release-notes/RELEASE_NOTES.md
+spawn_subagent({
+  name: "general",
+  description: `
+    You are release-changelog-validator. Validate the release notes file for format compliance.
+
+    File to validate: release-notes/RELEASE_NOTES.md
+    Format reference: release-prepare/references/changelog-format.md
+    Also check that the version heading does not already appear in CHANGELOG.md.
+
+    Target version being prepared: ${VERSION}
+  `
+})
+```
+
+If the subagent returns **PASS**: continue to Step 6.
+If the subagent returns **FAIL**: fix each reported error, then re-spawn to confirm before
+proceeding. Do not advance to Step 6 with unresolved format errors.
+
+Alternatively, the validation script can be run directly:
 
 ```bash
 ./scripts/validate-changelog.sh release-notes/RELEASE_NOTES.md CHANGELOG.md
@@ -299,3 +323,4 @@ Print the proposed version prominently so it is easy to copy.
 - [Script Reference](references/script-reference.md) — interfaces, env vars, and exit codes for every script in `scripts/`
 - [Project Detection Guide](references/project-detection.md) — detection algorithm and adaptation table
 - [CHANGELOG Format](references/changelog-format.md) — version heading, section headings, blank-line rules
+- [Subagent Guide](references/subagent-guide.md) — when and how to spawn `release-changelog-validator`; output schema and failure modes
