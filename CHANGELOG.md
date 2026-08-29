@@ -8,6 +8,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 
 
+## [v1.6.0] - 2026-08-28
+
+### Added
+- **`release-prepare/references/script-reference.md`** — catalogs all 8 `scripts/` scripts with usage, arguments, environment variables, exit codes, pipeline execution order, a script-presence matrix for 5 project types, and `VERSION`/`release-notes/` conventions (T6-01).
+- **`release-publish/references/script-reference.md`** — documents the Path A / Path B execution-path decision tree, per-script interfaces for `release.sh`, `cleanup.sh`, `ci-validate.sh`, and `sync-skill-versions.sh`, and a project-type adaptation table; explicitly records that `cleanup.sh` does not remove `dist/` or `release/` in this repo (T6-04).
+- **`release-publish/references/install-script-guide.md`** — documents both canonical installer patterns (binary model and file/skill model) with configurable variable tables, placement rules, per-project-type adaptation table, and a "when no install scripts exist" section (T6-05).
+- **`release-run/references/script-reference.md`** — documents the orchestration model, Phase 0 detection commands (including `install.sh`/`install.ps1` presence checks), subagent context templates for Phase 1 (prepare) and Phase 2 (publish), a project-type detection rules table covering all five project types, and a script quick-reference table (T6-07).
+- **`release-prepare/references/project-detection.md`** — restored reference doc for project-type detection logic (T6-03).
+
+### Changed
+- **`release-prepare/SKILL.md`** — Step 0 rewritten with a first-match project detection algorithm that assigns `PROJECT_TYPE` (`skill-repo` / `go` / `node` / `python` / `docs-only`) and carries it through Steps 3, 6, 7, and 8 where behavior differs by project type; `## References` section added linking `project-detection.md` and `script-reference.md` (T6-03).
+- **`release-publish/SKILL.md`** — Path B build fallback replaced with a project-type adaptive table covering Binary (Go/Rust/C), Python, Node.js, and Docs/Skill repos; Install Script Awareness section rewritten to detect `install.sh`/`install.ps1`, distinguish binary vs. file/skill patterns, verify archive naming alignment, and suggest creation from template when absent; broken `specs/release-scripts-conventions.md` reference removed; `## References` section added (T6-05, T6-06).
+- **`release-run/SKILL.md`** — Phase 0 expanded with project-type detection (SKILL.md glob, `go.mod`, `package.json`, `pyproject.toml`) and install script presence check; "Record for subagents" block added to assemble full context in Phase 0 and pass it verbatim to Phase 1 and Phase 2 subagent messages; `## References` section added (T6-08).
+- **`specs/`** — Phase 6 tasks and roadmap populated; Phase 5 snapshot rotated to `specs/phases/phase-05/`; Phase 6 validation gates V6-01–V6-35 set to ✅ PASS; Phase 6 snapshot committed to `specs/phases/phase-06/` (T6-09, T6-10).
+
+---
 
 
 ## [v1.5.0] - 2026-08-27
