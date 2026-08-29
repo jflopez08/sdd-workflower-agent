@@ -790,3 +790,55 @@ overlap with existing skills (`sdd-docs`, `status-sdd`) or grow unbounded.
   is a feature, not a limitation.
 
 ---
+
+## DEC-019: Copy eval-viewer files into each release skill directory
+
+- **Date:** Phase 5
+- **Status:** Accepted
+- **Scope:** Eval infrastructure — per-skill viewer distribution
+- **Related Docs:** [`plan.md §Phase 5 Workstream B`](plan.md), [`tasks.md T7-11`](tasks.md), [`DEC-015`](#dec-015-shared-eval-viewer-instead-of-per-skill-copies)
+
+### Context
+
+DEC-015 established a single shared eval-viewer at `scripts/eval-viewer/` for the Phase 4 SDD
+skills (`sdd-docs`, `rotate-phase-sdd`, `status-sdd`), relying on reviewer docs to reference the
+shared path. Phase 5 adds eval infrastructure to three release skills (`release-prepare`,
+`release-publish`, `release-run`). The same distribution question arises: share via the single
+`scripts/eval-viewer/` path, or place copies inside each skill directory.
+
+### Decision
+
+Copy `generate_review.py` and `viewer.html` from `scripts/eval-viewer/` into each release skill's
+own `eval-viewer/` subdirectory. The release skills are designed as self-contained teaching and
+reference units — a practitioner working from within `release-prepare/` should find all relevant
+scripts alongside that skill without navigating to a repo-level `scripts/` directory.
+
+Symlinks were rejected because:
+
+- Symlinks break silently in ZIP archives, some container environments, and CI systems that do
+  shallow checkouts or cross-platform copies — reducing portability without any benefit.
+- Copies are discovered by `find`, `ls`, and standard file-listing tools without symlink
+  resolution, making the presence of the viewer obvious from a directory listing alone.
+
+The performance of DEC-015 is not contradicted: the `scripts/eval-viewer/` source remains the
+authoritative template. When the viewer is updated, all three skill `eval-viewer/` directories
+must be re-synced — documented as a maintenance step in each skill's `testing-workflow.md`.
+
+### Alternatives Considered
+
+- **Shared `scripts/eval-viewer/` path only (no per-skill copy)** — Rejected; the release skill
+  directories are meant to be navigable independently. A reviewer working through
+  `release-prepare/` references would need to know to look in `scripts/eval-viewer/` rather than
+  finding the viewer alongside the skill they are evaluating.
+- **Symlinks** — Rejected; see portability concerns above.
+
+### Consequences
+
+- Each release skill `eval-viewer/` is a verbatim copy of `scripts/eval-viewer/` at the time
+  it is created.
+- `testing-workflow.md` in each release skill must note that `eval-viewer/` is a copy and must
+  be re-synced when `scripts/eval-viewer/` changes.
+- No new machinery is needed; `cp -r scripts/eval-viewer/ <skill>/eval-viewer/` is the sync
+  command.
+
+---

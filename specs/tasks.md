@@ -51,7 +51,7 @@ to each skill directory. Workstream C adds eval reference docs (`testing-workflo
 | T7-08 | Create `release-publish/evals/train.json` | B | [x] |
 | T7-09 | Create `release-run/evals/evals.json` | B | [x] |
 | T7-10 | Create `release-run/evals/train.json` | B | [x] |
-| T7-11 | Add `eval-viewer/` to all three release skill directories | B | [ ] |
+| T7-11 | Add `eval-viewer/` to all three release skill directories | B | [x] |
 | T7-12 | Add `scripts/validate_skill.py` to all three release skill directories | B | [ ] |
 | T7-13 | Update `scripts/ci-validate.sh` to include all three release skills | B | [ ] |
 | T7-14 | Create `release-prepare/references/testing-workflow.md` | C | [ ] |
