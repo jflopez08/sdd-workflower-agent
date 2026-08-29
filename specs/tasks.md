@@ -48,7 +48,7 @@ Workstream D closes the phase.
 | T8-04 | Create `sdd-populate-tasks/SKILL.md` | B | [x] |
 | T8-05 | Create `sdd-populate-tasks/references/quick-reference.md` | B | [x] |
 | T8-06 | Create `sdd-populate-tasks/evals/evals.json` | B | [x] |
-| T8-07 | Create `sdd-populate-tasks/evals/train.json` | B | [ ] |
+| T8-07 | Create `sdd-populate-tasks/evals/train.json` | B | [x] |
 | T8-08 | Update `install.sh` and `install.ps1` for `sdd-populate-tasks` | B | [ ] |
 | T8-09 | Update `docs/INSTALL.md` skill count and table | B | [ ] |
 | T8-10 | Re-evaluate `sdd-eval-runner` against expanded eval corpus | C | [ ] |
