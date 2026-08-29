@@ -25,7 +25,7 @@ eval failure modes and trigger analysis.
 | 1 | `sdd-validate` | P0 | ✅ Yes | **Go** |
 | 2 | `sdd-plan-next-phase` | P0 | ✅ Yes | **Go** |
 | 3 | `sdd-populate-tasks` | P1 | No | **Go** |
-| 4 | `sdd-eval-runner` | P2 | No | **Go** |
+| 4 | `sdd-eval-runner` | P2 | No | **Deferred** |
 | 5 | `sdd-review-pr` | P2 | No | **Conditional Go** |
 | 6 | `sdd-risk-update` | P3 | No | **Deferred** |
 
@@ -171,11 +171,13 @@ created, each prompt executed, outputs saved in the required format, `grade-skil
 run with results displayed, `eval-viewer` HTML generated with a link for review, and
 feedback ingestion ready.
 
-**Go/No-Go rationale:** **Go.** Phase 4 explicitly built the eval infrastructure and declared
-it would be exercised manually in Phase 4 and automated in later phases. The testing-workflow
-docs are complete; this skill would make them executable. Suitable for Phase 6 (after Phase 5
-delivers the new skills and stabilizes the eval set size to include `sdd-validate` and
-`sdd-plan-next-phase`).
+**Go/No-Go rationale:** **Deferred** (re-evaluated T8-10). The original **Go** verdict was
+conditional on the eval corpus reaching a critical mass. As of the T8-10 re-evaluation, only
+**7 skill directories** have `evals/evals.json` files (threshold: ≥ 10). The three release
+skills added in Phase 7 (`release-prepare`, `release-run`, and one additional) bring the
+count to 7, still 3 short of the threshold. An automated orchestration skill before the corpus
+is wide enough would add tooling debt with insufficient benefit. Revisit when the eval corpus
+reaches 10 or more skill directories — likely Phase 9.
 
 ---
 

@@ -51,7 +51,7 @@ Workstream D closes the phase.
 | T8-07 | Create `sdd-populate-tasks/evals/train.json` | B | [x] |
 | T8-08 | Update `install.sh` and `install.ps1` for `sdd-populate-tasks` | B | [x] |
 | T8-09 | Update `docs/INSTALL.md` skill count and table | B | [x] |
-| T8-10 | Re-evaluate `sdd-eval-runner` against expanded eval corpus | C | [ ] |
+| T8-10 | Re-evaluate `sdd-eval-runner` against expanded eval corpus | C | [x] |
 | T8-11 | Re-evaluate `sdd-review-pr` using Phase 7 `task-merge` usage data | C | [ ] |
 | T8-12 | Re-evaluate `sdd-risk-update` against `risk-register.md` row count | C | [ ] |
 | T8-13 | Update `specs/new-skill-candidates.md` with Phase 8 dispositions | C | [ ] |
