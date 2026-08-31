@@ -252,10 +252,12 @@ A dedicated skill would close the loop on risk tracking at phase boundaries.
 applied (status changed to 🟢 or 🔵), any new risks from phase execution appended, and a
 summary of remaining 🔴 Open risks for the phase rotation gate.
 
-**Go/No-Go rationale:** **Deferred.** The gap exists but the workflow is adequately covered
-by the `rotate-phase-sdd` Step 2 procedure for projects at current scale. The risk register
-pattern becomes higher value at Phase 6+ when more concurrent workstreams are running.
-Revisit when `specs/risk-register.md` grows to more than 10 active rows.
+**Go/No-Go rationale:** **Deferred** (re-evaluated T8-12). The original **Deferred** verdict
+was contingent on `specs/risk-register.md` growing to more than 10 active rows. As of the
+T8-12 re-evaluation, the register contains **7 active rows** (R-01 through R-07), still 3
+short of the threshold. The gap exists but the workflow is adequately covered by the
+`rotate-phase-sdd` Step 2 procedure for projects at current scale. Revisit when the register
+grows beyond 10 active rows — not projected before Phase 9 or later.
 
 ---
 
