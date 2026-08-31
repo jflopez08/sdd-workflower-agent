@@ -28,9 +28,9 @@
 | V9-06 | T9-01 | `quick-commit/SKILL.md` contains advisory warning step for protected branches | ⬜ PENDING | |
 | V9-07 | T9-02 | `quick-commit/references/branch-strategy.md` exists and is non-empty | ✅ PASS | |
 | V9-08 | T9-02 | File first paragraph mentions that remote branch protection is the authoritative gate | ✅ PASS | |
-| V9-09 | T9-03 | `quick-commit/references/conventional-commits.md` exists and is non-empty | ⬜ PENDING | |
-| V9-10 | T9-03 | File contains ≥ 5 distinct sections | ⬜ PENDING | |
-| V9-11 | T9-03 | File includes ≥ 10 annotated examples | ⬜ PENDING | |
+| V9-09 | T9-03 | `quick-commit/references/conventional-commits.md` exists and is non-empty | ✅ PASS | |
+| V9-10 | T9-03 | File contains ≥ 5 distinct sections | ✅ PASS | 15 sections found |
+| V9-11 | T9-03 | File includes ≥ 10 annotated examples | ✅ PASS | 10 annotated examples in Section 8 |
 | V9-12 | T9-04 | `quick-commit/templates/commit-message.md` exists and is non-empty | ⬜ PENDING | |
 | V9-13 | T9-04 | File references `references/conventional-commits.md` | ⬜ PENDING | |
 | V9-14 | T9-05 | `quick-commit/scripts/validate_commit.py` exists | ⬜ PENDING | |
