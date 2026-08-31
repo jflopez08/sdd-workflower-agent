@@ -45,7 +45,7 @@ closes the phase with SDD docs updates and the v1.9.0 release.
 
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
-| T9-01 | Rewrite `quick-commit/SKILL.md` (any-branch, advisory guard) | A | [ ] |
+| T9-01 | Rewrite `quick-commit/SKILL.md` (any-branch, advisory guard) | A | [x] |
 | T9-02 | Create `quick-commit/references/branch-strategy.md` | B | [ ] |
 | T9-03 | Create `quick-commit/references/conventional-commits.md` | B | [ ] |
 | T9-04 | Create `quick-commit/templates/commit-message.md` | C | [ ] |

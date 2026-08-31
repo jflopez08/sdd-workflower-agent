@@ -1,28 +1,37 @@
 ---
 name: quick-commit
 description: >
-  Commit and push miscellaneous changes directly to main — changes that are
-  unrelated to any task.md task. Invoked explicitly as /quick-commit. Stages
-  changed files, writes a conventional commit message, and pushes to main. No PR
-  is opened.
+  Commit and push miscellaneous changes on any branch — changes that are unrelated to any
+  task.md task. Invoked explicitly as /quick-commit. Detects the current branch automatically;
+  surfaces an advisory confirmation when pushing directly to a protected branch (main, master,
+  develop). Stages changed files, writes a conventional commit message, and pushes. No PR is
+  opened. Use when the user says /quick-commit, "quick commit these changes", "push this hotfix
+  directly", "commit and push without a PR", "stage everything and push", or any similar
+  ad-hoc commit-and-push request outside of a tracked task workflow.
 metadata:
   disable-model-invocation: false
   author: Product Excellence Office
-  version: "1.8.0"
+  version: "1.9.0"
   display_name: Quick Commit
-  short_description: Stages miscellaneous changes, writes a conventional commit message, and pushes directly to main — no PR opened.
+  short_description: Stages miscellaneous changes, writes a conventional commit message, and pushes on any branch — advisory warning on protected branches.
   iconName: upload
   example_prompts:
     - "/quick-commit"
     - "Quick commit these config changes"
-    - "Just push this hotfix directly to main"
+    - "Push this hotfix directly — no PR needed"
     - "Commit and push these docs changes without a PR"
-    - "Stage everything and push a quick commit to main"
+    - "Stage everything and push a quick fix"
+    - "feat!: breaking change — commit and push"
 ---
 
 # Quick Commit
 
-Commit and push miscellaneous changes directly to the `main` branch. No PR, no task context.
+Commit and push miscellaneous changes directly from the current branch. No PR, no task context.
+
+> **Scope:** Use this skill for ad-hoc, out-of-band changes (typos, config tweaks, version bumps)
+> that don't belong to a tracked task. For task-scoped work use `task-run` or `task-commit`.
+
+---
 
 ## Step 1 — Review the Working Tree
 
@@ -33,9 +42,12 @@ git status
 git diff --stat
 ```
 
-Show the user what is staged, unstaged, and untracked. If there are changes the user may not intend to commit (build artifacts, temp files, secrets), flag them explicitly before proceeding.
+Show the user what is staged, unstaged, and untracked. If there are changes the user may not
+intend to commit (build artifacts, temp files, secrets), flag them explicitly before proceeding.
 
-## Step 2 — Confirm Target Branch Is main
+---
+
+## Step 2 — Detect the Current Branch
 
 Run:
 
@@ -43,7 +55,35 @@ Run:
 git branch --show-current
 ```
 
-If the current branch is **not** `main`, stop and tell the user. This skill commits directly to `main` — do not run it on a feature branch without explicit user confirmation.
+**Detached HEAD (empty output):** Stop immediately. Tell the user they are in a detached HEAD
+state and ask them to checkout a named branch before proceeding.
+
+**Protected branch detected:** If the output matches `main`, `master`, or `develop`, surface
+the advisory warning block below and wait for explicit confirmation before continuing.
+
+```
+⚠️  ADVISORY WARNING ─────────────────────────────────────────────────────────
+You are about to push directly to '<branch-name>'.
+
+This branch is treated as protected at most remotes. Direct pushes bypass
+pull-request review and may trigger branch-protection rules.
+
+Remote branch protection rules are the authoritative gate — if protections
+are enabled on the remote, this push will be rejected regardless.
+
+Do you want to proceed? (yes / no)
+─────────────────────────────────────────────────────────────────────────────
+```
+
+Proceed only if the user responds **yes**. On **no**, stop here and summarise that the push
+was cancelled — the staged changes are preserved locally.
+
+**Any other branch:** Confirm the branch name and continue without a warning.
+
+> **Reference:** `references/branch-strategy.md` documents which branch patterns trigger the
+> advisory and explains the bypass guidance in full.
+
+---
 
 ## Step 3 — Stage Files
 
@@ -52,15 +92,48 @@ Ask the user: "Should I stage all changes (`git add .`) or only specific files?"
 - If all: run `git add .`
 - If specific: run `git add <file1> <file2> ...` using the files the user names
 
+---
+
 ## Step 4 — Write the Commit Message
 
-Write a conventional commit message based on the diff:
+Write a [Conventional Commits](https://www.conventionalcommits.org/) message based on the diff:
 
-- **Subject**: `<type>(<scope>): <imperative summary>` — ≤72 chars, no trailing period
-- **Type**: `fix`, `chore`, `docs`, `refactor`, `style`, `test`, `build`, `ci` — pick the best fit for out-of-band work
-- **Body**: only if the *why* is non-obvious (skip for trivial changes)
+- **Subject line:** `<type>(<scope>): <imperative summary>` — ≤72 chars, no trailing period
+- **Type:** choose the best fit for out-of-band work:
+  - `fix` — patches a bug
+  - `feat` — introduces a new capability
+  - `feat!` — breaking change (appends `BREAKING CHANGE:` footer automatically)
+  - `chore` — maintenance, dependency bumps, tooling
+  - `docs` — documentation only
+  - `refactor` — restructures code without behaviour change
+  - `style` — formatting, whitespace (no logic change)
+  - `test` — adds or updates tests
+  - `build` — build system or external dependency changes
+  - `ci` — CI/CD configuration changes
+- **Body:** include only when the *why* is non-obvious; omit for trivial changes
+- **Footer:** required for `feat!`; add `BREAKING CHANGE: <description>`
+
+**Examples:**
+
+```
+docs(readme): fix typo in installation section
+
+chore(deps): bump pyyaml from 6.0.1 to 6.0.2
+
+feat(skill): add detached-HEAD guard to quick-commit
+
+feat!(api): remove deprecated /v1/commit endpoint
+
+BREAKING CHANGE: /v1/commit is no longer served; migrate to /v2/commit
+```
 
 Show the proposed message to the user and wait for approval before committing.
+
+> **Reference:** `references/conventional-commits.md` lists all types, scope conventions, and
+> common examples for this project. `scripts/validate_commit.py` can validate a message
+> before committing.
+
+---
 
 ## Step 5 — Commit
 
@@ -68,23 +141,39 @@ Show the proposed message to the user and wait for approval before committing.
 git commit -m "<subject>"
 ```
 
-If a body is needed, use a second `-m` flag:
+If a body or footer is needed, use additional `-m` flags:
 
 ```bash
-git commit -m "<subject>" -m "<body>"
+git commit -m "<subject>" -m "<body>" -m "<footer>"
 ```
 
-## Step 6 — Push to main
+---
+
+## Step 6 — Push
 
 ```bash
-git push origin main
+git push origin <branch>
 ```
 
-If the push fails because of a non-fast-forward (remote has commits the local branch doesn't), stop and tell the user — do not force-push. They should pull and resolve manually.
+Where `<branch>` is the value detected in Step 2.
+
+**Non-fast-forward failure:** If the push is rejected because the remote has commits the local
+branch doesn't have, stop and tell the user — do not force-push. Ask them to pull and resolve
+the divergence manually before retrying.
+
+**No upstream set:** If push fails with "no upstream branch", run:
+
+```bash
+git push --set-upstream origin <branch>
+```
+
+---
 
 ## Step 7 — Confirm
 
 Report:
+
 - Commit SHA (from `git log -1 --oneline`)
+- Branch pushed to
 - Files committed
 - Push result
