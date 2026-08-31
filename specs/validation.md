@@ -26,8 +26,8 @@
 | V9-04 | T9-01 | `quick-commit/SKILL.md` frontmatter `version` is `"1.9.0"` | ⬜ PENDING | |
 | V9-05 | T9-01 | `quick-commit/SKILL.md` contains `git branch --show-current` | ⬜ PENDING | |
 | V9-06 | T9-01 | `quick-commit/SKILL.md` contains advisory warning step for protected branches | ⬜ PENDING | |
-| V9-07 | T9-02 | `quick-commit/references/branch-strategy.md` exists and is non-empty | ⬜ PENDING | |
-| V9-08 | T9-02 | File first paragraph mentions that remote branch protection is the authoritative gate | ⬜ PENDING | |
+| V9-07 | T9-02 | `quick-commit/references/branch-strategy.md` exists and is non-empty | ✅ PASS | |
+| V9-08 | T9-02 | File first paragraph mentions that remote branch protection is the authoritative gate | ✅ PASS | |
 | V9-09 | T9-03 | `quick-commit/references/conventional-commits.md` exists and is non-empty | ⬜ PENDING | |
 | V9-10 | T9-03 | File contains ≥ 5 distinct sections | ⬜ PENDING | |
 | V9-11 | T9-03 | File includes ≥ 10 annotated examples | ⬜ PENDING | |
