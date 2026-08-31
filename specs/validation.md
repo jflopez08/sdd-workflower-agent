@@ -1,17 +1,17 @@
-# Validation — Phase 8: Subagent Personas for Release Skills & Deferred Skill Candidates
+# Validation — Phase 9: `quick-commit` Skill Enhancement
 
-**Phase:** 8 — Subagent Personas for Release Skills & Deferred Skill Candidates
-**Status:** ✅ Complete
-**Target tag:** v1.8.0
+**Phase:** 9 — `quick-commit` Skill Enhancement
+**Status:** 🔲 Planned
+**Target tag:** v1.9.0
 
-> **Phase 7 validation** is archived at [`specs/phases/phase-07/validation.md`](phases/phase-07/validation.md).
-> This file is snapshotted verbatim to [`specs/phases/phase-08/validation.md`](phases/phase-08/validation.md).
+> **Phase 8 validation** is archived at [`specs/phases/phase-08/validation.md`](phases/phase-08/validation.md).
+> This file will be snapshotted verbatim to [`specs/phases/phase-09/validation.md`](phases/phase-09/validation.md) at phase close.
 
 ---
 
 > **Lifecycle notice**
 >
-> **At Phase 8 close:** This file will be snapshotted verbatim to `specs/phases/phase-08/validation.md`
+> **At Phase 9 close:** This file will be snapshotted verbatim to `specs/phases/phase-09/validation.md`
 > before any changes are made to the root file.
 
 ---
@@ -20,43 +20,85 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| V8-01 | T8-01 | `specs/decisions.md` contains DEC-020 disposition table for all three candidate personas | ✅ PASS | `specs/decisions.md` DEC-020 (DEC-019 was already taken by eval-viewer decision) |
-| V8-02 | T8-01 | Evidence from Phase 7 eval results cited for each persona | ✅ PASS | `release-prepare/evals/evals.json` cases 2–4 cited; `release-run/evals/evals.json` cases 1–2 cited |
-| V8-03 | T8-02 | For each Go persona: `agents/<name>.yaml` exists | ✅ PASS | `agents/release-changelog-validator.yaml`, `agents/release-qa-reviewer.yaml` |
-| V8-04 | T8-02 | For each Go persona: `release-<skill>/references/subagent-guide.md` exists | ✅ PASS | `release-prepare/references/subagent-guide.md`, `release-run/references/subagent-guide.md` |
-| V8-05 | T8-02 | For each Go persona: parent SKILL.md contains `spawn_subagent` call | ✅ PASS | Both parent SKILL.md files reference `spawn_subagent` |
-| V8-06 | T8-02 | `./scripts/ci-validate.sh` passes after parent SKILL.md updates | ✅ PASS | 21/21 SKILL.md files pass; 6/6 structure checks pass |
-| V8-07 | T8-03 | For each Conditional-Go persona: `release-<skill>/references/subagent-guide.md` exists | ✅ PASS (no-op) | DEC-020: no Conditional-Go verdicts; T8-03 is a no-op per task definition |
-| V8-08 | T8-03 | Conditional-Go subagent-guide.md notes that `spawn_subagent` activation is deferred | ✅ PASS (no-op) | DEC-020: no Conditional-Go verdicts |
-| V8-09 | T8-04 | `sdd-populate-tasks/SKILL.md` exists and is non-empty | ✅ PASS | |
-| V8-10 | T8-04 | `wc -l sdd-populate-tasks/SKILL.md` ≤ 500 | ✅ PASS | 273 lines |
-| V8-11 | T8-04 | `./scripts/ci-validate.sh` passes on `sdd-populate-tasks/SKILL.md` | ✅ PASS | Included in 21/21 pass |
-| V8-12 | T8-05 | `sdd-populate-tasks/references/quick-reference.md` exists and is non-empty | ✅ PASS | |
-| V8-13 | T8-06 | `sdd-populate-tasks/evals/evals.json` exists and is valid JSON | ✅ PASS | |
-| V8-14 | T8-06 | `sdd-populate-tasks/evals/evals.json` contains exactly 6 prompts | ✅ PASS | 6 entries |
-| V8-15 | T8-07 | `sdd-populate-tasks/evals/train.json` exists and is valid JSON | ✅ PASS | |
-| V8-16 | T8-07 | `sdd-populate-tasks/evals/train.json` contains at least 20 entries | ✅ PASS | 30 entries |
-| V8-17 | T8-08 | `install.sh` includes `sdd-populate-tasks` | ✅ PASS | |
-| V8-18 | T8-08 | `install.ps1` includes `sdd-populate-tasks` | ✅ PASS | |
-| V8-19 | T8-08 | Both install scripts are syntactically valid | ✅ PASS | bash -n and PowerShell syntax verified |
-| V8-20 | T8-09 | `docs/INSTALL.md` includes `sdd-populate-tasks` in the skills table | ✅ PASS | |
-| V8-21 | T8-10 | `sdd-eval-runner` re-evaluation completed with evidence | ✅ PASS | Deferred; eval corpus not yet sufficient; promotion condition not met |
-| V8-22 | T8-11 | `sdd-review-pr` re-evaluation completed with evidence | ✅ PASS | Deferred; no task-merge eval corpus in repo; promotion condition unmet |
-| V8-23 | T8-12 | `sdd-risk-update` re-evaluation completed with evidence | ✅ PASS | Deferred; `risk-register.md` row count below threshold; promotion condition unmet |
-| V8-24 | T8-13 | `specs/new-skill-candidates.md` contains Phase 8 disposition entries for all three candidates | ✅ PASS | T8-10, T8-11, T8-12 disposition rows present |
-| V8-25 | T8-14 | `specs/spec-index.md` contains SPEC-043 through SPEC-047 | ✅ PASS | |
-| V8-26 | T8-14 | `specs/spec-index.md` version history contains Phase 8 baseline entry | ✅ PASS | |
-| V8-27 | T8-15 | `git tag --list v1.8.0` returns `v1.8.0` | ⬜ PENDING | Tag created during Phase 3 (commit step) |
-| V8-28 | T8-15 | GitHub release `v1.8.0` is published with release notes | ⬜ PENDING | Published during Phase 3 (commit step) |
+| V9-01 | T9-01 | `quick-commit/SKILL.md` exists and is non-empty | ⬜ PENDING | |
+| V9-02 | T9-01 | `wc -l quick-commit/SKILL.md` ≤ 500 | ⬜ PENDING | |
+| V9-03 | T9-01 | `./scripts/ci-validate.sh` passes on `quick-commit/SKILL.md` | ⬜ PENDING | |
+| V9-04 | T9-01 | `quick-commit/SKILL.md` frontmatter `version` is `"1.9.0"` | ⬜ PENDING | |
+| V9-05 | T9-01 | `quick-commit/SKILL.md` contains `git branch --show-current` | ⬜ PENDING | |
+| V9-06 | T9-01 | `quick-commit/SKILL.md` contains advisory warning step for protected branches | ⬜ PENDING | |
+| V9-07 | T9-02 | `quick-commit/references/branch-strategy.md` exists and is non-empty | ⬜ PENDING | |
+| V9-08 | T9-02 | File first paragraph mentions that remote branch protection is the authoritative gate | ⬜ PENDING | |
+| V9-09 | T9-03 | `quick-commit/references/conventional-commits.md` exists and is non-empty | ⬜ PENDING | |
+| V9-10 | T9-03 | File contains ≥ 5 distinct sections | ⬜ PENDING | |
+| V9-11 | T9-03 | File includes ≥ 10 annotated examples | ⬜ PENDING | |
+| V9-12 | T9-04 | `quick-commit/templates/commit-message.md` exists and is non-empty | ⬜ PENDING | |
+| V9-13 | T9-04 | File references `references/conventional-commits.md` | ⬜ PENDING | |
+| V9-14 | T9-05 | `quick-commit/scripts/validate_commit.py` exists | ⬜ PENDING | |
+| V9-15 | T9-05 | Valid conventional commit → exit 0 | ⬜ PENDING | `python3 quick-commit/scripts/validate_commit.py "feat(api): add endpoint"` → exit 0 |
+| V9-16 | T9-05 | Invalid type → exit 1 with `ERROR:` to stderr | ⬜ PENDING | `python3 quick-commit/scripts/validate_commit.py "hotfix: something"` → exit 1 |
+| V9-17 | T9-05 | File not found (`--file`) → exit 2 | ⬜ PENDING | `python3 quick-commit/scripts/validate_commit.py --file /nonexistent` → exit 2 |
+| V9-18 | T9-05 | Non-standard scope → exit 0 with `WARNING:` to stderr (advisory only — R-08 mitigation) | ⬜ PENDING | |
+| V9-19 | T9-05 | Script has no external dependencies beyond Python stdlib | ⬜ PENDING | `import` check — no third-party packages |
+| V9-20 | T9-06 | `agents/quick-commit-agent.yaml` exists | ⬜ PENDING | |
+| V9-21 | T9-06 | `quick-commit/references/subagent-guide.md` exists | ⬜ PENDING | |
+| V9-22 | T9-06 | Agent YAML defines input schema: `branch`, `staged_files`, `change_summary` | ⬜ PENDING | |
+| V9-23 | T9-06 | Agent YAML defines structured output: `commit_sha`, `pushed_branch`, `push_outcome`, `error` | ⬜ PENDING | |
+| V9-24 | T9-06 | Agent YAML constrains against force-push and amend | ⬜ PENDING | |
+| V9-25 | T9-07 | `quick-commit/evals/evals.json` exists and is valid JSON | ⬜ PENDING | |
+| V9-26 | T9-07 | `quick-commit/evals/evals.json` contains exactly 6 prompts | ⬜ PENDING | |
+| V9-27 | T9-07 | Evals cover all 6 required scenarios (feature branch, main-accept, main-decline, invalid type, non-fast-forward, staged subset) | ⬜ PENDING | |
+| V9-28 | T9-08 | `quick-commit/evals/train.json` exists and is valid JSON | ⬜ PENDING | |
+| V9-29 | T9-08 | `quick-commit/evals/train.json` contains ≥ 20 entries | ⬜ PENDING | |
+| V9-30 | T9-09 | `quick-commit/eval-viewer/` directory exists | ⬜ PENDING | |
+| V9-31 | T9-09 | `quick-commit/eval-viewer/` contains the same files as `scripts/eval-viewer/` | ⬜ PENDING | |
+| V9-32 | T9-10 | `quick-commit/scripts/validate_skill.py` exists | ⬜ PENDING | |
+| V9-33 | T9-10 | `python3 quick-commit/scripts/validate_skill.py` exits 0 | ⬜ PENDING | |
+| V9-34 | T9-11 | `scripts/ci-validate.sh` includes `quick-commit` in the eval validation pass | ⬜ PENDING | `grep 'quick-commit' scripts/ci-validate.sh` returns a match |
+| V9-35 | T9-11 | `./scripts/ci-validate.sh` exits 0 after the update | ⬜ PENDING | |
+| V9-36 | T9-12 | `specs/spec-index.md` contains SPEC-048 through SPEC-052 | ⬜ PENDING | |
+| V9-37 | T9-12 | `specs/decisions.md` contains DEC-021 and DEC-022 | ⬜ PENDING | |
+| V9-38 | T9-12 | `specs/risk-register.md` contains R-08 and R-09 | ⬜ PENDING | |
+| V9-39 | T9-12 | `specs/phases/phase-08/` contains `plan.md`, `tasks.md`, `validation.md` | ⬜ PENDING | |
+| V9-40 | T9-13 | `git tag --list v1.9.0` returns `v1.9.0` | ⬜ PENDING | |
+| V9-41 | T9-13 | GitHub release `v1.9.0` is published with release notes | ⬜ PENDING | |
+| V9-42 | T9-13 | `cat VERSION` returns `1.9.0` | ⬜ PENDING | |
+| V9-43 | T9-13 | `quick-commit/SKILL.md` frontmatter shows `version: "1.9.0"` after sync | ⬜ PENDING | |
+
+---
+
+## Edge Cases & Negative Tests
+
+| Check | Scenario | Expected Behaviour |
+|-------|----------|-------------------|
+| EC9-01 | `git branch --show-current` returns empty (detached HEAD) | Skill warns and requires explicit branch name; does not proceed |
+| EC9-02 | `validate_commit.py` receives subject > 72 chars | Exit 1 with `ERROR: subject line exceeds 72 characters` |
+| EC9-03 | `validate_commit.py` receives empty string | Exit 1 with `ERROR:` message |
+| EC9-04 | `git push` fails non-fast-forward | Skill stops, prints remediation instructions; never force-pushes |
+| EC9-05 | User declines the main-branch advisory warning | Skill exits cleanly with a summary; no commit created |
+| EC9-06 | `validate_commit.py --file` receives a file containing a valid message | Exit 0 |
+| EC9-07 | `quick-commit-agent.yaml` receives `branch=main` without `confirmed_main_push: true` | Agent returns `push_outcome: failed` with descriptive error |
+
+---
+
+## Non-Functional Checks
+
+| Check | Requirement | Gate |
+|-------|-------------|------|
+| NFR9-01 | `validate_commit.py` runs on macOS and Linux with only Python stdlib | V9-19 |
+| NFR9-02 | `quick-commit/SKILL.md` ≤ 500 lines | V9-02 |
+| NFR9-03 | `./scripts/ci-validate.sh` passes on all managed SKILL.md files including `quick-commit` | V9-03, V9-35 |
+| NFR9-04 | No secrets or tokens in any committed file | Pre-merge checklist |
 
 ---
 
 ## Merge Readiness Checklist
 
-Before merging Phase 8 work into `main`:
+Before merging Phase 9 work into `main`:
 
-- [x] All gates above are `✅ PASS` (V8-27/V8-28 confirmed after tag push in Phase 3).
-- [x] Phase 8 snapshot committed to `specs/phases/phase-08/`.
-- [x] No secrets or tokens in any committed file.
-- [x] `CHANGELOG.md` updated.
-- [x] `specs/spec-index.md` updated with SPEC-043–047 and Phase 8 version history entry.
+- [ ] All gates above are `✅ PASS` (V9-40/V9-41 confirmed after tag push).
+- [ ] Phase 8 snapshot committed to `specs/phases/phase-08/`.
+- [ ] No secrets or tokens in any committed file.
+- [ ] `CHANGELOG.md` updated with Phase 9 entries.
+- [ ] `specs/spec-index.md` updated with SPEC-048–SPEC-052 and Phase 9 version history entry.
+- [ ] `specs/decisions.md` contains DEC-021 and DEC-022.
+- [ ] `specs/risk-register.md` contains R-08 and R-09.

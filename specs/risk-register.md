@@ -43,6 +43,8 @@
 | [R-05](#r-05-release-engineer-skips-sync) | Release engineer forgets to run sync script | M | M | 🟡 Monitored | T1-18 (sync in release-publish) | [V-R05](#validation-gate-v-r05) |
 | [R-06](#r-06-version-file-divergence) | VERSION file diverges from latest git tag | M | L | 🟡 Monitored | Release-publish skill writes VERSION first | [V-R06](#validation-gate-v-r06) |
 | [R-07](#r-07-poorly-authored-agent-persona) | Agent persona added to `agents/` without `persona-creator` | M | L | 🟡 Monitored | DEC-008 (`persona-creator` consultation) | [V-R07](#validation-gate-v-r07) |
+| [R-08](#r-08-validate_commitpy-rejects-non-standard-scopes-used-by-the-project) | `validate_commit.py` rejects non-standard scopes | M | M | ⏸ Deferred | Advisory-only scope check; T9-04 | [V-R08](#validation-gate-v-r08) |
+| [R-09](#r-09-advisory-main-branch-warning-creates-false-sense-of-safety) | Advisory main-branch warning creates false sense of safety | L | L | 🔵 Accepted | `references/branch-strategy.md` clarifies remote is authoritative; T9-02 | [V-R09](#validation-gate-v-r09) |
 
 ---
 
@@ -189,3 +191,55 @@
 | `persona-creator` consultation rule documented | `constitution.md §7.6` exists | ✅ PASS | Added in Phase 1 amendment |
 | DEC-008 recorded in `decisions.md` | Entry present | ✅ PASS | Added in Phase 1 amendment |
 | SPEC-023 recorded in `spec-index.md` | Entry present | ✅ PASS | Added in Phase 1 amendment |
+
+### R-08: `validate_commit.py` rejects non-standard scopes used by the project
+
+- **Severity:** M | **Probability:** M | **Status:** ⏸ Deferred (mitigation in place at author time)
+- **Description:** `validate_commit.py` enforces conventional commit rules including scope
+  format. Projects with non-standard but internally consistent scopes (e.g., numeric
+  suffixes, emoji, internal shortcodes) may trigger false positives that block the commit
+  workflow.
+- **Mitigation:** Scope validation in `validate_commit.py` is advisory only — the tool
+  reports unknown scopes to stderr but exits 0 (not 1) for scope-only violations. Breaking
+  the commit flow on unknown scopes would make the script non-portable across projects.
+  `references/conventional-commits.md` documents the advisory-vs-blocking distinction
+  clearly.
+- **Residual risk:** Low. The advisory-only scope check means scope violations never silently
+  pass (they are visible in output) but never break workflows for projects with valid
+  custom scopes.
+- **Task:** T9-04 (create `validate_commit.py`)
+- **Introduced:** Phase 9
+
+#### Validation Gate V-R08
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `validate_commit.py` run with non-standard scope | Exit 0; scope warning on stderr | ⬜ PENDING | |
+| `validate_commit.py` run with invalid type | Exit 1; error on stderr | ⬜ PENDING | |
+
+---
+
+### R-09: Advisory main-branch warning creates false sense of safety
+
+- **Severity:** L | **Probability:** L | **Status:** 🔵 Accepted
+- **Description:** The advisory warning added in DEC-021 may lead users to believe the skill
+  enforces branch protection at the remote level. Teams relying on the warning as a
+  substitute for remote branch protection rules may inadvertently allow direct pushes to
+  protected branches.
+- **Mitigation:** `references/branch-strategy.md` explicitly documents that remote branch
+  protection rules at the git host (GitHub branch protection, GitLab protected branches) are
+  the authoritative gate. The skill's advisory is a best-effort guardrail and not a security
+  control. This is stated in the first paragraph of the reference file.
+- **Residual risk:** Low. The advisory is opt-out (user confirms explicitly) rather than
+  opt-in. Teams that require hard protection must configure it at the remote.
+- **Task:** T9-02 (create `branch-strategy.md`)
+- **Introduced:** Phase 9
+
+#### Validation Gate V-R09
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `quick-commit/references/branch-strategy.md` exists | File present and non-empty | ⬜ PENDING | |
+| File includes disclaimer that remote branch protection is authoritative | Text present in first paragraph | ⬜ PENDING | |
+
+---

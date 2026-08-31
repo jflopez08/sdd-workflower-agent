@@ -1,73 +1,73 @@
 # Current Tasks — SDD Workflow Skills
 
-**Phase:** 8 — Subagent Personas for Release Skills & Deferred Skill Candidates
+**Phase:** 9 — `quick-commit` Skill Enhancement
 
-**Version:** v1.7.0 → v1.8.0
+**Version:** v1.8.0 → v1.9.0
 
-**Target Release:** `v1.8.0`
+**Target Release:** `v1.9.0`
 
-**Status:** 🔵 Active
+**Status:** 🔲 Planned
 
 ---
 
 > **Lifecycle notice**
 >
-> **At Phase 8 close:** This file will be snapshotted verbatim to `specs/phases/phase-08/tasks.md`
+> **At Phase 9 close:** This file will be snapshotted verbatim to `specs/phases/phase-09/tasks.md`
 > before any changes are made to the root file.
 >
-> **Phase 7 tasks** are archived in [`specs/phases/phase-07/tasks.md`](phases/phase-07/tasks.md).
+> **Phase 8 tasks** are archived in [`specs/phases/phase-08/tasks.md`](phases/phase-08/tasks.md).
 
 ---
 
-## Phase 8 — Subagent Personas for Release Skills & Deferred Skill Candidates
+## Phase 9 — `quick-commit` Skill Enhancement
 
 ### Overview
 
-Phase 8 focuses on two major areas. Workstream A evaluates three candidate subagent personas
-(`release-changelog-validator`, `release-notes-formatter`, `release-qa-reviewer`) against the
-three-criterion framework from DEC-017 and, for each persona rated **Go**, creates the agent
-YAML, `references/subagent-guide.md`, and updates the parent SKILL.md. Workstream B delivers
-`sdd-populate-tasks`, the P1 deferred skill candidate that translates a `plan.md` phase section
-into a fully populated `tasks.md`. Workstream C re-evaluates the remaining deferred candidates
-(`sdd-eval-runner`, `sdd-review-pr`, `sdd-risk-update`) and updates their disposition.
-Workstream D closes the phase.
+Phase 9 elevates `quick-commit` from a single-branch (main-only) utility to a general-purpose
+commit-and-push skill that works on any branch. Workstream A rewrites `SKILL.md` with
+branch auto-detection and an advisory main-branch guard (DEC-021). Workstream B adds
+reference files (`branch-strategy.md`, `conventional-commits.md`). Workstream C adds the
+fill-in-the-blank commit message template. Workstream D creates `validate_commit.py`, a
+stdlib-only commit message validator. Workstream E creates the `quick-commit-agent.yaml`
+headless persona (DEC-022). Workstream F adds full eval infrastructure. Workstream G
+closes the phase with SDD docs updates and the v1.9.0 release.
 
 **Workstreams:**
-- **A**: Subagent Persona Creation — 3+ tasks (count depends on disposition verdicts)
-- **B**: `sdd-populate-tasks` New Skill — 6 tasks
-- **C**: Deferred Candidate Re-evaluation — 4 tasks
-- **D**: SDD Docs & Phase Close — 2 tasks
+- **A**: SKILL.md Rewrite — 1 task
+- **B**: Reference Files — 2 tasks
+- **C**: Templates — 1 task
+- **D**: Scripts — 1 task
+- **E**: Agent Persona — 1 task
+- **F**: Eval Infrastructure — 5 tasks
+- **G**: SDD Docs & Phase Close — 2 tasks
 
 ### Task Index
 
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
-| T8-01 | Disposition table for candidate personas (DEC-020) | A | [x] |
-| T8-02 | Create Go-verdict persona agents and guides | A | [x] |
-| T8-03 | Create Conditional-Go reference guides | A | [ ] |
-| T8-04 | Create `sdd-populate-tasks/SKILL.md` | B | [x] |
-| T8-05 | Create `sdd-populate-tasks/references/quick-reference.md` | B | [x] |
-| T8-06 | Create `sdd-populate-tasks/evals/evals.json` | B | [x] |
-| T8-07 | Create `sdd-populate-tasks/evals/train.json` | B | [x] |
-| T8-08 | Update `install.sh` and `install.ps1` for `sdd-populate-tasks` | B | [x] |
-| T8-09 | Update `docs/INSTALL.md` skill count and table | B | [x] |
-| T8-10 | Re-evaluate `sdd-eval-runner` against expanded eval corpus | C | [x] |
-| T8-11 | Re-evaluate `sdd-review-pr` using Phase 7 `task-merge` usage data | C | [x] |
-| T8-12 | Re-evaluate `sdd-risk-update` against `risk-register.md` row count | C | [x] |
-| T8-13 | Update `specs/new-skill-candidates.md` with Phase 8 dispositions | C | [x] |
-| T8-14 | Update `specs/spec-index.md` with SPEC-043–SPEC-047 | D | [x] |
-| T8-15 | Cut Release `v1.8.0` | D | [x] |
+| T9-01 | Rewrite `quick-commit/SKILL.md` (any-branch, advisory guard) | A | [ ] |
+| T9-02 | Create `quick-commit/references/branch-strategy.md` | B | [ ] |
+| T9-03 | Create `quick-commit/references/conventional-commits.md` | B | [ ] |
+| T9-04 | Create `quick-commit/templates/commit-message.md` | C | [ ] |
+| T9-05 | Create `quick-commit/scripts/validate_commit.py` | D | [ ] |
+| T9-06 | Create `agents/quick-commit-agent.yaml` | E | [ ] |
+| T9-07 | Create `quick-commit/evals/evals.json` | F | [ ] |
+| T9-08 | Create `quick-commit/evals/train.json` | F | [ ] |
+| T9-09 | Copy eval-viewer into `quick-commit/eval-viewer/` | F | [ ] |
+| T9-10 | Create `quick-commit/scripts/validate_skill.py` | F | [ ] |
+| T9-11 | Update `scripts/ci-validate.sh` to include `quick-commit` | F | [ ] |
+| T9-12 | Update SDD docs and spec-index | G | [ ] |
+| T9-13 | Cut Release `v1.9.0` | G | [ ] |
 
 ---
 
-> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including 7 and 8**
+> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 9**
 >
 > These rules are codified in [`constitution.md §7.5`](constitution.md) and
 > [`§7.6`](constitution.md) and enforced at PR review time (§6.2 checklist):
 >
-> - **Any SKILL.md in a managed skill directory that is created or modified** (including
->   `release-prepare/`, `release-publish/`, `release-run/`, `sdd-populate-tasks/`, and all
->   directories listed in `constitution.md §7.5`) — activate `skill-creator` first:
+> - **Any SKILL.md in a managed skill directory that is created or modified** — activate
+>   `skill-creator` first:
 >   ```
 >   use_skill("skill-creator")
 >   ```
@@ -87,467 +87,466 @@ Workstream D closes the phase.
 
 | Phase | Title | Target Release |
 |-------|-------|----------------|
-| Phase 9 | TBD | **v1.9.0** |
+| Phase 10 | `go-qa` Skill Enhancement | **v1.10.0** |
 
-> Phase 9 scope will be defined when Phase 8 is closed and deferred candidates are re-evaluated.
+> Phase 10 scope is defined in [`plan.md §Phase 10`](plan.md).
 
 ---
 
-## Workstream A — Subagent Persona Creation
+## Workstream A — SKILL.md Rewrite
 
-### T8-01 — Disposition Table for Candidate Personas (DEC-019)
+### T9-01 — Rewrite `quick-commit/SKILL.md` (any-branch, advisory guard)
 
-**Objective:** Evaluate the three candidate subagent personas against the three-criterion
-framework from DEC-017 and record go/no-go verdicts in `specs/decisions.md` as DEC-019
-(or next available).
+**Objective:** Replace the current main-only, hard-stop implementation with a general-purpose
+commit-and-push skill that detects the current branch dynamically and applies an advisory
+warning when pushing to a protected branch pattern.
+
+**Phase:** 9 | **Workstream:** A | **SPEC:** SPEC-048 | **DEC:** DEC-021
 
 **Expected changes:**
-- `specs/decisions.md` (new entry: DEC-019 disposition table)
+- `quick-commit/SKILL.md` — full rewrite
 
-**Dependencies:** Phase 7 eval results must be available (CI eval gate run against all three
-release skill `evals/` sets at least once).
+**Prerequisites:**
+- Activate `skill-creator` before modifying `quick-commit/SKILL.md`.
 
-**Implementation Steps:**
-1. Read `specs/decisions.md` to determine the next available DEC number.
-2. Read Phase 7 eval run results (or CI output) to gather evidence for each persona.
-3. Evaluate each candidate against the three criteria from DEC-017:
-   - **Isolation benefit** — is the work self-contained with summary-back sufficient?
-   - **Context size savings** — does delegation reduce parent-skill context meaningfully?
-   - **Idempotency** — can the subagent be retried without side effects?
-4. Apply disposition rules:
-   - **Go** = all three criteria pass AND absence creates a measurable gap in eval results.
-   - **Conditional Go** = two of three criteria pass; create reference doc only, no `spawn_subagent`.
-   - **Deferred** = fails isolation-benefit criterion.
-5. Write a new DEC entry with the verdict table and supporting evidence for all three candidates:
-   - `release-changelog-validator`
-   - `release-notes-formatter`
-   - `release-qa-reviewer`
+**Steps:**
+1. Activate `skill-creator` skill.
+2. Read the current `quick-commit/SKILL.md` to understand existing logic.
+3. Rewrite to:
+   - Use `git branch --show-current` for branch auto-detection.
+   - Treat detached HEAD (empty output) as a hard stop requiring explicit branch name.
+   - Add advisory confirmation step when detected branch matches `main`, `master`, or
+     `develop`.
+   - Tighten conventional commit message rules; add `feat!` (breaking change) and `feat`
+     examples.
+   - Add `references/`, `templates/`, `scripts/` cross-references in the relevant steps.
+4. Verify file is ≤ 500 lines: `wc -l quick-commit/SKILL.md`.
+5. Run `./scripts/ci-validate.sh` and confirm `quick-commit/SKILL.md` passes.
+6. Update frontmatter `version` to `"1.9.0"`.
 
-**Validation:**
+**Verification:**
 ```bash
-grep 'DEC-019\|release-changelog-validator\|release-notes-formatter\|release-qa-reviewer' specs/decisions.md
-# Expected: multiple matches
+wc -l quick-commit/SKILL.md            # must be ≤ 500
+./scripts/ci-validate.sh               # must pass for quick-commit/SKILL.md
+grep 'version:' quick-commit/SKILL.md  # must show "1.9.0"
+grep 'git branch --show-current' quick-commit/SKILL.md  # must be present
 ```
 
-**Gate:** `specs/decisions.md` contains a new DEC entry with go/no-go verdicts for all three
-candidate personas, with evidence cited from Phase 7 eval results.
+**Dependencies:** None (first task in workstream).
 
 ---
 
-### T8-02 — Create Go-Verdict Persona Agents and Guides
+## Workstream B — Reference Files
 
-**Objective:** For each persona assessed as **Go** in T8-01, create the agent YAML, the
-`references/subagent-guide.md` companion, and update the parent SKILL.md.
+### T9-02 — Create `quick-commit/references/branch-strategy.md`
 
-**Expected changes (per Go persona):**
-- `agents/<persona-name>.yaml` (new file)
-- `release-<skill>/references/subagent-guide.md` (new file)
-- `release-<skill>/SKILL.md` (modified — adds `spawn_subagent` call)
+**Objective:** Document safe-to-push-direct vs. PR-required branch patterns; explain the
+advisory warning design from DEC-021; clarify that remote branch protection is the
+authoritative gate.
 
-**Dependencies:** T8-01 (disposition verdicts required first)
-
-**Implementation Steps:**
-1. Activate the `persona-creator` skill before authoring any `agents/` YAML
-   (`use_skill("persona-creator")`).
-2. Activate the `skill-creator` skill before modifying any SKILL.md
-   (`use_skill("skill-creator")`).
-3. For each Go-verdict persona:
-   a. Create `agents/<persona-name>.yaml` following the pattern in existing agent YAMLs.
-   b. Create `release-<skill>/references/subagent-guide.md` documenting the delegation
-      contract: when to spawn, what context to pass, how to handle failure, expected output
-      schema. Follow the pattern in `rotate-phase-sdd/references/subagent-guide.md`.
-   c. Update the parent SKILL.md to add the `spawn_subagent` call at the appropriate step.
-4. If no personas are assessed as Go, this task is a no-op — document that in T8-01's DEC entry.
-
-**Validation:**
-```bash
-# For each Go persona (adapt to actual verdicts):
-ls agents/<persona-name>.yaml
-ls release-<skill>/references/subagent-guide.md
-grep 'spawn_subagent' release-<skill>/SKILL.md
-./scripts/ci-validate.sh && echo PASS || echo FAIL
-```
-
-**Gate:** Each Go persona has a `agents/` YAML, a `subagent-guide.md`, and the parent SKILL.md
-references `spawn_subagent`; `ci-validate.sh` passes.
-
----
-
-### T8-03 — Create Conditional-Go Reference Guides
-
-**Objective:** For each persona assessed as **Conditional Go** in T8-01, create the
-`references/subagent-guide.md` companion only. Leave `spawn_subagent` activation as a
-follow-up task in the next phase.
-
-**Expected changes (per Conditional-Go persona):**
-- `release-<skill>/references/subagent-guide.md` (new file)
-
-**Dependencies:** T8-01
-
-**Implementation Steps:**
-1. For each Conditional-Go persona, create `release-<skill>/references/subagent-guide.md`
-   documenting the delegation contract, clearly noting that `spawn_subagent` activation is
-   deferred pending further eval evidence.
-2. If no personas are assessed as Conditional Go, this task is a no-op.
-
-**Validation:**
-```bash
-# For each Conditional-Go persona (adapt to actual verdicts):
-ls release-<skill>/references/subagent-guide.md
-grep -i 'deferred\|conditional\|follow-up' release-<skill>/references/subagent-guide.md
-```
-
-**Gate:** Each Conditional-Go persona has a `subagent-guide.md`; the file explicitly notes
-that `spawn_subagent` activation is deferred.
-
----
-
-## Workstream B — `sdd-populate-tasks` New Skill
-
-### T8-04 — Create `sdd-populate-tasks/SKILL.md`
-
-**Objective:** Author the new `sdd-populate-tasks` skill that reads a completed `## Phase N`
-section from `specs/plan.md` and generates a full `specs/tasks.md` task list.
+**Phase:** 9 | **Workstream:** B | **SPEC:** SPEC-049 | **DEC:** DEC-021 | **Risk:** R-09
 
 **Expected changes:**
-- `sdd-populate-tasks/SKILL.md` (new file)
-- `sdd-populate-tasks/` directory (new)
+- `quick-commit/references/branch-strategy.md` — new file
 
-**Dependencies:** None
+**Steps:**
+1. Create `quick-commit/references/` directory if it does not exist.
+2. Write `branch-strategy.md` including:
+   - Section 1: Remote branch protection is the authoritative gate (first paragraph must
+     contain this disclaimer to satisfy V-R09).
+   - Section 2: Patterns treated as advisory-warning branches (`main`, `master`, `develop`).
+   - Section 3: Patterns safe for direct push (feature branches, fix branches, release
+     branches).
+   - Section 4: Bypass guidance — how to override the advisory warning.
+   - Section 5: Team convention notes — recommended policy for small vs. large teams.
 
-**Implementation Steps:**
-1. Activate the `skill-creator` skill before authoring (constitution.md §7.5):
-   `use_skill("skill-creator")`
-2. Read `sdd-docs/SKILL.md` to understand the `tasks.md` format this skill must produce.
-3. Read `specs/plan.md §Phase 8` (and one prior phase section) to understand typical plan
-   structure: Deliverables, Exit Criteria, Dependencies, Non-Goals.
-4. Write `sdd-populate-tasks/SKILL.md` covering:
-   - **Input**: target phase section in `specs/plan.md` (specified by phase number or heading).
-   - **Algorithm**: extract Deliverables → map to tasks with IDs (`T<N>-XX`); extract Exit
-     Criteria → map to task validation blocks; infer dependency chains from deliverable order.
-   - **Output format**: each task must have Goal (one sentence), Steps, Validation block,
-     Expected File Changes, and Dependency field; prepend a Task Index table.
-   - **Constraints**: stay ≤ 500 lines; reference `sdd-docs/SKILL.md` for format rules.
-5. Verify `wc -l sdd-populate-tasks/SKILL.md` ≤ 500.
-
-**Validation:**
+**Verification:**
 ```bash
-[ -s sdd-populate-tasks/SKILL.md ] && echo OK || echo FAIL
-wc -l sdd-populate-tasks/SKILL.md
-# Expected: ≤ 500
-./scripts/ci-validate.sh && echo PASS || echo FAIL
+test -f quick-commit/references/branch-strategy.md && echo EXISTS
+head -5 quick-commit/references/branch-strategy.md  # first paragraph must mention remote protection
 ```
 
-**Gate:** File exists, passes `ci-validate.sh`, and is ≤ 500 lines.
+**Dependencies:** T9-01 (to understand the advisory warning context).
 
 ---
 
-### T8-05 — Create `sdd-populate-tasks/references/quick-reference.md`
+### T9-03 — Create `quick-commit/references/conventional-commits.md`
 
-**Objective:** Produce a condensed one-page reference for the task decomposition algorithm
-and output format rules used by `sdd-populate-tasks`.
+**Objective:** Provide a complete conventional commit type/scope reference, breaking-change
+syntax, multi-line body rules, and 10 annotated examples.
+
+**Phase:** 9 | **Workstream:** B | **SPEC:** SPEC-049
 
 **Expected changes:**
-- `sdd-populate-tasks/references/quick-reference.md` (new file)
-- `sdd-populate-tasks/references/` directory (new)
+- `quick-commit/references/conventional-commits.md` — new file
 
-**Dependencies:** T8-04
+**Steps:**
+1. Write `conventional-commits.md` including:
+   - Complete type list: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`,
+     `ci`, `chore`, `revert`.
+   - Scope syntax: optional `(<scope>)` after type; advisory-only validation rationale.
+   - Breaking change syntax: `!` suffix and `BREAKING CHANGE:` footer.
+   - Subject line rules: ≤ 72 chars, imperative mood, no trailing period.
+   - Body rules: optional, blank line after subject, any length, wraps at 72.
+   - Footer rules: `BREAKING CHANGE:`, `Fixes #<issue>`, `Co-authored-by:`.
+   - 10 annotated examples covering: plain fix, feat with scope, breaking change, multi-line
+     body, revert, docs update, ci change, chore release bump, perf fix, style cleanup.
 
-**Implementation Steps:**
-1. Summarise the decomposition algorithm from T8-04 in a compact reference format:
-   - Input structure (plan.md sections read)
-   - Mapping rules (Deliverable → Task ID, Steps, Validation)
-   - Output format checklist (Index table, fields, line limit)
-   - Common edge cases (deferred tasks, 1:N exit-criteria mapping, missing deliverable details)
-
-**Validation:**
+**Verification:**
 ```bash
-[ -s sdd-populate-tasks/references/quick-reference.md ] && echo OK || echo FAIL
+test -f quick-commit/references/conventional-commits.md && echo EXISTS
+grep -c '### ' quick-commit/references/conventional-commits.md  # should be ≥ 5 sections
 ```
 
-**Gate:** File exists and is non-empty; covers algorithm, output format, and edge cases.
+**Dependencies:** None (can be written in parallel with T9-02).
 
 ---
 
-### T8-06 — Create `sdd-populate-tasks/evals/evals.json`
+## Workstream C — Templates
 
-**Objective:** Create 6 execution-quality eval prompts for `sdd-populate-tasks` covering
-the required scenario dimensions.
+### T9-04 — Create `quick-commit/templates/commit-message.md`
+
+**Objective:** Provide a fill-in-the-blank template for the conventional commit format with
+inline rules for quick reference.
+
+**Phase:** 9 | **Workstream:** C | **SPEC:** SPEC-049
 
 **Expected changes:**
-- `sdd-populate-tasks/evals/evals.json` (new file)
-- `sdd-populate-tasks/evals/` directory (new)
+- `quick-commit/templates/commit-message.md` — new file
 
-**Dependencies:** T8-04
+**Steps:**
+1. Create `quick-commit/templates/` directory if it does not exist.
+2. Write `commit-message.md` with:
+   - Template block showing `<type>(<scope>): <subject>` format.
+   - Inline annotation for each field (type choices, scope optional, subject rules).
+   - Optional body section placeholder with blank-line reminder.
+   - Optional footer section placeholder with `BREAKING CHANGE:` and `Fixes #` examples.
+   - Reference pointer to `references/conventional-commits.md` for the full guide.
 
-**Implementation Steps:**
-1. Read an existing `evals.json` (e.g., `sdd-docs/evals/evals.json`) to match the schema.
-2. Write 6 eval prompts covering:
-   1. Single-workstream phase with 3 deliverables.
-   2. Multi-workstream phase with 5+ workstreams.
-   3. Phase with deferred tasks carried forward from a prior phase.
-   4. Phase with explicit dependency chains between deliverables.
-   5. Phase with exit criteria that map 1:N to tasks.
-   6. Edge case: `plan.md` phase section is incomplete — must ask for missing information
-      rather than hallucinate task details.
-
-**Validation:**
+**Verification:**
 ```bash
-[ -s sdd-populate-tasks/evals/evals.json ] && echo OK || echo FAIL
-python3 -c "import json; d=json.load(open('sdd-populate-tasks/evals/evals.json')); print(len(d))"
-# Expected: 6
+test -f quick-commit/templates/commit-message.md && echo EXISTS
+grep 'conventional-commits.md' quick-commit/templates/commit-message.md
 ```
 
-**Gate:** File exists and is valid JSON with exactly 6 prompts covering all scenario dimensions.
+**Dependencies:** T9-03 (template references the conventional-commits reference file).
 
 ---
 
-### T8-07 — Create `sdd-populate-tasks/evals/train.json`
+## Workstream D — Scripts
 
-**Objective:** Create a trigger-training eval set for `sdd-populate-tasks` with at least 20
-entries covering documented trigger phrases and near-miss variants.
+### T9-05 — Create `quick-commit/scripts/validate_commit.py`
+
+**Objective:** Implement a cross-platform (macOS + Linux) conventional commit message
+validator with no external dependencies; exits non-zero on violations; advisory-only for
+unknown scopes.
+
+**Phase:** 9 | **Workstream:** D | **SPEC:** SPEC-050 | **Risk:** R-08
 
 **Expected changes:**
-- `sdd-populate-tasks/evals/train.json` (new file)
+- `quick-commit/scripts/validate_commit.py` — new file
+- `quick-commit/scripts/` directory created
 
-**Dependencies:** T8-06
+**Steps:**
+1. Create `quick-commit/scripts/` directory if it does not exist.
+2. Implement `validate_commit.py` using only Python stdlib:
+   - Accept positional `<subject>` argument OR `--file <path>` flag.
+   - Parse the subject line against the conventional commit pattern:
+     `^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([\w\-./]+\))?(!)?: .{1,72}$`
+   - Exit 0 if valid.
+   - Exit 1 with `ERROR:` message to stderr if invalid type or subject > 72 chars.
+   - Exit 2 if `--file` path is not found or unreadable.
+   - For unknown scope: write `WARNING:` to stderr but exit 0 (advisory only — satisfies R-08).
+3. Add `#!/usr/bin/env python3` shebang and make executable.
+4. Test locally against the cases in the interface spec.
 
-**Implementation Steps:**
-1. Read `sdd-populate-tasks/SKILL.md` to extract documented trigger phrases.
-2. Read an existing `train.json` to match the schema.
-3. Write at least 20 entries covering positive examples (should trigger `sdd-populate-tasks`)
-   and negative/near-miss examples (e.g., "update tasks.md" without context about plan.md
-   should not blindly trigger this skill).
-
-**Validation:**
+**Verification:**
 ```bash
-[ -s sdd-populate-tasks/evals/train.json ] && echo OK || echo FAIL
-python3 -c "import json; d=json.load(open('sdd-populate-tasks/evals/train.json')); print(len(d))"
-# Expected: ≥ 20
+# Valid message — exit 0
+python3 quick-commit/scripts/validate_commit.py "feat(api): add endpoint"
+echo "Exit: $?"  # must be 0
+
+# Invalid type — exit 1
+python3 quick-commit/scripts/validate_commit.py "hotfix: something" 2>&1
+echo "Exit: $?"  # must be 1
+
+# File not found — exit 2
+python3 quick-commit/scripts/validate_commit.py --file /nonexistent
+echo "Exit: $?"  # must be 2
+
+# Non-standard scope — exit 0 with warning
+python3 quick-commit/scripts/validate_commit.py "feat(emoji🚀): add feature" 2>&1
+echo "Exit: $?"  # must be 0 (advisory only)
 ```
 
-**Gate:** File exists and is valid JSON with at least 20 entries including positive and
-near-miss examples.
+**Dependencies:** T9-03 (commit rules must be finalized before implementing the validator).
 
 ---
 
-### T8-08 — Update `install.sh` and `install.ps1` for `sdd-populate-tasks`
+## Workstream E — Agent Persona
 
-**Objective:** Add `sdd-populate-tasks` to the managed skills array in both install scripts
-so it is installed alongside the other SDD skills.
+### T9-06 — Create `agents/quick-commit-agent.yaml`
+
+**Objective:** Author the `quick-commit-agent` headless persona that accepts branch, staged
+file list, and change summary; generates a conventional commit message; runs `git commit` and
+`git push`; returns a structured result.
+
+**Phase:** 9 | **Workstream:** E | **SPEC:** SPEC-051 | **DEC:** DEC-022
 
 **Expected changes:**
-- `install.sh` (modified)
-- `install.ps1` (modified)
+- `agents/quick-commit-agent.yaml` — new file
 
-**Dependencies:** T8-04
+**Prerequisites:**
+- Activate `persona-creator` skill before authoring the YAML (DEC-008, `constitution.md §7.6`).
 
-**Implementation Steps:**
-1. Read `install.sh` to find the managed skills array.
-2. Add `sdd-populate-tasks` in alphabetical order (or following the existing sort convention).
-3. Apply the same change to `install.ps1`.
-4. Verify the install scripts are syntactically valid.
+**Steps:**
+1. Activate `persona-creator` skill.
+2. Author `agents/quick-commit-agent.yaml` with:
+   - **Identity:** `quick-commit-agent` — headless commit-and-push delegate.
+   - **Inputs:** `branch` (string), `staged_files` (list of strings), `change_summary`
+     (string describing the change in plain language).
+   - **Output schema:**
+     ```json
+     {
+       "commit_sha": "<sha or null>",
+       "pushed_branch": "<branch name>",
+       "push_outcome": "success | failed",
+       "error": "<error message or null>"
+     }
+     ```
+   - **Behaviour:** If `branch` matches `main` or `master`, require an explicit
+     `confirmed_main_push: true` flag in the input; otherwise refuse and return
+     `push_outcome: failed` with a descriptive error.
+   - **Tools:** Minimal — only tools needed for git operations.
+   - **Constraints:** Never force-push; never amend a commit already pushed.
+3. Run `python3 scripts/validate_agent.py agents/quick-commit-agent.yaml` (if script exists).
+4. Create `quick-commit/references/subagent-guide.md` documenting how parent skills invoke
+   this agent and handle the structured result.
 
-**Validation:**
+**Verification:**
 ```bash
-grep 'sdd-populate-tasks' install.sh && echo OK || echo FAIL
-grep 'sdd-populate-tasks' install.ps1 && echo OK || echo FAIL
-bash -n install.sh && echo VALID || echo INVALID
+test -f agents/quick-commit-agent.yaml && echo EXISTS
+test -f quick-commit/references/subagent-guide.md && echo EXISTS
+# If validate_agent.py exists:
+python3 scripts/validate_agent.py agents/quick-commit-agent.yaml
 ```
 
-**Gate:** `sdd-populate-tasks` appears in both install scripts; scripts are syntactically valid.
+**Dependencies:** T9-01 (SKILL.md must be final so the persona mirrors its behaviour rules), T9-05 (persona should reference `validate_commit.py`).
 
 ---
 
-### T8-09 — Update `docs/INSTALL.md` Skill Count and Table
+## Workstream F — Eval Infrastructure
 
-**Objective:** Update the skill count and skill table in `docs/INSTALL.md` to include
-`sdd-populate-tasks`.
+### T9-07 — Create `quick-commit/evals/evals.json`
+
+**Objective:** Create 6 execution-quality eval prompts covering the key scenarios for the
+enhanced `quick-commit` skill.
+
+**Phase:** 9 | **Workstream:** F | **SPEC:** SPEC-052
 
 **Expected changes:**
-- `docs/INSTALL.md` (modified)
+- `quick-commit/evals/evals.json` — new file
+- `quick-commit/evals/` directory created
 
-**Dependencies:** T8-08
+**Steps:**
+1. Create `quick-commit/evals/` directory.
+2. Write `evals.json` with exactly 6 prompt entries covering:
+   1. Commit on a feature branch — happy path, no advisory.
+   2. Commit on `main` with advisory prompt accepted — proceeds to commit and push.
+   3. Commit on `main` with advisory prompt declined — exits cleanly without committing.
+   4. Conventional commit validation failure — user provides an invalid type (`hotfix`);
+      skill catches it via `validate_commit.py` and prompts correction.
+   5. Non-fast-forward push failure — push rejected; skill prints remediation instructions
+      and does not force-push.
+   6. Staging specific files only — user specifies a subset of modified files; only those
+      are staged.
+3. Validate JSON syntax: `python3 -c "import json; json.load(open('quick-commit/evals/evals.json'))"`.
 
-**Implementation Steps:**
-1. Read `docs/INSTALL.md` to find the skill count figure and the skills table.
-2. Increment the skill count by 1.
-3. Add a row for `sdd-populate-tasks` with its description, following the existing row format.
-
-**Validation:**
+**Verification:**
 ```bash
-grep 'sdd-populate-tasks' docs/INSTALL.md && echo OK || echo FAIL
+python3 -c "import json; d=json.load(open('quick-commit/evals/evals.json')); assert len(d)==6, f'Expected 6, got {len(d)}'"
 ```
 
-**Gate:** `docs/INSTALL.md` includes `sdd-populate-tasks` in the skills table with an accurate count.
+**Dependencies:** T9-01, T9-05 (evals exercise SKILL.md and validate_commit.py behaviour).
 
 ---
 
-## Workstream C — Deferred Candidate Re-evaluation
+### T9-08 — Create `quick-commit/evals/train.json`
 
-### T8-10 — Re-evaluate `sdd-eval-runner`
+**Objective:** Create a trigger-training eval set with ≥ 20 entries covering diverse
+invocation phrasings that should correctly trigger the `quick-commit` skill.
 
-**Objective:** Re-evaluate the `sdd-eval-runner` candidate against the expanded eval corpus
-now that Phase 7 has added three more skill directories with eval sets.
+**Phase:** 9 | **Workstream:** F | **SPEC:** SPEC-052
 
 **Expected changes:**
-- `specs/new-skill-candidates.md` (minor update — disposition field for `sdd-eval-runner`)
+- `quick-commit/evals/train.json` — new file
 
-**Dependencies:** T8-01 (Phase 7 eval corpus must be established)
+**Steps:**
+1. Write `train.json` with ≥ 20 entries.
+2. Each entry must include a `prompt` and an `expected_skill` field set to `"quick-commit"`.
+3. Cover varied phrasings: direct invocations (`/quick-commit`), task-adjacent phrases
+   (`commit these unrelated changes`, `push this hotfix directly`, `commit and push to
+   main`), and scoped-file phrases (`just commit these two files`).
+4. Validate JSON syntax.
 
-**Implementation Steps:**
-1. Read `specs/new-skill-candidates.md` to review the current `sdd-eval-runner` entry
-   and its prior disposition rationale.
-2. Count the number of skill directories that now have `evals/` sets (should include the
-   three release skills added in Phase 7).
-3. If the combined corpus has ≥ 10 skill directories with eval sets: disposition = **Go**.
-4. Otherwise: disposition = **Deferred** with updated evidence.
-5. Record the finding in the candidate entry (full write in T8-13).
-
-**Validation:**
+**Verification:**
 ```bash
-# Count eval-equipped skill directories:
-find . -name 'evals.json' -path '*/evals/*' | grep -v 'node_modules' | wc -l
+python3 -c "import json; d=json.load(open('quick-commit/evals/train.json')); assert len(d)>=20, f'Expected ≥20, got {len(d)}'"
 ```
 
-**Gate:** Re-evaluation completed with evidence recorded; disposition updated in T8-13.
+**Dependencies:** T9-01.
 
 ---
 
-### T8-11 — Re-evaluate `sdd-review-pr`
+### T9-09 — Copy eval-viewer into `quick-commit/eval-viewer/`
 
-**Objective:** Re-evaluate the `sdd-review-pr` candidate using Phase 7 `task-merge` usage
-data from eval runs.
+**Objective:** Copy the shared eval-viewer pattern from `scripts/eval-viewer/` into
+`quick-commit/eval-viewer/` following the DEC-019 decision (per-skill eval-viewer copies).
+
+**Phase:** 9 | **Workstream:** F | **SPEC:** SPEC-052 | **DEC:** DEC-019
 
 **Expected changes:**
-- `specs/new-skill-candidates.md` (minor update — disposition for `sdd-review-pr`)
+- `quick-commit/eval-viewer/` — new directory with copied files
 
-**Dependencies:** T8-01
+**Steps:**
+1. Read `scripts/eval-viewer/` to understand the file list.
+2. Copy all files from `scripts/eval-viewer/` to `quick-commit/eval-viewer/`.
+3. Update any internal path references in the copied files to point at
+   `quick-commit/evals/evals.json` and `quick-commit/evals/train.json`.
 
-**Implementation Steps:**
-1. Read `specs/new-skill-candidates.md` to review the current `sdd-review-pr` entry.
-2. Check Phase 7 CI eval results for `task-merge` pass rate on SDD-specific PRs.
-3. If pass rate on SDD-specific PRs is below 85%: disposition = **Go**.
-4. Otherwise: disposition = **Deferred** with updated evidence.
-
-**Validation:**
+**Verification:**
 ```bash
-grep 'sdd-review-pr' specs/new-skill-candidates.md
+test -d quick-commit/eval-viewer && echo EXISTS
+diff <(ls scripts/eval-viewer/) <(ls quick-commit/eval-viewer/)  # should match (or show only path updates)
 ```
 
-**Gate:** Re-evaluation completed with evidence; disposition updated in T8-13.
+**Dependencies:** T9-07, T9-08.
 
 ---
 
-### T8-12 — Re-evaluate `sdd-risk-update`
+### T9-10 — Create `quick-commit/scripts/validate_skill.py`
 
-**Objective:** Re-evaluate the `sdd-risk-update` candidate against the current
-`specs/risk-register.md` active row count.
+**Objective:** Create a per-skill validation wrapper matching the pattern in
+`sdd-docs/scripts/validate_skill.py`.
+
+**Phase:** 9 | **Workstream:** F | **SPEC:** SPEC-052
 
 **Expected changes:**
-- `specs/new-skill-candidates.md` (minor update — disposition for `sdd-risk-update`)
+- `quick-commit/scripts/validate_skill.py` — new file
 
-**Dependencies:** None
+**Steps:**
+1. Read `sdd-docs/scripts/validate_skill.py` to understand the pattern.
+2. Create `quick-commit/scripts/validate_skill.py` with the same structure, configured for
+   `quick-commit/evals/evals.json` and `quick-commit/evals/train.json`.
+3. Verify the script runs without error against the created eval files.
 
-**Implementation Steps:**
-1. Read `specs/risk-register.md` and count rows with active status.
-2. If active row count exceeds 10: disposition = **Go**.
-3. Otherwise: disposition = **Deferred** with updated count as evidence.
-
-**Validation:**
+**Verification:**
 ```bash
-grep -c '| R' specs/risk-register.md  # approximate active row count
-grep 'sdd-risk-update' specs/new-skill-candidates.md
+python3 quick-commit/scripts/validate_skill.py
+echo "Exit: $?"  # must be 0
 ```
 
-**Gate:** Re-evaluation completed with evidence; disposition updated in T8-13.
+**Dependencies:** T9-07, T9-08.
 
 ---
 
-### T8-13 — Update `specs/new-skill-candidates.md` with Phase 8 Dispositions
+### T9-11 — Update `scripts/ci-validate.sh` to include `quick-commit`
 
-**Objective:** Write final Phase 8 disposition verdicts for `sdd-eval-runner`, `sdd-review-pr`,
-and `sdd-risk-update` into `specs/new-skill-candidates.md`.
+**Objective:** Add `quick-commit` to the eval validation pass in `scripts/ci-validate.sh`
+so it participates in the CI eval gate.
+
+**Phase:** 9 | **Workstream:** F | **SPEC:** SPEC-052
 
 **Expected changes:**
-- `specs/new-skill-candidates.md` (modified)
+- `scripts/ci-validate.sh` — add `quick-commit` to the skill eval loop
 
-**Dependencies:** T8-10, T8-11, T8-12
+**Steps:**
+1. Read `scripts/ci-validate.sh` to locate the skill eval loop.
+2. Add `quick-commit` to the list of skills included in the eval validation pass.
+3. Run `./scripts/ci-validate.sh` locally to confirm the updated script passes.
+4. Confirm `quick-commit/SKILL.md` is included in both the structural check and the eval
+   validation pass.
 
-**Implementation Steps:**
-1. Read `specs/new-skill-candidates.md` in full.
-2. For each of the three candidates, update the disposition field and add a Phase 8 evidence
-   note with the criteria values observed (eval corpus count, pass rate, active row count).
-3. For any candidate promoted to **Go**, note that implementation is deferred to Phase 9
-   (Phase 8 scope only covers `sdd-populate-tasks`).
-
-**Validation:**
+**Verification:**
 ```bash
-grep 'Phase 8\|sdd-eval-runner\|sdd-review-pr\|sdd-risk-update' specs/new-skill-candidates.md
-# Expected: multiple matches with Phase 8 evidence entries
+./scripts/ci-validate.sh
+echo "Exit: $?"  # must be 0
+grep 'quick-commit' scripts/ci-validate.sh  # must appear in the eval loop
 ```
 
-**Gate:** All three candidates have Phase 8 disposition entries with supporting evidence.
+**Dependencies:** T9-01, T9-10 (validate_skill.py must exist before wiring into CI).
 
 ---
 
-## Workstream D — SDD Docs & Phase Close
+## Workstream G — SDD Docs & Phase Close
 
-### T8-14 — Update `specs/spec-index.md` with SPEC-043–SPEC-047
+### T9-12 — Update SDD docs and spec-index
 
-**Objective:** Register Phase 8 deliverables as new capability areas in the spec index.
+**Objective:** Finalize all Phase 9 SDD documentation updates and verify cross-reference
+completeness before cutting the release.
+
+**Phase:** 9 | **Workstream:** G
 
 **Expected changes:**
-- `specs/spec-index.md` (modified)
+- `specs/spec-index.md` — verify SPEC-048–SPEC-052 entries are accurate
+- `specs/decisions.md` — verify DEC-021 and DEC-022 are recorded
+- `specs/risk-register.md` — verify R-08 and R-09 are recorded
 
-**Dependencies:** None (can run in parallel)
+**Steps:**
+1. Confirm `specs/spec-index.md` contains SPEC-048 through SPEC-052 with correct primary doc
+   links pointing at delivered artifacts.
+2. Confirm `specs/decisions.md` contains DEC-021 (advisory warning design) and DEC-022
+   (quick-commit-agent disposition).
+3. Confirm `specs/risk-register.md` contains R-08 and R-09 with updated Evidence fields
+   referencing the delivered artifacts.
+4. Update R-08 and R-09 status in the Risk Index table if mitigations are verified.
+5. Snapshot Phase 8 → `specs/phases/phase-08/` (if not already done by `rotate-phase-sdd`).
+6. Confirm `specs/phases/phase-08/` contains `plan.md`, `tasks.md`, `validation.md`.
 
-**Implementation Steps:**
-1. Add rows to the Capability Index table:
-   - SPEC-043: Subagent persona disposition framework (DEC-019) — Planned, Phase 8
-   - SPEC-044: `sdd-populate-tasks` skill — Planned, Phase 8
-   - SPEC-045: `sdd-populate-tasks` eval set — Planned, Phase 8
-   - SPEC-046: Deferred candidate re-evaluation (Phase 8) — Planned, Phase 8
-   - SPEC-047: Subagent guide reference docs (Phase 8) — Planned, Phase 8
-2. Add a `v2.2` version history entry.
-
-**Validation:**
+**Verification:**
 ```bash
-grep 'SPEC-043\|SPEC-044\|SPEC-045\|SPEC-046\|SPEC-047' specs/spec-index.md
-# Expected: five matches
+grep 'SPEC-048' specs/spec-index.md && echo SPEC-048 OK
+grep 'SPEC-052' specs/spec-index.md && echo SPEC-052 OK
+grep 'DEC-021' specs/decisions.md && echo DEC-021 OK
+grep 'DEC-022' specs/decisions.md && echo DEC-022 OK
+grep 'R-08' specs/risk-register.md && echo R-08 OK
+grep 'R-09' specs/risk-register.md && echo R-09 OK
+test -d specs/phases/phase-08 && echo SNAPSHOT OK
 ```
 
-**Gate:** `spec-index.md` contains SPEC-043 through SPEC-047 rows; version history contains
-a Phase 8 baseline entry.
+**Dependencies:** All preceding tasks (T9-01 through T9-11).
 
 ---
 
-### T8-15 — Cut Release `v1.8.0`
+### T9-13 — Cut Release `v1.9.0`
 
-**Objective:** Tag and publish the `v1.8.0` release after all workstreams are complete.
+**Objective:** Bump the VERSION file to `1.9.0`, run the version sync script, commit all
+Phase 9 work, tag `v1.9.0`, and publish the GitHub release.
+
+**Phase:** 9 | **Workstream:** G
 
 **Expected changes:**
-- `VERSION` file updated to `1.8.0`
-- All `*/SKILL.md` `metadata.version` fields updated via `sync-skill-versions.sh`
-- `release-notes/RELEASE_NOTES.md` written
-- Git tag `v1.8.0` created and pushed
-- GitHub release published
+- `VERSION` — updated to `1.9.0`
+- All `SKILL.md` frontmatter versions updated via sync script
+- `CHANGELOG.md` — Phase 9 entries added
+- `v1.9.0` git tag and GitHub release
 
-**Dependencies:** T8-01 through T8-14 all complete
+**Steps:**
+1. Activate `release-publish` skill.
+2. Bump `VERSION` to `1.9.0`.
+3. Run `./scripts/sync-skill-versions.sh` to propagate version to all managed SKILL.md files.
+4. Verify `quick-commit/SKILL.md` frontmatter shows `version: "1.9.0"`.
+5. Update `CHANGELOG.md` with Phase 9 entries following Keep a Changelog format.
+6. Commit all changes: `git add -A && git commit -m "chore(release): v1.9.0"`.
+7. Tag: `git tag v1.9.0`.
+8. Push: `git push && git push --tags`.
+9. Publish GitHub release with release notes.
 
-**Implementation Steps:**
-1. Run `/release-prepare` to draft `release-notes/RELEASE_NOTES.md` and bump VERSION.
-2. Review and confirm the release notes.
-3. Run `/release-publish v1.8.0` to tag, sync, validate, and publish.
-4. Run `./scripts/cleanup.sh` to update `CHANGELOG.md`.
-5. Snapshot Phase 8 → `specs/phases/phase-08/`.
-
-**Validation:**
+**Verification:**
 ```bash
-cat VERSION            # Expected: 1.8.0
-git tag | grep v1.8.0  # Expected: v1.8.0
-./scripts/ci-validate.sh && echo PASS || echo FAIL
+git tag --list v1.9.0             # must return v1.9.0
+cat VERSION                       # must show 1.9.0
+grep 'version: "1.9.0"' quick-commit/SKILL.md
 ```
 
-**Gate:** `VERSION` = `1.8.0`; git tag `v1.8.0` exists; GitHub release `v1.8.0` published
-with release notes; `ci-validate.sh` passes on the tagged commit.
+**Dependencies:** T9-12 (all docs must be finalized before cutting release).

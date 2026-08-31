@@ -949,3 +949,112 @@ the publish subagent path directly).
   were issued. T8-03 is effectively a no-op for this disposition set.
 
 ---
+
+## DEC-021: `quick-commit` main-branch guard — advisory warning vs. hard stop
+
+- **Date:** Phase 9
+- **Status:** Proposed
+- **Scope:** Architecture — `quick-commit` SKILL.md behaviour on protected branches
+- **Related Docs:** [`plan.md §Phase 9 Workstream A`](plan.md), [`tasks.md T9-01`](tasks.md)
+
+### Context
+
+The current `quick-commit/SKILL.md` is hard-coded to `main` and unconditionally blocks
+pushes to any other branch by design. Phase 9 elevates the skill to work on any branch
+detected via `git branch --show-current`. When the detected branch is `main` (or another
+typically protected branch), the skill must decide whether to block the push entirely or
+allow it after explicit user confirmation.
+
+Two options were evaluated:
+
+1. **Hard stop** — refuse to push to `main`; require the user to switch branches or use
+   `task-commit` / `task-run` instead.
+2. **Advisory warning** — surface a clearly worded confirmation prompt, document the
+   rationale, and proceed only after the user explicitly accepts.
+
+### Decision
+
+**Advisory warning (option 2).**
+
+When `git branch --show-current` returns `main` (or `master`), the skill:
+
+1. Prints a clearly marked warning block explaining that this is a protected branch at most
+   remotes and that direct pushes bypass PR review.
+2. Asks the user to confirm intent (yes/no).
+3. Proceeds only if the user responds affirmatively; exits with a summary on decline.
+
+The design rationale: `quick-commit` is explicitly scoped to *unrelated / miscellaneous*
+changes that do not belong to any tracked task. For such changes, teams that permit direct
+main-branch commits (small teams, single-contributor repos, documentation-only repos) should
+not be forced to create a PR. The advisory warning makes the risk visible without blocking a
+legitimate use case.
+
+`references/branch-strategy.md` (Workstream B) documents that remote branch protection rules
+are the authoritative gate; the advisory in the skill is a best-effort guardrail only.
+
+### Alternatives Considered
+
+- **Hard stop** — Rejected. Forces all users to create a PR for trivially small changes
+  (e.g., bumping a `VERSION` line, fixing a typo in `README`), which creates unnecessary PR
+  noise and defeats the stated purpose of `quick-commit`.
+
+### Consequences
+
+- `quick-commit/SKILL.md` must include a confirmation step whenever the detected branch is
+  a known-protected branch pattern (`main`, `master`, `develop`).
+- `quick-commit/references/branch-strategy.md` must note that remote branch protection is
+  the authoritative gate and that the skill's advisory warning is supplementary.
+
+---
+
+## DEC-022: `quick-commit-agent` persona — headless commit delegate
+
+- **Date:** Phase 9
+- **Status:** Proposed
+- **Scope:** Architecture — agent persona creation
+- **Related Docs:** [`plan.md §Phase 9 Workstream E`](plan.md), [`tasks.md T9-05`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files)
+
+### Context
+
+Phase 9 Workstream E requires an agent persona (`agents/quick-commit-agent.yaml`) that
+parent skills (e.g., `task-commit`, `task-run`) can delegate commit-and-push operations to
+without carrying the full `quick-commit` SKILL.md into their own context.
+
+The three-criterion framework from DEC-017 was applied:
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — accepts a branch, staged file list, and change summary; returns commit SHA, pushed branch, and push outcome. Parent needs only the structured result to continue. |
+| Context size savings | ✅ Pass — keeps `quick-commit` logic outside parent skills; particularly valuable for `task-run` which already carries `tasks.md` content. |
+| Idempotency | ✅ Pass — if push fails, the agent reports the failure without partial state; parent can retry or abort cleanly. |
+
+**Verdict: Go.**
+
+### Decision
+
+Create `agents/quick-commit-agent.yaml` as a Go-verdict headless persona. The persona:
+
+- Accepts: `branch` (string), `staged_files` (list), `change_summary` (string).
+- Runs: conventional commit message generation → `git commit` → `git push`.
+- Returns structured result: `{ "commit_sha": "…", "pushed_branch": "…", "push_outcome": "success|failed", "error": "…|null" }`.
+- Activates `persona-creator` skill before authoring (per DEC-008 and `constitution.md §7.6`).
+
+The main-branch advisory warning from DEC-021 applies within the agent persona as well:
+if `branch` is `main` or `master`, the agent must surface the warning and require explicit
+confirmation in the `change_summary` payload before proceeding.
+
+### Alternatives Considered
+
+- **Inline logic in each parent skill** — Rejected; duplicates commit-message generation
+  and push-error-handling logic across `task-commit`, `task-run`, and any future task
+  pipeline skill.
+
+### Consequences
+
+- `agents/quick-commit-agent.yaml` is created in T9-05.
+- A `quick-commit/references/subagent-guide.md` file documents how parent skills invoke the
+  agent and handle the structured result.
+- `ci-validate.sh` must pass after the persona is created (T9-08 adds `quick-commit` to the
+  eval validation pass).
+
+---

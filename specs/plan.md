@@ -12,6 +12,7 @@
 | Phase 6 | Release Skill Enhancement & Script Templates | ✅ Complete | v1.5.0 → v1.6.0 |
 | Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | ✅ Complete | v1.6.0 → v1.7.0 |
 | Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | ✅ Complete | v1.7.0 → v1.8.0 |
+| Phase 9 | `quick-commit` Skill Enhancement | 🔲 Planned | v1.8.0 → v1.9.0 |
 
 ### Phase Dependencies
 
@@ -26,6 +27,8 @@
   before eval sets can be written and CI validation added.
 - Phase 8 depends on Phase 7: Phase 7 eval results are the primary evidence for go/no-go
   decisions on agent personas and deferred skill candidates.
+- Phase 9 depends on Phase 8: Phase 8 must be complete (v1.8.0 released) before Phase 9 work
+begins.
 
 ---
 
@@ -1373,3 +1376,656 @@ criteria derived from DEC-017 (subagent delegation strategy):
 
 **Status:** ✅ Complete — 2026-08-31
 
+
+## Phase 9 — `quick-commit` Skill Enhancement
+
+**Target Release:** v1.9.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 8 complete (v1.8.0 released)
+
+### Objectives
+
+- Elevate `quick-commit` from a single-branch (main-only) utility to a general-purpose
+  commit-and-push skill that works on any branch.
+- Mirror the file-system structure of `persona-creator` — adding `references/`, `templates/`,
+  and `scripts/` sub-directories so the skill is self-contained and extensible.
+- Keep SKILL.md at or below 500 lines; move bulky reference material into companion files.
+- Introduce a workspace-local agent persona (`quick-commit-agent.yaml`) that parent skills can
+  delegate commit operations to headlessly.
+- Add eval infrastructure (`evals/`, `eval-viewer/`, `scripts/validate_skill.py`) so the
+  enhanced skill participates in the CI eval gate.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Rewrite `quick-commit/SKILL.md` (activate `skill-creator` first — §7.5) so that:
+  - The target branch is auto-detected from `git branch --show-current` (no longer hard-coded
+    to `main`).
+  - Main-branch guard becomes an advisory warning, not a hard stop: the user is shown a prompt
+    confirming they intend to push directly to a protected branch. Record the design rationale
+    (warning vs. hard stop) in `specs/decisions.md` as DEC-020.
+  - Conventional commit message rules are tightened; breaking changes (`!`) and `feat` are
+    documented with examples.
+  - File is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+  - Version bumped to `"1.9.0"` in frontmatter; run `scripts/sync-skill-versions.sh` at
+    release time to propagate to all managed skill directories.
+
+#### Workstream B — Reference Files
+
+- **B1** — `quick-commit/references/branch-strategy.md` — describes safe-to-push-direct vs.
+  PR-required branch patterns; includes bypass guidance and team convention notes.
+- **B2** — `quick-commit/references/conventional-commits.md` — complete type/scope reference,
+  breaking-change syntax, multi-line body rules, and 10 annotated examples.
+
+#### Workstream C — Templates
+
+- **C1** — `quick-commit/templates/commit-message.md` — fill-in-the-blank template for the
+  conventional commit format with inline rules.
+
+#### Workstream D — Scripts
+
+- **D1** — `quick-commit/scripts/validate_commit.py` — validates a commit message string
+  against conventional commit rules; exits non-zero with a human-readable error on failure.
+  Must be cross-platform (macOS + Linux); no external dependencies beyond the Python stdlib.
+  ```
+  python quick-commit/scripts/validate_commit.py "feat(api): add endpoint"
+  python quick-commit/scripts/validate_commit.py --file .git/COMMIT_EDITMSG
+  ```
+
+#### Workstream E — Agent Persona
+
+- **E1** — `agents/quick-commit-agent.yaml` — headless agent that accepts a branch name,
+  staged file list, and change summary; writes a conventional commit message; runs `git commit`
+  and `git push`; returns a structured result (commit SHA, pushed branch, push outcome).
+  Activate `persona-creator` skill before authoring (§7.6). Agent disposition recorded in
+  `specs/decisions.md` as DEC-021.
+
+#### Workstream F — Eval Infrastructure
+
+- **F1** — `quick-commit/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) commit on a feature branch, (2) commit on `main` with advisory prompt accepted,
+  (3) commit on `main` with advisory prompt declined, (4) conventional commit message
+  validation failure (invalid type), (5) non-fast-forward push failure path,
+  (6) staging specific files only.
+- **F2** — `quick-commit/evals/train.json` — trigger-training eval set (≥ 20 entries).
+- **F3** — `quick-commit/eval-viewer/` — copy shared eval-viewer pattern from
+  `scripts/eval-viewer/` (following the decision recorded for release skills in Phase 7).
+- **F4** — `quick-commit/scripts/validate_skill.py` — per-skill validation wrapper
+  matching the pattern in `sdd-docs/scripts/validate_skill.py`.
+- **F5** — Update `scripts/ci-validate.sh` to include `quick-commit` in the eval
+  validation pass.
+
+#### Workstream G — SDD Docs Phase 9
+
+- Update `specs/spec-index.md` with SPEC-048–SPEC-052.
+- Update `specs/tasks.md` with Phase 9 tasks.
+- Update `specs/validation.md` with Phase 9 validation gates.
+- Update `specs/decisions.md` with DEC-020 (advisory warning design) and DEC-021
+  (quick-commit-agent disposition).
+- Update `specs/risk-register.md` with risks R-09 and R-10 (see Risks below).
+- Snapshot Phase 8 → `specs/phases/phase-08/` and rotate root files.
+- Cut `v1.9.0` release.
+
+### Interfaces
+
+#### `quick-commit/scripts/validate_commit.py` Interface
+
+```bash
+# Usage
+python quick-commit/scripts/validate_commit.py "<subject>"
+python quick-commit/scripts/validate_commit.py --file <path>
+
+# Exit codes
+0   Message is valid conventional commit
+1   Message is invalid — error printed to stderr with line-level detail
+2   Input file not found or unreadable
+
+# Example output on failure
+ERROR: subject line exceeds 72 characters (got 78)
+ERROR: type "hotfix" is not a recognised conventional commit type
+```
+
+### Failure Modes
+
+| Scenario | Behaviour |
+|----------|-----------|
+| `validate_commit.py` run on a non-standard but internally consistent commit message | Exits 1 with specific rule violation listed; never silently passes |
+| `git push` fails non-fast-forward | Skill stops, prints remediation instructions; never force-pushes |
+| `git branch --show-current` returns empty (detached HEAD) | Skill warns user and requires explicit branch name before proceeding |
+| Bootstrap scripts attempt to overwrite an existing `.golangci.yml` | Script detects presence, skips write, prints `[SKIP] file already exists: <path>` |
+
+### Risks
+
+| ID | Risk | Severity | Probability | Mitigation |
+|----|------|----------|-------------|------------|
+| R-09 | `validate_commit.py` rejects non-standard scopes used by the project | M | M | Scope validation is advisory only; tool reports but does not block on unknown scopes |
+| R-10 | Advisory main-branch warning creates false sense of safety for teams using branch protection | L | L | `references/branch-strategy.md` documents that branch protection rules at the remote are the authoritative gate |
+
+### Non-Goals for Phase 9
+
+- Do **not** add PR creation to `quick-commit` — that belongs in `task-commit`.
+- Do **not** add merge or rebase logic.
+- Do **not** create a CI workflow for commit-message linting in this phase.
+
+### Dependencies
+
+- Phase 8 must be complete.
+- `skill-creator` must be activated before modifying `quick-commit/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring `agents/quick-commit-agent.yaml` (§7.6).
+- `scripts/ci-validate.sh` must be passing for `quick-commit` before adding it to the CI eval gate.
+
+### Exit Criteria
+
+- [ ] `quick-commit/SKILL.md` supports any branch, is ≤ 500 lines, and passes `./scripts/ci-validate.sh`.
+- [ ] `quick-commit/references/branch-strategy.md` and `conventional-commits.md` exist.
+- [ ] `quick-commit/templates/commit-message.md` exists.
+- [ ] `quick-commit/scripts/validate_commit.py` exits 0 on valid messages and non-zero on invalid.
+- [ ] `agents/quick-commit-agent.yaml` exists and passes `scripts/validate_agent.py`.
+- [ ] `quick-commit/evals/evals.json` contains 6 prompts and all pass the grader.
+- [ ] `quick-commit/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `quick-commit` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-020 and DEC-021.
+- [ ] `specs/risk-register.md` contains R-09 and R-10.
+- [ ] `specs/spec-index.md` updated with SPEC-048–SPEC-052.
+- [ ] `v1.9.0` tag published and GitHub release visible.
+
+---
+
+## Phase 10 — `go-qa` Skill Enhancement
+
+**Target Release:** v1.10.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 9 complete (v1.9.0 released)
+
+### Objectives
+
+- Slim `go-qa/SKILL.md` to ≤ 500 lines by extracting heavy reference content into companion
+  files under `references/`, `templates/`, and `scripts/`.
+- Provide scaffolding scripts so an agent or user can bootstrap Go test and lint tooling
+  without reading the full skill.
+- Introduce a headless `go-qa-runner` agent persona that can be spawned to execute quality
+  checks and return a structured report.
+- Add eval infrastructure so `go-qa` participates in the CI eval gate alongside the release
+  skills.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Rewrite `go-qa/SKILL.md` (activate `skill-creator` first — §7.5) to ≤ 500 lines.
+  Move CI/CD examples, full golangci-lint config blocks, and Makefile templates to reference
+  files. Keep the core decision logic, patterns, and tool command reference inline.
+  Version bumped to `"1.10.0"` in frontmatter; run `scripts/sync-skill-versions.sh` at
+  release time.
+
+#### Workstream B — Reference Files
+
+- **B1** — `go-qa/references/testing-patterns.md` — table-driven tests, golden files, async
+  patterns, race detection, testify usage, and benchmark templates with full annotated examples.
+- **B2** — `go-qa/references/linting-config.md` — full `.golangci.yml` configuration reference
+  with all key linter explanations, severity levels, and rationale.
+- **B3** — `go-qa/references/ci-templates.md` — GitHub Actions and GitLab CI YAML snippets
+  ready to copy-paste; parameterised for Go version and module path.
+
+#### Workstream C — Templates
+
+- **C1** — `go-qa/templates/table_test.go` — annotated table-driven test scaffold for a
+  standard Go function, with subtests and error-case coverage.
+- **C2** — `go-qa/templates/.golangci.yml` — production-ready golangci-lint config with
+  commented rationale for each enabled linter.
+- **C3** — `go-qa/templates/Makefile` — standard Go QA Makefile with `test`, `lint`, `vet`,
+  `fmt`, and `coverage` targets.
+
+#### Workstream D — Scripts
+
+- **D1** — `go-qa/scripts/bootstrap_qa.sh` — idempotent script that installs `golangci-lint`
+  and `goimports`, writes the template `.golangci.yml` if absent, and adds pre-commit hooks.
+  Must be cross-platform (macOS + Linux); uses `go install` rather than a package manager.
+  ```
+  bash go-qa/scripts/bootstrap_qa.sh [--project-dir <path>]
+  ```
+- **D2** — `go-qa/scripts/run_checks.sh` — runs `go vet`, `golangci-lint run`, `gofmt -l`,
+  and `go test ./... -race -cover`; exits non-zero on any failure with a per-check summary.
+
+#### Workstream E — Agent Persona
+
+- **E1** — `agents/go-qa-runner.yaml` — headless agent that accepts a Go module root path
+  and a scope (unit / lint / all); runs `run_checks.sh`; returns a structured QA report with
+  sections: Test Results, Lint Findings, Coverage, Recommendations, and Blocking Issues.
+  Activate `persona-creator` skill before authoring (§7.6). Agent disposition recorded in
+  `specs/decisions.md` as DEC-022.
+
+#### Workstream F — Eval Infrastructure
+
+- **F1** — `go-qa/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) write table-driven tests for a given function, (2) set up golangci-lint from scratch,
+  (3) add race-detection to an existing test suite, (4) configure pre-commit hooks,
+  (5) interpret a golangci-lint failure output and suggest fixes,
+  (6) add benchmarks to a performance-critical function.
+- **F2** — `go-qa/evals/train.json` — trigger-training eval set (≥ 20 entries).
+- **F3** — `go-qa/eval-viewer/` — copy shared eval-viewer pattern.
+- **F4** — `go-qa/scripts/validate_skill.py` — per-skill validation wrapper.
+- **F5** — Update `scripts/ci-validate.sh` to include `go-qa` in the eval pass.
+
+#### Workstream G — SDD Docs Phase 10
+
+- Update `specs/spec-index.md` with SPEC-053–SPEC-057.
+- Update `specs/tasks.md` with Phase 10 tasks.
+- Update `specs/validation.md` with Phase 10 validation gates.
+- Update `specs/decisions.md` with DEC-022 (go-qa-runner disposition).
+- Update `specs/risk-register.md` with risks R-11 and R-12 (see Risks below).
+- Snapshot Phase 9 → `specs/phases/phase-09/` and rotate root files.
+- Cut `v1.10.0` release.
+
+### Interfaces
+
+#### `go-qa/scripts/bootstrap_qa.sh` Interface
+
+```bash
+# Usage
+bash go-qa/scripts/bootstrap_qa.sh [--project-dir <path>] [--dry-run]
+
+# Exit codes
+0   Bootstrap complete (or already up-to-date)
+1   Required toolchain missing (go not found)
+2   Template write failed (permissions error)
+
+# Dry-run output format
+[DRY RUN] Would install: golangci-lint → $(go env GOPATH)/bin/golangci-lint
+[DRY RUN] Would write: <project-dir>/.golangci.yml (template)
+[SKIP] .golangci.yml already exists — not overwriting
+```
+
+#### `go-qa/scripts/run_checks.sh` Interface
+
+```bash
+# Usage
+bash go-qa/scripts/run_checks.sh [--project-dir <path>] [--scope unit|lint|all]
+
+# Exit codes
+0   All checks passed
+1   One or more checks failed — summary printed to stdout
+
+# Output format
+[PASS] go vet ./...
+[FAIL] golangci-lint run: 3 issues found
+[PASS] gofmt -l: no unformatted files
+[FAIL] go test ./... -race: 1 test failed
+```
+
+### Failure Modes
+
+| Scenario | Behaviour |
+|----------|-----------|
+| `bootstrap_qa.sh` run in a directory that is not a Go module | Exits 1 with message: `ERROR: no go.mod found in <dir>` |
+| `bootstrap_qa.sh` detects existing `.golangci.yml` | Skips write, prints `[SKIP]`; never overwrites without `--force` flag |
+| `run_checks.sh` invoked when `golangci-lint` is not installed | Exits 1 with installation hint pointing to `bootstrap_qa.sh` |
+| `go test` fails with race condition | `run_checks.sh` marks check as `[FAIL]` and prints the race report; does not suppress output |
+
+### Risks
+
+| ID | Risk | Severity | Probability | Mitigation |
+|----|------|----------|-------------|------------|
+| R-11 | `golangci-lint` version installed by `bootstrap_qa.sh` diverges from version assumed by template `.golangci.yml` | M | M | Script pins a minimum version via `--version` flag; template header documents the minimum version requirement |
+| R-12 | `go-qa-runner` agent invoked against a module that does not compile | M | M | `run_checks.sh` runs `go build ./...` as a pre-flight check; agent schema includes a Blocking Issues section for compile errors |
+
+### Non-Goals for Phase 10
+
+- Do **not** add new linting rules beyond what golangci-lint already supports.
+- Do **not** add fuzz testing support in this phase.
+- Do **not** change the skill's frontmatter `name` field.
+
+### Dependencies
+
+- Phase 9 must be complete.
+- `skill-creator` must be activated before modifying `go-qa/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring `agents/go-qa-runner.yaml` (§7.6).
+- `scripts/ci-validate.sh` must be passing for `go-qa` before adding it to the CI eval gate.
+
+### Exit Criteria
+
+- [ ] `go-qa/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [ ] `go-qa/references/testing-patterns.md`, `linting-config.md`, and `ci-templates.md` exist.
+- [ ] `go-qa/templates/table_test.go`, `.golangci.yml`, and `Makefile` exist.
+- [ ] `go-qa/scripts/bootstrap_qa.sh` exits 0 on a fresh Go module and skips existing configs.
+- [ ] `go-qa/scripts/run_checks.sh` exits 0 on a passing module and non-zero on failures.
+- [ ] `agents/go-qa-runner.yaml` exists and passes `scripts/validate_agent.py`.
+- [ ] `go-qa/evals/evals.json` contains 6 prompts and all pass the grader.
+- [ ] `go-qa/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `go-qa` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-022.
+- [ ] `specs/risk-register.md` contains R-11 and R-12.
+- [ ] `specs/spec-index.md` updated with SPEC-053–SPEC-057.
+- [ ] `v1.10.0` tag published and GitHub release visible.
+
+---
+
+## Phase 11 — `rust-qa` Skill Enhancement
+
+**Target Release:** v1.11.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 10 complete (v1.10.0 released)
+
+### Objectives
+
+- Slim `rust-qa/SKILL.md` to ≤ 500 lines by extracting heavy reference content into companion
+  files under `references/`, `templates/`, and `scripts/`.
+- Provide Rust-specific scaffolding for clippy, rustfmt, criterion, and proptest.
+- Introduce a headless `rust-qa-runner` agent persona for CI-quality reporting.
+- Add eval infrastructure so `rust-qa` participates in the CI eval gate.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Rewrite `rust-qa/SKILL.md` (activate `skill-creator` first — §7.5) to ≤ 500 lines.
+  Move full clippy config blocks, CI YAML, criterion benchmark templates, and unsafe-code
+  guidelines into reference files. Version bumped to `"1.11.0"` in frontmatter; run
+  `scripts/sync-skill-versions.sh` at release time.
+
+#### Workstream B — Reference Files
+
+- **B1** — `rust-qa/references/testing-patterns.md` — unit tests, integration tests, doc tests,
+  async testing, property-based tests with proptest, and test fixture helpers with full examples.
+- **B2** — `rust-qa/references/linting-config.md` — full `clippy.toml` and `rustfmt.toml`
+  reference with rationale; common clippy lint categories and known false-positive workarounds.
+- **B3** — `rust-qa/references/ci-templates.md` — GitHub Actions and GitLab CI templates for
+  `cargo test`, `cargo clippy`, `cargo fmt --check`, and criterion benchmark runs.
+- **B4** — `rust-qa/references/unsafe-guidelines.md` — when unsafe is justified, required safety
+  comments, ownership invariant documentation, and audit checklist.
+
+#### Workstream C — Templates
+
+- **C1** — `rust-qa/templates/unit_test.rs` — annotated unit test module stub with AAA pattern,
+  error testing, and `#[cfg(test)]` block.
+- **C2** — `rust-qa/templates/clippy.toml` — opinionated clippy config with commented rationale.
+- **C3** — `rust-qa/templates/rustfmt.toml` — opinionated rustfmt config.
+- **C4** — `rust-qa/templates/criterion_bench.rs` — criterion benchmark scaffold with
+  `black_box` usage and throughput measurement example.
+
+#### Workstream D — Scripts
+
+- **D1** — `rust-qa/scripts/bootstrap_qa.sh` — idempotent script that ensures `clippy` and
+  `rustfmt` are installed via `rustup component add`, writes template config files if absent,
+  and configures pre-commit hooks. Must be cross-platform (macOS + Linux).
+- **D2** — `rust-qa/scripts/run_checks.sh` — runs `cargo fmt --check`, `cargo clippy -- -D warnings`,
+  `cargo test`, and optionally `cargo tarpaulin` for coverage; exits non-zero on any failure
+  with a per-check summary.
+
+#### Workstream E — Agent Persona
+
+- **E1** — `agents/rust-qa-runner.yaml` — headless agent that accepts a Rust workspace path
+  and a scope (unit / clippy / all); runs `run_checks.sh`; returns a structured report with
+  sections: Test Results, Clippy Findings, Format Issues, Coverage, Unsafe Usage, and Blocking
+  Issues. Activate `persona-creator` skill before authoring (§7.6). Agent disposition recorded
+  in `specs/decisions.md` as DEC-023.
+
+#### Workstream F — Eval Infrastructure
+
+- **F1** — `rust-qa/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) write unit tests for a Rust module using AAA pattern, (2) configure clippy with strict
+  settings, (3) add criterion benchmarks, (4) set up property-based tests with proptest,
+  (5) configure pre-commit hooks for Rust, (6) interpret a clippy warning output and apply
+  the suggested fix.
+- **F2** — `rust-qa/evals/train.json` — trigger-training eval set (≥ 20 entries).
+- **F3** — `rust-qa/eval-viewer/` — copy shared eval-viewer pattern.
+- **F4** — `rust-qa/scripts/validate_skill.py` — per-skill validation wrapper.
+- **F5** — Update `scripts/ci-validate.sh` to include `rust-qa` in the eval pass.
+
+#### Workstream G — SDD Docs Phase 11
+
+- Update `specs/spec-index.md` with SPEC-058–SPEC-062.
+- Update `specs/tasks.md` with Phase 11 tasks.
+- Update `specs/validation.md` with Phase 11 validation gates.
+- Update `specs/decisions.md` with DEC-023 (rust-qa-runner disposition).
+- Update `specs/risk-register.md` with risks R-13 and R-14 (see Risks below).
+- Snapshot Phase 10 → `specs/phases/phase-10/` and rotate root files.
+- Cut `v1.11.0` release.
+
+### Interfaces
+
+#### `rust-qa/scripts/bootstrap_qa.sh` Interface
+
+```bash
+# Usage
+bash rust-qa/scripts/bootstrap_qa.sh [--workspace <path>] [--dry-run]
+
+# Exit codes
+0   Bootstrap complete (or already up-to-date)
+1   rustup not found — cannot install components
+2   Template write failed (permissions error)
+
+# Dry-run output format
+[DRY RUN] Would run: rustup component add clippy rustfmt
+[DRY RUN] Would write: <workspace>/clippy.toml (template)
+[SKIP] clippy.toml already exists — not overwriting
+```
+
+#### `rust-qa/scripts/run_checks.sh` Interface
+
+```bash
+# Usage
+bash rust-qa/scripts/run_checks.sh [--workspace <path>] [--scope unit|clippy|all] [--coverage]
+
+# Exit codes
+0   All checks passed
+1   One or more checks failed — summary printed to stdout
+
+# Output format
+[PASS] cargo fmt --check
+[FAIL] cargo clippy -- -D warnings: 2 warnings promoted to errors
+[PASS] cargo test
+[INFO] Coverage: run with --coverage to enable tarpaulin
+```
+
+### Failure Modes
+
+| Scenario | Behaviour |
+|----------|-----------|
+| `bootstrap_qa.sh` run without `rustup` on PATH | Exits 1 with message: `ERROR: rustup not found; install from https://rustup.rs` |
+| `bootstrap_qa.sh` detects existing `clippy.toml` or `rustfmt.toml` | Skips write, prints `[SKIP]`; never overwrites without `--force` |
+| `run_checks.sh` run against a workspace that does not compile | Runs `cargo check` first; if it fails, marks all downstream checks as `[SKIP]` and exits 1 |
+| `cargo tarpaulin` not installed when `--coverage` is requested | Prints installation hint; skips coverage without failing the overall run |
+
+### Risks
+
+| ID | Risk | Severity | Probability | Mitigation |
+|----|------|----------|-------------|------------|
+| R-13 | `rust-qa-runner` agent invoked against a workspace using nightly-only features without the correct toolchain pinned | M | L | `run_checks.sh` emits the active toolchain from `rustup show active-toolchain` in its output header; agent schema surfaces this in Blocking Issues |
+| R-14 | `clippy.toml` template uses lint rules not available in the user's toolchain version | L | M | Template header documents the minimum stable Rust version required; `bootstrap_qa.sh` warns if `rustc --version` is below the minimum |
+
+### Non-Goals for Phase 11
+
+- Do **not** add MIRI or address-sanitizer integration in this phase.
+- Do **not** create a custom derive macro testing guide.
+- Do **not** change the skill's frontmatter `name` field.
+
+### Dependencies
+
+- Phase 10 must be complete.
+- `skill-creator` must be activated before modifying `rust-qa/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring `agents/rust-qa-runner.yaml` (§7.6).
+- `scripts/ci-validate.sh` must be passing for `rust-qa` before adding it to the CI eval gate.
+
+### Exit Criteria
+
+- [ ] `rust-qa/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [ ] `rust-qa/references/testing-patterns.md`, `linting-config.md`, `ci-templates.md`, and `unsafe-guidelines.md` exist.
+- [ ] `rust-qa/templates/unit_test.rs`, `clippy.toml`, `rustfmt.toml`, and `criterion_bench.rs` exist.
+- [ ] `rust-qa/scripts/bootstrap_qa.sh` exits 0 on a fresh Rust workspace and skips existing configs.
+- [ ] `rust-qa/scripts/run_checks.sh` exits 0 on a passing workspace and non-zero on failures.
+- [ ] `agents/rust-qa-runner.yaml` exists and passes `scripts/validate_agent.py`.
+- [ ] `rust-qa/evals/evals.json` contains 6 prompts and all pass the grader.
+- [ ] `rust-qa/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `rust-qa` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-023.
+- [ ] `specs/risk-register.md` contains R-13 and R-14.
+- [ ] `specs/spec-index.md` updated with SPEC-058–SPEC-062.
+- [ ] `v1.11.0` tag published and GitHub release visible.
+
+---
+
+## Phase 12 — `python-qa` Skill Enhancement
+
+**Target Release:** v1.12.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 11 complete (v1.11.0 released)
+
+### Objectives
+
+- Slim `python-qa/SKILL.md` to ≤ 500 lines by extracting heavy reference content into
+  companion files under `references/`, `templates/`, and `scripts/`.
+- Provide Python-specific scaffolding for pytest, ruff, mypy, and pre-commit.
+- Introduce a headless `python-qa-runner` agent persona for CI-quality reporting.
+- Add eval infrastructure so `python-qa` participates in the CI eval gate.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Rewrite `python-qa/SKILL.md` (activate `skill-creator` first — §7.5) to ≤ 500 lines.
+  Move full ruff config blocks, mypy/pyright config, CI YAML templates, and pre-commit hook
+  config to reference files. Version bumped to `"1.12.0"` in frontmatter; run
+  `scripts/sync-skill-versions.sh` at release time.
+
+#### Workstream B — Reference Files
+
+- **B1** — `python-qa/references/testing-patterns.md` — parametrized tests, fixture scopes,
+  mock patterns (unittest.mock, pytest-mock), async testing with anyio/asyncio, and snapshot
+  testing patterns with full annotated examples.
+- **B2** — `python-qa/references/linting-config.md` — full `ruff.toml` and `mypy.ini`
+  configuration reference with rule category explanations and known false-positive suppression.
+- **B3** — `python-qa/references/ci-templates.md` — GitHub Actions and GitLab CI templates for
+  `pytest`, `ruff check`, `ruff format --check`, and `mypy`; matrix strategy examples.
+- **B4** — `python-qa/references/type-annotation-guide.md` — common annotation patterns,
+  Protocol usage, TypeVar, overload, and `typing_extensions` backward-compat guide.
+
+#### Workstream C — Templates
+
+- **C1** — `python-qa/templates/test_module.py` — annotated pytest test file with parametrize,
+  fixtures, mock, and exception-testing examples.
+- **C2** — `python-qa/templates/ruff.toml` — opinionated ruff config with commented rationale.
+- **C3** — `python-qa/templates/mypy.ini` — strict mypy config with common per-module overrides.
+- **C4** — `python-qa/templates/pre-commit-config.yaml` — pre-commit config combining ruff,
+  mypy, and pytest for local dev enforcement.
+
+#### Workstream D — Scripts
+
+- **D1** — `python-qa/scripts/bootstrap_qa.sh` — idempotent script that installs ruff, mypy,
+  and pytest into the active virtual environment (or creates one at `.venv`); writes template
+  config files if absent; installs pre-commit hooks. Must be cross-platform (macOS + Linux).
+- **D2** — `python-qa/scripts/run_checks.sh` — runs `ruff check .`, `ruff format --check .`,
+  `mypy .`, and `pytest --tb=short`; exits non-zero on any failure with a per-check summary.
+
+#### Workstream E — Agent Persona
+
+- **E1** — `agents/python-qa-runner.yaml` — headless agent that accepts a Python project root
+  and a scope (unit / lint / types / all); runs `run_checks.sh`; returns a structured report
+  with sections: Test Results, Ruff Findings, Type Errors, Format Issues, Coverage, and
+  Blocking Issues. Activate `persona-creator` skill before authoring (§7.6). Agent disposition
+  recorded in `specs/decisions.md` as DEC-024.
+
+#### Workstream F — Eval Infrastructure
+
+- **F1** — `python-qa/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) write pytest tests with fixtures and parametrize, (2) set up ruff linting from scratch,
+  (3) add type hints and configure mypy, (4) configure pre-commit hooks for Python,
+  (5) interpret a mypy type error and apply the fix, (6) create parametrized test cases for
+  an edge-case-heavy function.
+- **F2** — `python-qa/evals/train.json` — trigger-training eval set (≥ 20 entries).
+- **F3** — `python-qa/eval-viewer/` — copy shared eval-viewer pattern.
+- **F4** — `python-qa/scripts/validate_skill.py` — per-skill validation wrapper.
+- **F5** — Update `scripts/ci-validate.sh` to include `python-qa` in the eval pass.
+
+#### Workstream G — SDD Docs Phase 12
+
+- Update `specs/spec-index.md` with SPEC-063–SPEC-067.
+- Update `specs/tasks.md` with Phase 12 tasks.
+- Update `specs/validation.md` with Phase 12 validation gates.
+- Update `specs/decisions.md` with DEC-024 (python-qa-runner disposition).
+- Update `specs/risk-register.md` with risks R-15 and R-16 (see Risks below).
+- Snapshot Phase 11 → `specs/phases/phase-11/` and rotate root files.
+- Cut `v1.12.0` release.
+
+### Interfaces
+
+#### `python-qa/scripts/bootstrap_qa.sh` Interface
+
+```bash
+# Usage
+bash python-qa/scripts/bootstrap_qa.sh [--project-dir <path>] [--venv <path>] [--dry-run]
+
+# Exit codes
+0   Bootstrap complete (or already up-to-date)
+1   python3 not found
+2   venv creation failed or pip install failed
+
+# Dry-run output format
+[DRY RUN] Would create venv: <project-dir>/.venv
+[DRY RUN] Would install: ruff mypy pytest pytest-cov
+[DRY RUN] Would write: <project-dir>/ruff.toml (template)
+[SKIP] ruff.toml already exists — not overwriting
+```
+
+#### `python-qa/scripts/run_checks.sh` Interface
+
+```bash
+# Usage
+bash python-qa/scripts/run_checks.sh [--project-dir <path>] [--scope unit|lint|types|all]
+
+# Exit codes
+0   All checks passed
+1   One or more checks failed — summary printed to stdout
+
+# Output format
+[PASS] ruff check .
+[FAIL] ruff format --check .: 3 files would be reformatted
+[PASS] mypy .
+[FAIL] pytest --tb=short: 2 tests failed
+```
+
+### Failure Modes
+
+| Scenario | Behaviour |
+|----------|-----------|
+| `bootstrap_qa.sh` run with no active venv and `python3` not on PATH | Exits 1 with message: `ERROR: python3 not found; install Python 3.9 or later` |
+| `bootstrap_qa.sh` detects existing `ruff.toml` or `mypy.ini` | Skips write, prints `[SKIP]`; never overwrites without `--force` |
+| `run_checks.sh` invoked when no venv is active and no system install of ruff/mypy/pytest | Exits 1 with hint: `Run bootstrap_qa.sh first, or activate your venv` |
+| `mypy` reports errors in a third-party library with missing stubs | Prints note pointing to `references/linting-config.md` for the `[[mypy.overrides]]` pattern; does not suppress errors automatically |
+
+### Risks
+
+| ID | Risk | Severity | Probability | Mitigation |
+|----|------|----------|-------------|------------|
+| R-15 | `bootstrap_qa.sh` creates a venv at `.venv` that conflicts with an existing project venv at a different path | M | M | Script checks for `VIRTUAL_ENV` env var first; if set, installs into the active venv rather than creating `.venv` |
+| R-16 | `ruff.toml` template rules are incompatible with legacy Python 2-era code in the project | L | L | Template documents the `target-version` field; `references/linting-config.md` covers per-file ignore patterns for legacy files |
+
+### Non-Goals for Phase 12
+
+- Do **not** add Bandit or security-scanning tooling in this phase.
+- Do **not** add hypothesis (property-based) test integration.
+- Do **not** change the skill's frontmatter `name` field.
+
+### Dependencies
+
+- Phase 11 must be complete.
+- `skill-creator` must be activated before modifying `python-qa/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring `agents/python-qa-runner.yaml` (§7.6).
+- `scripts/ci-validate.sh` must be passing for `python-qa` before adding it to the CI eval gate.
+
+### Exit Criteria
+
+- [ ] `python-qa/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [ ] `python-qa/references/testing-patterns.md`, `linting-config.md`, `ci-templates.md`, and `type-annotation-guide.md` exist.
+- [ ] `python-qa/templates/test_module.py`, `ruff.toml`, `mypy.ini`, and `pre-commit-config.yaml` exist.
+- [ ] `python-qa/scripts/bootstrap_qa.sh` exits 0 on a fresh Python project and skips existing configs.
+- [ ] `python-qa/scripts/run_checks.sh` exits 0 on a passing project and non-zero on failures.
+- [ ] `agents/python-qa-runner.yaml` exists and passes `scripts/validate_agent.py`.
+- [ ] `python-qa/evals/evals.json` contains 6 prompts and all pass the grader.
+- [ ] `python-qa/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `python-qa` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-024.
+- [ ] `specs/risk-register.md` contains R-15 and R-16.
+- [ ] `specs/spec-index.md` updated with SPEC-063–SPEC-067.
+- [ ] `v1.12.0` tag published and GitHub release visible.

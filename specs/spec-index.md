@@ -82,6 +82,11 @@ Use this file to quickly answer:
 | SPEC-045 | `sdd-populate-tasks` eval set | Planned | Phase 8 (v1.8.0) | [`sdd-populate-tasks/evals/evals.json`](../sdd-populate-tasks/evals/evals.json), [`plan.md §Phase 8 Workstream B`](plan.md) |
 | SPEC-046 | Deferred candidate re-evaluation (Phase 8) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream C`](plan.md), [`new-skill-candidates.md`](new-skill-candidates.md) |
 | SPEC-047 | Subagent guide reference docs (Phase 8) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream A`](plan.md), [`rotate-phase-sdd/references/subagent-guide.md`](../rotate-phase-sdd/references/subagent-guide.md) |
+| SPEC-048 | `quick-commit` SKILL.md rewrite (any-branch, ≤500 lines) | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream A`](plan.md), [`quick-commit/SKILL.md`](../quick-commit/SKILL.md), [`decisions.md DEC-021`](decisions.md) |
+| SPEC-049 | `quick-commit` reference files (`branch-strategy.md`, `conventional-commits.md`) | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream B`](plan.md), [`quick-commit/references/`](../quick-commit/references/) |
+| SPEC-050 | `quick-commit/scripts/validate_commit.py` — conventional commit validator | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream D`](plan.md), [`quick-commit/scripts/validate_commit.py`](../quick-commit/scripts/validate_commit.py), [`risk-register.md R-08`](risk-register.md) |
+| SPEC-051 | `agents/quick-commit-agent.yaml` — headless commit delegate persona | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream E`](plan.md), [`agents/quick-commit-agent.yaml`](../agents/quick-commit-agent.yaml), [`decisions.md DEC-022`](decisions.md) |
+| SPEC-052 | `quick-commit` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream F`](plan.md), [`quick-commit/evals/`](../quick-commit/evals/) |
 
 ---
 
@@ -280,3 +285,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   disposition framework (DEC-019). Added SPEC-044 (`sdd-populate-tasks` skill), SPEC-045
   (`sdd-populate-tasks` eval set), SPEC-046 (deferred candidate re-evaluation, Phase 8),
   and SPEC-047 (subagent guide reference docs, Phase 8) as Planned Phase 8 items.
+- **v2.3** (Phase 9 baseline): Added SPEC-048 (`quick-commit` SKILL.md rewrite), SPEC-049
+  (reference files), SPEC-050 (`validate_commit.py`), SPEC-051 (`quick-commit-agent.yaml`),
+  and SPEC-052 (eval infrastructure) as Planned Phase 9 items. Added DEC-021 and DEC-022 to
+  `decisions.md`. Added R-08 and R-09 to `risk-register.md`.
