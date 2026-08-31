@@ -50,7 +50,7 @@ closes the phase with SDD docs updates and the v1.9.0 release.
 | T9-03 | Create `quick-commit/references/conventional-commits.md` | B | [x] |
 | T9-04 | Create `quick-commit/templates/commit-message.md` | C | [x] |
 | T9-05 | Create `quick-commit/scripts/validate_commit.py` | D | [x] |
-| T9-06 | Create `agents/quick-commit-agent.yaml` | E | [ ] |
+| T9-06 | Create `agents/quick-commit-agent.yaml` | E | [x] |
 | T9-07 | Create `quick-commit/evals/evals.json` | F | [ ] |
 | T9-08 | Create `quick-commit/evals/train.json` | F | [ ] |
 | T9-09 | Copy eval-viewer into `quick-commit/eval-viewer/` | F | [ ] |
