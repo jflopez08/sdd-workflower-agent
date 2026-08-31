@@ -33,12 +33,12 @@
 | V9-11 | T9-03 | File includes ≥ 10 annotated examples | ✅ PASS | 10 annotated examples in Section 8 |
 | V9-12 | T9-04 | `quick-commit/templates/commit-message.md` exists and is non-empty | ✅ PASS | |
 | V9-13 | T9-04 | File references `references/conventional-commits.md` | ✅ PASS | |
-| V9-14 | T9-05 | `quick-commit/scripts/validate_commit.py` exists | ⬜ PENDING | |
-| V9-15 | T9-05 | Valid conventional commit → exit 0 | ⬜ PENDING | `python3 quick-commit/scripts/validate_commit.py "feat(api): add endpoint"` → exit 0 |
-| V9-16 | T9-05 | Invalid type → exit 1 with `ERROR:` to stderr | ⬜ PENDING | `python3 quick-commit/scripts/validate_commit.py "hotfix: something"` → exit 1 |
-| V9-17 | T9-05 | File not found (`--file`) → exit 2 | ⬜ PENDING | `python3 quick-commit/scripts/validate_commit.py --file /nonexistent` → exit 2 |
-| V9-18 | T9-05 | Non-standard scope → exit 0 with `WARNING:` to stderr (advisory only — R-08 mitigation) | ⬜ PENDING | |
-| V9-19 | T9-05 | Script has no external dependencies beyond Python stdlib | ⬜ PENDING | `import` check — no third-party packages |
+| V9-14 | T9-05 | `quick-commit/scripts/validate_commit.py` exists | ✅ PASS | |
+| V9-15 | T9-05 | Valid conventional commit → exit 0 | ✅ PASS | `python3 quick-commit/scripts/validate_commit.py "feat(api): add endpoint"` → exit 0 |
+| V9-16 | T9-05 | Invalid type → exit 1 with `ERROR:` to stderr | ✅ PASS | `python3 quick-commit/scripts/validate_commit.py "hotfix: something"` → exit 1 |
+| V9-17 | T9-05 | File not found (`--file`) → exit 2 | ✅ PASS | `python3 quick-commit/scripts/validate_commit.py --file /nonexistent` → exit 2 |
+| V9-18 | T9-05 | Non-standard scope → exit 0 with `WARNING:` to stderr (advisory only — R-08 mitigation) | ✅ PASS | |
+| V9-19 | T9-05 | Script has no external dependencies beyond Python stdlib | ✅ PASS | `import` check — only argparse, re, sys |
 | V9-20 | T9-06 | `agents/quick-commit-agent.yaml` exists | ⬜ PENDING | |
 | V9-21 | T9-06 | `quick-commit/references/subagent-guide.md` exists | ⬜ PENDING | |
 | V9-22 | T9-06 | Agent YAML defines input schema: `branch`, `staged_files`, `change_summary` | ⬜ PENDING | |
