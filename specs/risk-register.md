@@ -43,8 +43,8 @@
 | [R-05](#r-05-release-engineer-skips-sync) | Release engineer forgets to run sync script | M | M | 🟡 Monitored | T1-18 (sync in release-publish) | [V-R05](#validation-gate-v-r05) |
 | [R-06](#r-06-version-file-divergence) | VERSION file diverges from latest git tag | M | L | 🟡 Monitored | Release-publish skill writes VERSION first | [V-R06](#validation-gate-v-r06) |
 | [R-07](#r-07-poorly-authored-agent-persona) | Agent persona added to `agents/` without `persona-creator` | M | L | 🟡 Monitored | DEC-008 (`persona-creator` consultation) | [V-R07](#validation-gate-v-r07) |
-| [R-08](#r-08-validate_commitpy-rejects-non-standard-scopes-used-by-the-project) | `validate_commit.py` rejects non-standard scopes | M | M | ⏸ Deferred | Advisory-only scope check; T9-04 | [V-R08](#validation-gate-v-r08) |
-| [R-09](#r-09-advisory-main-branch-warning-creates-false-sense-of-safety) | Advisory main-branch warning creates false sense of safety | L | L | 🔵 Accepted | `references/branch-strategy.md` clarifies remote is authoritative; T9-02 | [V-R09](#validation-gate-v-r09) |
+| [R-08](#r-08-validate_commitpy-rejects-non-standard-scopes-used-by-the-project) | `validate_commit.py` rejects non-standard scopes | M | M | 🟢 Mitigated | Advisory-only scope check; T9-05 delivered | [V-R08](#validation-gate-v-r08) |
+| [R-09](#r-09-advisory-main-branch-warning-creates-false-sense-of-safety) | Advisory main-branch warning creates false sense of safety | L | L | 🔵 Accepted | `references/branch-strategy.md` clarifies remote is authoritative; T9-02 delivered | [V-R09](#validation-gate-v-r09) |
 
 ---
 
@@ -194,7 +194,7 @@
 
 ### R-08: `validate_commit.py` rejects non-standard scopes used by the project
 
-- **Severity:** M | **Probability:** M | **Status:** ⏸ Deferred (mitigation in place at author time)
+- **Severity:** M | **Probability:** M | **Status:** 🟢 Mitigated
 - **Description:** `validate_commit.py` enforces conventional commit rules including scope
   format. Projects with non-standard but internally consistent scopes (e.g., numeric
   suffixes, emoji, internal shortcodes) may trigger false positives that block the commit
@@ -214,8 +214,8 @@
 
 | Check | Required | Result | Evidence |
 |-------|----------|--------|----------|
-| `validate_commit.py` run with non-standard scope | Exit 0; scope warning on stderr | ⬜ PENDING | |
-| `validate_commit.py` run with invalid type | Exit 1; error on stderr | ⬜ PENDING | |
+| `validate_commit.py` run with non-standard scope | Exit 0; scope warning on stderr | ✅ PASS | `python3 validate_commit.py "fix(scope@weird): test"` exits 0; WARNING on stderr (T9-12 verification) |
+| `validate_commit.py` run with invalid type | Exit 1; error on stderr | ✅ PASS | `python3 validate_commit.py "badtype(scope): test"` exits 1; ERROR on stderr (T9-12 verification) |
 
 ---
 
@@ -239,7 +239,7 @@
 
 | Check | Required | Result | Evidence |
 |-------|----------|--------|----------|
-| `quick-commit/references/branch-strategy.md` exists | File present and non-empty | ⬜ PENDING | |
-| File includes disclaimer that remote branch protection is authoritative | Text present in first paragraph | ⬜ PENDING | |
+| `quick-commit/references/branch-strategy.md` exists | File present and non-empty | ✅ PASS | File delivered by T9-02; confirmed present (T9-12 verification) |
+| File includes disclaimer that remote branch protection is authoritative | Text present in first paragraph | ✅ PASS | Section 1 heading: "Remote Branch Protection Is the Authoritative Gate" (T9-12 verification) |
 
 ---

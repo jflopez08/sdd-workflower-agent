@@ -56,7 +56,7 @@ closes the phase with SDD docs updates and the v1.9.0 release.
 | T9-09 | Copy eval-viewer into `quick-commit/eval-viewer/` | F | [x] |
 | T9-10 | Create `quick-commit/scripts/validate_skill.py` | F | [x] |
 | T9-11 | Update `scripts/ci-validate.sh` to include `quick-commit` | F | [x] |
-| T9-12 | Update SDD docs and spec-index | G | [ ] |
+| T9-12 | Update SDD docs and spec-index | G | [x] |
 | T9-13 | Cut Release `v1.9.0` | G | [ ] |
 
 ---

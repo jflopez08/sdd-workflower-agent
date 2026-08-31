@@ -82,11 +82,11 @@ Use this file to quickly answer:
 | SPEC-045 | `sdd-populate-tasks` eval set | Planned | Phase 8 (v1.8.0) | [`sdd-populate-tasks/evals/evals.json`](../sdd-populate-tasks/evals/evals.json), [`plan.md §Phase 8 Workstream B`](plan.md) |
 | SPEC-046 | Deferred candidate re-evaluation (Phase 8) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream C`](plan.md), [`new-skill-candidates.md`](new-skill-candidates.md) |
 | SPEC-047 | Subagent guide reference docs (Phase 8) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream A`](plan.md), [`rotate-phase-sdd/references/subagent-guide.md`](../rotate-phase-sdd/references/subagent-guide.md) |
-| SPEC-048 | `quick-commit` SKILL.md rewrite (any-branch, ≤500 lines) | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream A`](plan.md), [`quick-commit/SKILL.md`](../quick-commit/SKILL.md), [`decisions.md DEC-021`](decisions.md) |
-| SPEC-049 | `quick-commit` reference files (`branch-strategy.md`, `conventional-commits.md`) | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream B`](plan.md), [`quick-commit/references/`](../quick-commit/references/) |
-| SPEC-050 | `quick-commit/scripts/validate_commit.py` — conventional commit validator | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream D`](plan.md), [`quick-commit/scripts/validate_commit.py`](../quick-commit/scripts/validate_commit.py), [`risk-register.md R-08`](risk-register.md) |
-| SPEC-051 | `agents/quick-commit-agent.yaml` — headless commit delegate persona | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream E`](plan.md), [`agents/quick-commit-agent.yaml`](../agents/quick-commit-agent.yaml), [`decisions.md DEC-022`](decisions.md) |
-| SPEC-052 | `quick-commit` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Planned | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream F`](plan.md), [`quick-commit/evals/`](../quick-commit/evals/) |
+| SPEC-048 | `quick-commit` SKILL.md rewrite (any-branch, ≤500 lines) | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream A`](plan.md), [`quick-commit/SKILL.md`](../quick-commit/SKILL.md), [`decisions.md DEC-021`](decisions.md) |
+| SPEC-049 | `quick-commit` reference files (`branch-strategy.md`, `conventional-commits.md`) | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream B`](plan.md), [`quick-commit/references/`](../quick-commit/references/) |
+| SPEC-050 | `quick-commit/scripts/validate_commit.py` — conventional commit validator | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream D`](plan.md), [`quick-commit/scripts/validate_commit.py`](../quick-commit/scripts/validate_commit.py), [`risk-register.md R-08`](risk-register.md) |
+| SPEC-051 | `agents/quick-commit-agent.yaml` — headless commit delegate persona | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream E`](plan.md), [`agents/quick-commit-agent.yaml`](../agents/quick-commit-agent.yaml), [`decisions.md DEC-022`](decisions.md) |
+| SPEC-052 | `quick-commit` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream F`](plan.md), [`quick-commit/evals/`](../quick-commit/evals/) |
 
 ---
 
@@ -289,3 +289,5 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   (reference files), SPEC-050 (`validate_commit.py`), SPEC-051 (`quick-commit-agent.yaml`),
   and SPEC-052 (eval infrastructure) as Planned Phase 9 items. Added DEC-021 and DEC-022 to
   `decisions.md`. Added R-08 and R-09 to `risk-register.md`.
+- **v2.4** (Phase 9 close, T9-12): Marked SPEC-048–SPEC-052 as Implemented. Updated R-08
+  and R-09 validation gates with delivery evidence. Updated R-08 status to Mitigated.
