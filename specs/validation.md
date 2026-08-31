@@ -51,8 +51,8 @@
 | V9-29 | T9-08 | `quick-commit/evals/train.json` contains ≥ 20 entries | ⬜ PENDING | |
 | V9-30 | T9-09 | `quick-commit/eval-viewer/` directory exists | ⬜ PENDING | |
 | V9-31 | T9-09 | `quick-commit/eval-viewer/` contains the same files as `scripts/eval-viewer/` | ⬜ PENDING | |
-| V9-32 | T9-10 | `quick-commit/scripts/validate_skill.py` exists | ⬜ PENDING | |
-| V9-33 | T9-10 | `python3 quick-commit/scripts/validate_skill.py` exits 0 | ⬜ PENDING | |
+| V9-32 | T9-10 | `quick-commit/scripts/validate_skill.py` exists | ✅ PASS | |
+| V9-33 | T9-10 | `python3 quick-commit/scripts/validate_skill.py` exits 0 | ✅ PASS | |
 | V9-34 | T9-11 | `scripts/ci-validate.sh` includes `quick-commit` in the eval validation pass | ⬜ PENDING | `grep 'quick-commit' scripts/ci-validate.sh` returns a match |
 | V9-35 | T9-11 | `./scripts/ci-validate.sh` exits 0 after the update | ⬜ PENDING | |
 | V9-36 | T9-12 | `specs/spec-index.md` contains SPEC-048 through SPEC-052 | ⬜ PENDING | |
