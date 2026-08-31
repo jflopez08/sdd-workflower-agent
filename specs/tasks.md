@@ -55,7 +55,7 @@ Workstream D closes the phase.
 | T8-11 | Re-evaluate `sdd-review-pr` using Phase 7 `task-merge` usage data | C | [x] |
 | T8-12 | Re-evaluate `sdd-risk-update` against `risk-register.md` row count | C | [x] |
 | T8-13 | Update `specs/new-skill-candidates.md` with Phase 8 dispositions | C | [x] |
-| T8-14 | Update `specs/spec-index.md` with SPEC-043–SPEC-047 | D | [ ] |
+| T8-14 | Update `specs/spec-index.md` with SPEC-043–SPEC-047 | D | [x] |
 | T8-15 | Cut Release `v1.8.0` | D | [ ] |
 
 ---

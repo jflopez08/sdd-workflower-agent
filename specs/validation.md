@@ -43,8 +43,8 @@
 | V8-22 | T8-11 | `sdd-review-pr` re-evaluation completed with evidence | ✅ PASS | Deferred; no task-merge eval corpus in repo; promotion condition unmet |
 | V8-23 | T8-12 | `sdd-risk-update` re-evaluation completed with evidence | ⬜ PENDING | |
 | V8-24 | T8-13 | `specs/new-skill-candidates.md` contains Phase 8 disposition entries for all three candidates | ⬜ PENDING | |
-| V8-25 | T8-14 | `specs/spec-index.md` contains SPEC-043 through SPEC-047 | ⬜ PENDING | |
-| V8-26 | T8-14 | `specs/spec-index.md` version history contains Phase 8 baseline entry | ⬜ PENDING | |
+| V8-25 | T8-14 | `specs/spec-index.md` contains SPEC-043 through SPEC-047 | ✅ PASS | |
+| V8-26 | T8-14 | `specs/spec-index.md` version history contains Phase 8 baseline entry | ✅ PASS | |
 | V8-27 | T8-15 | `git tag --list v1.8.0` returns `v1.8.0` | ⬜ PENDING | |
 | V8-28 | T8-15 | GitHub release `v1.8.0` is published with release notes | ⬜ PENDING | |
 

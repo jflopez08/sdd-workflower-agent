@@ -77,7 +77,11 @@ Use this file to quickly answer:
 | SPEC-040 | Release skill eval sets (`evals.json` + `train.json`, all three skills) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream B`](plan.md) |
 | SPEC-041 | Release skill eval infrastructure (`eval-viewer/`, `validate_skill.py`) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream B`](plan.md) |
 | SPEC-042 | Release skill eval reference docs (`testing-workflow.md`, `eval-schemas.md`) | Planned | Phase 7 (v1.7.0) | [`plan.md §Phase 7 Workstream C`](plan.md) |
-| SPEC-043 | Deferred skill candidate re-evaluation (`sdd-eval-runner`, `sdd-review-pr`, `sdd-risk-update`) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream C`](plan.md), [`new-skill-candidates.md`](new-skill-candidates.md) |
+| SPEC-043 | Subagent persona disposition framework (DEC-019) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream A`](plan.md), [`decisions.md DEC-019`](decisions.md) |
+| SPEC-044 | `sdd-populate-tasks` skill | Planned | Phase 8 (v1.8.0) | [`sdd-populate-tasks/SKILL.md`](../sdd-populate-tasks/SKILL.md), [`plan.md §Phase 8 Workstream B`](plan.md) |
+| SPEC-045 | `sdd-populate-tasks` eval set | Planned | Phase 8 (v1.8.0) | [`sdd-populate-tasks/evals/evals.json`](../sdd-populate-tasks/evals/evals.json), [`plan.md §Phase 8 Workstream B`](plan.md) |
+| SPEC-046 | Deferred candidate re-evaluation (Phase 8) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream C`](plan.md), [`new-skill-candidates.md`](new-skill-candidates.md) |
+| SPEC-047 | Subagent guide reference docs (Phase 8) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream A`](plan.md), [`rotate-phase-sdd/references/subagent-guide.md`](../rotate-phase-sdd/references/subagent-guide.md) |
 
 ---
 
@@ -272,3 +276,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   skill eval infrastructure), SPEC-042 (release skill eval reference docs) as Planned
   Phase 7 items. Added SPEC-043 (deferred skill candidate re-evaluation) as a Planned
   Phase 8 item.
+- **v2.2** (Phase 8 baseline): Updated SPEC-043 description to reflect subagent persona
+  disposition framework (DEC-019). Added SPEC-044 (`sdd-populate-tasks` skill), SPEC-045
+  (`sdd-populate-tasks` eval set), SPEC-046 (deferred candidate re-evaluation, Phase 8),
+  and SPEC-047 (subagent guide reference docs, Phase 8) as Planned Phase 8 items.
