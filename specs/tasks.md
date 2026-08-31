@@ -48,7 +48,7 @@ closes the phase with SDD docs updates and the v1.9.0 release.
 | T9-01 | Rewrite `quick-commit/SKILL.md` (any-branch, advisory guard) | A | [x] |
 | T9-02 | Create `quick-commit/references/branch-strategy.md` | B | [x] |
 | T9-03 | Create `quick-commit/references/conventional-commits.md` | B | [x] |
-| T9-04 | Create `quick-commit/templates/commit-message.md` | C | [ ] |
+| T9-04 | Create `quick-commit/templates/commit-message.md` | C | [x] |
 | T9-05 | Create `quick-commit/scripts/validate_commit.py` | D | [ ] |
 | T9-06 | Create `agents/quick-commit-agent.yaml` | E | [ ] |
 | T9-07 | Create `quick-commit/evals/evals.json` | F | [ ] |

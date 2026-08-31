@@ -31,8 +31,8 @@
 | V9-09 | T9-03 | `quick-commit/references/conventional-commits.md` exists and is non-empty | ✅ PASS | |
 | V9-10 | T9-03 | File contains ≥ 5 distinct sections | ✅ PASS | 15 sections found |
 | V9-11 | T9-03 | File includes ≥ 10 annotated examples | ✅ PASS | 10 annotated examples in Section 8 |
-| V9-12 | T9-04 | `quick-commit/templates/commit-message.md` exists and is non-empty | ⬜ PENDING | |
-| V9-13 | T9-04 | File references `references/conventional-commits.md` | ⬜ PENDING | |
+| V9-12 | T9-04 | `quick-commit/templates/commit-message.md` exists and is non-empty | ✅ PASS | |
+| V9-13 | T9-04 | File references `references/conventional-commits.md` | ✅ PASS | |
 | V9-14 | T9-05 | `quick-commit/scripts/validate_commit.py` exists | ⬜ PENDING | |
 | V9-15 | T9-05 | Valid conventional commit → exit 0 | ⬜ PENDING | `python3 quick-commit/scripts/validate_commit.py "feat(api): add endpoint"` → exit 0 |
 | V9-16 | T9-05 | Invalid type → exit 1 with `ERROR:` to stderr | ⬜ PENDING | `python3 quick-commit/scripts/validate_commit.py "hotfix: something"` → exit 1 |
