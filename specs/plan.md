@@ -9,8 +9,8 @@
 | Phase 3 | Script Modernization & Skill Enhancement | ✅ Complete | v1.2.0 → v1.3.0 |
 | Phase 4 | Eval Infrastructure & Skill Quality Validation | ✅ Complete | v1.3.0 → v1.4.0 |
 | Phase 5 | New Skills, Subagent Personas & Workflow Completion | ✅ Complete | v1.4.0 → v1.5.0 |
-| Phase 6 | Release Skill Enhancement & Script Templates | 🔵 Active | v1.5.0 → v1.6.0 |
-| Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | 📋 Planned | v1.6.0 → v1.7.0 |
+| Phase 6 | Release Skill Enhancement & Script Templates | ✅ Complete | v1.5.0 → v1.6.0 |
+| Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | ✅ Complete | v1.6.0 → v1.7.0 |
 | Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | ✅ Complete | v1.7.0 → v1.8.0 |
 
 ### Phase Dependencies
@@ -293,6 +293,10 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 ## Phase 1 — Skill Metadata Audit & Version Automation
 
+**Target Release:** v1.1.0
+**Status:** ✅ Complete — 2026-08-24 — Snapshot: `specs/phases/phase-01/`
+**Depends On:** —
+
 ### Objectives
 
 1. Audit all SKILL.md files in the repository against the required metadata schema.
@@ -346,19 +350,25 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 ### Exit Criteria
 
-1. ✅ All SKILL.md files pass metadata completeness audit (zero missing required fields).
-2. ✅ `scripts/sync-skill-versions.sh --dry-run` lists all skill files without error.
-3. ✅ `scripts/sync-skill-versions.sh` (live) updates all `metadata.version` fields to the
-   current VERSION value.
-4. ✅ All modified SKILL.md files parse as valid YAML frontmatter.
-5. ✅ `release-publish/SKILL.md` references the sync script in its pipeline steps.
-6. ✅ `specs/` documents are committed and complete.
-7. ✅ Git tag `v1.1.0` created and pushed; all SKILL.md files carry `metadata.version: "1.1.0"`;
-   GitHub release `v1.1.0` published.
+- [x] All SKILL.md files pass metadata completeness audit (zero missing required fields).
+- [x] `scripts/sync-skill-versions.sh --dry-run` lists all skill files without error.
+- [x] `scripts/sync-skill-versions.sh` (live) updates all `metadata.version` fields to the
+      current VERSION value.
+- [x] All modified SKILL.md files parse as valid YAML frontmatter.
+- [x] `release-publish/SKILL.md` references the sync script in its pipeline steps.
+- [x] `specs/` documents are committed and complete.
+- [x] Git tag `v1.1.0` created and pushed; all SKILL.md files carry `metadata.version: "1.1.0"`;
+      GitHub release `v1.1.0` published.
+
+**Status:** ✅ Complete — 2026-08-24
 
 ---
 
 ## Phase 2 — CI/CD Integration, Install Scripts & Skill Distribution
+
+**Target Release:** v1.2.0
+**Status:** ✅ Complete — 2026-08-25 — Snapshot: `specs/phases/phase-02/`
+**Depends On:** Phase 1 complete (v1.1.0 released)
 
 ### Objectives
 
@@ -520,14 +530,16 @@ REPO         Repository path (default: <org>/sdd-workflow)
 
 ### Exit Criteria
 
-1. `scripts/ci-lint.sh` exits 0 on the current repository (all skills pass).
-2. PR to `main` with a SKILL.md missing a required metadata field fails the `skill-lint` CI check.
-3. `install.sh` installs all skills to `~/.bob/skills/` and any agents to `~/.bob/agents/` correctly.
-4. `install.ps1` installs all skills to `$HOME\.bob\skills\` and agents to `$HOME\.bob\agents\` on Windows.
-5. `scripts/ci-release.sh` dry-run completes without error.
-6. Release workflow (`release.yml`) is present and syntactically valid.
-7. `docs/INSTALL.md` is committed and covers quick-start through uninstall.
-8. Git tag `v1.2.0` created and published; all SKILL.md files carry `metadata.version: "1.2.0"`.
+- [x] `scripts/ci-lint.sh` exits 0 on the current repository (all skills pass).
+- [x] PR to `main` with a SKILL.md missing a required metadata field fails the `skill-lint` CI check.
+- [x] `install.sh` installs all skills to `~/.bob/skills/` and any agents to `~/.bob/agents/` correctly.
+- [x] `install.ps1` installs all skills to `$HOME\.bob\skills\` and agents to `$HOME\.bob\agents\` on Windows.
+- [x] `scripts/ci-release.sh` dry-run completes without error.
+- [x] Release workflow (`release.yml`) is present and syntactically valid.
+- [x] `docs/INSTALL.md` is committed and covers quick-start through uninstall.
+- [x] Git tag `v1.2.0` created and published; all SKILL.md files carry `metadata.version: "1.2.0"`.
+
+**Status:** ✅ Complete — 2026-08-25
 
 ---
 
@@ -655,6 +667,10 @@ The outcome of Phase 1 determines the canonical format going forward.
 
 ## Phase 3 — Script Modernization & Skill Enhancement
 
+**Target Release:** v1.3.0
+**Status:** ✅ Complete — 2026-08-26 — Snapshot: `specs/phases/phase-03/`
+**Depends On:** Phase 2 complete (v1.2.0 released)
+
 ### Objectives
 
 1. **Replace `scripts/ci-release.sh`** with a modular script suite matching the
@@ -757,23 +773,27 @@ Exit codes:
 
 ### Exit Criteria
 
-- [ ] `scripts/cleanup.sh` exists, is executable, dry-run mode works, and correctly prepends RELEASE_NOTES.md into CHANGELOG.md.
-- [ ] `scripts/ci-validate.sh` exists, passes on clean repo, fails on corrupted SKILL.md.
-- [ ] `scripts/ci-release.sh` delegates to `ci-validate.sh` (calls it rather than reimplementing lint logic).
-- [ ] All three SKILL.md files (`sdd-docs`, `rotate-phase-sdd`, `status-sdd`) are ≤ 500 lines.
-- [ ] All three SKILL.md files contain cross-skill references and subagent guidance.
-- [ ] Each skill directory has a `references/` subfolder with at least two reference documents.
-- [ ] `sdd-docs/templates/` contains template stubs for all five core SDD documents.
-- [ ] `agents/sdd-snapshot-agent.yaml` and `agents/sdd-status-analyzer.yaml` exist and are valid agent YAML.
-- [ ] `specs/phases/phase-02/` snapshot created (plan.md, tasks.md, validation.md, notes.md).
-- [ ] `specs/spec-index.md` updated with Phase 3 entries.
-- [ ] Git tag `v1.3.0` created and pushed; GitHub release published.
+- [x] `scripts/cleanup.sh` exists, is executable, dry-run mode works, and correctly prepends RELEASE_NOTES.md into CHANGELOG.md.
+- [x] `scripts/ci-validate.sh` exists, passes on clean repo, fails on corrupted SKILL.md.
+- [x] `scripts/ci-release.sh` delegates to `ci-validate.sh` (calls it rather than reimplementing lint logic).
+- [x] All three SKILL.md files (`sdd-docs`, `rotate-phase-sdd`, `status-sdd`) are ≤ 500 lines.
+- [x] All three SKILL.md files contain cross-skill references and subagent guidance.
+- [x] Each skill directory has a `references/` subfolder with at least two reference documents.
+- [x] `sdd-docs/templates/` contains template stubs for all five core SDD documents.
+- [x] `agents/sdd-snapshot-agent.yaml` and `agents/sdd-status-analyzer.yaml` exist and are valid agent YAML.
+- [x] `specs/phases/phase-02/` snapshot created (plan.md, tasks.md, validation.md, notes.md).
+- [x] `specs/spec-index.md` updated with Phase 3 entries.
+- [x] Git tag `v1.3.0` created and pushed; GitHub release published.
+
+**Status:** ✅ Complete — 2026-08-26
 
 ---
 
 ## Phase 4 — Eval Infrastructure & Skill Quality Validation
 
-**Target Release:** `v1.4.0`
+**Target Release:** v1.4.0
+**Status:** ✅ Complete — 2026-08-27 — Snapshot: `specs/phases/phase-04/`
+**Depends On:** Phase 3 complete (v1.3.0 released)
 
 ### Objectives
 
@@ -878,11 +898,15 @@ recommendation document for new skills that would enhance the SDD workflow.
 - [x] `specs/new-skill-candidates.md` exists with ≥ 2 new candidates beyond the Phase 5 pre-approved pair, each with a name, description, trigger phrases, and go/no-go rationale.
 - [x] Git tag `v1.4.0` created and pushed; GitHub release published.
 
+**Status:** ✅ Complete — 2026-08-27
+
 ---
 
 ## Phase 5 — New Skills, Subagent Personas & Workflow Completion
 
-**Target Release:** `v1.5.0`
+**Target Release:** v1.5.0
+**Status:** ✅ Complete — 2025-07-07 — Snapshot: `specs/phases/phase-05/`
+**Depends On:** Phase 4 complete (v1.4.0 released)
 
 ### Objectives
 
@@ -933,13 +957,15 @@ recommendation document for new skills that would enhance the SDD workflow.
 - [x] Install scripts updated with all 19 skill names.
 - [x] Git tag `v1.5.0` published.
 
-**Status:** ✅ Complete — 2025-07-07 — Snapshot: `specs/phases/phase-05/`
+**Status:** ✅ Complete — 2025-07-07
 
 ---
 
 ## Phase 6 — Release Skill Enhancement & Script Templates
 
-**Target Release:** `v1.6.0`
+**Target Release:** v1.6.0
+**Status:** ✅ Complete — 2026-08-28 — Snapshot: `specs/phases/phase-06/`
+**Depends On:** Phase 5 complete (v1.5.0 released)
 
 ### Objectives
 
@@ -1017,24 +1043,26 @@ recommendation document for new skills that would enhance the SDD workflow.
 
 ### Exit Criteria
 
-- [ ] `release-prepare/references/script-reference.md` exists and accurately documents all scripts in `scripts/`.
-- [ ] `release-prepare/references/project-detection.md` exists with detection algorithm and per-type adaptation table.
-- [ ] `release-prepare/SKILL.md` Step 0 references `references/project-detection.md` and adapts the workflow per detected type.
-- [ ] `release-publish/references/script-reference.md` exists with corrected cleanup.sh description (no `dist/` removal for this repo).
-- [ ] `release-publish/references/install-script-guide.md` exists and documents both `install.sh` and `install.ps1` with configurable variables and the two canonical installer patterns.
-- [ ] `release-publish/SKILL.md` detects `install.sh`/`install.ps1` at root and provides post-release guidance.
-- [ ] `release-publish/SKILL.md` Path B updated to be language-agnostic (not Go-only).
-- [ ] `release-run/references/script-reference.md` includes `install.sh`/`install.ps1` presence in Phase 0 detection.
-- [ ] `release-run/SKILL.md` Phase 0 captures project type and passes it to both subagents.
-- [ ] All three updated SKILL.md files remain ≤ 500 lines and pass `scripts/ci-validate.sh`.
-- [ ] Git tag `v1.6.0` created and pushed; GitHub release published.
+- [x] `release-prepare/references/script-reference.md` exists and accurately documents all scripts in `scripts/`.
+- [x] `release-prepare/references/project-detection.md` exists with detection algorithm and per-type adaptation table.
+- [x] `release-prepare/SKILL.md` Step 0 references `references/project-detection.md` and adapts the workflow per detected type.
+- [x] `release-publish/references/script-reference.md` exists with corrected cleanup.sh description (no `dist/` removal for this repo).
+- [x] `release-publish/references/install-script-guide.md` exists and documents both `install.sh` and `install.ps1` with configurable variables and the two canonical installer patterns.
+- [x] `release-publish/SKILL.md` detects `install.sh`/`install.ps1` at root and provides post-release guidance.
+- [x] `release-publish/SKILL.md` Path B updated to be language-agnostic (not Go-only).
+- [x] `release-run/references/script-reference.md` includes `install.sh`/`install.ps1` presence in Phase 0 detection.
+- [x] `release-run/SKILL.md` Phase 0 captures project type and passes it to both subagents.
+- [x] All three updated SKILL.md files remain ≤ 500 lines and pass `scripts/ci-validate.sh`.
+- [x] Git tag `v1.6.0` created and pushed; GitHub release published.
+
+**Status:** ✅ Complete — 2026-08-28
 
 ---
 
 ## Phase 7 — CHANGELOG Format Enforcement & Release Skill Eval Infrastructure
 
 **Target Release:** v1.7.0
-**Status:** ✅ Complete (2025-07-14)
+**Status:** ✅ Complete — 2025-07-14 — Snapshot: `specs/phases/phase-07/`
 **Depends On:** Phase 6 complete (v1.6.0 released)
 
 ### Objectives
@@ -1172,19 +1200,21 @@ recommendation document for new skills that would enhance the SDD workflow.
 
 ### Exit Criteria
 
-- [ ] `scripts/validate-changelog.sh` exists, passes with a conforming `RELEASE_NOTES.md`,
+- [x] `scripts/validate-changelog.sh` exists, passes with a conforming `RELEASE_NOTES.md`,
       and fails with a non-conforming one (automated test via eval gate).
-- [ ] `scripts/cleanup.sh` calls `validate-changelog.sh` before prepending; a malformed
+- [x] `scripts/cleanup.sh` calls `validate-changelog.sh` before prepending; a malformed
       release notes file causes `cleanup.sh` to exit non-zero.
-- [ ] `release-prepare/SKILL.md` references `references/changelog-format.md` and includes
+- [x] `release-prepare/SKILL.md` references `references/changelog-format.md` and includes
       the `validate-changelog.sh` pre-publish step.
-- [ ] `release-prepare/`, `release-publish/`, `release-run/` each contain:
+- [x] `release-prepare/`, `release-publish/`, `release-run/` each contain:
       `SKILL.md`, `references/` (≥2 files), `evals/evals.json`, `evals/train.json`,
       `eval-viewer/` (viewer files), `scripts/validate_skill.py`.
-- [ ] `scripts/ci-validate.sh` includes all three release skill directories in its pass.
-- [ ] All six `evals.json` eval sets contain at least 6 prompts covering the required
+- [x] `scripts/ci-validate.sh` includes all three release skill directories in its pass.
+- [x] All six `evals.json` eval sets contain at least 6 prompts covering the required
       scenario dimensions.
-- [ ] `v1.7.0` tag published and GitHub release visible.
+- [x] `v1.7.0` tag published and GitHub release visible.
+
+**Status:** ✅ Complete — 2025-07-14
 
 ---
 
