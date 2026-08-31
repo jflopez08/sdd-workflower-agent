@@ -179,6 +179,14 @@ count to 7, still 3 short of the threshold. An automated orchestration skill bef
 is wide enough would add tooling debt with insufficient benefit. Revisit when the eval corpus
 reaches 10 or more skill directories — likely Phase 9.
 
+> **Phase 8 Evidence (T8-10):**
+> - Eval corpus count: **7** skill directories with `evals/evals.json`
+>   (`release-prepare`, `release-run`, `rotate-phase-sdd`, `sdd-docs`, `sdd-populate-tasks`,
+>   `status-sdd`, `external-references/persona-creator`)
+> - Promotion threshold: ≥ 10 skill directories
+> - Pass rate: N/A (promotion criterion is corpus size, not pass rate)
+> - Disposition: **Deferred** — 3 directories short of threshold; revisit Phase 9
+
 ---
 
 ### 5. `sdd-review-pr`
@@ -223,6 +231,13 @@ The gap remains real but is partially mitigated by the existing `task-merge` + `
 combination. Revisit when a `task-merge` eval set covering SDD PR scenarios is available —
 likely Phase 9 or later.
 
+> **Phase 8 Evidence (T8-11):**
+> - Eval corpus count: **7** skill directories with `evals/evals.json` (none include `task-merge`)
+> - SDD-specific PR pass rate: **unavailable** — `task-merge` has no eval set in this repository
+> - Promotion threshold: SDD-specific PR pass rate < 85%
+> - Disposition: **Deferred** — promotion condition cannot be satisfied without a `task-merge`
+>   eval corpus; revisit Phase 9 or later
+
 ---
 
 ### 6. `sdd-risk-update`
@@ -258,6 +273,12 @@ T8-12 re-evaluation, the register contains **7 active rows** (R-01 through R-07)
 short of the threshold. The gap exists but the workflow is adequately covered by the
 `rotate-phase-sdd` Step 2 procedure for projects at current scale. Revisit when the register
 grows beyond 10 active rows — not projected before Phase 9 or later.
+
+> **Phase 8 Evidence (T8-12):**
+> - Active risk-register rows: **7** (R-01 through R-07)
+> - Promotion threshold: > 10 active rows
+> - Pass rate: N/A (promotion criterion is register size, not pass rate)
+> - Disposition: **Deferred** — 3 rows short of threshold; revisit Phase 9 or later
 
 ---
 
