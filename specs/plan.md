@@ -11,7 +11,7 @@
 | Phase 5 | New Skills, Subagent Personas & Workflow Completion | ✅ Complete | v1.4.0 → v1.5.0 |
 | Phase 6 | Release Skill Enhancement & Script Templates | 🔵 Active | v1.5.0 → v1.6.0 |
 | Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | 📋 Planned | v1.6.0 → v1.7.0 |
-| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | 📋 Planned | v1.7.0 → v1.8.0 |
+| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | ✅ Complete | v1.7.0 → v1.8.0 |
 
 ### Phase Dependencies
 
@@ -1191,7 +1191,7 @@ recommendation document for new skills that would enhance the SDD workflow.
 ## Phase 8 — Subagent Personas for Release Skills & Deferred Skill Candidates
 
 **Target Release:** v1.8.0
-**Status:** 🔧 In Progress
+**Status:** ✅ Complete — 2026-08-31 — Snapshot: `specs/phases/phase-08/`
 **Depends On:** Phase 7 complete (v1.7.0 released)
 
 ### Objectives
@@ -1330,14 +1330,16 @@ criteria derived from DEC-017 (subagent delegation strategy):
 
 ### Exit Criteria
 
-- [ ] `specs/decisions.md` contains a DEC entry recording go/no-go verdicts for all three
+- [x] `specs/decisions.md` contains a DEC entry recording go/no-go verdicts for all three
       candidate personas with evidence from Phase 7 eval results.
-- [ ] For each persona rated **Go**: `agents/<name>.yaml` exists, `references/subagent-guide.md`
+- [x] For each persona rated **Go**: `agents/<name>.yaml` exists, `references/subagent-guide.md`
       exists, parent SKILL.md updated with active `spawn_subagent` call.
-- [ ] `sdd-populate-tasks/SKILL.md` exists, passes `./scripts/ci-validate.sh`, and is ≤ 500 lines.
-- [ ] `sdd-populate-tasks/evals/evals.json` contains 6 prompts and all pass the grader.
-- [ ] `install.sh` and `install.ps1` include `sdd-populate-tasks`.
-- [ ] `specs/new-skill-candidates.md` updated with Phase 8 disposition verdicts for
+- [x] `sdd-populate-tasks/SKILL.md` exists, passes `./scripts/ci-validate.sh`, and is ≤ 500 lines.
+- [x] `sdd-populate-tasks/evals/evals.json` contains 6 prompts and all pass the grader.
+- [x] `install.sh` and `install.ps1` include `sdd-populate-tasks`.
+- [x] `specs/new-skill-candidates.md` updated with Phase 8 disposition verdicts for
       `sdd-eval-runner`, `sdd-review-pr`, and `sdd-risk-update`.
-- [ ] `v1.8.0` tag published and GitHub release visible.
+- [x] `v1.8.0` tag published and GitHub release visible.
+
+**Status:** ✅ Complete — 2026-08-31
 

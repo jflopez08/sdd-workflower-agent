@@ -1,25 +1,19 @@
-## [v1.7.0] - 2026-08-28
+## [v1.8.0] - 2026-08-31
 
 ### Added
-- **`release-prepare/references/changelog-format.md`** — canonical Keep a Changelog format reference, used by `validate-changelog.sh` and as an authoritative guide for release notes authors (T7-01).
-- **`scripts/validate-changelog.sh`** — validates `release-notes/RELEASE_NOTES.md` for correct Keep a Changelog structure before prepending to `CHANGELOG.md`; called automatically by `cleanup.sh` (T7-02).
-- **`release-prepare/evals/evals.json`** — 6 execution-quality eval prompts covering the full release-prepare workflow (T7-05).
-- **`release-prepare/evals/train.json`** — trigger-training eval set for release-prepare skill activation (T7-06).
-- **`release-publish/evals/evals.json`** — 6 execution-quality eval prompts covering the full release-publish workflow (T7-07).
-- **`release-publish/evals/train.json`** — trigger-training eval set for release-publish skill activation (T7-08).
-- **`release-run/evals/evals.json`** — 6 execution-quality eval prompts covering the full release-run orchestration workflow (T7-09).
-- **`release-run/evals/train.json`** — trigger-training eval set for release-run skill activation (T7-10).
-- **`*/eval-viewer/`** — interactive eval result viewer added to all three release skill directories (`release-prepare/`, `release-publish/`, `release-run/`) (T7-11).
-- **`*/scripts/validate_skill.py`** — skill validation script added to all three release skill directories (T7-12).
-- **`release-prepare/references/testing-workflow.md`** — eval testing workflow reference for release-prepare (T7-14).
-- **`release-prepare/references/eval-schemas.md`** — eval schema reference for release-prepare (T7-15).
-- **`release-publish/references/testing-workflow.md`** — eval testing workflow reference for release-publish (T7-16).
-- **`release-publish/references/eval-schemas.md`** — eval schema reference for release-publish (T7-17).
-- **`release-run/references/testing-workflow.md`** — eval testing workflow reference for release-run (T7-18).
-- **`release-run/references/eval-schemas.md`** — eval schema reference for release-run (T7-19).
-- **`specs/spec-index.md`** — SPEC-038–SPEC-042 registered covering eval infrastructure and CHANGELOG format enforcement (T7-20).
+- **`agents/release-changelog-validator.yaml`** — subagent persona for validating `RELEASE_NOTES.md` format against `changelog-format.md`; activated by `release-prepare` (T8-02).
+- **`agents/release-qa-reviewer.yaml`** — subagent persona for post-publish QA checks (tag visible on GitHub, `CHANGELOG.md` updated, install scripts reference new version); activated by `release-run` (T8-02).
+- **`release-prepare/references/subagent-guide.md`** — delegation contract for `release-changelog-validator`: when to spawn, context to pass, expected output schema (T8-02).
+- **`release-run/references/subagent-guide.md`** — delegation contract for `release-qa-reviewer`: when to spawn, context to pass, expected output schema (T8-02).
+- **`sdd-populate-tasks/SKILL.md`** — new skill that reads a completed `## Phase N` section from `specs/plan.md` and generates a fully populated `specs/tasks.md` task list with IDs, steps, validation blocks, expected file changes, and dependency fields (T8-04).
+- **`sdd-populate-tasks/references/quick-reference.md`** — decomposition algorithm reference for the `sdd-populate-tasks` skill (T8-05).
+- **`sdd-populate-tasks/evals/evals.json`** — 6 execution-quality eval prompts covering the full `sdd-populate-tasks` workflow (T8-06).
+- **`sdd-populate-tasks/evals/train.json`** — trigger-training eval set for `sdd-populate-tasks` skill activation (T8-07).
+- **`specs/phases/phase-06/`** — restored missing Phase 6 snapshot (originally produced at the v1.6.0 tag) (T8-00 / chore).
 
 ### Changed
-- **`scripts/cleanup.sh`** — now calls `validate-changelog.sh` as a pre-flight check before prepending `release-notes/RELEASE_NOTES.md` to `CHANGELOG.md`; aborts with a non-zero exit code if validation fails (T7-03).
-- **`release-prepare/SKILL.md`** — `## Format Requirements` section added documenting the mandatory Keep a Changelog structure, valid section headings, and linking to `changelog-format.md` (T7-04).
-- **`scripts/ci-validate.sh`** — structure validation extended to cover all three release skill directories (`release-prepare/`, `release-publish/`, `release-run/`), including their `evals/`, `eval-viewer/`, and `scripts/` sub-directories (T7-13).
+- **`install.sh`** and **`install.ps1`** — `sdd-populate-tasks` added to both install scripts so the skill is included in fresh installs and upgrades (T8-08).
+- **`docs/INSTALL.md`** — skill count and skill table updated to include `sdd-populate-tasks` (T8-09).
+- **`specs/decisions.md`** — DEC-020 disposition table added recording Go verdicts for `release-changelog-validator` and `release-qa-reviewer`, and Deferred for `release-notes-formatter`, with supporting evidence from Phase 7 eval runs (T8-01).
+- **`specs/new-skill-candidates.md`** — Phase 8 re-evaluation results recorded for `sdd-eval-runner` (Deferred), `sdd-review-pr` (Deferred), and `sdd-risk-update` (Deferred); evidence notes added for all three (T8-10–T8-13).
+- **`specs/spec-index.md`** — SPEC-043–SPEC-047 registered covering Phase 8 deliverables: `sdd-populate-tasks` skill, persona agents, `release-prepare` and `release-run` subagent guides, and Phase 8 candidate re-evaluations (T8-14).
