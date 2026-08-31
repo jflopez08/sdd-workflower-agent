@@ -53,7 +53,7 @@ closes the phase with SDD docs updates and the v1.9.0 release.
 | T9-06 | Create `agents/quick-commit-agent.yaml` | E | [x] |
 | T9-07 | Create `quick-commit/evals/evals.json` | F | [x] |
 | T9-08 | Create `quick-commit/evals/train.json` | F | [x] |
-| T9-09 | Copy eval-viewer into `quick-commit/eval-viewer/` | F | [ ] |
+| T9-09 | Copy eval-viewer into `quick-commit/eval-viewer/` | F | [x] |
 | T9-10 | Create `quick-commit/scripts/validate_skill.py` | F | [x] |
 | T9-11 | Update `scripts/ci-validate.sh` to include `quick-commit` | F | [ ] |
 | T9-12 | Update SDD docs and spec-index | G | [ ] |
