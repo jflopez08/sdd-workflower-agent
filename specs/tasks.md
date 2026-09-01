@@ -51,7 +51,7 @@ closes the phase with SDD docs updates and the v1.10.0 release.
 | T10-04 | Create `go-qa/references/ci-templates.md` | B | [x] |
 | T10-05 | Create `go-qa/templates/table_test.go` | C | [x] |
 | T10-06 | Create `go-qa/templates/.golangci.yml` | C | [x] |
-| T10-07 | Create `go-qa/templates/Makefile` | C | [ ] |
+| T10-07 | Create `go-qa/templates/Makefile` | C | [x] |
 | T10-08 | Create `go-qa/scripts/bootstrap_qa.sh` | D | [ ] |
 | T10-09 | Create `go-qa/scripts/run_checks.sh` | D | [ ] |
 | T10-10 | Create `agents/go-qa-runner.yaml` | E | [ ] |
