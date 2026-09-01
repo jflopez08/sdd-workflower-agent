@@ -1,17 +1,17 @@
-# Validation — Phase 9: `quick-commit` Skill Enhancement
+# Validation — Phase 10: `go-qa` Skill Enhancement
 
-**Phase:** 9 — `quick-commit` Skill Enhancement
+**Phase:** 10 — `go-qa` Skill Enhancement
 **Status:** 🔲 Planned
-**Target tag:** v1.9.0
+**Target tag:** v1.10.0
 
-> **Phase 8 validation** is archived at [`specs/phases/phase-08/validation.md`](phases/phase-08/validation.md).
-> This file will be snapshotted verbatim to [`specs/phases/phase-09/validation.md`](phases/phase-09/validation.md) at phase close.
+> **Phase 9 validation** is archived at [`specs/phases/phase-09/validation.md`](phases/phase-09/validation.md).
+> This file will be snapshotted verbatim to [`specs/phases/phase-10/validation.md`](phases/phase-10/validation.md) at phase close.
 
 ---
 
 > **Lifecycle notice**
 >
-> **At Phase 9 close:** This file will be snapshotted verbatim to `specs/phases/phase-09/validation.md`
+> **At Phase 10 close:** This file will be snapshotted verbatim to `specs/phases/phase-10/validation.md`
 > before any changes are made to the root file.
 
 ---
@@ -20,49 +20,57 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| V9-01 | T9-01 | `quick-commit/SKILL.md` exists and is non-empty | ⬜ PENDING | |
-| V9-02 | T9-01 | `wc -l quick-commit/SKILL.md` ≤ 500 | ⬜ PENDING | |
-| V9-03 | T9-01 | `./scripts/ci-validate.sh` passes on `quick-commit/SKILL.md` | ⬜ PENDING | |
-| V9-04 | T9-01 | `quick-commit/SKILL.md` frontmatter `version` is `"1.9.0"` | ⬜ PENDING | |
-| V9-05 | T9-01 | `quick-commit/SKILL.md` contains `git branch --show-current` | ⬜ PENDING | |
-| V9-06 | T9-01 | `quick-commit/SKILL.md` contains advisory warning step for protected branches | ⬜ PENDING | |
-| V9-07 | T9-02 | `quick-commit/references/branch-strategy.md` exists and is non-empty | ✅ PASS | |
-| V9-08 | T9-02 | File first paragraph mentions that remote branch protection is the authoritative gate | ✅ PASS | |
-| V9-09 | T9-03 | `quick-commit/references/conventional-commits.md` exists and is non-empty | ✅ PASS | |
-| V9-10 | T9-03 | File contains ≥ 5 distinct sections | ✅ PASS | 15 sections found |
-| V9-11 | T9-03 | File includes ≥ 10 annotated examples | ✅ PASS | 10 annotated examples in Section 8 |
-| V9-12 | T9-04 | `quick-commit/templates/commit-message.md` exists and is non-empty | ✅ PASS | |
-| V9-13 | T9-04 | File references `references/conventional-commits.md` | ✅ PASS | |
-| V9-14 | T9-05 | `quick-commit/scripts/validate_commit.py` exists | ✅ PASS | |
-| V9-15 | T9-05 | Valid conventional commit → exit 0 | ✅ PASS | `python3 quick-commit/scripts/validate_commit.py "feat(api): add endpoint"` → exit 0 |
-| V9-16 | T9-05 | Invalid type → exit 1 with `ERROR:` to stderr | ✅ PASS | `python3 quick-commit/scripts/validate_commit.py "hotfix: something"` → exit 1 |
-| V9-17 | T9-05 | File not found (`--file`) → exit 2 | ✅ PASS | `python3 quick-commit/scripts/validate_commit.py --file /nonexistent` → exit 2 |
-| V9-18 | T9-05 | Non-standard scope → exit 0 with `WARNING:` to stderr (advisory only — R-08 mitigation) | ✅ PASS | |
-| V9-19 | T9-05 | Script has no external dependencies beyond Python stdlib | ✅ PASS | `import` check — only argparse, re, sys |
-| V9-20 | T9-06 | `agents/quick-commit-agent.yaml` exists | ⬜ PENDING | |
-| V9-21 | T9-06 | `quick-commit/references/subagent-guide.md` exists | ⬜ PENDING | |
-| V9-22 | T9-06 | Agent YAML defines input schema: `branch`, `staged_files`, `change_summary` | ⬜ PENDING | |
-| V9-23 | T9-06 | Agent YAML defines structured output: `commit_sha`, `pushed_branch`, `push_outcome`, `error` | ⬜ PENDING | |
-| V9-24 | T9-06 | Agent YAML constrains against force-push and amend | ⬜ PENDING | |
-| V9-25 | T9-07 | `quick-commit/evals/evals.json` exists and is valid JSON | ⬜ PENDING | |
-| V9-26 | T9-07 | `quick-commit/evals/evals.json` contains exactly 6 prompts | ⬜ PENDING | |
-| V9-27 | T9-07 | Evals cover all 6 required scenarios (feature branch, main-accept, main-decline, invalid type, non-fast-forward, staged subset) | ⬜ PENDING | |
-| V9-28 | T9-08 | `quick-commit/evals/train.json` exists and is valid JSON | ⬜ PENDING | |
-| V9-29 | T9-08 | `quick-commit/evals/train.json` contains ≥ 20 entries | ⬜ PENDING | |
-| V9-30 | T9-09 | `quick-commit/eval-viewer/` directory exists | ⬜ PENDING | |
-| V9-31 | T9-09 | `quick-commit/eval-viewer/` contains the same files as `scripts/eval-viewer/` | ⬜ PENDING | |
-| V9-32 | T9-10 | `quick-commit/scripts/validate_skill.py` exists | ✅ PASS | |
-| V9-33 | T9-10 | `python3 quick-commit/scripts/validate_skill.py` exits 0 | ✅ PASS | |
-| V9-34 | T9-11 | `scripts/ci-validate.sh` includes `quick-commit` in the eval validation pass | ⬜ PENDING | `grep 'quick-commit' scripts/ci-validate.sh` returns a match |
-| V9-35 | T9-11 | `./scripts/ci-validate.sh` exits 0 after the update | ⬜ PENDING | |
-| V9-36 | T9-12 | `specs/spec-index.md` contains SPEC-048 through SPEC-052 | ⬜ PENDING | |
-| V9-37 | T9-12 | `specs/decisions.md` contains DEC-021 and DEC-022 | ⬜ PENDING | |
-| V9-38 | T9-12 | `specs/risk-register.md` contains R-08 and R-09 | ⬜ PENDING | |
-| V9-39 | T9-12 | `specs/phases/phase-08/` contains `plan.md`, `tasks.md`, `validation.md` | ⬜ PENDING | |
-| V9-40 | T9-13 | `git tag --list v1.9.0` returns `v1.9.0` | ⬜ PENDING | |
-| V9-41 | T9-13 | GitHub release `v1.9.0` is published with release notes | ⬜ PENDING | |
-| V9-42 | T9-13 | `cat VERSION` returns `1.9.0` | ⬜ PENDING | |
-| V9-43 | T9-13 | `quick-commit/SKILL.md` frontmatter shows `version: "1.9.0"` after sync | ⬜ PENDING | |
+| V10-01 | T10-01 | `go-qa/SKILL.md` exists and is non-empty | ⬜ PENDING | |
+| V10-02 | T10-01 | `wc -l go-qa/SKILL.md` ≤ 500 | ⬜ PENDING | |
+| V10-03 | T10-01 | `./scripts/ci-validate.sh` passes on `go-qa/SKILL.md` | ⬜ PENDING | |
+| V10-04 | T10-01 | `go-qa/SKILL.md` frontmatter `version` is `"1.10.0"` | ⬜ PENDING | |
+| V10-05 | T10-01 | `go-qa/SKILL.md` references companion files in `references/` and `templates/` | ⬜ PENDING | |
+| V10-06 | T10-02 | `go-qa/references/testing-patterns.md` exists and is non-empty | ⬜ PENDING | |
+| V10-07 | T10-02 | File contains ≥ 6 distinct sections | ⬜ PENDING | |
+| V10-08 | T10-02 | File includes annotated code examples for each pattern | ⬜ PENDING | |
+| V10-09 | T10-03 | `go-qa/references/linting-config.md` exists and is non-empty | ⬜ PENDING | |
+| V10-10 | T10-03 | File contains annotated `.golangci.yml` block with ≥ 10 linter entries explained | ⬜ PENDING | |
+| V10-11 | T10-04 | `go-qa/references/ci-templates.md` exists and is non-empty | ⬜ PENDING | |
+| V10-12 | T10-04 | File contains at least one GitHub Actions workflow snippet | ⬜ PENDING | |
+| V10-13 | T10-04 | File contains at least one GitLab CI snippet | ⬜ PENDING | |
+| V10-14 | T10-05 | `go-qa/templates/table_test.go` exists | ⬜ PENDING | |
+| V10-15 | T10-05 | File contains `t.Run` subtests and inline comments | ⬜ PENDING | |
+| V10-16 | T10-06 | `go-qa/templates/.golangci.yml` exists and is valid YAML | ⬜ PENDING | |
+| V10-17 | T10-06 | File contains commented rationale blocks and minimum version header | ⬜ PENDING | |
+| V10-18 | T10-07 | `go-qa/templates/Makefile` exists with `test`, `lint`, `vet`, `fmt`, and `coverage` targets | ⬜ PENDING | |
+| V10-19 | T10-08 | `go-qa/scripts/bootstrap_qa.sh` exists and is executable | ⬜ PENDING | |
+| V10-20 | T10-08 | Script exits 0 on a fresh Go module directory | ⬜ PENDING | |
+| V10-21 | T10-08 | Script skips existing `.golangci.yml` with `[SKIP]` message | ⬜ PENDING | |
+| V10-22 | T10-08 | `--dry-run` flag prints `[DRY RUN]` lines without writing | ⬜ PENDING | |
+| V10-23 | T10-08 | Script exits 1 if `go` binary not found (or not in PATH) | ⬜ PENDING | |
+| V10-24 | T10-09 | `go-qa/scripts/run_checks.sh` exists and is executable | ⬜ PENDING | |
+| V10-25 | T10-09 | Script outputs `[PASS]` or `[FAIL]` prefix for each check | ⬜ PENDING | |
+| V10-26 | T10-09 | Script exits 0 only when all checks pass | ⬜ PENDING | |
+| V10-27 | T10-09 | `--scope unit|lint|all` flag respected | ⬜ PENDING | |
+| V10-28 | T10-10 | `agents/go-qa-runner.yaml` exists | ⬜ PENDING | |
+| V10-29 | T10-10 | Agent YAML defines input schema: `module_root`, `scope` | ⬜ PENDING | |
+| V10-30 | T10-10 | Agent YAML defines output schema: `test_results`, `lint_findings`, `coverage`, `recommendations`, `blocking_issues` | ⬜ PENDING | |
+| V10-31 | T10-10 | Agent constrains against destructive operations | ⬜ PENDING | |
+| V10-32 | T10-10 | `scripts/validate_agent.py` exits 0 on `agents/go-qa-runner.yaml` | ⬜ PENDING | |
+| V10-33 | T10-11 | `go-qa/evals/evals.json` exists and is valid JSON | ⬜ PENDING | |
+| V10-34 | T10-11 | `go-qa/evals/evals.json` contains exactly 6 prompts | ⬜ PENDING | |
+| V10-35 | T10-11 | Evals cover all 6 required scenarios | ⬜ PENDING | |
+| V10-36 | T10-12 | `go-qa/evals/train.json` exists and is valid JSON | ⬜ PENDING | |
+| V10-37 | T10-12 | `go-qa/evals/train.json` contains ≥ 20 entries | ⬜ PENDING | |
+| V10-38 | T10-13 | `go-qa/eval-viewer/` directory exists | ⬜ PENDING | |
+| V10-39 | T10-13 | `go-qa/eval-viewer/` contains the same files as `scripts/eval-viewer/` | ⬜ PENDING | |
+| V10-40 | T10-14 | `go-qa/scripts/validate_skill.py` exists | ⬜ PENDING | |
+| V10-41 | T10-14 | `python3 go-qa/scripts/validate_skill.py` exits 0 | ⬜ PENDING | |
+| V10-42 | T10-15 | `scripts/ci-validate.sh` includes `go-qa` in the eval validation pass | ⬜ PENDING | `grep 'go-qa' scripts/ci-validate.sh` returns a match |
+| V10-43 | T10-15 | `./scripts/ci-validate.sh` exits 0 after the update | ⬜ PENDING | |
+| V10-44 | T10-16 | `specs/spec-index.md` contains SPEC-053 through SPEC-057 | ⬜ PENDING | |
+| V10-45 | T10-16 | `specs/decisions.md` contains DEC-022 | ⬜ PENDING | |
+| V10-46 | T10-16 | `specs/risk-register.md` contains R-11 and R-12 | ⬜ PENDING | |
+| V10-47 | T10-16 | `specs/phases/phase-09/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md` | ⬜ PENDING | |
+| V10-48 | T10-17 | `git tag --list v1.10.0` returns `v1.10.0` | ⬜ PENDING | |
+| V10-49 | T10-17 | GitHub release `v1.10.0` is published with release notes | ⬜ PENDING | |
+| V10-50 | T10-17 | `cat VERSION` returns `1.10.0` | ⬜ PENDING | |
+| V10-51 | T10-17 | `go-qa/SKILL.md` frontmatter shows `version: "1.10.0"` after sync | ⬜ PENDING | |
 
 ---
 
@@ -70,13 +78,11 @@
 
 | Check | Scenario | Expected Behaviour |
 |-------|----------|-------------------|
-| EC9-01 | `git branch --show-current` returns empty (detached HEAD) | Skill warns and requires explicit branch name; does not proceed |
-| EC9-02 | `validate_commit.py` receives subject > 72 chars | Exit 1 with `ERROR: subject line exceeds 72 characters` |
-| EC9-03 | `validate_commit.py` receives empty string | Exit 1 with `ERROR:` message |
-| EC9-04 | `git push` fails non-fast-forward | Skill stops, prints remediation instructions; never force-pushes |
-| EC9-05 | User declines the main-branch advisory warning | Skill exits cleanly with a summary; no commit created |
-| EC9-06 | `validate_commit.py --file` receives a file containing a valid message | Exit 0 |
-| EC9-07 | `quick-commit-agent.yaml` receives `branch=main` without `confirmed_main_push: true` | Agent returns `push_outcome: failed` with descriptive error |
+| EC10-01 | `bootstrap_qa.sh` run in a directory that is not a Go module | Exits 1 with message: `ERROR: no go.mod found in <dir>` |
+| EC10-02 | `bootstrap_qa.sh` detects existing `.golangci.yml` | Skips write, prints `[SKIP]`; never overwrites without `--force` flag |
+| EC10-03 | `run_checks.sh` invoked when `golangci-lint` is not installed | Exits 1 with installation hint pointing to `bootstrap_qa.sh` |
+| EC10-04 | `go test` fails with race condition | `run_checks.sh` marks check as `[FAIL]` and prints the race report; does not suppress output |
+| EC10-05 | `go-qa-runner.yaml` receives `module_root` pointing to a non-compiling module | Agent includes compile error in `blocking_issues`; does not proceed with lint or test |
 
 ---
 
@@ -84,21 +90,21 @@
 
 | Check | Requirement | Gate |
 |-------|-------------|------|
-| NFR9-01 | `validate_commit.py` runs on macOS and Linux with only Python stdlib | V9-19 |
-| NFR9-02 | `quick-commit/SKILL.md` ≤ 500 lines | V9-02 |
-| NFR9-03 | `./scripts/ci-validate.sh` passes on all managed SKILL.md files including `quick-commit` | V9-03, V9-35 |
-| NFR9-04 | No secrets or tokens in any committed file | Pre-merge checklist |
+| NFR10-01 | `bootstrap_qa.sh` runs on macOS and Linux with only bash and Go toolchain | V10-19, V10-20 |
+| NFR10-02 | `go-qa/SKILL.md` ≤ 500 lines | V10-02 |
+| NFR10-03 | `./scripts/ci-validate.sh` passes on all managed SKILL.md files including `go-qa` | V10-03, V10-43 |
+| NFR10-04 | No secrets or tokens in any committed file | Pre-merge checklist |
 
 ---
 
 ## Merge Readiness Checklist
 
-Before merging Phase 9 work into `main`:
+Before merging Phase 10 work into `main`:
 
-- [ ] All gates above are `✅ PASS` (V9-40/V9-41 confirmed after tag push).
-- [ ] Phase 8 snapshot committed to `specs/phases/phase-08/`.
+- [ ] All gates above are `✅ PASS` (V10-48/V10-49 confirmed after tag push).
+- [ ] Phase 9 snapshot committed to `specs/phases/phase-09/`.
 - [ ] No secrets or tokens in any committed file.
-- [ ] `CHANGELOG.md` updated with Phase 9 entries.
-- [ ] `specs/spec-index.md` updated with SPEC-048–SPEC-052 and Phase 9 version history entry.
-- [ ] `specs/decisions.md` contains DEC-021 and DEC-022.
-- [ ] `specs/risk-register.md` contains R-08 and R-09.
+- [ ] `CHANGELOG.md` updated with Phase 10 entries.
+- [ ] `specs/spec-index.md` updated with SPEC-053–SPEC-057 and Phase 10 version history entry.
+- [ ] `specs/decisions.md` contains DEC-022.
+- [ ] `specs/risk-register.md` contains R-11 and R-12.

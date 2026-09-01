@@ -51,11 +51,27 @@ At the close of each phase:
 | Phase 5 | New Skills, Subagent Personas & Workflow Completion | ✅ Complete | v1.4.0 → v1.5.0 | `specs/phases/phase-05/` |
 | Phase 6 | Release Skill Enhancement & Script Templates | ✅ Complete | v1.5.0 → v1.6.0 | `specs/phases/phase-06/` |
 | Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | ✅ Complete | v1.6.0 → v1.7.0 | `specs/phases/phase-07/` |
-| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | 🔵 Active | v1.7.0 → v1.8.0 | — |
+| Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | ✅ Complete | v1.7.0 → v1.8.0 | `specs/phases/phase-08/` |
+| Phase 9 | `quick-commit` Skill Enhancement | ✅ Complete | v1.8.0 → v1.9.0 | `specs/phases/phase-09/` |
+| Phase 10 | `go-qa` Skill Enhancement | 🔵 Active | v1.9.0 → v1.10.0 | — |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 9 — `quick-commit` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-09/`
+- **Closed:** <!-- Fill in completion date -->
+- **Version:** v1.9.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
+
+### Phase 8 — Subagent Personas for Release Skills & Deferred Skill Candidates
+
+- **Snapshot:** `specs/phases/phase-08/`
+- **Closed:** <!-- Fill in completion date -->
+- **Version:** v1.8.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 7 — CHANGELOG Format Enforcement & Release Skill Eval Infrastructure
 

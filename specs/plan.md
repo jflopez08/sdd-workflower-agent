@@ -12,8 +12,8 @@
 | Phase 6 | Release Skill Enhancement & Script Templates | ✅ Complete | v1.5.0 → v1.6.0 |
 | Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | ✅ Complete | v1.6.0 → v1.7.0 |
 | Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | ✅ Complete | v1.7.0 → v1.8.0 |
-| Phase 9 | `quick-commit` Skill Enhancement | 🔲 Planned | v1.8.0 → v1.9.0 |
-| Phase 10 | `go-qa` Skill Enhancement | 🔲 Planned | v1.9.0 → v1.10.0 |
+| Phase 9 | `quick-commit` Skill Enhancement | ✅ Complete | v1.8.0 → v1.9.0 |
+| Phase 10 | `go-qa` Skill Enhancement | 🔵 Active | v1.9.0 → v1.10.0 |
 | Phase 11 | `rust-qa` Skill Enhancement | 🔲 Planned | v1.10.0 → v1.11.0 |
 | Phase 12 | `python-qa` Skill Enhancement | 🔲 Planned | v1.11.0 → v1.12.0 |
 | Phase 13 | `git-workflows` Skill Enhancement | 🔲 Planned | v1.12.0 → v1.13.0 |
@@ -1392,7 +1392,7 @@ criteria derived from DEC-017 (subagent delegation strategy):
 ## Phase 9 — `quick-commit` Skill Enhancement
 
 **Target Release:** v1.9.0
-**Status:** 🔲 Planned
+**Status:** ✅ Complete
 **Depends On:** Phase 8 complete (v1.8.0 released)
 
 ### Objectives
@@ -1547,7 +1547,7 @@ ERROR: type "hotfix" is not a recognised conventional commit type
 ## Phase 10 — `go-qa` Skill Enhancement
 
 **Target Release:** v1.10.0
-**Status:** 🔲 Planned
+**Status:** 🔵 Active
 **Depends On:** Phase 9 complete (v1.9.0 released)
 
 ### Objectives
@@ -2165,14 +2165,79 @@ recorded in `specs/decisions.md` as DEC-025.
 
 #### Workstream G — SDD Docs Phase 13
 
-- Update `specs/spec-index.md` with SPEC-068–SPEC-072.
+- Update `specs/spec-index.md` with SPEC-068–SPEC-074.
 - Update `specs/tasks.md` with Phase 13 tasks.
 - Update `specs/validation.md` with Phase 13 validation gates.
-- Update `specs/decisions.md` with DEC-025 (persona architecture decision: Option A two
-  focused personas vs. Option B one unified persona; include chosen rationale).
-- Update `specs/risk-register.md` with risks R-17 and R-18 (see Risks below).
+- Update `specs/decisions.md` with DEC-025 (persona architecture decision: two focused
+  personas — `git-workflows-runner` for local Git, `gh-workflows-runner` for GitHub remote;
+  include rationale) and DEC-026 (`quick-commit` delegation strategy — which persona(s)
+  and which skill assets it delegates to for each operation type).
+- Update `specs/risk-register.md` with risks R-17, R-18, and R-19 (see Risks below).
 - Snapshot Phase 12 → `specs/phases/phase-12/` and rotate root files.
 - Cut `v1.13.0` release.
+
+#### Workstream H — `quick-commit` Integration
+
+Update `quick-commit/` to delegate Git and GitHub operations to the new shared assets
+introduced in this phase rather than duplicating logic inline.
+
+##### H1 — SKILL.md cross-references
+
+- Update `quick-commit/SKILL.md` to reference `git-workflows` skill assets where the
+  skill currently inlines Git guidance. Specifically:
+  - Step 2 (branch detection & advisory) → cross-reference
+    `git-workflows/reference/branching.md` for the full branch-strategy rules instead of
+    repeating them inline.
+  - Step 4 (commit message authoring) → cross-reference
+    `git-workflows/reference/commits.md` as the canonical Conventional Commits reference,
+    superseding the current inline type list. The existing
+    `quick-commit/references/conventional-commits.md` becomes a thin adapter that defers
+    to `git-workflows/reference/commits.md` for the full specification.
+  - Step 6 (push) → cross-reference `git-workflows/reference/troubleshooting.md` for
+    the non-fast-forward and no-upstream-set recovery patterns instead of duplicating them.
+
+##### H2 — Commit validation script alignment
+
+- Align `quick-commit/scripts/validate_commit.py` with `git-workflows/scripts/validate_commit.sh`
+  on type taxonomy and subject-line rules so both validators accept the same set of valid
+  messages. Document the alignment in a shared note inside
+  `quick-commit/references/conventional-commits.md`.
+- If the shell validator in Workstream D2 covers all cases handled by the Python script,
+  add a note to `quick-commit/references/conventional-commits.md` pointing callers to the
+  shell validator as the canonical lint tool; the Python script is retained for CI
+  environments without bash.
+
+##### H3 — Template cross-references
+
+- Update `quick-commit/templates/commit-message.md` to explicitly reference
+  `git-workflows/templates/commit-message.txt` and `git-workflows/templates/.gitmessage`
+  as the upstream source of truth for the commit message format, so teams that adopt the
+  `git-workflows` templates automatically get consistent guidance in `quick-commit` too.
+
+##### H4 — Subagent guide updates (E1 and E2 delegation)
+
+- Update `quick-commit/references/subagent-guide.md` to document how parent skills may
+  delegate commit-and-push operations via the new agent personas from Workstream E:
+  - **For local Git operations** (stage, commit, push on any branch): delegate to
+    `agents/git-workflows-runner.yaml` (E1) with scope `pre-merge` or `commit-lint` as
+    appropriate, instead of spawning `quick-commit-agent` directly when a richer Git
+    hygiene check is needed alongside the commit.
+  - **For post-push GitHub operations** (open a PR, check workflow run status after push):
+    delegate to `agents/gh-workflows-runner.yaml` (E2) with scope `pr-status` or
+    `workflow-run`.
+  - **Boundary rule** (re-stated for `quick-commit` callers): `quick-commit` itself remains
+    a local-Git-only skill — it must never invoke `gh` commands. When a caller needs
+    both a commit and a subsequent GitHub action, it sequences `quick-commit` (or E1) first,
+    then E2.
+  - Add a delegation decision table to `subagent-guide.md`:
+
+    | User intent | Delegate to | Scope |
+    |---|---|---|
+    | Stage + commit + push on a feature branch | `quick-commit` skill or E1 | `pre-merge` |
+    | Validate commit message only | `git-workflows/scripts/validate_commit.sh` (D2) or `validate_commit.py` | — |
+    | Check branch hygiene before committing | E1 | `branch-audit` |
+    | Open a PR after push | E2 | `pr-status` |
+    | Check CI status after push | E2 | `workflow-run` |
 
 ### Target Directory Structure
 
@@ -2273,6 +2338,7 @@ bash git-workflows/scripts/clean_branches.sh [--base <branch>] [--stale-days <n>
 |----|------|----------|-------------|------------|
 | R-17 | `setup_hooks.sh` overwrites an existing `commit-msg` hook authored by another tool (e.g. commitlint, Husky) | M | M | Script reads the first line of the existing hook; if it does not contain a managed-by marker, it skips and prints `[SKIP]` unless `--force` is passed |
 | R-18 | `validate_commit.sh` regex is too strict and rejects valid team-local commit conventions (e.g. `WIP:` prefix) | L | M | Validator accepts an optional `--allow-pattern <regex>` flag to whitelist additional formats; documents the escape hatch in `reference/commits.md` |
+| R-19 | `quick-commit/scripts/validate_commit.py` and `git-workflows/scripts/validate_commit.sh` drift out of sync after Phase 13, causing the two validators to disagree on the same message | M | M | H2 documents a single canonical type list in `quick-commit/references/conventional-commits.md` that both validators reference; a CI test asserts agreement between them on a shared fixture set |
 
 ### Non-Goals for Phase 13
 
@@ -2285,8 +2351,13 @@ bash git-workflows/scripts/clean_branches.sh [--base <branch>] [--stale-days <n>
 ### Dependencies
 
 - Phase 12 must be complete.
-- `skill-creator` must be activated before modifying `git-workflows/SKILL.md` (§7.5).
+- `skill-creator` must be activated before modifying `git-workflows/SKILL.md` or
+  `quick-commit/SKILL.md` (§7.5).
 - `persona-creator` must be activated before authoring either agent YAML (§7.6).
+- Workstream E (both agent personas) must be complete before Workstream H4 is written,
+  as H4 references E1 and E2 by name.
+- Workstream B and D must be complete before Workstream H1–H3 are written, as they
+  reference `git-workflows/reference/` and `git-workflows/scripts/` assets.
 - `scripts/ci-validate.sh` must be passing for `git-workflows` before adding it to the CI eval gate.
 - `external-references/github-cli/` reference material must be present (already exists) for
   `gh-workflows-runner` to reference `gh` operations correctly.
@@ -2304,7 +2375,12 @@ bash git-workflows/scripts/clean_branches.sh [--base <branch>] [--stale-days <n>
 - [ ] `git-workflows/evals/evals.json` contains 6 prompts and all pass the grader.
 - [ ] `git-workflows/evals/train.json` contains ≥ 20 entries.
 - [ ] `scripts/ci-validate.sh` includes `git-workflows` in its eval pass.
-- [ ] `specs/decisions.md` contains DEC-025.
-- [ ] `specs/risk-register.md` contains R-17 and R-18.
-- [ ] `specs/spec-index.md` updated with SPEC-068–SPEC-072.
+- [ ] `quick-commit/SKILL.md` cross-references `git-workflows/reference/branching.md`, `commits.md`, and `troubleshooting.md` (H1).
+- [ ] `quick-commit/scripts/validate_commit.py` type taxonomy matches `git-workflows/scripts/validate_commit.sh` (H2).
+- [ ] `quick-commit/templates/commit-message.md` references `git-workflows/templates/` as upstream source (H3).
+- [ ] `quick-commit/references/subagent-guide.md` documents E1/E2 delegation patterns and delegation decision table (H4).
+- [ ] `quick-commit/references/conventional-commits.md` defers to `git-workflows/reference/commits.md` for the full spec (H1/H2).
+- [ ] `specs/decisions.md` contains DEC-025 and DEC-026.
+- [ ] `specs/risk-register.md` contains R-17, R-18, and R-19.
+- [ ] `specs/spec-index.md` updated with SPEC-068–SPEC-074.
 - [ ] `v1.13.0` tag published and GitHub release visible.
