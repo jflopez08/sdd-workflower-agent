@@ -46,7 +46,7 @@ closes the phase with SDD docs updates and the v1.10.0 release.
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
 | T10-01 | Rewrite `go-qa/SKILL.md` (≤ 500 lines, version 1.10.0) | A | [x] |
-| T10-02 | Create `go-qa/references/testing-patterns.md` | B | [ ] |
+| T10-02 | Create `go-qa/references/testing-patterns.md` | B | [x] |
 | T10-03 | Create `go-qa/references/linting-config.md` | B | [ ] |
 | T10-04 | Create `go-qa/references/ci-templates.md` | B | [ ] |
 | T10-05 | Create `go-qa/templates/table_test.go` | C | [ ] |

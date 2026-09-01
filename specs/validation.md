@@ -25,9 +25,9 @@
 | V10-03 | T10-01 | `./scripts/ci-validate.sh` passes on `go-qa/SKILL.md` | ⬜ PENDING | |
 | V10-04 | T10-01 | `go-qa/SKILL.md` frontmatter `version` is `"1.10.0"` | ⬜ PENDING | |
 | V10-05 | T10-01 | `go-qa/SKILL.md` references companion files in `references/` and `templates/` | ⬜ PENDING | |
-| V10-06 | T10-02 | `go-qa/references/testing-patterns.md` exists and is non-empty | ⬜ PENDING | |
-| V10-07 | T10-02 | File contains ≥ 6 distinct sections | ⬜ PENDING | |
-| V10-08 | T10-02 | File includes annotated code examples for each pattern | ⬜ PENDING | |
+| V10-06 | T10-02 | `go-qa/references/testing-patterns.md` exists and is non-empty | ✅ PASS | |
+| V10-07 | T10-02 | File contains ≥ 6 distinct sections | ✅ PASS | 6 sections |
+| V10-08 | T10-02 | File includes annotated code examples for each pattern | ✅ PASS | 19 Go code blocks |
 | V10-09 | T10-03 | `go-qa/references/linting-config.md` exists and is non-empty | ⬜ PENDING | |
 | V10-10 | T10-03 | File contains annotated `.golangci.yml` block with ≥ 10 linter entries explained | ⬜ PENDING | |
 | V10-11 | T10-04 | `go-qa/references/ci-templates.md` exists and is non-empty | ⬜ PENDING | |
