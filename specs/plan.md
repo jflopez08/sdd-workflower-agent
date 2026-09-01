@@ -13,6 +13,10 @@
 | Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | ✅ Complete | v1.6.0 → v1.7.0 |
 | Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | ✅ Complete | v1.7.0 → v1.8.0 |
 | Phase 9 | `quick-commit` Skill Enhancement | 🔲 Planned | v1.8.0 → v1.9.0 |
+| Phase 10 | `go-qa` Skill Enhancement | 🔲 Planned | v1.9.0 → v1.10.0 |
+| Phase 11 | `rust-qa` Skill Enhancement | 🔲 Planned | v1.10.0 → v1.11.0 |
+| Phase 12 | `python-qa` Skill Enhancement | 🔲 Planned | v1.11.0 → v1.12.0 |
+| Phase 13 | `git-workflows` Skill Enhancement | 🔲 Planned | v1.12.0 → v1.13.0 |
 
 ### Phase Dependencies
 
@@ -28,7 +32,15 @@
 - Phase 8 depends on Phase 7: Phase 7 eval results are the primary evidence for go/no-go
   decisions on agent personas and deferred skill candidates.
 - Phase 9 depends on Phase 8: Phase 8 must be complete (v1.8.0 released) before Phase 9 work
-begins.
+  begins.
+- Phase 10 depends on Phase 9: Phase 9 must be complete (v1.9.0 released) before Phase 10 work
+  begins.
+- Phase 11 depends on Phase 10: Phase 10 must be complete (v1.10.0 released) before Phase 11
+  work begins.
+- Phase 12 depends on Phase 11: Phase 11 must be complete (v1.11.0 released) before Phase 12
+  work begins.
+- Phase 13 depends on Phase 12: Phase 12 must be complete (v1.12.0 released) before Phase 13
+  work begins.
 
 ---
 
@@ -2029,3 +2041,270 @@ bash python-qa/scripts/run_checks.sh [--project-dir <path>] [--scope unit|lint|t
 - [ ] `specs/risk-register.md` contains R-15 and R-16.
 - [ ] `specs/spec-index.md` updated with SPEC-063–SPEC-067.
 - [ ] `v1.12.0` tag published and GitHub release visible.
+
+## Phase 13 — `git-workflows` Skill Enhancement
+
+**Target Release:** v1.13.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 12 complete (v1.12.0 released)
+
+### Objectives
+
+- Slim `git-workflows/SKILL.md` to ≤ 500 lines by extracting heavy reference material
+  into companion files under `references/` and `templates/`.
+- Align the `git-workflows/` directory structure with the established pattern used by
+  `external-references/github-cli/` — i.e., a top-level `README.md`, `SKILL.md`, and a
+  `reference/` sub-directory of granular topic files.
+- Provide Git-specific scaffolding scripts for branch management, commit validation,
+  and pre-commit hook setup.
+- Introduce a headless `git-workflows-runner` agent persona for automated Git hygiene
+  enforcement in CI-style pipelines.
+- Add eval infrastructure so `git-workflows` participates in the CI eval gate.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Rewrite `git-workflows/SKILL.md` (activate `skill-creator` first — §7.5) to
+  ≤ 500 lines. Move full workflow command blocks (branch cleanup, interactive rebase,
+  cherry-pick, stash, history, tag management, troubleshooting) to reference files.
+  Version bumped to `"1.13.0"` in frontmatter; run `scripts/sync-skill-versions.sh` at
+  release time.
+
+#### Workstream B — Reference Files
+
+Directory: `git-workflows/reference/` (mirrors `external-references/github-cli/reference/`)
+
+- **B1** — `git-workflows/reference/branching.md` — comprehensive branching strategy
+  reference: naming conventions (`feature/`, `fix/`, `hotfix/`, `refactor/`, `docs/`,
+  `test/`, `chore/`), trunk-based development vs. GitFlow trade-offs, branch lifetime
+  policies, stale-branch detection, and local/remote cleanup patterns with annotated
+  `git branch` and `git push origin --delete` examples.
+- **B2** — `git-workflows/reference/commits.md` — full Conventional Commits reference:
+  type taxonomy, scope guidelines, subject-line rules, body/footer conventions, multi-
+  commit squash strategies, `git commit --amend` patterns, interactive rebase workflows
+  (`reword`, `squash`, `fixup`, `drop`), and `git log` query recipes.
+- **B3** — `git-workflows/reference/pull-requests.md` — pull request lifecycle from
+  branch push to merge: PR title format, description templates, review etiquette,
+  `--force-with-lease` vs `--force`, rebase vs merge vs squash merge trade-offs, draft
+  PRs, and post-merge cleanup.
+- **B4** — `git-workflows/reference/troubleshooting.md` — common failure patterns with
+  their resolution commands: detached HEAD recovery, undo commit (`--soft` / `--hard`),
+  reflog-based branch recovery, conflict resolution during rebase and merge, lost stash
+  recovery, and submodule sync issues.
+
+#### Workstream C — Templates
+
+- **C1** — `git-workflows/templates/commit-message.txt` — annotated Conventional Commits
+  template with inline comments explaining each section and type/scope selection guide;
+  suitable for use as a `git commit --template` target.
+- **C2** — `git-workflows/templates/pr-description.md` — pull request description
+  template with sections: Summary, Motivation & Context, Changes Made, Testing Done,
+  Checklist (tests pass, no secrets, branch up to date, self-reviewed diff).
+- **C3** — `git-workflows/templates/.gitmessage` — minimal one-file commit message
+  template for teams who prefer `git config commit.template`.
+
+#### Workstream D — Scripts
+
+- **D1** — `git-workflows/scripts/setup_hooks.sh` — idempotent script that installs a
+  `commit-msg` pre-commit hook validating Conventional Commits format; writes hooks to
+  `.git/hooks/` (or the configured `core.hooksPath`); supports `--dry-run` and `--force`.
+  Must work on macOS and Linux.
+- **D2** — `git-workflows/scripts/validate_commit.sh` — standalone Conventional Commits
+  validator (non-git-hook entry point); reads message from stdin or a file argument;
+  exits non-zero on malformed messages with a human-readable explanation and a corrected
+  suggestion. Compatible with CI commit-lint pipelines.
+- **D3** — `git-workflows/scripts/clean_branches.sh` — identifies and optionally deletes
+  local branches already merged into `main` (or `master`); lists stale branches not
+  updated in the last N days (configurable via `--stale-days`); supports `--dry-run`.
+
+#### Workstream E — Agent Persona
+
+Two focused personas with a hard boundary between local Git operations and GitHub remote
+operations. Rationale recorded in `specs/decisions.md` as **DEC-025**.
+
+- **E1** — `agents/git-workflows-runner.yaml` — headless agent scoped exclusively to
+  local Git operations (no `gh` dependency). Accepts a repository path and a scope
+  (`commit-lint` / `branch-audit` / `pre-merge` / `all`); invokes the scripts from
+  Workstream D; returns a structured report with sections: Commit Lint Results,
+  Branch Hygiene, Pre-Merge Checklist, Blocking Issues, and Recommendations.
+  Activates the `git-workflows` skill only.
+
+- **E2** — `agents/gh-workflows-runner.yaml` — headless agent scoped exclusively to
+  GitHub remote operations (no raw `git` dependency). Accepts a repository
+  (`owner/repo`) and a scope (`pr-status` / `issue-audit` / `workflow-run` /
+  `release-check` / `all`); delegates all operations to the `github-cli` skill via
+  `external-references/github-cli/` reference material; returns a structured report
+  with sections: Open PRs, Failing Workflows, Issue Backlog Health, Release Readiness,
+  Blocking Issues, and Recommendations. Activates the `github-cli` skill only.
+
+**Boundary rule** (enforced in both persona system prompts):
+- `git-workflows-runner` must never invoke `gh` commands.
+- `gh-workflows-runner` must never invoke raw `git` commands.
+- When a task requires both layers (e.g. rebase locally then open a PR), the caller
+  invokes the two personas in sequence.
+
+Activate `persona-creator` skill before authoring either YAML file (§7.6). Disposition
+recorded in `specs/decisions.md` as DEC-025.
+
+#### Workstream F — Eval Infrastructure
+
+- **F1** — `git-workflows/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) create a feature branch and write a Conventional Commit message,
+  (2) rebase a feature branch onto main and resolve a mock conflict,
+  (3) set up the `commit-msg` pre-commit hook from scratch,
+  (4) identify and clean up merged local branches,
+  (5) cherry-pick a specific commit onto a hotfix branch,
+  (6) recover a deleted branch from the reflog.
+- **F2** — `git-workflows/evals/train.json` — trigger-training eval set (≥ 20 entries)
+  covering Git operation vocabulary (`rebase`, `stash`, `cherry-pick`, `branch`, `merge
+  conflict`, `commit conventions`, etc.).
+- **F3** — `git-workflows/eval-viewer/` — copy shared eval-viewer pattern.
+- **F4** — `git-workflows/scripts/validate_skill.py` — per-skill validation wrapper.
+- **F5** — Update `scripts/ci-validate.sh` to include `git-workflows` in the eval pass.
+
+#### Workstream G — SDD Docs Phase 13
+
+- Update `specs/spec-index.md` with SPEC-068–SPEC-072.
+- Update `specs/tasks.md` with Phase 13 tasks.
+- Update `specs/validation.md` with Phase 13 validation gates.
+- Update `specs/decisions.md` with DEC-025 (persona architecture decision: Option A two
+  focused personas vs. Option B one unified persona; include chosen rationale).
+- Update `specs/risk-register.md` with risks R-17 and R-18 (see Risks below).
+- Snapshot Phase 12 → `specs/phases/phase-12/` and rotate root files.
+- Cut `v1.13.0` release.
+
+### Target Directory Structure
+
+At phase close, `git-workflows/` must match the layout established by
+`external-references/github-cli/`:
+
+```text
+git-workflows/
+├── README.md                          # human-facing skill overview (existing, may need update)
+├── SKILL.md                           # LLM-facing instructions, ≤ 500 lines (rewritten)
+├── reference/
+│   ├── branching.md                   # B1
+│   ├── commits.md                     # B2
+│   ├── pull-requests.md               # B3
+│   └── troubleshooting.md             # B4
+├── templates/
+│   ├── commit-message.txt             # C1
+│   ├── pr-description.md              # C2
+│   └── .gitmessage                    # C3
+├── scripts/
+│   ├── setup_hooks.sh                 # D1
+│   ├── validate_commit.sh             # D2
+│   └── clean_branches.sh             # D3
+├── evals/
+│   ├── evals.json                     # F1
+│   └── train.json                     # F2
+├── eval-viewer/                       # F3 (shared pattern copy)
+└── scripts/
+    └── validate_skill.py              # F4 (note: merged into scripts/ above)
+```
+
+> **Note:** `scripts/validate_skill.py` (F4) lives alongside the shell scripts in
+> `git-workflows/scripts/`; the directory is not duplicated.
+
+### Interfaces
+
+#### `git-workflows/scripts/setup_hooks.sh` Interface
+
+```bash
+# Usage
+bash git-workflows/scripts/setup_hooks.sh [--repo-dir <path>] [--dry-run] [--force]
+
+# Exit codes
+0   Hooks installed (or already up-to-date)
+1   Not inside a Git repository at <repo-dir>
+2   Write to hooks directory failed (permissions)
+
+# Dry-run output format
+[DRY RUN] Would install commit-msg hook at: <repo-dir>/.git/hooks/commit-msg
+[SKIP] commit-msg hook already exists — use --force to overwrite
+```
+
+#### `git-workflows/scripts/validate_commit.sh` Interface
+
+```bash
+# Usage
+bash git-workflows/scripts/validate_commit.sh [<message-file>]
+echo "feat: add login" | bash git-workflows/scripts/validate_commit.sh
+
+# Exit codes
+0   Message is valid Conventional Commits format
+1   Message does not conform — error printed to stderr with suggestion
+
+# Error output format
+ERROR: Commit message does not follow Conventional Commits format.
+  Got:    "wip stuff"
+  Expect: "<type>(<scope>): <subject>"  e.g. "feat(auth): add login endpoint"
+```
+
+#### `git-workflows/scripts/clean_branches.sh` Interface
+
+```bash
+# Usage
+bash git-workflows/scripts/clean_branches.sh [--base <branch>] [--stale-days <n>] [--dry-run] [--delete]
+
+# Exit codes
+0   No merged/stale branches found, or deletion completed successfully
+1   <base> branch does not exist or git is not available
+
+# Dry-run output format
+[DRY RUN] Would delete merged branch: feature/old-thing
+[STALE]   Branch docs/old-readme not updated in 45 days
+```
+
+### Failure Modes
+
+| Scenario | Behaviour |
+|----------|-----------|
+| `setup_hooks.sh` run outside a Git repository | Exits 1 with: `ERROR: No Git repository found at <path>` |
+| `setup_hooks.sh` detects existing `commit-msg` hook not written by this script | Prints `[SKIP]` and advises `--force`; never silently overwrites a user hook |
+| `validate_commit.sh` receives an empty message | Exits 1 with: `ERROR: Commit message is empty` |
+| `clean_branches.sh` run with `--delete` but no merged branches found | Exits 0 with: `No merged branches to delete` |
+| `clean_branches.sh` attempts to delete the currently checked-out branch | Skips it with a `[PROTECTED]` message; never deletes HEAD |
+
+### Risks
+
+| ID | Risk | Severity | Probability | Mitigation |
+|----|------|----------|-------------|------------|
+| R-17 | `setup_hooks.sh` overwrites an existing `commit-msg` hook authored by another tool (e.g. commitlint, Husky) | M | M | Script reads the first line of the existing hook; if it does not contain a managed-by marker, it skips and prints `[SKIP]` unless `--force` is passed |
+| R-18 | `validate_commit.sh` regex is too strict and rejects valid team-local commit conventions (e.g. `WIP:` prefix) | L | M | Validator accepts an optional `--allow-pattern <regex>` flag to whitelist additional formats; documents the escape hatch in `reference/commits.md` |
+
+### Non-Goals for Phase 13
+
+- Do **not** add GitLab CI or Azure DevOps integration — Git operations only.
+- Do **not** add GitHub API / `gh` CLI commands — those belong in `external-references/github-cli/`.
+- Do **not** add GUI or IDE-specific Git instructions (VS Code Git, SourceTree, etc.).
+- Do **not** change the skill's frontmatter `name` field.
+- Do **not** add `git-lfs`, `git-annex`, or large-file handling patterns in this phase.
+
+### Dependencies
+
+- Phase 12 must be complete.
+- `skill-creator` must be activated before modifying `git-workflows/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring either agent YAML (§7.6).
+- `scripts/ci-validate.sh` must be passing for `git-workflows` before adding it to the CI eval gate.
+- `external-references/github-cli/` reference material must be present (already exists) for
+  `gh-workflows-runner` to reference `gh` operations correctly.
+
+### Exit Criteria
+
+- [ ] `git-workflows/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [ ] `git-workflows/reference/branching.md`, `commits.md`, `pull-requests.md`, and `troubleshooting.md` exist.
+- [ ] `git-workflows/templates/commit-message.txt`, `pr-description.md`, and `.gitmessage` exist.
+- [ ] `git-workflows/scripts/setup_hooks.sh` exits 0 on a fresh repository and skips existing hooks.
+- [ ] `git-workflows/scripts/validate_commit.sh` exits 0 on a valid Conventional Commits message and non-zero on malformed messages.
+- [ ] `git-workflows/scripts/clean_branches.sh` exits 0 in dry-run mode and lists merged branches correctly.
+- [ ] `agents/git-workflows-runner.yaml` (local Git only) exists and passes `scripts/validate_agent.py`.
+- [ ] `agents/gh-workflows-runner.yaml` (GitHub `gh` only) exists and passes `scripts/validate_agent.py`.
+- [ ] `git-workflows/evals/evals.json` contains 6 prompts and all pass the grader.
+- [ ] `git-workflows/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `git-workflows` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-025.
+- [ ] `specs/risk-register.md` contains R-17 and R-18.
+- [ ] `specs/spec-index.md` updated with SPEC-068–SPEC-072.
+- [ ] `v1.13.0` tag published and GitHub release visible.
