@@ -1,0 +1,296 @@
+# .golangci.yml — Production-ready golangci-lint configuration template
+#
+# Minimum golangci-lint version: v1.57.0 (released 2024-02-12)
+#   Required for: cyclop v0.2.1, gocognit v0.4.0, testifylint v1.1.0
+#   Install: go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.57.0
+#   Or via the official installer: https://golangci-lint.run/usage/install/
+#
+# Minimum Go version: 1.21 (see run.go below)
+#
+# Usage:
+#   Place this file at the root of your Go module, then run:
+#     golangci-lint run ./...
+#   Fix auto-fixable issues (formatting, import order):
+#     golangci-lint run --fix ./...
+#   GitHub Actions annotations:
+#     golangci-lint run --out-format github-actions ./...
+#
+# Rationale philosophy:
+#   Every linter is opt-in with a comment explaining WHY it is enabled.
+#   Linters are grouped by concern so reviewers can assess the trade-offs.
+#   Per-linter settings and issue exclusions are annotated inline.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# run — global execution settings
+# ─────────────────────────────────────────────────────────────────────────────
+run:
+  # Hard deadline for the entire lint run.
+  # Increase to 10m for large monorepos; 5m is safe for typical services.
+  timeout: 5m
+
+  # Target Go version — must match your go.mod `go` directive.
+  # golangci-lint uses this to gate version-specific checks.
+  go: "1.21"
+
+  # Readonly mode prevents go.sum mutations during CI.
+  # Switch to `mod` locally if you need to update dependencies while linting.
+  modules-download-mode: readonly
+
+  # Disable parallel runners to keep output deterministic and easier to diff.
+  # Enable for very large repos if lint time is a bottleneck.
+  allow-parallel-runners: false
+
+# ─────────────────────────────────────────────────────────────────────────────
+# linters — explicit opt-in list
+# disable-all + enable list gives full visibility into what is active.
+# ─────────────────────────────────────────────────────────────────────────────
+linters:
+  # Start from a clean slate: no implicit defaults.
+  # This prevents a golangci-lint upgrade from silently adding new linters.
+  disable-all: true
+
+  enable:
+    # ── Correctness ──────────────────────────────────────────────────────────
+    # Rationale: these linters catch logic errors that the compiler misses.
+    # All are low false-positive; enable unconditionally.
+
+    - errcheck
+    # Unhandled errors are the #1 class of Go bugs in production.
+    # `check-blank: true` (see linters-settings) also catches `_, err = f()`.
+
+    - gosimple
+    # Suggests canonical Go constructs (e.g. `s += x` → `strings.Builder`).
+    # Keeps code idiomatic and consistent across contributors.
+
+    - govet
+    # Runs `go vet` analysers including shadow detection.
+    # Catches misaligned struct fields, broken printf verbs, and shadowed vars.
+
+    - ineffassign
+    # Assignments whose value is never read before being overwritten.
+    # Almost always a latent bug or dead code.
+
+    - staticcheck
+    # Deep static analysis: SA* (misuse), S* (simplify), QF* (quickfix).
+    # Catches broken format strings, mutex copies, unreachable code,
+    # deprecated API usage, and dozens of correctness issues.
+
+    - unused
+    # Reports unexported identifiers that are never referenced.
+    # Reduces dead code accumulation over time.
+
+    # ── Style & Readability ───────────────────────────────────────────────────
+    # Rationale: consistent style reduces cognitive overhead during code review
+    # and prevents noisy diffs caused by formatting changes.
+
+    - gofmt
+    # Enforces canonical gofmt formatting. Zero tolerance — CI must fail on diff.
+    # Prefer goimports (superset) if you also want import grouping enforced.
+
+    - goimports
+    # Superset of gofmt: also groups and sorts imports by stdlib / external / internal.
+    # Eliminates import order debates entirely.
+
+    - godot
+    # Requires exported doc comments to end with a period.
+    # Keeps `godoc` and IDE hover text visually consistent.
+
+    - misspell
+    # Detects common English spelling mistakes in identifiers and comments.
+    # Cheap to run; prevents embarrassing typos from reaching the public API.
+
+    - whitespace
+    # Flags unnecessary blank lines at the start/end of function bodies.
+    # Minor but keeps diffs clean and functions visually tight.
+
+    # ── Complexity & Maintainability ──────────────────────────────────────────
+    # Rationale: complexity linters are leading indicators of defect density.
+    # Each threshold below is based on empirical research (see comments).
+
+    - cyclop
+    # Cyclomatic complexity > 10 per function strongly correlates with
+    # higher defect rates and reduced testability (McCabe 1976).
+    # Functions above the threshold should be split.
+
+    - funlen
+    # Functions over 80 lines are significantly harder to reason about
+    # and test exhaustively. Encourages decomposition into helpers.
+
+    - gocognit
+    # Cognitive complexity penalises nesting more than cyclomatic complexity.
+    # Better predictor of review difficulty; threshold 15 is production-safe.
+
+    - nestif
+    # Deeply nested if-else chains (> 4 levels) hurt readability.
+    # Use early returns / guard clauses to flatten conditionals.
+
+    # ── Security ─────────────────────────────────────────────────────────────
+    # Rationale: catch common vulnerabilities before they reach code review.
+
+    - gosec
+    # G-series checks: hardcoded credentials, weak cipher modes,
+    # command injection risk, unsafe file path operations.
+    # Some low-signal rules are excluded in linters-settings (see below).
+
+    # ── Performance ──────────────────────────────────────────────────────────
+    # Rationale: flag allocation inefficiencies that are cheap to fix early.
+
+    - prealloc
+    # Suggests `make([]T, 0, n)` where the final slice size is known.
+    # Avoids repeated heap allocations and GC pressure in hot paths.
+
+    # ── Error handling ────────────────────────────────────────────────────────
+    # Rationale: consistent error wrapping is essential for observability.
+
+    - wrapcheck
+    # Errors from external packages must be wrapped with %w so that
+    # `errors.As` / `errors.Is` chains work correctly in callers.
+    # `ignoreSigs` below exempts common wrapper constructors.
+
+    # ── Testing ───────────────────────────────────────────────────────────────
+    # Rationale: enforce correct testify usage — a common source of subtle bugs.
+
+    - testifylint
+    # Prevents `assert.True(t, err == nil)` anti-patterns.
+    # Enforces `assert.NoError(t, err)`, correct argument order, etc.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# linters-settings — per-linter tuning
+# ─────────────────────────────────────────────────────────────────────────────
+linters-settings:
+
+  errcheck:
+    # Also catch `v, _ := x.(T)` type assertions — risky in production paths.
+    check-type-assertions: true
+    # Catch `_, err = f()` patterns where the error is explicitly discarded.
+    check-blank: true
+
+  govet:
+    # Enable all optional analysers including shadow detection.
+    enable-all: true
+    settings:
+      shadow:
+        # Strict mode reports all shadowing, not just declarations that hide
+        # outer-scope variables of the same type. More noise, more safety.
+        strict: true
+
+  staticcheck:
+    go: "1.21"
+    # "all" enables SA*, S*, QF*, and ST* checks.
+    # Silence individual rules under issues.exclude-rules if too noisy.
+    checks: ["all"]
+
+  cyclop:
+    # Functions with cyclomatic complexity > 10 are hard to test exhaustively.
+    # Temporarily raise to 15 when refactoring legacy code, then lower back.
+    max-complexity: 10
+    # Include test functions — complex tests often indicate complex behaviour.
+    skip-tests: false
+
+  funlen:
+    # 80 lines per function body (blank lines and comments excluded).
+    lines: 80
+    # 50 statements is usually the tighter constraint for Go code.
+    statements: 50
+
+  gocognit:
+    # Cognitive complexity ≥ 15 is associated with increased defect rates
+    # (Cognitive Complexity: A new way of measuring understandability, Campbell 2018).
+    min-complexity: 15
+
+  nestif:
+    # More than 4 nesting levels indicates the function needs flattening.
+    min-complexity: 4
+
+  gosec:
+    excludes:
+      # G104: errors unhandled — already covered by errcheck, would be duplicate.
+      - G104
+      # G304: file path provided as taint input — too broad for internal tools
+      # that legitimately accept user-controlled paths with validation.
+      - G304
+    # Only report medium/high confidence findings to reduce initial noise.
+    # Lower to "low" once the codebase is clean.
+    confidence: medium
+
+  misspell:
+    # Use US English dictionary (default). Switch to "UK" if needed.
+    locale: US
+
+  wrapcheck:
+    # Errors constructed by these signatures are already fully contextualised;
+    # wrapping them again would double-wrap and break errors.Is chains.
+    ignoreSigs:
+      - .Errorf(
+      - errors.New(
+      - errors.Unwrap(
+      - .Wrap(
+      - .Wrapf(
+
+  testifylint:
+    # Enable all testifylint sub-checks including argument order enforcement.
+    enable-all: true
+
+  prealloc:
+    # Flag for-range loops where the slice size is computable before iteration.
+    for-loops: true
+    # Flag range loops (applies to slices/maps, not channels).
+    range-loops: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# issues — filtering and exclusions
+# ─────────────────────────────────────────────────────────────────────────────
+issues:
+  # 0 = unlimited issues per linter (default cap is 50, which hides problems).
+  max-issues-per-linter: 0
+  # 0 = unlimited identical issues per source line.
+  max-same-issues: 0
+
+  # Exclude vendored and generated directories from all linters.
+  exclude-dirs:
+    - vendor
+    - third_party
+    - .bob
+
+  # Exclude generated files by naming convention.
+  exclude-files:
+    - ".*\\.pb\\.go$"      # protobuf generated code
+    - ".*\\_mock\\.go$"    # auto-generated mocks (mockery, gomock)
+    - ".*\\_gen\\.go$"     # any other code-generation output
+
+  exclude-rules:
+    # Test files: relax errcheck and wrapcheck.
+    # Test helpers often intentionally discard errors (e.g. `defer f.Close()`).
+    # funlen is relaxed because table-driven tests can legitimately be long.
+    - path: "_test\\.go"
+      linters:
+        - errcheck
+        - wrapcheck
+        - funlen
+
+    # Main/entry-point packages: wrapcheck is less meaningful at the top level
+    # because errors are printed and the process exits — no caller to chain through.
+    - path: "cmd/"
+      linters:
+        - wrapcheck
+
+    # Silence SA1019 (deprecated API) for legacy internal code that cannot
+    # be changed without a larger refactor. Remove this rule once migrated.
+    - linters:
+        - staticcheck
+      text: "SA1019:"
+      path: "internal/legacy/"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# output — report format
+# ─────────────────────────────────────────────────────────────────────────────
+output:
+  # "colored-line-number" is best for local development.
+  # Override in CI: golangci-lint run --out-format github-actions
+  format: colored-line-number
+
+  # Print the linter name next to each issue — helpful when learning new linters.
+  print-linter-name: true
+
+  # Deterministic output order for reproducible CI diffs.
+  sort-results: true
