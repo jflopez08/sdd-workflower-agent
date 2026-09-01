@@ -1,4 +1,4 @@
-## [v1.9.0] - 2026-09-03
+## [v1.9.0] - 2026-08-31
 
 ### Added
 - **`quick-commit/SKILL.md`** — full rewrite to support any branch with dynamic branch auto-detection (`git branch --show-current`) and an advisory confirmation gate for protected branch patterns (`main`, `master`, `develop`) (T9-01, DEC-021).
