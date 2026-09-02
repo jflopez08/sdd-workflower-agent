@@ -53,11 +53,19 @@ At the close of each phase:
 | Phase 7 | CHANGELOG Format Enforcement & Release Skill Eval Infrastructure | ✅ Complete | v1.6.0 → v1.7.0 | `specs/phases/phase-07/` |
 | Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | ✅ Complete | v1.7.0 → v1.8.0 | `specs/phases/phase-08/` |
 | Phase 9 | `quick-commit` Skill Enhancement | ✅ Complete | v1.8.0 → v1.9.0 | `specs/phases/phase-09/` |
-| Phase 10 | `go-qa` Skill Enhancement | 🔵 Active | v1.9.0 → v1.10.0 | — |
+| Phase 10 | `go-qa` Skill Enhancement | ✅ Complete | v1.9.0 → v1.10.0 | `specs/phases/phase-10/` |
+| Phase 11 | `rust-qa` Skill Enhancement | 🔵 Active | v1.10.0 → v1.11.0 | — |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 10 — `go-qa` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-10/`
+- **Closed:** <!-- Fill in completion date -->
+- **Version:** v1.10.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 9 — `quick-commit` Skill Enhancement
 

@@ -1,10 +1,10 @@
 # Current Tasks — SDD Workflow Skills
 
-**Phase:** 10 — `go-qa` Skill Enhancement
+**Phase:** 11 — `rust-qa` Skill Enhancement
 
-**Version:** v1.9.0 → v1.10.0
+**Version:** v1.10.0 → v1.11.0
 
-**Target Release:** `v1.10.0`
+**Target Release:** `v1.11.0`
 
 **Status:** 🔲 Planned
 
@@ -12,30 +12,31 @@
 
 > **Lifecycle notice**
 >
-> **At Phase 10 close:** This file will be snapshotted verbatim to `specs/phases/phase-10/tasks.md`
+> **At Phase 11 close:** This file will be snapshotted verbatim to `specs/phases/phase-11/tasks.md`
 > before any changes are made to the root file.
 >
-> **Phase 9 tasks** are archived in [`specs/phases/phase-09/tasks.md`](phases/phase-09/tasks.md).
+> **Phase 10 tasks** are archived in [`specs/phases/phase-10/tasks.md`](phases/phase-10/tasks.md).
 
 ---
 
-## Phase 10 — `go-qa` Skill Enhancement
+## Phase 11 — `rust-qa` Skill Enhancement
 
 ### Overview
 
-Phase 10 slims `go-qa/SKILL.md` to ≤ 500 lines by extracting heavy reference content into
+Phase 11 slims `rust-qa/SKILL.md` to ≤ 500 lines by extracting heavy reference content into
 companion files under `references/`, `templates/`, and `scripts/`. Workstream A rewrites
-`SKILL.md` with version bumped to `"1.10.0"`. Workstream B adds three reference files
-(`testing-patterns.md`, `linting-config.md`, `ci-templates.md`). Workstream C adds three
-templates (`table_test.go`, `.golangci.yml`, `Makefile`). Workstream D creates
-`bootstrap_qa.sh` and `run_checks.sh` scripts. Workstream E creates the `go-qa-runner.yaml`
-headless agent persona (DEC-022). Workstream F adds full eval infrastructure. Workstream G
-closes the phase with SDD docs updates and the v1.10.0 release.
+`SKILL.md` with version bumped to `"1.11.0"`. Workstream B adds four reference files
+(`testing-patterns.md`, `linting-config.md`, `ci-templates.md`, `unsafe-guidelines.md`).
+Workstream C adds four templates (`unit_test.rs`, `clippy.toml`, `rustfmt.toml`,
+`criterion_bench.rs`). Workstream D creates `bootstrap_qa.sh` and `run_checks.sh` scripts.
+Workstream E creates the `rust-qa-runner.yaml` headless agent persona (DEC-023). Workstream F
+adds full eval infrastructure. Workstream G closes the phase with SDD docs updates and the
+v1.11.0 release.
 
 **Workstreams:**
 - **A**: SKILL.md Rewrite — 1 task
-- **B**: Reference Files — 3 tasks
-- **C**: Templates — 3 tasks
+- **B**: Reference Files — 4 tasks
+- **C**: Templates — 4 tasks
 - **D**: Scripts — 2 tasks
 - **E**: Agent Persona — 1 task
 - **F**: Eval Infrastructure — 5 tasks
@@ -45,27 +46,29 @@ closes the phase with SDD docs updates and the v1.10.0 release.
 
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
-| T10-01 | Rewrite `go-qa/SKILL.md` (≤ 500 lines, version 1.10.0) | A | [x] |
-| T10-02 | Create `go-qa/references/testing-patterns.md` | B | [x] |
-| T10-03 | Create `go-qa/references/linting-config.md` | B | [x] |
-| T10-04 | Create `go-qa/references/ci-templates.md` | B | [x] |
-| T10-05 | Create `go-qa/templates/table_test.go` | C | [x] |
-| T10-06 | Create `go-qa/templates/.golangci.yml` | C | [x] |
-| T10-07 | Create `go-qa/templates/Makefile` | C | [x] |
-| T10-08 | Create `go-qa/scripts/bootstrap_qa.sh` | D | [x] |
-| T10-09 | Create `go-qa/scripts/run_checks.sh` | D | [x] |
-| T10-10 | Create `agents/go-qa-runner.yaml` | E | [x] |
-| T10-11 | Create `go-qa/evals/evals.json` | F | [x] |
-| T10-12 | Create `go-qa/evals/train.json` | F | [x] |
-| T10-13 | Copy eval-viewer into `go-qa/eval-viewer/` | F | [x] |
-| T10-14 | Create `go-qa/scripts/validate_skill.py` | F | [x] |
-| T10-15 | Update `scripts/ci-validate.sh` to include `go-qa` | F | [x] |
-| T10-16 | Update SDD docs and spec-index | G | [x] |
-| T10-17 | Cut Release `v1.10.0` | G | [x] |
+| T11-01 | Rewrite `rust-qa/SKILL.md` (≤ 500 lines, version 1.11.0) | A | [ ] |
+| T11-02 | Create `rust-qa/references/testing-patterns.md` | B | [ ] |
+| T11-03 | Create `rust-qa/references/linting-config.md` | B | [ ] |
+| T11-04 | Create `rust-qa/references/ci-templates.md` | B | [ ] |
+| T11-05 | Create `rust-qa/references/unsafe-guidelines.md` | B | [ ] |
+| T11-06 | Create `rust-qa/templates/unit_test.rs` | C | [ ] |
+| T11-07 | Create `rust-qa/templates/clippy.toml` | C | [ ] |
+| T11-08 | Create `rust-qa/templates/rustfmt.toml` | C | [ ] |
+| T11-09 | Create `rust-qa/templates/criterion_bench.rs` | C | [ ] |
+| T11-10 | Create `rust-qa/scripts/bootstrap_qa.sh` | D | [ ] |
+| T11-11 | Create `rust-qa/scripts/run_checks.sh` | D | [ ] |
+| T11-12 | Create `agents/rust-qa-runner.yaml` | E | [ ] |
+| T11-13 | Create `rust-qa/evals/evals.json` | F | [ ] |
+| T11-14 | Create `rust-qa/evals/train.json` | F | [ ] |
+| T11-15 | Copy eval-viewer into `rust-qa/eval-viewer/` | F | [ ] |
+| T11-16 | Create `rust-qa/scripts/validate_skill.py` | F | [ ] |
+| T11-17 | Update `scripts/ci-validate.sh` to include `rust-qa` | F | [ ] |
+| T11-18 | Update SDD docs and spec-index | G | [ ] |
+| T11-19 | Cut Release `v1.11.0` | G | [ ] |
 
 ---
 
-> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 10**
+> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 11**
 >
 > These rules are codified in [`constitution.md §7.5`](constitution.md) and
 > [`§7.6`](constitution.md) and enforced at PR review time (§6.2 checklist):
@@ -91,44 +94,44 @@ closes the phase with SDD docs updates and the v1.10.0 release.
 
 | Phase | Title | Target Release |
 |-------|-------|----------------|
-| Phase 11 | `rust-qa` Skill Enhancement | **v1.11.0** |
+| Phase 12 | `python-qa` Skill Enhancement | **v1.12.0** |
 
-> Phase 11 scope is defined in [`plan.md §Phase 11`](plan.md).
+> Phase 12 scope is defined in [`plan.md §Phase 12`](plan.md).
 
 ---
 
 ## Workstream A — SKILL.md Rewrite
 
-### T10-01 — Rewrite `go-qa/SKILL.md` (≤ 500 lines, version 1.10.0)
+### T11-01 — Rewrite `rust-qa/SKILL.md` (≤ 500 lines, version 1.11.0)
 
 **Workstream:** A
 **Depends on:** —
 **Skill consultation:** Activate `skill-creator` before starting (§7.5)
 
 **Description:**
-Rewrite `go-qa/SKILL.md` to ≤ 500 lines. Move CI/CD examples, full golangci-lint config
-blocks, and Makefile templates to the companion reference and template files created in
-Workstreams B and C. Keep the core decision logic, patterns, and tool command reference
-inline. Bump frontmatter `version` to `"1.10.0"`.
+Rewrite `rust-qa/SKILL.md` to ≤ 500 lines. Move full clippy config blocks, CI YAML, criterion
+benchmark templates, and unsafe-code guidelines into reference files created in Workstreams B
+and C. Keep the core decision logic, patterns, and tool command reference inline. Bump frontmatter
+`version` to `"1.11.0"`.
 
 **Acceptance criteria:**
-- `go-qa/SKILL.md` exists and `wc -l go-qa/SKILL.md` ≤ 500
-- Frontmatter `version` field is `"1.10.0"`
-- `./scripts/ci-validate.sh` passes on `go-qa/SKILL.md`
+- `rust-qa/SKILL.md` exists and `wc -l rust-qa/SKILL.md` ≤ 500
+- Frontmatter `version` field is `"1.11.0"`
+- `./scripts/ci-validate.sh` passes on `rust-qa/SKILL.md`
 - File references companion files in `references/` and `templates/`
 
 ---
 
 ## Workstream B — Reference Files
 
-### T10-02 — Create `go-qa/references/testing-patterns.md`
+### T11-02 — Create `rust-qa/references/testing-patterns.md`
 
 **Workstream:** B
 **Depends on:** —
 
 **Description:**
-Create `go-qa/references/testing-patterns.md` covering table-driven tests, golden files,
-async patterns, race detection, testify usage, and benchmark templates with full annotated
+Create `rust-qa/references/testing-patterns.md` covering unit tests, integration tests, doc tests,
+async testing, property-based tests with proptest, and test fixture helpers with full annotated
 examples.
 
 **Acceptance criteria:**
@@ -138,29 +141,32 @@ examples.
 
 ---
 
-### T10-03 — Create `go-qa/references/linting-config.md`
+### T11-03 — Create `rust-qa/references/linting-config.md`
 
 **Workstream:** B
 **Depends on:** —
 
 **Description:**
-Create `go-qa/references/linting-config.md` — full `.golangci.yml` configuration reference
-with all key linter explanations, severity levels, and rationale.
+Create `rust-qa/references/linting-config.md` — full `clippy.toml` and `rustfmt.toml`
+configuration reference with rationale; common clippy lint categories and known false-positive
+workarounds.
 
 **Acceptance criteria:**
 - File exists and is non-empty
-- Contains annotated `.golangci.yml` block with ≥ 10 linter entries explained
+- Contains annotated `clippy.toml` block with ≥ 10 lint entries explained
+- Contains annotated `rustfmt.toml` block
 
 ---
 
-### T10-04 — Create `go-qa/references/ci-templates.md`
+### T11-04 — Create `rust-qa/references/ci-templates.md`
 
 **Workstream:** B
 **Depends on:** —
 
 **Description:**
-Create `go-qa/references/ci-templates.md` — GitHub Actions and GitLab CI YAML snippets
-ready to copy-paste, parameterised for Go version and module path.
+Create `rust-qa/references/ci-templates.md` — GitHub Actions and GitLab CI templates for
+`cargo test`, `cargo clippy`, `cargo fmt --check`, and criterion benchmark runs, parameterised
+for Rust edition and toolchain.
 
 **Acceptance criteria:**
 - File exists and is non-empty
@@ -169,130 +175,163 @@ ready to copy-paste, parameterised for Go version and module path.
 
 ---
 
+### T11-05 — Create `rust-qa/references/unsafe-guidelines.md`
+
+**Workstream:** B
+**Depends on:** —
+
+**Description:**
+Create `rust-qa/references/unsafe-guidelines.md` — when unsafe is justified, required safety
+comments, ownership invariant documentation, and audit checklist.
+
+**Acceptance criteria:**
+- File exists and is non-empty
+- Contains safety comment examples using `// SAFETY:` convention
+- Includes an audit checklist with ≥ 5 items
+
+---
+
 ## Workstream C — Templates
 
-### T10-05 — Create `go-qa/templates/table_test.go`
+### T11-06 — Create `rust-qa/templates/unit_test.rs`
 
 **Workstream:** C
 **Depends on:** —
 
 **Description:**
-Annotated table-driven test scaffold for a standard Go function, with subtests and
-error-case coverage.
+Annotated unit test module stub with AAA pattern (Arrange-Act-Assert), error testing, and
+`#[cfg(test)]` block.
 
 **Acceptance criteria:**
-- File exists, is valid Go syntax, and contains `t.Run` subtests
-- Includes inline comments explaining the table-driven pattern
+- File exists and contains `#[cfg(test)]` block
+- Contains AAA pattern comments
+- Includes error-case test example
 
 ---
 
-### T10-06 — Create `go-qa/templates/.golangci.yml`
+### T11-07 — Create `rust-qa/templates/clippy.toml`
 
 **Workstream:** C
 **Depends on:** —
 
 **Description:**
-Production-ready golangci-lint config with commented rationale for each enabled linter.
+Opinionated clippy config with commented rationale for each enabled/disabled lint.
 
 **Acceptance criteria:**
-- File exists and is valid YAML
+- File exists and is valid TOML
 - Contains commented rationale blocks
-- Minimum version requirement documented in header comment
+- Minimum Rust version requirement documented in header comment
 
 ---
 
-### T10-07 — Create `go-qa/templates/Makefile`
+### T11-08 — Create `rust-qa/templates/rustfmt.toml`
 
 **Workstream:** C
 **Depends on:** —
 
 **Description:**
-Standard Go QA Makefile with `test`, `lint`, `vet`, `fmt`, and `coverage` targets.
+Opinionated rustfmt config with commented rationale for non-default settings.
 
 **Acceptance criteria:**
-- File exists with all 5 required targets
-- `make --dry-run test` does not error on syntax
+- File exists and is valid TOML
+- Contains commented rationale blocks
+
+---
+
+### T11-09 — Create `rust-qa/templates/criterion_bench.rs`
+
+**Workstream:** C
+**Depends on:** —
+
+**Description:**
+Criterion benchmark scaffold with `black_box` usage and throughput measurement example.
+
+**Acceptance criteria:**
+- File exists and contains `criterion_group!` and `criterion_main!` macros
+- Includes `black_box` usage and throughput configuration example
 
 ---
 
 ## Workstream D — Scripts
 
-### T10-08 — Create `go-qa/scripts/bootstrap_qa.sh`
+### T11-10 — Create `rust-qa/scripts/bootstrap_qa.sh`
 
 **Workstream:** D
-**Depends on:** T10-06
+**Depends on:** T11-07, T11-08
 
 **Description:**
-Idempotent script that installs `golangci-lint` and `goimports`, writes the template
-`.golangci.yml` if absent, and adds pre-commit hooks. Cross-platform (macOS + Linux);
-uses `go install` rather than a package manager.
+Idempotent script that ensures `clippy` and `rustfmt` are installed via `rustup component add`,
+writes template config files if absent, and configures pre-commit hooks. Must be cross-platform
+(macOS + Linux).
 
 **Acceptance criteria:**
 - File exists and is executable (`chmod +x`)
-- Accepts `--project-dir <path>` flag to target a specific Go module directory
-- Exits 0 on a fresh Go module directory
-- Skips existing `.golangci.yml` with `[SKIP]` message (does not overwrite without `--force`)
-- `--force` flag overrides the skip guard and does overwrite `.golangci.yml`
+- Accepts `--workspace <path>` flag to target a specific Rust workspace
+- Exits 0 when `rustup` is available and components are installed
+- Skips existing `clippy.toml`/`rustfmt.toml` with `[SKIP]` message (does not overwrite without `--force`)
+- `--force` flag overrides the skip guard
 - `--dry-run` flag prints `[DRY RUN]` lines without writing
-- Exits 1 if `go` binary not found
+- Exits 1 if `rustup` binary not found
 - Exits 2 on template write failure (e.g. permissions error)
 
 ---
 
-### T10-09 — Create `go-qa/scripts/run_checks.sh`
+### T11-11 — Create `rust-qa/scripts/run_checks.sh`
 
 **Workstream:** D
-**Depends on:** T10-08
+**Depends on:** T11-10
 
 **Description:**
-Runs `go vet`, `golangci-lint run`, `gofmt -l`, and `go test ./... -race -cover`; exits
-non-zero on any failure with a `[PASS]` / `[FAIL]` per-check summary.
+Runs `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`, and optionally
+`cargo tarpaulin` for coverage; exits non-zero on any failure with a `[PASS]` / `[FAIL]`
+per-check summary.
 
 **Acceptance criteria:**
 - File exists and is executable
-- Accepts `--project-dir <path>` flag to target a specific Go module directory
+- Accepts `--workspace <path>` flag to target a specific Rust workspace
+- Accepts `--scope unit|clippy|all` flag
+- Accepts `--coverage` flag to enable `cargo tarpaulin`
 - Outputs `[PASS]` or `[FAIL]` prefix for each check
 - Exits 0 only when all checks pass
 - Exits 1 with summary when one or more checks fail
-- `--scope unit|lint|all` flag respected
 
 ---
 
 ## Workstream E — Agent Persona
 
-### T10-10 — Create `agents/go-qa-runner.yaml`
+### T11-12 — Create `agents/rust-qa-runner.yaml`
 
 **Workstream:** E
-**Depends on:** T10-09
+**Depends on:** T11-11
 **Skill consultation:** Activate `persona-creator` before starting (§7.6)
 
 **Description:**
-Headless agent that accepts a Go module root path and a scope (unit / lint / all); runs
-`run_checks.sh`; returns a structured QA report with sections: Test Results, Lint Findings,
-Coverage, Recommendations, and Blocking Issues. Record disposition in `specs/decisions.md`
-as DEC-022.
+Headless agent that accepts a Rust workspace path and a scope (unit / clippy / all); runs
+`run_checks.sh`; returns a structured report with sections: Test Results, Clippy Findings,
+Format Issues, Coverage, Unsafe Usage, and Blocking Issues. Record disposition in
+`specs/decisions.md` as DEC-023.
 
 **Acceptance criteria:**
-- `agents/go-qa-runner.yaml` exists
-- Input schema defines: `module_root`, `scope`
-- Output schema defines: `test_results`, `lint_findings`, `coverage`, `recommendations`, `blocking_issues`
-- Agent constrains against destructive operations (no `go mod tidy --force`, no file deletion)
+- `agents/rust-qa-runner.yaml` exists
+- Input schema defines: `workspace_root`, `scope`
+- Output schema defines: `test_results`, `clippy_findings`, `format_issues`, `coverage`, `unsafe_usage`, `blocking_issues`
+- Agent constrains against destructive operations (no `cargo clean --release`, no file deletion)
 - `scripts/validate_agent.py` exits 0
 
 ---
 
 ## Workstream F — Eval Infrastructure
 
-### T10-11 — Create `go-qa/evals/evals.json`
+### T11-13 — Create `rust-qa/evals/evals.json`
 
 **Workstream:** F
-**Depends on:** T10-01
+**Depends on:** T11-01
 
 **Description:**
-6 execution-quality eval prompts covering: (1) write table-driven tests for a given function,
-(2) set up golangci-lint from scratch, (3) add race-detection to an existing test suite,
-(4) configure pre-commit hooks, (5) interpret a golangci-lint failure output and suggest fixes,
-(6) add benchmarks to a performance-critical function.
+6 execution-quality eval prompts covering: (1) write unit tests for a Rust module using AAA
+pattern, (2) configure clippy with strict settings, (3) add criterion benchmarks,
+(4) set up property-based tests with proptest, (5) configure pre-commit hooks for Rust,
+(6) interpret a clippy warning output and apply the suggested fix.
 
 **Acceptance criteria:**
 - File exists and is valid JSON
@@ -301,13 +340,13 @@ as DEC-022.
 
 ---
 
-### T10-12 — Create `go-qa/evals/train.json`
+### T11-14 — Create `rust-qa/evals/train.json`
 
 **Workstream:** F
-**Depends on:** T10-01
+**Depends on:** T11-01
 
 **Description:**
-Trigger-training eval set (≥ 20 entries) for the `go-qa` skill.
+Trigger-training eval set (≥ 20 entries) for the `rust-qa` skill.
 
 **Acceptance criteria:**
 - File exists and is valid JSON
@@ -315,88 +354,88 @@ Trigger-training eval set (≥ 20 entries) for the `go-qa` skill.
 
 ---
 
-### T10-13 — Copy eval-viewer into `go-qa/eval-viewer/`
+### T11-15 — Copy eval-viewer into `rust-qa/eval-viewer/`
 
 **Workstream:** F
 **Depends on:** —
 
 **Description:**
-Copy the shared eval-viewer pattern from `scripts/eval-viewer/` into `go-qa/eval-viewer/`.
+Copy the shared eval-viewer pattern from `scripts/eval-viewer/` into `rust-qa/eval-viewer/`.
 
 **Acceptance criteria:**
-- `go-qa/eval-viewer/` directory exists
+- `rust-qa/eval-viewer/` directory exists
 - Contains the same files as `scripts/eval-viewer/`
 
 ---
 
-### T10-14 — Create `go-qa/scripts/validate_skill.py`
+### T11-16 — Create `rust-qa/scripts/validate_skill.py`
 
 **Workstream:** F
-**Depends on:** T10-01
+**Depends on:** T11-01
 
 **Description:**
 Per-skill validation wrapper matching the pattern in `sdd-docs/scripts/validate_skill.py`.
 
 **Acceptance criteria:**
 - File exists
-- `python3 go-qa/scripts/validate_skill.py` exits 0
+- `python3 rust-qa/scripts/validate_skill.py` exits 0
 
 ---
 
-### T10-15 — Update `scripts/ci-validate.sh` to include `go-qa`
+### T11-17 — Update `scripts/ci-validate.sh` to include `rust-qa`
 
 **Workstream:** F
-**Depends on:** T10-14
+**Depends on:** T11-16
 
 **Description:**
-Add `go-qa` to the eval validation pass in `scripts/ci-validate.sh`.
+Add `rust-qa` to the eval validation pass in `scripts/ci-validate.sh`.
 
 **Acceptance criteria:**
-- `grep 'go-qa' scripts/ci-validate.sh` returns a match
+- `grep 'rust-qa' scripts/ci-validate.sh` returns a match
 - `./scripts/ci-validate.sh` exits 0 after the update
 
 ---
 
 ## Workstream G — SDD Docs & Phase Close
 
-### T10-16 — Update SDD docs and spec-index
+### T11-18 — Update SDD docs and spec-index
 
 **Workstream:** G
-**Depends on:** T10-01 through T10-15
+**Depends on:** T11-01 through T11-17
 
 **Description:**
-Update all SDD documentation to reflect Phase 10 completion:
-- `specs/spec-index.md` — add SPEC-053 through SPEC-057
-- `specs/decisions.md` — add DEC-022 (go-qa-runner disposition)
-- `specs/risk-register.md` — add R-11 and R-12
-- `specs/validation.md` — update with Phase 10 validation gates
-- `specs/phases/phase-09/` — confirm snapshot is complete
-- `specs/phases/README.md` — confirm Phase 9 row and frozen snapshot entry
+Update all SDD documentation to reflect Phase 11 completion:
+- `specs/spec-index.md` — add SPEC-058 through SPEC-062
+- `specs/decisions.md` — add DEC-023 (rust-qa-runner disposition)
+- `specs/risk-register.md` — add R-13 and R-14
+- `specs/validation.md` — update with Phase 11 validation gates
+- `specs/phases/phase-10/` — confirm snapshot is complete
+- `specs/phases/README.md` — confirm Phase 10 row and frozen snapshot entry
 
 **Acceptance criteria:**
-- `specs/spec-index.md` contains SPEC-053 through SPEC-057
-- `specs/decisions.md` contains DEC-022
-- `specs/risk-register.md` contains R-11 and R-12
-- `specs/validation.md` reflects Phase 10 validation gates
-- `specs/phases/phase-09/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md`
+- `specs/spec-index.md` contains SPEC-058 through SPEC-062
+- `specs/decisions.md` contains DEC-023
+- `specs/risk-register.md` contains R-13 and R-14
+- `specs/validation.md` reflects Phase 11 validation gates
+- `specs/phases/phase-10/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md`
 
 ---
 
-### T10-17 — Cut Release `v1.10.0`
+### T11-19 — Cut Release `v1.11.0`
 
 **Workstream:** G
-**Depends on:** T10-16
+**Depends on:** T11-18
 
 **Description:**
-Cut the v1.10.0 release following the standard release workflow:
-- Run `scripts/sync-skill-versions.sh` to propagate `"1.10.0"` to all managed skill frontmatter
-- Update `VERSION` file to `1.10.0`
-- Update `CHANGELOG.md` with Phase 10 entries
-- Create and push git tag `v1.10.0`
+Cut the v1.11.0 release following the standard release workflow:
+- Run `scripts/sync-skill-versions.sh` to propagate `"1.11.0"` to all managed skill frontmatter
+- Update `VERSION` file to `1.11.0`
+- Update `CHANGELOG.md` with Phase 11 entries
+- Create and push git tag `v1.11.0`
 - Publish GitHub release with release notes
 
 **Acceptance criteria:**
-- `git tag --list v1.10.0` returns `v1.10.0`
-- GitHub release `v1.10.0` is published with release notes
-- `cat VERSION` returns `1.10.0`
-- `go-qa/SKILL.md` frontmatter shows `version: "1.10.0"` after sync
+- `git tag --list v1.11.0` returns `v1.11.0`
+- GitHub release `v1.11.0` is published with release notes
+- `cat VERSION` returns `1.11.0`
+- `rust-qa/SKILL.md` frontmatter shows `version: "1.11.0"` after sync
