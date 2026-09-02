@@ -57,8 +57,8 @@
 | V10-35 | T10-11 | Evals cover all 6 required scenarios | ⬜ PENDING | |
 | V10-36 | T10-12 | `go-qa/evals/train.json` exists and is valid JSON | ⬜ PENDING | |
 | V10-37 | T10-12 | `go-qa/evals/train.json` contains ≥ 20 entries | ⬜ PENDING | |
-| V10-38 | T10-13 | `go-qa/eval-viewer/` directory exists | ⬜ PENDING | |
-| V10-39 | T10-13 | `go-qa/eval-viewer/` contains the same files as `scripts/eval-viewer/` | ⬜ PENDING | |
+| V10-38 | T10-13 | `go-qa/eval-viewer/` directory exists | ✅ PASS | |
+| V10-39 | T10-13 | `go-qa/eval-viewer/` contains the same files as `scripts/eval-viewer/` | ✅ PASS | |
 | V10-40 | T10-14 | `go-qa/scripts/validate_skill.py` exists | ⬜ PENDING | |
 | V10-41 | T10-14 | `python3 go-qa/scripts/validate_skill.py` exits 0 | ⬜ PENDING | |
 | V10-42 | T10-15 | `scripts/ci-validate.sh` includes `go-qa` in the eval validation pass | ⬜ PENDING | `grep 'go-qa' scripts/ci-validate.sh` returns a match |
