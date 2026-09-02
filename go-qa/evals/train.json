@@ -1,0 +1,138 @@
+[
+  {
+    "query": "Write table-driven tests for this Go function",
+    "trigger": true
+  },
+  {
+    "query": "Set up golangci-lint for my Go project",
+    "trigger": true
+  },
+  {
+    "query": "How do I add benchmarks to my Go code?",
+    "trigger": true
+  },
+  {
+    "query": "Configure pre-commit hooks for Go formatting",
+    "trigger": true
+  },
+  {
+    "query": "Add race detection to my test suite",
+    "trigger": true
+  },
+  {
+    "query": "Write a Go test for my HTTP handler",
+    "trigger": true
+  },
+  {
+    "query": "How do I improve test coverage in my Go project?",
+    "trigger": true
+  },
+  {
+    "query": "Run go vet on my codebase and fix the issues",
+    "trigger": true
+  },
+  {
+    "query": "Set up goimports for automatic import management",
+    "trigger": true
+  },
+  {
+    "query": "Create a golangci-lint config with staticcheck and errcheck",
+    "trigger": true
+  },
+  {
+    "query": "Add a GitHub Actions workflow that runs go test and golangci-lint",
+    "trigger": true
+  },
+  {
+    "query": "Show me how to write subtests in Go",
+    "trigger": true
+  },
+  {
+    "query": "How do I use testify/assert in my Go tests?",
+    "trigger": true
+  },
+  {
+    "query": "Write integration tests for my Go service",
+    "trigger": true
+  },
+  {
+    "query": "Set up golden file tests for my Go formatter",
+    "trigger": true
+  },
+  {
+    "query": "Add a Makefile target that runs gofmt and go vet",
+    "trigger": true
+  },
+  {
+    "query": "My Go linter is flagging unused variables — how do I fix that?",
+    "trigger": true
+  },
+  {
+    "query": "How do I mock interfaces in Go tests?",
+    "trigger": true
+  },
+  {
+    "query": "Configure golangci-lint to run on every git commit",
+    "trigger": true
+  },
+  {
+    "query": "Add a benchmark for my string parsing function in Go",
+    "trigger": true
+  },
+  {
+    "query": "How do I detect data races in my concurrent Go code?",
+    "trigger": true
+  },
+  {
+    "query": "Write a test helper to set up and tear down a test database in Go",
+    "trigger": true
+  },
+  {
+    "query": "Fix the Python import error in my Django app",
+    "trigger": false
+  },
+  {
+    "query": "Write unit tests for my React component",
+    "trigger": false
+  },
+  {
+    "query": "Set up ESLint for my TypeScript project",
+    "trigger": false
+  },
+  {
+    "query": "Add a Rust clippy check to my CI pipeline",
+    "trigger": false
+  },
+  {
+    "query": "Run the unit tests for the authentication module",
+    "trigger": false
+  },
+  {
+    "query": "Deploy my Go application to Kubernetes",
+    "trigger": false
+  },
+  {
+    "query": "Debug my Go HTTP server — it's returning 500 errors",
+    "trigger": false
+  },
+  {
+    "query": "Write a Python script to parse JSON files",
+    "trigger": false
+  },
+  {
+    "query": "Implement the user authentication feature in Go",
+    "trigger": false
+  },
+  {
+    "query": "Create a Jira ticket for this Go bug",
+    "trigger": false
+  },
+  {
+    "query": "Review my pull request for the Go service",
+    "trigger": false
+  },
+  {
+    "query": "Generate a commit message for my Go refactor",
+    "trigger": false
+  }
+]
