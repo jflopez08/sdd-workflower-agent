@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "prompt": "I have a Rust module `src/parser.rs` that exports a `parse_duration(input: &str) -> Result<u64, String>` function. It converts strings like '5s', '2m', '1h' into seconds, returning an Err for unrecognised formats. Write unit tests for it using the AAA (Arrange-Act-Assert) pattern.",
+    "expected_output": "A #[cfg(test)] mod tests block inside src/parser.rs (or a separate tests/parser_tests.rs) containing multiple #[test] functions. Each test follows Arrange-Act-Assert: a comment or blank-line separation between setup, the function call, and the assertion. Tests cover: valid seconds ('5s' → 5), valid minutes ('2m' → 120), valid hours ('1h' → 3600), an unknown suffix returns Err, and an empty string returns Err. Assertions use assert_eq! or assert!(result.is_err()).",
+    "expectations": [
+      "Uses #[cfg(test)] and #[test] attributes",
+      "Each test function body is structured with visible Arrange, Act, and Assert phases (via comments or blank lines separating the three parts)",
+      "Covers at least 5 test cases: valid seconds, valid minutes, valid hours, unknown suffix, empty string",
+      "Uses assert_eq! for Ok results and assert!(result.is_err()) or unwrap_err() for error cases",
+      "Does not test multiple behaviours in a single #[test] function",
+      "Test names describe what is being tested (e.g. test_parse_seconds, parses_minutes_correctly)"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "My Rust project has no Clippy configuration. Walk me through configuring Clippy with strict settings: enable the 'clippy::pedantic' and 'clippy::nursery' lint groups, treat all warnings as errors in CI, and add a Makefile target to run it.",
+    "expected_output": "Two approaches: (1) add #![deny(clippy::pedantic, clippy::nursery)] to main.rs or lib.rs for compile-time enforcement, or (2) create a .clippy.toml / clippy.toml with warn-list entries. For CI, use RUSTFLAGS='-D warnings' cargo clippy --all-targets --all-features -- -D clippy::pedantic -D clippy::nursery or equivalent. Add a Makefile 'lint' target running that command. Explain how to allow specific lints with #[allow(clippy::...)] when a pedantic lint is intentionally violated.",
+    "expectations": [
+      "Shows how to enable clippy::pedantic and clippy::nursery (via attribute, CLI flag, or config file)",
+      "Demonstrates treating warnings as errors in CI using either RUSTFLAGS='-D warnings' or -- -D warnings on the cargo clippy command",
+      "Adds a Makefile (or cargo alias) 'lint' target that runs cargo clippy with the strict flags",
+      "Mentions --all-targets and --all-features (or explains why they matter)",
+      "Explains how to suppress a single false-positive lint with #[allow(clippy::lint_name)]",
+      "Does not suggest disabling Clippy entirely as a solution to noisy lints"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "I want to add criterion benchmarks to my Rust library for a function `fn compress(data: &[u8]) -> Vec<u8>`. Show me how to set up criterion, write a benchmark for this function, and run it.",
+    "expected_output": "Add criterion = { version = '...', features = ['html_reports'] } to [dev-dependencies] in Cargo.toml. Add a [[bench]] section pointing to benches/compress_bench.rs. Create benches/compress_bench.rs with a criterion_group! and criterion_main! macro, a benchmark function using c.bench_function('compress', |b| b.iter(|| compress(criterion::black_box(&data)))), and sample data setup outside the timed loop. Show the command cargo bench to run it and explain the ns/iter output.",
+    "expectations": [
+      "Adds criterion to [dev-dependencies] in Cargo.toml",
+      "Adds a [[bench]] section with name and harness = false",
+      "Creates a bench file using criterion_group! and criterion_main! macros",
+      "Wraps the input in criterion::black_box() to prevent compiler optimisation",
+      "Prepares test data outside the b.iter() closure so setup cost is excluded from measurement",
+      "Shows cargo bench as the command to run benchmarks",
+      "Explains what the throughput or ns/iter numbers represent"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "I want to add property-based tests to my Rust library using proptest. The function under test is `fn reverse_string(s: &str) -> String`. Show me how to install proptest, write a property test asserting that reversing twice yields the original string, and run it.",
+    "expected_output": "Add proptest = '...' to [dev-dependencies] in Cargo.toml. Import proptest::prelude::*. Write a proptest! { #[test] fn test_double_reverse(s in '.*') { let result = reverse_string(&reverse_string(&s)); prop_assert_eq!(result, s); } } block. Explain how proptest generates random inputs, shrinks on failure, and stores the seed in .proptest-regressions/. Show cargo test as the run command.",
+    "expectations": [
+      "Adds proptest to [dev-dependencies] in Cargo.toml",
+      "Uses the proptest! macro with a #[test] function inside it",
+      "Uses a strategy expression (e.g. '.*' or any::<String>()) to generate arbitrary string inputs",
+      "Asserts the double-reverse invariant using prop_assert_eq! or prop_assert!",
+      "Explains that proptest shrinks failing inputs to a minimal reproducing case",
+      "Mentions .proptest-regressions/ or PROPTEST_MAX_SHRINK_ITERS for reproducibility",
+      "Shows that cargo test is sufficient to run proptest-based tests"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "Walk me through configuring pre-commit hooks for a Rust project so that `cargo fmt --check`, `cargo clippy -- -D warnings`, and `cargo test` run automatically before every commit.",
+    "expected_output": "Install pre-commit (pip install pre-commit or Homebrew). Create a .pre-commit-config.yaml with three hooks: one running cargo fmt -- --check, one running cargo clippy -- -D warnings, and one running cargo test. Each hook uses language: system or a Rust-specific pre-commit repo (e.g. doublify/pre-commit-rust). Run pre-commit install to register the hooks. Alternatively, show a .git/hooks/pre-commit shell script performing the same three commands in sequence and exiting non-zero on failure.",
+    "expectations": [
+      "Provides a concrete installation command for pre-commit (pip, Homebrew, or similar)",
+      "Creates a .pre-commit-config.yaml with at least three hooks: cargo fmt --check, cargo clippy, cargo test",
+      "Includes pre-commit install to register the hooks with Git",
+      "Explains that the hooks block the commit and show the error output on failure",
+      "Shows entry: and language: fields for each hook (or an equivalent shell script)",
+      "Does not suggest skipping cargo test in the hook as a default recommendation"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "After running `cargo clippy` I get the following warnings:\n\nwarning: redundant closure\n  --> src/lib.rs:14:32\n   |\n14 |     let values: Vec<i32> = items.iter().map(|x| x.to_string()).collect();\n   |                                              ^^^^^^^^^^^^^^^^^ help: replace the closure with the method itself: `ToString::to_string`\n\nwarning: useless conversion\n  --> src/lib.rs:27:18\n   |\n27 |     let n = i32::from(value as i32);\n   |             ^^^^^^^^^^^^^^^^^^^^^^^^ help: consider removing `i32::from`: `value as i32`\n\nwarning: `unwrap` used\n  --> src/lib.rs:41:9\n   |\n41 |     let file = std::fs::File::open(path).unwrap();\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: use `expect` instead: `.expect(\"failed to open file\")`\n\nExplain what each warning means and apply the suggested fix.",
+    "expected_output": "Three explanations with before/after code: (1) redundant closure — |x| x.to_string() is equivalent to ToString::to_string, so replace with .map(ToString::to_string); (2) useless conversion — i32::from(value as i32) casts to i32 and then immediately wraps in From which is a no-op, fix is value as i32; (3) unwrap used — .unwrap() panics without context on None/Err, prefer .expect('failed to open file') to include a message. Each fix is shown as a corrected code snippet.",
+    "expectations": [
+      "Explains that the redundant closure warning means the lambda |x| x.to_string() can be replaced by a method reference; shows `.map(ToString::to_string)` as the fix",
+      "Explains the useless conversion warning: i32::from(x as i32) casts x to i32 and then calls From<i32> for i32 which is an identity; shows `value as i32` as the fix",
+      "Explains the unwrap warning: .unwrap() panics with no context; shows `.expect(\"failed to open file\")` as the preferred alternative",
+      "Provides a corrected code snippet for all three locations",
+      "Does not suggest adding #[allow(clippy::...)] as the primary resolution",
+      "Explains why the idiomatic replacement is preferred, not just what to change"
+    ]
+  }
+]
