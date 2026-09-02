@@ -53,7 +53,7 @@ v1.11.0 release.
 | T11-05 | Create `rust-qa/references/unsafe-guidelines.md` | B | [x] |
 | T11-06 | Create `rust-qa/templates/unit_test.rs` | C | [x] |
 | T11-07 | Create `rust-qa/templates/clippy.toml` | C | [x] |
-| T11-08 | Create `rust-qa/templates/rustfmt.toml` | C | [ ] |
+| T11-08 | Create `rust-qa/templates/rustfmt.toml` | C | [x] |
 | T11-09 | Create `rust-qa/templates/criterion_bench.rs` | C | [ ] |
 | T11-10 | Create `rust-qa/scripts/bootstrap_qa.sh` | D | [ ] |
 | T11-11 | Create `rust-qa/scripts/run_checks.sh` | D | [ ] |

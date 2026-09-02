@@ -1,0 +1,204 @@
+# rustfmt.toml — opinionated rustfmt configuration for Rust projects.
+#
+# Minimum supported Rust version (MSRV): 1.70.0
+#   Some rustfmt options (marked below) require a recent stable toolchain.
+#   All settings here are compatible with stable rustfmt ≥ 1.70.0.
+#   Update this comment when your project bumps its MSRV.
+#
+# Usage:
+#   Place this file at the crate root (next to Cargo.toml) or in the workspace
+#   root to share the config across all crates in the workspace.
+#   Run manually:  cargo fmt --all
+#   Check only:    cargo fmt --all -- --check
+#
+# Reference: https://rust-lang.github.io/rustfmt/?version=stable
+#
+# ── How to read this file ────────────────────────────────────────────────────
+#
+#   Each group of settings is preceded by a rationale comment explaining WHY
+#   the value was chosen.  When you change a setting, update the comment so
+#   future contributors understand the intent.
+#
+# ── Sections ─────────────────────────────────────────────────────────────────
+#   1. Edition
+#   2. Line length & wrapping
+#   3. Imports & use statements
+#   4. Trailing commas & semicolons
+#   5. Blank lines & spacing
+#   6. Comments & documentation
+#   7. Struct & expression layout
+#   8. Miscellaneous style
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+# ── 1. Edition ────────────────────────────────────────────────────────────────
+#
+# Tells rustfmt which Rust edition to target.  Must match the `edition` key in
+# your Cargo.toml.  Using 2021 enables improved closure capture semantics and
+# the unified `use` tree resolver — most new projects should be on 2021 or later.
+
+edition = "2021"
+
+
+# ── 2. Line length & wrapping ────────────────────────────────────────────────
+#
+# max_width (default: 100)
+#   100 characters is a widely adopted modern standard (wider than the
+#   traditional 80 but still readable on split-pane monitors).  Set to 120 only
+#   if your team regularly works with wide terminals; going wider than 120 harms
+#   side-by-side diff reviews.
+#
+max_width = 100
+
+# comment_width (default: 80)
+#   Doc and inline comments are kept narrower than code lines so that comment
+#   text wraps cleanly without requiring the reader to scroll.  80 is a
+#   comfortable reading width for prose.
+#
+comment_width = 80
+
+# wrap_comments (default: false)
+#   When true, rustfmt will re-flow long comments to fit within `comment_width`.
+#   Disable if your project has intentionally long comment lines (e.g. ASCII-art
+#   tables or pre-formatted code examples inside comments).
+#
+wrap_comments = true
+
+# use_small_heuristics (default: "Default")
+#   Controls when rustfmt places items on one line vs multiple lines.  "Default"
+#   applies rustfmt's own size heuristics.  "Max" forces more items onto a single
+#   line (denser output); "Off" always uses multi-line form (more explicit).
+#   "Default" is the best balance for typical Rust code.
+#
+use_small_heuristics = "Default"
+
+
+# ── 3. Imports & use statements ──────────────────────────────────────────────
+#
+# imports_granularity (default: "Preserve")
+#   Controls how `use` items are merged or split.  "Module" groups all imports
+#   from the same module into a single `use` statement with a brace list, which
+#   reduces noise in diffs and makes the import block easier to scan.
+#
+imports_granularity = "Module"
+
+# group_imports (default: "Preserve")
+#   "StdExternalCrate" separates imports into three groups — std, external
+#   crates, and crate-local paths — each separated by a blank line.  This
+#   mirrors the widely used convention (also enforced by isort in Python) and
+#   makes it immediately obvious which dependencies are in play.
+#
+group_imports = "StdExternalCrate"
+
+# reorder_imports (default: true)
+#   Alphabetical ordering within each import group is predictable and
+#   eliminates meaningless churn when multiple authors add imports independently.
+#
+reorder_imports = true
+
+# reorder_modules (default: true)
+#   Alphabetically sort `mod` declarations for the same reason as imports.
+#
+reorder_modules = true
+
+
+# ── 4. Trailing commas & semicolons ──────────────────────────────────────────
+#
+# trailing_comma (default: "Vertical")
+#   "Vertical" adds a trailing comma only when items are formatted vertically
+#   (one per line).  This keeps single-line expressions clean while ensuring
+#   multi-line expressions always have a trailing comma — which produces minimal,
+#   diff-friendly git output when items are added or reordered.
+#
+trailing_comma = "Vertical"
+
+# trailing_semicolon (default: true)
+#   Always emit a trailing semicolon on the last statement in a block that
+#   doesn't return a value.  Keeping this true avoids ambiguity about intent
+#   when reading a block in isolation.
+#
+trailing_semicolon = true
+
+# match_arm_semicolons (default: true)
+#   Rustfmt should not remove necessary semicolons from match arm bodies.
+#   Keeping the default prevents accidental changes to the return value of a
+#   match expression.
+#
+match_arm_semicolons = true
+
+
+# ── 5. Blank lines & spacing ─────────────────────────────────────────────────
+#
+# blank_lines_upper_bound (default: 2)
+#   Cap consecutive blank lines at 1 to prevent large empty stretches that make
+#   files feel padded and harder to navigate.
+#
+blank_lines_upper_bound = 1
+
+# blank_lines_lower_bound (default: 0)
+#   Do not force blank lines between items; rely on authors' judgment for when a
+#   blank line aids readability within a tightly related block.
+#
+blank_lines_lower_bound = 0
+
+
+# ── 6. Comments & documentation ──────────────────────────────────────────────
+#
+# normalize_comments (default: false)
+#   Convert `/*  */` block comments to `//` line comments where possible.  This
+#   produces a uniform comment style and avoids the gotcha of `/* */` comments
+#   not nesting in Rust.
+#
+normalize_comments = true
+
+# normalize_doc_attributes (default: false)
+#   Convert `#[doc = "..."]` attributes to `///` doc comments.  The `///` form
+#   is the idiomatic Rust style and is more readable in source.
+#
+normalize_doc_attributes = true
+
+
+# ── 7. Struct & expression layout ────────────────────────────────────────────
+#
+# struct_lit_single_line (default: true)
+#   Place a struct literal on a single line only when it fits within max_width.
+#   This keeps simple construction expressions compact while multi-field structs
+#   naturally expand to multi-line form.
+#
+struct_lit_single_line = true
+
+# fn_single_line (default: false)
+#   Do NOT collapse single-expression functions to one line.  Even short
+#   functions benefit from the standard multi-line layout, which makes adding
+#   instrumentation, logging, or assertions non-disruptive.
+#
+fn_single_line = false
+
+
+# ── 8. Miscellaneous style ────────────────────────────────────────────────────
+#
+# newline_style (default: "Auto")
+#   "Unix" ensures LF line endings are used regardless of the developer's OS.
+#   Consistent line endings prevent spurious diff noise in mixed macOS/Linux/
+#   Windows teams and in CI environments.
+#
+newline_style = "Unix"
+
+# tab_spaces (default: 4)
+#   Four spaces is the Rust community standard.  Do not change this without a
+#   very strong reason — it will reformat every file in the project.
+#
+tab_spaces = 4
+
+# hard_tabs (default: false)
+#   Spaces, not tabs.  Spaces render identically in every editor and diff tool;
+#   tabs introduce alignment ambiguity when mixed with space-indented code.
+#
+hard_tabs = false
+
+# format_strings (default: false)
+#   Rustfmt can format the contents of `format!()`-style macro strings when this
+#   is true.  Left false (default) because aggressive string reformatting can
+#   break intentional formatting in SQL, regex, or template strings.
+#
+format_strings = false

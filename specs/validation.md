@@ -41,8 +41,8 @@
 | V11-19 | T11-06 | File contains AAA pattern comments and error-case test example | ✅ PASSED | |
 | V11-20 | T11-07 | `rust-qa/templates/clippy.toml` exists and is valid TOML | ⬜ PENDING | |
 | V11-21 | T11-07 | File contains commented rationale blocks and minimum Rust version header | ⬜ PENDING | |
-| V11-22 | T11-08 | `rust-qa/templates/rustfmt.toml` exists and is valid TOML | ⬜ PENDING | |
-| V11-23 | T11-08 | File contains commented rationale blocks | ⬜ PENDING | |
+| V11-22 | T11-08 | `rust-qa/templates/rustfmt.toml` exists and is valid TOML | ✅ PASSED | |
+| V11-23 | T11-08 | File contains commented rationale blocks | ✅ PASSED | |
 | V11-24 | T11-09 | `rust-qa/templates/criterion_bench.rs` exists with `criterion_group!` and `criterion_main!` | ⬜ PENDING | |
 | V11-25 | T11-09 | File includes `black_box` usage and throughput measurement example | ⬜ PENDING | |
 | V11-26 | T11-10 | `rust-qa/scripts/bootstrap_qa.sh` exists and is executable | ⬜ PENDING | |
