@@ -1,0 +1,146 @@
+[
+  {
+    "query": "Write unit tests for this Rust function",
+    "trigger": true
+  },
+  {
+    "query": "Set up clippy with strict settings for my Rust project",
+    "trigger": true
+  },
+  {
+    "query": "Add criterion benchmarks to my Rust library",
+    "trigger": true
+  },
+  {
+    "query": "Configure rustfmt for my Rust codebase",
+    "trigger": true
+  },
+  {
+    "query": "Set up property-based tests with proptest in Rust",
+    "trigger": true
+  },
+  {
+    "query": "How do I add code coverage to my Rust project using tarpaulin?",
+    "trigger": true
+  },
+  {
+    "query": "Configure pre-commit hooks for cargo fmt and clippy",
+    "trigger": true
+  },
+  {
+    "query": "Add a GitHub Actions workflow that runs cargo test and clippy",
+    "trigger": true
+  },
+  {
+    "query": "Write integration tests for my Rust HTTP service",
+    "trigger": true
+  },
+  {
+    "query": "Run cargo clippy on my project and fix the warnings",
+    "trigger": true
+  },
+  {
+    "query": "How do I improve test coverage in my Rust codebase?",
+    "trigger": true
+  },
+  {
+    "query": "Set up llvm-cov for Rust coverage reporting",
+    "trigger": true
+  },
+  {
+    "query": "Write a property test for my string parsing function in Rust",
+    "trigger": true
+  },
+  {
+    "query": "How do I mock traits in Rust tests using mockall?",
+    "trigger": true
+  },
+  {
+    "query": "Add async tests with tokio::test to my Rust project",
+    "trigger": true
+  },
+  {
+    "query": "My clippy lint is flagging unwrap in my Rust code — how do I fix it?",
+    "trigger": true
+  },
+  {
+    "query": "How do I write doc tests for my public Rust API?",
+    "trigger": true
+  },
+  {
+    "query": "Set up cargo-audit to check for security vulnerabilities in Rust",
+    "trigger": true
+  },
+  {
+    "query": "Write an rstest fixture for my Rust integration tests",
+    "trigger": true
+  },
+  {
+    "query": "How do I safely annotate an unsafe block in Rust?",
+    "trigger": true
+  },
+  {
+    "query": "Add a Makefile target that runs cargo fmt --check and cargo clippy",
+    "trigger": true
+  },
+  {
+    "query": "How do I detect data races in my concurrent Rust code?",
+    "trigger": true
+  },
+  {
+    "query": "Configure clippy to deny the pedantic and nursery lint groups",
+    "trigger": true
+  },
+  {
+    "query": "Write table-driven tests for my Rust parser using rstest",
+    "trigger": true
+  },
+  {
+    "query": "Fix the Python import error in my Django app",
+    "trigger": false
+  },
+  {
+    "query": "Write unit tests for my React component",
+    "trigger": false
+  },
+  {
+    "query": "Set up golangci-lint for my Go project",
+    "trigger": false
+  },
+  {
+    "query": "Deploy my Rust application to Kubernetes",
+    "trigger": false
+  },
+  {
+    "query": "Implement a REST API endpoint in Rust using axum",
+    "trigger": false
+  },
+  {
+    "query": "Debug my Rust HTTP server — it's returning 500 errors",
+    "trigger": false
+  },
+  {
+    "query": "Write a Python script to parse JSON files",
+    "trigger": false
+  },
+  {
+    "query": "Create a Jira ticket for this Rust bug",
+    "trigger": false
+  },
+  {
+    "query": "Generate a commit message for my Rust refactor",
+    "trigger": false
+  },
+  {
+    "query": "Run the unit tests for the authentication module",
+    "trigger": false
+  },
+  {
+    "query": "Add ESLint to my TypeScript project",
+    "trigger": false
+  },
+  {
+    "query": "Review my pull request for the Rust service",
+    "trigger": false
+  }
+]
