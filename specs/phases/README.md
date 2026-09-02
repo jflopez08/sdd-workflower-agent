@@ -63,7 +63,7 @@ At the close of each phase:
 ### Phase 11 — `rust-qa` Skill Enhancement
 
 - **Snapshot:** `specs/phases/phase-11/`
-- **Closed:** <!-- Fill in completion date -->
+- **Closed:** 2026-09-02
 - **Version:** v1.11.0
 - **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 

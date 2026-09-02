@@ -1,7 +1,7 @@
 # Validation — Phase 11: `rust-qa` Skill Enhancement
 
 **Phase:** 11 — `rust-qa` Skill Enhancement
-**Status:** 🔲 Planned
+**Status:** ✅ Complete
 **Target tag:** v1.11.0
 
 > **Phase 10 validation** is archived at [`specs/phases/phase-10/validation.md`](phases/phase-10/validation.md).
