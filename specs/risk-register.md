@@ -45,6 +45,8 @@
 | [R-07](#r-07-poorly-authored-agent-persona) | Agent persona added to `agents/` without `persona-creator` | M | L | 🟡 Monitored | DEC-008 (`persona-creator` consultation) | [V-R07](#validation-gate-v-r07) |
 | [R-08](#r-08-validate_commitpy-rejects-non-standard-scopes-used-by-the-project) | `validate_commit.py` rejects non-standard scopes | M | M | 🟢 Mitigated | Advisory-only scope check; T9-05 delivered | [V-R08](#validation-gate-v-r08) |
 | [R-09](#r-09-advisory-main-branch-warning-creates-false-sense-of-safety) | Advisory main-branch warning creates false sense of safety | L | L | 🔵 Accepted | `references/branch-strategy.md` clarifies remote is authoritative; T9-02 delivered | [V-R09](#validation-gate-v-r09) |
+| [R-11](#r-11-golangci-lint-version-divergence) | `golangci-lint` version installed by `bootstrap_qa.sh` diverges from template | M | M | 🟡 Monitored | Script pins minimum version; template header documents requirement; T10-08 delivered | [V-R11](#validation-gate-v-r11) |
+| [R-12](#r-12-go-qa-runner-non-compiling-module) | `go-qa-runner` invoked against a module that does not compile | M | M | 🟡 Monitored | `run_checks.sh` runs `go build ./...` pre-flight; agent schema includes Blocking Issues section; T10-09, T10-10 delivered | [V-R12](#validation-gate-v-r12) |
 
 ---
 
@@ -241,5 +243,53 @@
 |-------|----------|--------|----------|
 | `quick-commit/references/branch-strategy.md` exists | File present and non-empty | ✅ PASS | File delivered by T9-02; confirmed present (T9-12 verification) |
 | File includes disclaimer that remote branch protection is authoritative | Text present in first paragraph | ✅ PASS | Section 1 heading: "Remote Branch Protection Is the Authoritative Gate" (T9-12 verification) |
+
+---
+
+### R-11: `golangci-lint` version divergence
+
+- **Severity:** M | **Probability:** M | **Status:** 🟡 Monitored
+- **Description:** `bootstrap_qa.sh` installs `golangci-lint` using `go install`. The version
+  installed at install-time may differ from the minimum version assumed by the template
+  `.golangci.yml` in `go-qa/templates/`. Linters enabled in the template config may not exist
+  in an older `golangci-lint` binary, causing `run_checks.sh` to fail unexpectedly.
+- **Mitigation:** `bootstrap_qa.sh` checks the installed version against a minimum constant and
+  exits with an actionable error if the version is too old. The `go-qa/templates/.golangci.yml`
+  file header documents the minimum required version. T10-08 and T10-06 delivered the controls.
+- **Residual risk:** Low-medium. Version pinning is advisory (via `go install latest`) rather
+  than enforced by a lockfile; contributors must re-run `bootstrap_qa.sh` when the minimum
+  version requirement is bumped.
+- **Introduced:** Phase 10
+
+#### Validation Gate V-R11
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `bootstrap_qa.sh` documents minimum `golangci-lint` version | Minimum version constant present in script | ✅ PASS | Delivered in T10-08 |
+| `go-qa/templates/.golangci.yml` header states minimum version | Comment present at top of file | ✅ PASS | Delivered in T10-06 |
+
+---
+
+### R-12: `go-qa-runner` invoked against a non-compiling module
+
+- **Severity:** M | **Probability:** M | **Status:** 🟡 Monitored
+- **Description:** The `go-qa-runner` headless agent persona may be spawned against a Go module
+  that does not compile. Running `golangci-lint` or `go test` against a non-compiling module
+  produces confusing output and false lint failures, masking the root cause.
+- **Mitigation:** `run_checks.sh` runs `go build ./...` as the first check and exits early with
+  a clear compile-error message if the build fails. The `go-qa-runner.yaml` agent schema
+  includes a `blocking_issues` output section that the agent populates with compile errors
+  before attempting any further analysis. T10-09 (`run_checks.sh`) and T10-10
+  (`go-qa-runner.yaml`) delivered the controls.
+- **Residual risk:** Low. The pre-flight build check catches compile errors at the earliest
+  possible stage. The agent schema enforces structured reporting even in failure cases.
+- **Introduced:** Phase 10
+
+#### Validation Gate V-R12
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `run_checks.sh` runs `go build ./...` as first check | `go build` step present and exits non-zero on failure | ✅ PASS | Delivered in T10-09 |
+| `agents/go-qa-runner.yaml` includes `blocking_issues` in output schema | Field present in agent YAML | ✅ PASS | Delivered in T10-10 |
 
 ---

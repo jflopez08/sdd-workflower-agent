@@ -87,6 +87,11 @@ Use this file to quickly answer:
 | SPEC-050 | `quick-commit/scripts/validate_commit.py` — conventional commit validator | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream D`](plan.md), [`quick-commit/scripts/validate_commit.py`](../quick-commit/scripts/validate_commit.py), [`risk-register.md R-08`](risk-register.md) |
 | SPEC-051 | `agents/quick-commit-agent.yaml` — headless commit delegate persona | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream E`](plan.md), [`agents/quick-commit-agent.yaml`](../agents/quick-commit-agent.yaml), [`decisions.md DEC-022`](decisions.md) |
 | SPEC-052 | `quick-commit` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream F`](plan.md), [`quick-commit/evals/`](../quick-commit/evals/) |
+| SPEC-053 | `go-qa/SKILL.md` rewrite (≤ 500 lines, version 1.10.0) | Implemented | Phase 10 (v1.10.0) | [`plan.md §Phase 10 Workstream A`](plan.md), [`go-qa/SKILL.md`](../go-qa/SKILL.md) |
+| SPEC-054 | `go-qa` reference files (`testing-patterns.md`, `linting-config.md`, `ci-templates.md`) | Implemented | Phase 10 (v1.10.0) | [`plan.md §Phase 10 Workstream B`](plan.md), [`go-qa/references/`](../go-qa/references/) |
+| SPEC-055 | `go-qa` templates (`table_test.go`, `.golangci.yml`, `Makefile`) | Implemented | Phase 10 (v1.10.0) | [`plan.md §Phase 10 Workstream C`](plan.md), [`go-qa/templates/`](../go-qa/templates/) |
+| SPEC-056 | `go-qa` scripts (`bootstrap_qa.sh`, `run_checks.sh`) | Implemented | Phase 10 (v1.10.0) | [`plan.md §Phase 10 Workstream D`](plan.md), [`go-qa/scripts/`](../go-qa/scripts/) |
+| SPEC-057 | `go-qa-runner` agent persona and eval infrastructure | Implemented | Phase 10 (v1.10.0) | [`plan.md §Phase 10 Workstreams E+F`](plan.md), [`agents/go-qa-runner.yaml`](../agents/go-qa-runner.yaml), [`go-qa/evals/`](../go-qa/evals/), [`decisions.md DEC-023`](decisions.md) |
 
 ---
 
@@ -291,3 +296,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   `decisions.md`. Added R-08 and R-09 to `risk-register.md`.
 - **v2.4** (Phase 9 close, T9-12): Marked SPEC-048–SPEC-052 as Implemented. Updated R-08
   and R-09 validation gates with delivery evidence. Updated R-08 status to Mitigated.
+- **v2.5** (Phase 10 close, T10-16): Added SPEC-053 (`go-qa/SKILL.md` rewrite), SPEC-054
+  (reference files), SPEC-055 (templates), SPEC-056 (scripts), SPEC-057 (`go-qa-runner`
+  persona + eval infrastructure) as Implemented Phase 10 items. Added R-11 and R-12 to
+  `risk-register.md`. DEC-023 (`go-qa-runner`) already recorded in `decisions.md`.

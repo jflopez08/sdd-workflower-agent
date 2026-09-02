@@ -63,10 +63,10 @@
 | V10-41 | T10-14 | `python3 go-qa/scripts/validate_skill.py` exits 0 | ✅ PASS | |
 | V10-42 | T10-15 | `scripts/ci-validate.sh` includes `go-qa` in the eval validation pass | ⬜ PENDING | `grep 'go-qa' scripts/ci-validate.sh` returns a match |
 | V10-43 | T10-15 | `./scripts/ci-validate.sh` exits 0 after the update | ⬜ PENDING | |
-| V10-44 | T10-16 | `specs/spec-index.md` contains SPEC-053 through SPEC-057 | ⬜ PENDING | |
-| V10-45 | T10-16 | `specs/decisions.md` contains DEC-022 | ⬜ PENDING | |
-| V10-46 | T10-16 | `specs/risk-register.md` contains R-11 and R-12 | ⬜ PENDING | |
-| V10-47 | T10-16 | `specs/phases/phase-09/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md` | ⬜ PENDING | |
+| V10-44 | T10-16 | `specs/spec-index.md` contains SPEC-053 through SPEC-057 | ✅ PASS | SPEC-053–SPEC-057 added in T10-16 |
+| V10-45 | T10-16 | `specs/decisions.md` contains DEC-022 | ✅ PASS | DEC-022 (`quick-commit-agent`) and DEC-023 (`go-qa-runner`) both present since Phase 9/10 |
+| V10-46 | T10-16 | `specs/risk-register.md` contains R-11 and R-12 | ✅ PASS | R-11 and R-12 added in T10-16 |
+| V10-47 | T10-16 | `specs/phases/phase-09/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md` | ✅ PASS | All four files confirmed present |
 | V10-48 | T10-17 | `git tag --list v1.10.0` returns `v1.10.0` | ⬜ PENDING | |
 | V10-49 | T10-17 | GitHub release `v1.10.0` is published with release notes | ⬜ PENDING | |
 | V10-50 | T10-17 | `cat VERSION` returns `1.10.0` | ⬜ PENDING | |
@@ -102,9 +102,9 @@
 Before merging Phase 10 work into `main`:
 
 - [ ] All gates above are `✅ PASS` (V10-48/V10-49 confirmed after tag push).
-- [ ] Phase 9 snapshot committed to `specs/phases/phase-09/`.
+- [x] Phase 9 snapshot committed to `specs/phases/phase-09/`.
 - [ ] No secrets or tokens in any committed file.
 - [ ] `CHANGELOG.md` updated with Phase 10 entries.
-- [ ] `specs/spec-index.md` updated with SPEC-053–SPEC-057 and Phase 10 version history entry.
-- [ ] `specs/decisions.md` contains DEC-022.
-- [ ] `specs/risk-register.md` contains R-11 and R-12.
+- [x] `specs/spec-index.md` updated with SPEC-053–SPEC-057 and Phase 10 version history entry.
+- [x] `specs/decisions.md` contains DEC-022.
+- [x] `specs/risk-register.md` contains R-11 and R-12.
