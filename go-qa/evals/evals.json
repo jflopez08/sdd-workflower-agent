@@ -1,0 +1,81 @@
+[
+  {
+    "id": 1,
+    "prompt": "I have a Go function that validates an email address — it returns true if the string contains exactly one '@', has at least one character before the '@', and at least one '.' after it. Write table-driven tests for this function.",
+    "expected_output": "A _test.go file using a []struct test table with named fields for input and expected output, a range loop calling t.Run for each case, and coverage across valid emails, missing '@', double '@', no domain, and no '.' in domain. Uses testify/require or stdlib testing.T.Errorf.",
+    "expectations": [
+      "Uses a table-driven pattern: a slice of anonymous structs with at least 'name', 'input', and 'want' or 'expected' fields",
+      "Iterates with range and calls t.Run(tc.name, ...) for subtests",
+      "Includes at least 5 test cases covering: a valid email, missing '@', double '@', empty string, and no '.' in domain",
+      "Calls the function under test and compares the result",
+      "Does not write a separate test function per case",
+      "Uses t.Errorf, t.Fatalf, require.Equal, or assert.Equal for assertions"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "My Go project has no linting configured. Walk me through setting up golangci-lint from scratch — installation, a minimal .golangci.yml, and a Makefile target to run it.",
+    "expected_output": "Step-by-step instructions: install golangci-lint via the official install script or Homebrew, create a .golangci.yml with at minimum the linters.enable list and run.timeout, and add a 'lint' target to the Makefile that runs golangci-lint run ./...",
+    "expectations": [
+      "Provides a concrete installation command (curl install script, Homebrew, or go install path)",
+      "Creates a .golangci.yml with at least a linters section enabling two or more named linters (e.g. errcheck, govet, staticcheck)",
+      "Sets run.timeout in .golangci.yml (e.g. 5m)",
+      "Adds a Makefile lint target that runs golangci-lint run ./...",
+      "Does not suggest running golangci-lint without a config file as a final setup",
+      "Explains how to run the linter after setup"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "I have an existing Go test suite with several TestXxx functions. How do I add race-detection to it and make sure it runs in CI? Show me the command changes and any CI config update.",
+    "expected_output": "Add -race flag to go test invocations: `go test -race ./...`. Update CI config (GitHub Actions, Makefile, or similar) to include the flag. Explain what the race detector catches and note that CGO must be enabled. If the project has a Makefile, add a test-race target.",
+    "expectations": [
+      "Shows `go test -race ./...` as the race-detection command",
+      "Explains that -race detects concurrent memory access without synchronisation",
+      "Notes or implies that CGO_ENABLED=1 is required for the race detector",
+      "Updates or shows a CI configuration example (GitHub Actions YAML, Makefile target, or similar) with the -race flag included",
+      "Does not suggest -race is optional for production-bound code without explaining the trade-offs",
+      "Mentions that race-detected failures cause a non-zero exit code"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "Walk me through configuring pre-commit hooks for a Go project so that go vet and golangci-lint run automatically before every commit.",
+    "expected_output": "Install pre-commit (pip install pre-commit or Homebrew), create a .pre-commit-config.yaml with hooks for go vet and golangci-lint, and run `pre-commit install`. Alternatively show a Git hook script in .git/hooks/pre-commit. Either approach should ensure the hooks block the commit on failure.",
+    "expectations": [
+      "Provides a concrete installation method for pre-commit (pip, Homebrew, or similar)",
+      "Creates or shows a .pre-commit-config.yaml with at least two hooks: one for go vet and one for golangci-lint",
+      "Includes the `pre-commit install` command to register the hooks with Git",
+      "Explains that the hooks run automatically before `git commit` and block the commit on failure",
+      "Does not require manual hook invocation as the only option",
+      "Shows entry and language fields in the hook config, or equivalent shell-based .git/hooks/pre-commit script"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "golangci-lint run output:\n\ncmd/server/main.go:42:6: `ctx` is unused (deadcode)\npkg/store/db.go:118:3: Error return value of `rows.Close()` is not checked (errcheck)\npkg/store/db.go:204:12: SA1006: this value of `err` is never used (staticcheck)\npkg/handler/api.go:77:2: printf: `fmt.Sprintf` call has arguments but no formatting directives (govet)\n\nExplain what each linter message means and suggest a concrete fix for each one.",
+    "expected_output": "Four distinct explanations with fixes: (1) deadcode — remove or use `ctx`; (2) errcheck — check the error from rows.Close() with if err := rows.Close(); err != nil; (3) SA1006 staticcheck — either use the err value or replace with a blank identifier; (4) govet printf — the format string lacks % verbs, so replace Sprintf with Sprint or add the correct format directive.",
+    "expectations": [
+      "Explains deadcode finding: the variable `ctx` is declared but never referenced; fix is to remove it or pass it to the function that needs it",
+      "Explains errcheck finding: rows.Close() returns an error that is discarded; fix is `if err := rows.Close(); err != nil { ... }` or `defer rows.Close()` with error handling",
+      "Explains SA1006 staticcheck finding: the err value assigned at line 204 is never read before being overwritten or function exits; fix is to return/log/handle it or use `_`",
+      "Explains govet printf finding: fmt.Sprintf is called with arguments but the format string has no % directives; fix is to switch to fmt.Sprint or add the appropriate % verb",
+      "Provides a code snippet or inline fix for at least 3 of the 4 issues",
+      "Does not suggest disabling the linters as the primary resolution"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "I have a performance-critical Go function `func ParseRecords(data []byte) ([]Record, error)` that I suspect is slow. Add benchmarks so I can measure its performance and compare before/after optimisation.",
+    "expected_output": "A BenchmarkParseRecords function in a _test.go file using testing.B, calling b.ResetTimer() before the loop, running ParseRecords inside the b.N loop, using b.SetBytes to report throughput, and explaining how to run it with `go test -bench=. -benchmem ./...`.",
+    "expectations": [
+      "Creates a function named BenchmarkParseRecords (or similar) in a file ending in _test.go",
+      "Function signature is `func BenchmarkParseRecords(b *testing.B)`",
+      "Calls b.ResetTimer() after any expensive setup and before the b.N loop",
+      "Runs the function under test inside a `for i := 0; i < b.N; i++` loop",
+      "Calls b.SetBytes(int64(len(data))) to enable throughput reporting",
+      "Shows the command `go test -bench=. -benchmem ./...` to run the benchmark",
+      "Explains what the ns/op and B/op columns in the output mean"
+    ]
+  }
+]

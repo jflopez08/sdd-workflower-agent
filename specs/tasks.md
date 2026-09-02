@@ -55,7 +55,7 @@ closes the phase with SDD docs updates and the v1.10.0 release.
 | T10-08 | Create `go-qa/scripts/bootstrap_qa.sh` | D | [x] |
 | T10-09 | Create `go-qa/scripts/run_checks.sh` | D | [x] |
 | T10-10 | Create `agents/go-qa-runner.yaml` | E | [x] |
-| T10-11 | Create `go-qa/evals/evals.json` | F | [ ] |
+| T10-11 | Create `go-qa/evals/evals.json` | F | [x] |
 | T10-12 | Create `go-qa/evals/train.json` | F | [ ] |
 | T10-13 | Copy eval-viewer into `go-qa/eval-viewer/` | F | [ ] |
 | T10-14 | Create `go-qa/scripts/validate_skill.py` | F | [ ] |
