@@ -4,7 +4,7 @@ description: 'GitHub CLI (gh) comprehensive reference for repositories, issues, 
 compatibility: Requires gh (GitHub CLI), git
 metadata:
   author: GitHub
-  version: "1.10.0"
+  version: "1.11.0"
   display_name: GitHub CLI
   short_description: GitHub CLI (gh) expert for repositories, PRs, issues, workflows, and all GitHub operations. Use for any GitHub-related request.
   iconName: github

@@ -13,6 +13,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+## [v1.11.0] - 2026-09-03
+
+### Added
+- `rust-qa` skill: rewrote `SKILL.md` to ≤ 500 lines, bumped internal version to `"1.11.0"` (`rust-qa/SKILL.md`) (T11-01)
+- `rust-qa` references: `testing-patterns.md` covering unit, integration, doc tests, async, mocking, and property-based testing (`rust-qa/references/testing-patterns.md`) (T11-02)
+- `rust-qa` references: `linting-config.md` with annotated `clippy.toml` and `rustfmt.toml` reference configurations (`rust-qa/references/linting-config.md`) (T11-03)
+- `rust-qa` references: `ci-templates.md` with GitHub Actions and GitLab CI YAML snippets for Rust projects (`rust-qa/references/ci-templates.md`) (T11-04)
+- `rust-qa` references: `unsafe-guidelines.md` with `unsafe` Rust usage guidelines and audit checklist (`rust-qa/references/unsafe-guidelines.md`) (T11-05)
+- `rust-qa` templates: `unit_test.rs` annotated test scaffold with common patterns (`rust-qa/templates/unit_test.rs`) (T11-06)
+- `rust-qa` templates: opinionated `clippy.toml` with rationale comments (`rust-qa/templates/clippy.toml`) (T11-07)
+- `rust-qa` templates: opinionated `rustfmt.toml` with rationale comments (`rust-qa/templates/rustfmt.toml`) (T11-08)
+- `rust-qa` templates: `criterion_bench.rs` benchmark scaffold using the Criterion framework (`rust-qa/templates/criterion_bench.rs`) (T11-09)
+- `rust-qa` scripts: `bootstrap_qa.sh` idempotent setup script for Rust QA environment (`rust-qa/scripts/bootstrap_qa.sh`) (T11-10)
+- `rust-qa` scripts: `run_checks.sh` QA check runner for `cargo check`, `clippy`, `fmt`, `test`, and `audit` (`rust-qa/scripts/run_checks.sh`) (T11-11)
+- `agents`: `rust-qa-runner` headless QA agent definition (`agents/rust-qa-runner.yaml`) (T11-12)
+- `rust-qa` evals: `evals.json` with 6 execution-quality evaluation prompts (`rust-qa/evals/evals.json`) (T11-13)
+- `rust-qa` evals: `train.json` trigger-training eval set (`rust-qa/evals/train.json`) (T11-14)
+- `rust-qa` eval-viewer: `eval-viewer` UI copied into `rust-qa/eval-viewer/` (T11-15)
+- `rust-qa` scripts: `validate_skill.py` per-skill validation script wrapper (`rust-qa/scripts/validate_skill.py`) (T11-16)
+- `ci`: `rust-qa` validation step added to `scripts/ci-validate.sh` structure checks (T11-17)
+- `docs`: SDD specs and spec-index updated for Phase 11 close (T11-18)
+
+
 ## [v1.10.0] - 2026-09-02
 
 ### Added
