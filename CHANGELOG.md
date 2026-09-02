@@ -12,6 +12,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+## [v1.10.0] - 2026-09-01
+
+### Added
+- **`go-qa/SKILL.md`** — rewritten to ≤ 500 lines; heavy reference content extracted to companion files; frontmatter `version` bumped to `"1.10.0"` (T10-01).
+- **`go-qa/references/testing-patterns.md`** — table-driven tests, golden files, async patterns, race detection, testify usage, and benchmark templates with full annotated examples (T10-02).
+- **`go-qa/references/linting-config.md`** — full `.golangci.yml` configuration reference with all key linter explanations, severity levels, and rationale (T10-03).
+- **`go-qa/references/ci-templates.md`** — GitHub Actions and GitLab CI YAML snippets ready to copy-paste, parameterised for Go version and module path (T10-04).
+- **`go-qa/templates/table_test.go`** — annotated table-driven test scaffold with subtests and error-case coverage (T10-05).
+- **`go-qa/templates/.golangci.yml`** — production-ready golangci-lint config with commented rationale for each enabled linter (T10-06).
+- **`go-qa/templates/Makefile`** — standard Go QA Makefile with `test`, `lint`, `vet`, `fmt`, and `coverage` targets (T10-07).
+- **`go-qa/scripts/bootstrap_qa.sh`** — idempotent script that installs `golangci-lint` and `goimports`, writes the template `.golangci.yml` if absent, and adds pre-commit hooks; supports `--project-dir`, `--dry-run`, and `--force` flags (T10-08).
+- **`go-qa/scripts/run_checks.sh`** — runs `go vet`, `golangci-lint run`, `gofmt -l`, and `go test ./... -race -cover`; outputs `[PASS]`/`[FAIL]` per-check summary; supports `--scope unit|lint|all` (T10-09).
+- **`agents/go-qa-runner.yaml`** — headless `go-qa-runner` agent persona: accepts `module_root` and `scope`; runs `run_checks.sh`; returns a structured QA report with Test Results, Lint Findings, Coverage, Recommendations, and Blocking Issues; constrained against destructive operations (T10-10, DEC-022).
+- **`go-qa/evals/evals.json`** — 6 execution-quality eval prompts covering table-driven tests, golangci-lint setup, race detection, pre-commit hooks, lint failure interpretation, and benchmark authoring (T10-11).
+- **`go-qa/evals/train.json`** — ≥ 20 trigger-training entries for `go-qa` skill activation (T10-12).
+- **`go-qa/eval-viewer/`** — interactive eval result viewer copied from `scripts/eval-viewer/` with path references updated for `go-qa/evals/` (T10-13).
+- **`go-qa/scripts/validate_skill.py`** — per-skill validation wrapper matching the project-wide pattern; validates `evals.json` and `train.json` for `go-qa` (T10-14).
+
+### Changed
+- **`scripts/ci-validate.sh`** — `go-qa` added to the skill eval validation loop so it participates in the CI eval gate (T10-15).
+- **`specs/spec-index.md`** — SPEC-053 through SPEC-057 registered covering Phase 10 deliverables: `go-qa` SKILL.md rewrite, reference files, templates, scripts, and the `go-qa-runner` agent (T10-16).
+- **`specs/decisions.md`** — DEC-022 (`go-qa-runner` disposition: Go) recorded (T10-16).
+- **`specs/risk-register.md`** — R-11 and R-12 recorded with mitigations (T10-16).
+- **`specs/validation.md`** — Phase 10 validation gates documented (T10-16).
+
+---
+
+
+
 ## [v1.9.0] - 2026-08-31
 
 ### Added

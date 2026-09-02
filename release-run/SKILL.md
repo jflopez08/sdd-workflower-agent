@@ -8,7 +8,7 @@ description: >-
 metadata:
   argument-hint: "[version, e.g. v1.9.0 — optional, release-prepare will propose one]"
   author: Product Excellence Office
-  version: "1.9.0"
+  version: "1.10.0"
   display_name: Release Run
   short_description: Runs the full end-to-end release workflow — prepare, review, then publish via build-release.sh — with an explicit pause between phases.
   iconName: rocket
