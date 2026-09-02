@@ -20,11 +20,11 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| V11-01 | T11-01 | `rust-qa/SKILL.md` exists and is non-empty | ⬜ PENDING | |
-| V11-02 | T11-01 | `wc -l rust-qa/SKILL.md` ≤ 500 | ⬜ PENDING | |
-| V11-03 | T11-01 | `./scripts/ci-validate.sh` passes on `rust-qa/SKILL.md` | ⬜ PENDING | |
-| V11-04 | T11-01 | `rust-qa/SKILL.md` frontmatter `version` is `"1.11.0"` | ⬜ PENDING | |
-| V11-05 | T11-01 | `rust-qa/SKILL.md` references companion files in `references/` and `templates/` | ⬜ PENDING | |
+| V11-01 | T11-01 | `rust-qa/SKILL.md` exists and is non-empty | ✅ PASS | 450 lines |
+| V11-02 | T11-01 | `wc -l rust-qa/SKILL.md` ≤ 500 | ✅ PASS | 450 lines |
+| V11-03 | T11-01 | `./scripts/ci-validate.sh` passes on `rust-qa/SKILL.md` | ✅ PASS | `validate-skill.sh rust-qa` → PASS |
+| V11-04 | T11-01 | `rust-qa/SKILL.md` frontmatter `version` is `"1.11.0"` | ✅ PASS | |
+| V11-05 | T11-01 | `rust-qa/SKILL.md` references companion files in `references/` and `templates/` | ✅ PASS | 8 companion refs in header |
 | V11-06 | T11-02 | `rust-qa/references/testing-patterns.md` exists and is non-empty | ⬜ PENDING | |
 | V11-07 | T11-02 | File contains ≥ 6 distinct sections | ⬜ PENDING | |
 | V11-08 | T11-02 | File includes annotated code examples for each pattern | ⬜ PENDING | |
