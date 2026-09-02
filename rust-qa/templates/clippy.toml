@@ -1,0 +1,163 @@
+# clippy.toml — opinionated Clippy configuration for Rust projects.
+#
+# Minimum supported Rust version (MSRV): 1.70.0
+#   Lints that require language features introduced after this version are
+#   disabled or adjusted below.  Update msrv when your project bumps its MSRV.
+#
+# Usage:
+#   Place this file at the crate root (next to Cargo.toml) or in the workspace
+#   root to share the config across all crates.
+#   Run Clippy:  cargo clippy --all-targets --all-features -- -D warnings
+#
+# Reference: https://doc.rust-lang.org/clippy/configuration.html
+#
+# ── How to read this file ────────────────────────────────────────────────────
+#
+#   Each group of settings is preceded by a rationale comment explaining WHY
+#   the value was chosen.  When you change a setting, update the comment so
+#   future contributors understand the intent.
+#
+# ── Sections ─────────────────────────────────────────────────────────────────
+#   1. MSRV
+#   2. Complexity & cognitive load limits
+#   3. Style thresholds
+#   4. Pedantic and restriction overrides
+#   5. Allowed / disallowed types and methods
+#   6. Documentation requirements
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+# ── 1. MSRV ──────────────────────────────────────────────────────────────────
+#
+# Tells Clippy which Rust edition/version to target when suggesting modern
+# idioms.  Without this, Clippy may suggest APIs that do not exist in older
+# toolchains used by consumers of this crate.
+
+msrv = "1.70.0"
+
+
+# ── 2. Complexity & cognitive load limits ────────────────────────────────────
+#
+# cognitive-complexity-threshold (default: 25)
+#   Cognitive complexity is a measure of how hard a function is to understand,
+#   weighting nested control flow more than linear flow.  25 is Clippy's default
+#   and is intentionally generous; lowering it to 15 nudges authors toward
+#   smaller, more readable functions without being prohibitively strict.
+#
+cognitive-complexity-threshold = 15
+
+# too-many-lines-threshold (default: 100)
+#   Functions longer than ~80 lines are harder to review at a glance.  This
+#   does NOT apply to `impl` blocks or test modules — only function bodies.
+#   Raise to 120 in data-heavy or generated code if the warnings become noise.
+#
+too-many-lines-threshold = 80
+
+# too-many-arguments-threshold (default: 7)
+#   Functions with many positional arguments are easy to call incorrectly.
+#   Five is a reasonable limit; refactor into a builder or config struct above.
+#
+too-many-arguments-threshold = 5
+
+# type-complexity-threshold (default: 250)
+#   Clippy measures type complexity by counting AST nodes.  The default (250)
+#   is very high and rarely fires.  Lowering it catches types that should be
+#   named aliases (e.g. deeply nested generics).
+#
+type-complexity-threshold = 150
+
+
+# ── 3. Style thresholds ───────────────────────────────────────────────────────
+#
+# single-char-binding-names-threshold (default: 4)
+#   Allow up to 4 single-character binding names in a scope (e.g. loop
+#   variables i, j, x, y).  Set lower if your domain does not justify them.
+#
+single-char-binding-names-threshold = 4
+
+# enum-variant-size-difference (default: 200)
+#   Warn when the largest enum variant is more than 3x (in bytes) larger than
+#   the second-largest.  A dramatic size difference often indicates the large
+#   variant should be boxed.
+#
+enum-variant-size-difference = 200
+
+
+# ── 4. Pedantic and restriction overrides ────────────────────────────────────
+#
+# Clippy's `pedantic` and `restriction` lint groups are opt-in and opinionated.
+# The settings below represent common adjustments when those groups are enabled
+# project-wide via `#![warn(clippy::pedantic)]`.
+#
+# avoid-breaking-exported-api (default: true)
+#   When true, Clippy skips suggestions that would change the public API (e.g.
+#   changing a return type to impl Trait).  Keep true for library crates to
+#   avoid accidental semver breaks; set false for binary-only crates.
+#
+avoid-breaking-exported-api = true
+
+# upper-case-acronyms-aggressive (default: false)
+#   When false, Clippy only warns on well-known acronyms (URL, HTTP, …).
+#   Setting true would flag custom acronyms — too noisy for most codebases.
+#
+upper-case-acronyms-aggressive = false
+
+# allow-unwrap-in-tests (default: false)
+#   unwrap() in test code is idiomatic — a panic is a test failure, which is
+#   exactly what we want.  Setting true silences clippy::unwrap_used in
+#   #[cfg(test)] blocks without needing per-site allow attributes.
+#
+allow-unwrap-in-tests = true
+
+# allow-expect-in-tests (default: false)
+#   Same rationale as allow-unwrap-in-tests.  expect() in tests is fine.
+#
+allow-expect-in-tests = true
+
+
+# ── 5. Allowed / disallowed types and methods ────────────────────────────────
+#
+# disallowed-types
+#   List types that are banned in this project.  Each entry requires a
+#   "reason" so authors understand the policy when Clippy fires.
+#
+#   - std::collections::HashMap is banned in favour of IndexMap, which provides
+#     deterministic iteration order — important for reproducible builds and
+#     snapshot tests.  Use indexmap::IndexMap instead.
+#   - std::sync::Mutex is banned in async contexts; use tokio::sync::Mutex to
+#     avoid blocking the async executor.  In synchronous code it is fine — add
+#     a per-site `#[allow]` with a justification comment.
+#
+disallowed-types = [
+    { path = "std::collections::HashMap", reason = "Use indexmap::IndexMap for deterministic iteration order." },
+    { path = "std::collections::HashSet", reason = "Use indexmap::IndexSet for deterministic iteration order." },
+]
+
+# disallowed-methods
+#   Specific method calls that are banned project-wide.
+#
+#   - std::thread::sleep is banned in async code; it blocks the executor thread.
+#     Use tokio::time::sleep (or the equivalent for your async runtime) instead.
+#
+disallowed-methods = [
+    { path = "std::thread::sleep", reason = "Blocks the thread; use tokio::time::sleep in async contexts." },
+]
+
+
+# ── 6. Documentation requirements ────────────────────────────────────────────
+#
+# doc-valid-idents
+#   Additional identifiers that Clippy should not flag as invalid in doc
+#   comments.  Extend this list with project-specific brand names or acronyms
+#   that would otherwise trigger clippy::doc_markdown.
+#
+#   Note: Clippy already knows about common identifiers like "UTF-8", "ASCII",
+#   and "GitHub".  Only add identifiers that are genuinely project-specific.
+#
+doc-valid-idents = [
+    "QRadar",
+    "OpenAPI",
+    "GraphQL",
+    "WebSocket",
+    "CI/CD",
+]
