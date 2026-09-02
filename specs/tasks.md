@@ -53,7 +53,7 @@ closes the phase with SDD docs updates and the v1.10.0 release.
 | T10-06 | Create `go-qa/templates/.golangci.yml` | C | [x] |
 | T10-07 | Create `go-qa/templates/Makefile` | C | [x] |
 | T10-08 | Create `go-qa/scripts/bootstrap_qa.sh` | D | [x] |
-| T10-09 | Create `go-qa/scripts/run_checks.sh` | D | [ ] |
+| T10-09 | Create `go-qa/scripts/run_checks.sh` | D | [x] |
 | T10-10 | Create `agents/go-qa-runner.yaml` | E | [ ] |
 | T10-11 | Create `go-qa/evals/evals.json` | F | [ ] |
 | T10-12 | Create `go-qa/evals/train.json` | F | [ ] |
