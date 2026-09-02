@@ -47,6 +47,8 @@
 | [R-09](#r-09-advisory-main-branch-warning-creates-false-sense-of-safety) | Advisory main-branch warning creates false sense of safety | L | L | 🔵 Accepted | `references/branch-strategy.md` clarifies remote is authoritative; T9-02 delivered | [V-R09](#validation-gate-v-r09) |
 | [R-11](#r-11-golangci-lint-version-divergence) | `golangci-lint` version installed by `bootstrap_qa.sh` diverges from template | M | M | 🟡 Monitored | Script pins minimum version; template header documents requirement; T10-08 delivered | [V-R11](#validation-gate-v-r11) |
 | [R-12](#r-12-go-qa-runner-non-compiling-module) | `go-qa-runner` invoked against a module that does not compile | M | M | 🟡 Monitored | `run_checks.sh` runs `go build ./...` pre-flight; agent schema includes Blocking Issues section; T10-09, T10-10 delivered | [V-R12](#validation-gate-v-r12) |
+| [R-13](#r-13-clippy-version-divergence) | `clippy.toml` lint entry unsupported by installed `clippy` version | M | M | 🟡 Monitored | Template header documents minimum Rust toolchain version; `bootstrap_qa.sh` ensures toolchain components present; T11-07, T11-10 delivered | [V-R13](#validation-gate-v-r13) |
+| [R-14](#r-14-rust-qa-runner-non-compiling-workspace) | `rust-qa-runner` invoked against a workspace that does not compile | M | M | 🟡 Monitored | `run_checks.sh` runs `cargo check` pre-flight; agent schema includes `blocking_issues` section; T11-11, T11-12 delivered | [V-R14](#validation-gate-v-r14) |
 
 ---
 
@@ -291,5 +293,54 @@
 |-------|----------|--------|----------|
 | `run_checks.sh` runs `go build ./...` as first check | `go build` step present and exits non-zero on failure | ✅ PASS | Delivered in T10-09 |
 | `agents/go-qa-runner.yaml` includes `blocking_issues` in output schema | Field present in agent YAML | ✅ PASS | Delivered in T10-10 |
+
+---
+
+### R-13: `clippy.toml` version divergence
+
+- **Severity:** M | **Probability:** M | **Status:** 🟡 Monitored
+- **Description:** `rust-qa/templates/clippy.toml` enables lints that were introduced in a
+  specific version of `clippy`. Projects using an older stable Rust toolchain may find that
+  `cargo clippy` rejects or silently ignores entries in the template config, causing
+  unexpected lint failures or missed checks.
+- **Mitigation:** The `rust-qa/templates/clippy.toml` header documents the minimum Rust
+  toolchain version required. `bootstrap_qa.sh` installs `clippy` via `rustup component add`
+  and validates its availability. T11-07 (`clippy.toml`) and T11-10 (`bootstrap_qa.sh`)
+  delivered the controls.
+- **Residual risk:** Low-medium. Rust edition and toolchain pinning is the project's
+  responsibility; the template header makes the requirement explicit but cannot enforce it.
+- **Introduced:** Phase 11
+
+#### Validation Gate V-R13
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `rust-qa/templates/clippy.toml` header states minimum Rust edition | Comment present at top of file | ✅ PASS | Delivered in T11-07 |
+| `bootstrap_qa.sh` installs `clippy` via `rustup component add` | Component add step present in script | ✅ PASS | Delivered in T11-10 |
+
+---
+
+### R-14: `rust-qa-runner` invoked against a non-compiling workspace
+
+- **Severity:** M | **Probability:** M | **Status:** 🟡 Monitored
+- **Description:** The `rust-qa-runner` headless agent persona may be spawned against a Rust
+  workspace that does not compile. Running `cargo clippy` or `cargo test` against a
+  non-compiling workspace produces confusing output and false lint failures, masking the
+  root cause.
+- **Mitigation:** `run_checks.sh` runs `cargo check` as the first check and marks all
+  downstream checks as `[SKIP]` if the build fails, exiting 1 with a clear compile-error
+  message. The `rust-qa-runner.yaml` agent schema includes a `blocking_issues` output field
+  that the agent populates with compile errors before attempting further analysis. T11-11
+  (`run_checks.sh`) and T11-12 (`rust-qa-runner.yaml`) delivered the controls.
+- **Residual risk:** Low. The pre-flight check catches compile errors at the earliest possible
+  stage. The agent schema enforces structured reporting even in failure cases.
+- **Introduced:** Phase 11
+
+#### Validation Gate V-R14
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `run_checks.sh` runs `cargo check` as first check | `cargo check` step present and exits non-zero on failure | ✅ PASS | Delivered in T11-11 |
+| `agents/rust-qa-runner.yaml` includes `blocking_issues` in output schema | Field present in agent YAML | ✅ PASS | Delivered in T11-12 |
 
 ---

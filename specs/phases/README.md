@@ -54,11 +54,18 @@ At the close of each phase:
 | Phase 8 | Subagent Personas for Release Skills & Deferred Skill Candidates | ✅ Complete | v1.7.0 → v1.8.0 | `specs/phases/phase-08/` |
 | Phase 9 | `quick-commit` Skill Enhancement | ✅ Complete | v1.8.0 → v1.9.0 | `specs/phases/phase-09/` |
 | Phase 10 | `go-qa` Skill Enhancement | ✅ Complete | v1.9.0 → v1.10.0 | `specs/phases/phase-10/` |
-| Phase 11 | `rust-qa` Skill Enhancement | 🔵 Active | v1.10.0 → v1.11.0 | — |
+| Phase 11 | `rust-qa` Skill Enhancement | ✅ Complete | v1.10.0 → v1.11.0 | `specs/phases/phase-11/` |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 11 — `rust-qa` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-11/`
+- **Closed:** <!-- Fill in completion date -->
+- **Version:** v1.11.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 10 — `go-qa` Skill Enhancement
 

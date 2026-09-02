@@ -92,6 +92,11 @@ Use this file to quickly answer:
 | SPEC-055 | `go-qa` templates (`table_test.go`, `.golangci.yml`, `Makefile`) | Implemented | Phase 10 (v1.10.0) | [`plan.md §Phase 10 Workstream C`](plan.md), [`go-qa/templates/`](../go-qa/templates/) |
 | SPEC-056 | `go-qa` scripts (`bootstrap_qa.sh`, `run_checks.sh`) | Implemented | Phase 10 (v1.10.0) | [`plan.md §Phase 10 Workstream D`](plan.md), [`go-qa/scripts/`](../go-qa/scripts/) |
 | SPEC-057 | `go-qa-runner` agent persona and eval infrastructure | Implemented | Phase 10 (v1.10.0) | [`plan.md §Phase 10 Workstreams E+F`](plan.md), [`agents/go-qa-runner.yaml`](../agents/go-qa-runner.yaml), [`go-qa/evals/`](../go-qa/evals/), [`decisions.md DEC-023`](decisions.md) |
+| SPEC-058 | `rust-qa/SKILL.md` rewrite (≤ 500 lines, version 1.11.0) | Implemented | Phase 11 (v1.11.0) | [`plan.md §Phase 11 Workstream A`](plan.md), [`rust-qa/SKILL.md`](../rust-qa/SKILL.md) |
+| SPEC-059 | `rust-qa` reference files (`testing-patterns.md`, `linting-config.md`, `ci-templates.md`, `unsafe-guidelines.md`) | Implemented | Phase 11 (v1.11.0) | [`plan.md §Phase 11 Workstream B`](plan.md), [`rust-qa/references/`](../rust-qa/references/) |
+| SPEC-060 | `rust-qa` templates (`unit_test.rs`, `clippy.toml`, `rustfmt.toml`, `criterion_bench.rs`) | Implemented | Phase 11 (v1.11.0) | [`plan.md §Phase 11 Workstream C`](plan.md), [`rust-qa/templates/`](../rust-qa/templates/) |
+| SPEC-061 | `rust-qa` scripts (`bootstrap_qa.sh`, `run_checks.sh`) | Implemented | Phase 11 (v1.11.0) | [`plan.md §Phase 11 Workstream D`](plan.md), [`rust-qa/scripts/`](../rust-qa/scripts/) |
+| SPEC-062 | `rust-qa-runner` agent persona and eval infrastructure | Implemented | Phase 11 (v1.11.0) | [`plan.md §Phase 11 Workstreams E+F`](plan.md), [`agents/rust-qa-runner.yaml`](../agents/rust-qa-runner.yaml), [`rust-qa/evals/`](../rust-qa/evals/), [`decisions.md DEC-024`](decisions.md) |
 
 ---
 
@@ -300,3 +305,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   (reference files), SPEC-055 (templates), SPEC-056 (scripts), SPEC-057 (`go-qa-runner`
   persona + eval infrastructure) as Implemented Phase 10 items. Added R-11 and R-12 to
   `risk-register.md`. DEC-023 (`go-qa-runner`) already recorded in `decisions.md`.
+- **v2.6** (Phase 11 close, T11-18): Added SPEC-058 (`rust-qa/SKILL.md` rewrite), SPEC-059
+  (reference files), SPEC-060 (templates), SPEC-061 (scripts), SPEC-062 (`rust-qa-runner`
+  persona + eval infrastructure) as Implemented Phase 11 items. Added R-13 and R-14 to
+  `risk-register.md`. DEC-024 (`rust-qa-runner`) recorded in `decisions.md`.
