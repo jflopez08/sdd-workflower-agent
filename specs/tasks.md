@@ -61,7 +61,7 @@ v1.11.0 release.
 | T11-13 | Create `rust-qa/evals/evals.json` | F | [x] |
 | T11-14 | Create `rust-qa/evals/train.json` | F | [x] |
 | T11-15 | Copy eval-viewer into `rust-qa/eval-viewer/` | F | [x] |
-| T11-16 | Create `rust-qa/scripts/validate_skill.py` | F | [ ] |
+| T11-16 | Create `rust-qa/scripts/validate_skill.py` | F | [x] |
 | T11-17 | Update `scripts/ci-validate.sh` to include `rust-qa` | F | [ ] |
 | T11-18 | Update SDD docs and spec-index | G | [ ] |
 | T11-19 | Cut Release `v1.11.0` | G | [ ] |
