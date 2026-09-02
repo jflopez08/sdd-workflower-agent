@@ -37,8 +37,8 @@
 | V11-15 | T11-05 | `rust-qa/references/unsafe-guidelines.md` exists and is non-empty | ⬜ PENDING | |
 | V11-16 | T11-05 | File contains safety comment examples using `// SAFETY:` convention | ⬜ PENDING | |
 | V11-17 | T11-05 | File includes an audit checklist with ≥ 5 items | ⬜ PENDING | |
-| V11-18 | T11-06 | `rust-qa/templates/unit_test.rs` exists and contains `#[cfg(test)]` block | ⬜ PENDING | |
-| V11-19 | T11-06 | File contains AAA pattern comments and error-case test example | ⬜ PENDING | |
+| V11-18 | T11-06 | `rust-qa/templates/unit_test.rs` exists and contains `#[cfg(test)]` block | ✅ PASSED | |
+| V11-19 | T11-06 | File contains AAA pattern comments and error-case test example | ✅ PASSED | |
 | V11-20 | T11-07 | `rust-qa/templates/clippy.toml` exists and is valid TOML | ⬜ PENDING | |
 | V11-21 | T11-07 | File contains commented rationale blocks and minimum Rust version header | ⬜ PENDING | |
 | V11-22 | T11-08 | `rust-qa/templates/rustfmt.toml` exists and is valid TOML | ⬜ PENDING | |
