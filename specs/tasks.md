@@ -57,7 +57,7 @@ v1.11.0 release.
 | T11-09 | Create `rust-qa/templates/criterion_bench.rs` | C | [x] |
 | T11-10 | Create `rust-qa/scripts/bootstrap_qa.sh` | D | [x] |
 | T11-11 | Create `rust-qa/scripts/run_checks.sh` | D | [x] |
-| T11-12 | Create `agents/rust-qa-runner.yaml` | E | [ ] |
+| T11-12 | Create `agents/rust-qa-runner.yaml` | E | [x] |
 | T11-13 | Create `rust-qa/evals/evals.json` | F | [ ] |
 | T11-14 | Create `rust-qa/evals/train.json` | F | [ ] |
 | T11-15 | Copy eval-viewer into `rust-qa/eval-viewer/` | F | [ ] |

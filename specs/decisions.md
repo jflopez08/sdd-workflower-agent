@@ -1116,3 +1116,62 @@ Create `agents/go-qa-runner.yaml` as a Go-verdict headless persona. The persona:
 - `scripts/validate_agent.py` must exit 0 after the persona is created.
 
 ---
+
+## DEC-024: `rust-qa-runner` agent persona — headless Rust QA delegate
+
+- **Date:** Phase 11
+- **Status:** Accepted
+- **Scope:** Architecture — agent persona creation
+- **Related Docs:** [`plan.md §Phase 11 Workstream E`](plan.md), [`tasks.md T11-12`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills)
+
+### Context
+
+Phase 11 Workstream E requires an agent persona (`agents/rust-qa-runner.yaml`) that the
+`rust-qa` skill can delegate QA execution to without carrying full check-runner logic in the
+parent skill context. The agent wraps `rust-qa/scripts/run_checks.sh` and returns a structured
+QA report. This mirrors the pattern established in DEC-023 for the Go QA runner.
+
+The three-criterion framework from DEC-017 was applied:
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — accepts `workspace_root` and `scope`; returns `test_results`, `clippy_findings`, `format_issues`, `coverage`, `unsafe_usage`, and `blocking_issues`. Parent needs only the structured result to decide next steps. |
+| Context size savings | ✅ Pass — keeps check-runner logic and output parsing outside parent skills; reduces context pressure when `rust-qa` SKILL.md is already loaded alongside project files. |
+| Idempotency | ✅ Pass — `run_checks.sh` is read-only (no `cargo clean`, no file writes); if it exits non-zero the agent reports the failure without partial state; caller can retry or abort cleanly. |
+
+**Verdict: Go.**
+
+### Decision
+
+Create `agents/rust-qa-runner.yaml` as a Rust-verdict headless persona. The persona:
+
+- Accepts: `workspace_root` (string), `scope` (string — `unit | clippy | all`).
+- Runs: `bash rust-qa/scripts/run_checks.sh --workspace <workspace_root> --scope <scope>`.
+- Returns structured result:
+  ```json
+  {
+    "test_results": "...",
+    "clippy_findings": "...",
+    "format_issues": "...",
+    "coverage": "...",
+    "unsafe_usage": "...",
+    "blocking_issues": "..."
+  }
+  ```
+- Constrains against all destructive operations: no `cargo clean --release`, no file deletion,
+  no `git` commands of any kind.
+
+### Alternatives Considered
+
+- **Inline logic in `rust-qa` SKILL.md** — Rejected; embedding check-runner parsing in the skill
+  inflates the SKILL.md body and violates the 500-line limit (DEC-013). Agent delegation keeps
+  each file focused.
+
+### Consequences
+
+- `agents/rust-qa-runner.yaml` is created in T11-12.
+- The agent can be invoked via `spawn_subagent` from `rust-qa` skill to run checks concurrently
+  with other work.
+- `scripts/validate_agent.py` must exit 0 after the persona is created.
+
+---

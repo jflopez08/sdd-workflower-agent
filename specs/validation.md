@@ -55,11 +55,11 @@
 | V11-33 | T11-11 | Script exits 0 only when all checks pass | ⬜ PENDING | |
 | V11-34 | T11-11 | `--scope unit\|clippy\|all` flag respected | ⬜ PENDING | |
 | V11-35 | T11-11 | `--coverage` flag enables `cargo tarpaulin` (or prints hint if not installed) | ⬜ PENDING | |
-| V11-36 | T11-12 | `agents/rust-qa-runner.yaml` exists | ⬜ PENDING | |
-| V11-37 | T11-12 | Agent YAML defines input schema: `workspace_root`, `scope` | ⬜ PENDING | |
-| V11-38 | T11-12 | Agent YAML defines output schema: `test_results`, `clippy_findings`, `format_issues`, `coverage`, `unsafe_usage`, `blocking_issues` | ⬜ PENDING | |
-| V11-39 | T11-12 | Agent constrains against destructive operations | ⬜ PENDING | |
-| V11-40 | T11-12 | `scripts/validate_agent.py` exits 0 on `agents/rust-qa-runner.yaml` | ⬜ PENDING | |
+| V11-36 | T11-12 | `agents/rust-qa-runner.yaml` exists | ✅ PASS | |
+| V11-37 | T11-12 | Agent YAML defines input schema: `workspace_root`, `scope` | ✅ PASS | |
+| V11-38 | T11-12 | Agent YAML defines output schema: `test_results`, `clippy_findings`, `format_issues`, `coverage`, `unsafe_usage`, `blocking_issues` | ✅ PASS | |
+| V11-39 | T11-12 | Agent constrains against destructive operations | ✅ PASS | |
+| V11-40 | T11-12 | `scripts/validate_agent.py` exits 0 on `agents/rust-qa-runner.yaml` | ✅ PASS | |
 | V11-41 | T11-13 | `rust-qa/evals/evals.json` exists and is valid JSON | ⬜ PENDING | |
 | V11-42 | T11-13 | `rust-qa/evals/evals.json` contains exactly 6 prompts | ⬜ PENDING | |
 | V11-43 | T11-13 | Evals cover all 6 required scenarios | ⬜ PENDING | |
