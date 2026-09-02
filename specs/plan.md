@@ -1801,17 +1801,22 @@ bash go-qa/scripts/run_checks.sh [--project-dir <path>] [--scope unit|lint|all]
 
 ```bash
 # Usage
-bash rust-qa/scripts/bootstrap_qa.sh [--workspace <path>] [--dry-run]
+bash rust-qa/scripts/bootstrap_qa.sh [--workspace <path>] [--dry-run] [--force]
 
 # Exit codes
 0   Bootstrap complete (or already up-to-date)
 1   rustup not found — cannot install components
 2   Template write failed (permissions error)
 
+# Flags
+--workspace <path>   Target a specific Rust workspace (default: current directory)
+--dry-run            Print actions without writing any files
+--force              Overwrite existing clippy.toml / rustfmt.toml (skips [SKIP] guard)
+
 # Dry-run output format
 [DRY RUN] Would run: rustup component add clippy rustfmt
 [DRY RUN] Would write: <workspace>/clippy.toml (template)
-[SKIP] clippy.toml already exists — not overwriting
+[SKIP] clippy.toml already exists — not overwriting (use --force to overwrite)
 ```
 
 #### `rust-qa/scripts/run_checks.sh` Interface

@@ -294,6 +294,7 @@ per-check summary.
 - Outputs `[PASS]` or `[FAIL]` prefix for each check
 - Exits 0 only when all checks pass
 - Exits 1 with summary when one or more checks fail
+- On a non-compiling workspace: runs `cargo check` first; marks all downstream checks as `[SKIP]`; exits 1
 
 ---
 
@@ -337,6 +338,7 @@ pattern, (2) configure clippy with strict settings, (3) add criterion benchmarks
 - File exists and is valid JSON
 - Contains exactly 6 prompt entries
 - All 6 required scenarios covered
+- `./scripts/ci-validate.sh` (or grader) exits 0 for all 6 eval entries
 
 ---
 
@@ -411,6 +413,7 @@ Update all SDD documentation to reflect Phase 11 completion:
 - `specs/validation.md` — update with Phase 11 validation gates
 - `specs/phases/phase-10/` — confirm snapshot is complete
 - `specs/phases/README.md` — confirm Phase 10 row and frozen snapshot entry
+- Rotate root `tasks.md` and `validation.md` — replace with fresh stubs for Phase 12
 
 **Acceptance criteria:**
 - `specs/spec-index.md` contains SPEC-058 through SPEC-062
@@ -418,6 +421,9 @@ Update all SDD documentation to reflect Phase 11 completion:
 - `specs/risk-register.md` contains R-13 and R-14
 - `specs/validation.md` reflects Phase 11 validation gates
 - `specs/phases/phase-10/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md`
+- `specs/phases/README.md` has a row for Phase 10 marked frozen
+- Root `tasks.md` is rotated to a Phase 12 stub (Phase 11 content archived)
+- Root `validation.md` is rotated to a Phase 12 stub (Phase 11 content archived)
 
 ---
 
