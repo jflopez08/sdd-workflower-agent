@@ -45,11 +45,11 @@
 | V11-23 | T11-08 | File contains commented rationale blocks | ✅ PASSED | |
 | V11-24 | T11-09 | `rust-qa/templates/criterion_bench.rs` exists with `criterion_group!` and `criterion_main!` | ⬜ PENDING | |
 | V11-25 | T11-09 | File includes `black_box` usage and throughput measurement example | ⬜ PENDING | |
-| V11-26 | T11-10 | `rust-qa/scripts/bootstrap_qa.sh` exists and is executable | ⬜ PENDING | |
-| V11-27 | T11-10 | Script exits 0 when `rustup` is available and components are installed | ⬜ PENDING | |
-| V11-28 | T11-10 | Script skips existing `clippy.toml`/`rustfmt.toml` with `[SKIP]` message | ⬜ PENDING | |
-| V11-29 | T11-10 | `--dry-run` flag prints `[DRY RUN]` lines without writing | ⬜ PENDING | |
-| V11-30 | T11-10 | Script exits 1 if `rustup` binary not found | ⬜ PENDING | |
+| V11-26 | T11-10 | `rust-qa/scripts/bootstrap_qa.sh` exists and is executable | ✅ PASSED | |
+| V11-27 | T11-10 | Script exits 0 when `rustup` is available and components are installed | ✅ PASSED | |
+| V11-28 | T11-10 | Script skips existing `clippy.toml`/`rustfmt.toml` with `[SKIP]` message | ✅ PASSED | |
+| V11-29 | T11-10 | `--dry-run` flag prints `[DRY RUN]` lines without writing | ✅ PASSED | |
+| V11-30 | T11-10 | Script exits 1 if `rustup` binary not found | ✅ PASSED | |
 | V11-31 | T11-11 | `rust-qa/scripts/run_checks.sh` exists and is executable | ⬜ PENDING | |
 | V11-32 | T11-11 | Script outputs `[PASS]` or `[FAIL]` prefix for each check | ⬜ PENDING | |
 | V11-33 | T11-11 | Script exits 0 only when all checks pass | ⬜ PENDING | |
