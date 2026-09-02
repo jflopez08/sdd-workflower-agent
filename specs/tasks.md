@@ -49,7 +49,7 @@ v1.11.0 release.
 | T11-01 | Rewrite `rust-qa/SKILL.md` (≤ 500 lines, version 1.11.0) | A | [x] |
 | T11-02 | Create `rust-qa/references/testing-patterns.md` | B | [x] |
 | T11-03 | Create `rust-qa/references/linting-config.md` | B | [x] |
-| T11-04 | Create `rust-qa/references/ci-templates.md` | B | [ ] |
+| T11-04 | Create `rust-qa/references/ci-templates.md` | B | [x] |
 | T11-05 | Create `rust-qa/references/unsafe-guidelines.md` | B | [ ] |
 | T11-06 | Create `rust-qa/templates/unit_test.rs` | C | [ ] |
 | T11-07 | Create `rust-qa/templates/clippy.toml` | C | [ ] |
