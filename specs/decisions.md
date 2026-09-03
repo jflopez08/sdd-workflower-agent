@@ -1233,5 +1233,48 @@ Create `agents/python-qa-runner.yaml` as a Python-verdict headless persona. The 
 - The agent can be invoked via `spawn_subagent` from `python-qa` skill to run checks
   concurrently with other work.
 - `scripts/validate_agent.py` must exit 0 after the persona is created.
+ 
+ ---
+ 
+ ## DEC-025: Persona Architecture Decision — Two Focused Git/GH Personas
 
----
+- **Date:** Phase 13
+- **Status:** Accepted
+- **Scope:** Architecture — agent persona creation and boundaries
+- **Related Docs:** [`plan.md §Phase 13 Workstream E`](plan.md), [`tasks.md T13-10`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files)
+
+### Context
+
+Phase 13 Workstream E requires the creation of automated runner personas to support Git and GitHub workflows. During design, we must choose whether to build a single monolithic agent that handles both local Git and GitHub remote commands, or to split them into focused specialist sub-agents. 
+
+A three-criterion framework was applied:
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — Separating local git and remote GitHub commands ensures clear division of responsibilities. Local runner accepts `repository_path` and `scope` and runs only local scripts. GitHub runner accepts `repository` and `scope` and relies entirely on GitHub API / `gh` CLI. |
+| Context size savings | ✅ Pass — By splitting, each agent only carries the specific rules and instructions for its respective domain, saving tokens and keeping focus narrow. |
+| Idempotency & Safety | ✅ Pass — Local Git operations are kept separate from API-writing remote actions. Hard boundaries prevent unintended state changes on remote servers when local validation is all that is requested. |
+
+**Verdict: Go (with two focused personas).**
+
+### Decision
+
+Create two dedicated agent personas with a hard boundary:
+
+1. **`git-workflows-runner`** (created in T13-10) — Headless agent scoped exclusively to local Git operations (no `gh` dependency). Invokes local scripts from `git-workflows/scripts/`.
+2. **`gh-workflows-runner`** (created in T13-11) — Headless agent scoped exclusively to GitHub remote operations (no raw local `git` dependency). Delegates all operations to the `github-cli` skill.
+
+**Boundary Rule:**
+- `git-workflows-runner` must never invoke `gh` commands or use GitHub CLI features.
+- `gh-workflows-runner` must never invoke raw `git` commands.
+- If a task requires both layers, the orchestrator invokes the two personas in sequence.
+
+### Alternatives Considered
+
+- **Monolithic Git/GitHub runner** — Rejected. A single agent would violate the single-responsibility principle, increase the risk of accidental remote pushes, and require complex system prompts to prevent boundary violations.
+
+### Consequences
+
+- `agents/git-workflows-runner.yaml` is created.
+- `agents/gh-workflows-runner.yaml` will be created in T13-11.
+- Both agents will be validated with `scripts/validate_agent.py` to ensure they meet the structural standards.

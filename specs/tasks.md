@@ -57,7 +57,7 @@ Workstream G closes the phase with SDD docs updates and the v1.13.0 release.
 | T13-07 | Create `git-workflows/scripts/setup_hooks.sh` | D | [x] |
 | T13-08 | Create `git-workflows/scripts/validate_commit.sh` | D | [x] |
 | T13-09 | Create `git-workflows/scripts/clean_branches.sh` | D | [x] |
-| T13-10 | Create `agents/git-workflows-runner.yaml` | E | [ ] |
+| T13-10 | Create `agents/git-workflows-runner.yaml` | E | [x] |
 | T13-11 | Create `agents/gh-workflows-runner.yaml` | E | [ ] |
 | T13-12 | Create `git-workflows/evals/evals.json` and `train.json` | F | [ ] |
 | T13-13 | Add eval-viewer, `validate_skill.py`, and update `ci-validate.sh` | F | [ ] |
