@@ -119,3 +119,19 @@ Refs T9-04
 
 For the complete guide covering all types, scope rules, breaking-change notation, and
 annotated examples, see [`references/conventional-commits.md`](../references/conventional-commits.md).
+
+---
+
+## Upstream Source of Truth
+
+The canonical commit message format used by this template is defined in the
+[`git-workflows`](../../git-workflows/) skill. If you adopt the `git-workflows` templates in
+your project, the two are kept deliberately consistent:
+
+- **Plain-text editor template** — [`git-workflows/templates/commit-message.txt`](../../git-workflows/templates/commit-message.txt):
+  drop-in template for `git config commit.template`.
+- **`.gitmessage` hook template** — [`git-workflows/templates/.gitmessage`](../../git-workflows/templates/.gitmessage):
+  compact inline prompt used by `git-workflows/scripts/setup_hooks.sh`.
+
+Any change to the Conventional Commits format (new type, scope rules, footer tokens) should be
+made in `git-workflows/templates/` first, then reflected here.
