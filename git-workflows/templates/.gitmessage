@@ -1,0 +1,13 @@
+# <type>(<scope>): <subject>
+# |       |          |
+# |       |          └─ Imperative, lowercase, no period, ≤ 50 chars (72 max)
+# |       └──────────── Optional: module/layer name, e.g. auth, api, ui
+# └──────────────────── feat | fix | docs | style | refactor | test |
+#                        perf | build | ci | chore | revert
+#                       Append ! for breaking change: feat!
+
+# ── Why is this change needed? (omit if obvious) ─────────────────────────────
+
+# ── Footer ────────────────────────────────────────────────────────────────────
+# Closes #<issue>     Refs #<issue>     Refs <TASK-ID>
+# BREAKING CHANGE: <description>   (required when type ends with !)

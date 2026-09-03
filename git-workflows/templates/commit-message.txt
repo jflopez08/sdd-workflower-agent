@@ -1,0 +1,82 @@
+# Conventional Commits template
+# ─────────────────────────────────────────────────────────────────────────────
+# Use this file as your commit editor template:
+#   git config commit.template git-workflows/templates/commit-message.txt
+# Or for a single commit:
+#   git commit --template git-workflows/templates/commit-message.txt
+#
+# Lines starting with '#' are stripped from the final message by git.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── SUBJECT LINE ─────────────────────────────────────────────────────────────
+# Format: <type>(<scope>): <imperative summary>
+#
+# Rules:
+#   • Max 72 characters (50 is ideal)
+#   • Use imperative mood — "add", "fix", "remove", not "added" / "fixes"
+#   • No period at the end
+#   • Leave the line below BLANK, then write the subject
+
+<type>(<scope>): <short summary>
+
+# ── BODY (optional) ──────────────────────────────────────────────────────────
+# Explain the WHY, not the WHAT. The diff shows what changed; the body explains
+# the motivation, trade-offs, or constraints that drove the decision.
+#
+# Rules:
+#   • Separate from the subject with one blank line (already present above)
+#   • Wrap at 72 characters per line
+#   • Use plain prose; bullet lists are acceptable for multi-point changes
+#   • Omit entirely for trivial changes (typo fixes, dependency bumps)
+
+
+
+# ── FOOTER (optional) ────────────────────────────────────────────────────────
+# One token per line. Common tokens:
+#
+#   Closes #<issue>        — closes a GitHub / GitLab issue on merge
+#   Refs #<issue>          — references without closing
+#   Refs <TASK-ID>         — references an internal task (e.g. Refs T13-06)
+#   Co-authored-by: Name <email@example.com>
+#   BREAKING CHANGE: <description>   — required when type ends with !
+#
+# Separate the footer from the body with one blank line.
+
+
+
+# ── TYPE SELECTION GUIDE ─────────────────────────────────────────────────────
+# Pick the narrowest type that accurately describes the change.
+#
+#   feat      New user-facing feature or behaviour          → MINOR bump
+#   fix       Bug fix that corrects existing behaviour      → PATCH bump
+#   docs      Documentation-only (no code change)          → no bump
+#   style     Whitespace / formatting (no logic change)     → no bump
+#   refactor  Code restructuring, no behaviour change       → no bump
+#   test      Adding or correcting tests only               → no bump
+#   perf      Performance improvement                       → PATCH bump
+#   build     Build system, bundler, or dependency config   → no bump
+#   ci        CI/CD pipeline configuration                  → no bump
+#   chore     Maintenance (tool updates, repo housekeeping) → no bump
+#   revert    Reverts a previous commit                     → depends
+#
+# Breaking change: append ! after type (e.g. feat!) AND add a
+#   BREAKING CHANGE: <description>  footer.               → MAJOR bump
+#
+# ── SCOPE SELECTION GUIDE ────────────────────────────────────────────────────
+# Scope is optional but recommended for multi-module projects.
+#
+#   • Use the module, package, or layer name — NOT the file name
+#   • Lowercase, hyphen-separated: auth, api, data-layer, ui
+#   • Keep scopes stable across the team (define in CONTRIBUTING.md)
+#   • Omit when the change is truly cross-cutting
+#
+# ── SUBJECT LINE QUICK CHECK ─────────────────────────────────────────────────
+# Before saving, verify:
+#   [ ] Starts with a valid type (see list above)
+#   [ ] Subject is ≤ 72 characters (≤ 50 ideal)
+#   [ ] Verb is imperative — "add feature", not "added feature"
+#   [ ] No trailing period
+#   [ ] Breaking change has ! and a BREAKING CHANGE: footer
+#
+# Full reference: git-workflows/reference/commits.md
+# ─────────────────────────────────────────────────────────────────────────────
