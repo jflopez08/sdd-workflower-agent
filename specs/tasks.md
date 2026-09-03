@@ -62,7 +62,7 @@ v1.12.0 release.
 | T12-14 | Create `python-qa/evals/train.json` | F | [x] |
 | T12-15 | Copy eval-viewer into `python-qa/eval-viewer/` | F | [x] |
 | T12-16 | Create `python-qa/scripts/validate_skill.py` | F | [x] |
-| T12-17 | Update `scripts/ci-validate.sh` to include `python-qa` | F | [ ] |
+| T12-17 | Update `scripts/ci-validate.sh` to include `python-qa` | F | [x] |
 | T12-18 | Update SDD docs (decisions, risks, validation, spec-index) | G | [ ] |
 | T12-19 | Snapshot Phase 11 and rotate root files | G | [ ] |
 | T12-20 | Cut Release `v1.12.0` | G | [ ] |
