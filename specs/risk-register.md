@@ -45,6 +45,7 @@
 | [R-07](#r-07-poorly-authored-agent-persona) | Agent persona added to `agents/` without `persona-creator` | M | L | 🟡 Monitored | DEC-008 (`persona-creator` consultation) | [V-R07](#validation-gate-v-r07) |
 | [R-08](#r-08-validate_commitpy-rejects-non-standard-scopes-used-by-the-project) | `validate_commit.py` rejects non-standard scopes | M | M | 🟢 Mitigated | Advisory-only scope check; T9-05 delivered | [V-R08](#validation-gate-v-r08) |
 | [R-09](#r-09-advisory-main-branch-warning-creates-false-sense-of-safety) | Advisory main-branch warning creates false sense of safety | L | L | 🔵 Accepted | `references/branch-strategy.md` clarifies remote is authoritative; T9-02 delivered | [V-R09](#validation-gate-v-r09) |
+| [R-10](#r-10-advisory-main-branch-warning-false-sense-of-safety-for-teams-using-branch-protection) | Advisory warning creates false sense of safety for teams using remote branch protection | L | L | 🔵 Accepted | `references/branch-strategy.md` documents that remote branch protection is the authoritative gate; T9-02 delivered | [V-R10](#validation-gate-v-r10) |
 | [R-11](#r-11-golangci-lint-version-divergence) | `golangci-lint` version installed by `bootstrap_qa.sh` diverges from template | M | M | 🟡 Monitored | Script pins minimum version; template header documents requirement; T10-08 delivered | [V-R11](#validation-gate-v-r11) |
 | [R-12](#r-12-go-qa-runner-non-compiling-module) | `go-qa-runner` invoked against a module that does not compile | M | M | 🟡 Monitored | `run_checks.sh` runs `go build ./...` pre-flight; agent schema includes Blocking Issues section; T10-09, T10-10 delivered | [V-R12](#validation-gate-v-r12) |
 | [R-13](#r-13-clippy-version-divergence) | `clippy.toml` lint entry unsupported by installed `clippy` version | M | M | 🟡 Monitored | Template header documents minimum Rust toolchain version; `bootstrap_qa.sh` ensures toolchain components present; T11-07, T11-10 delivered | [V-R13](#validation-gate-v-r13) |
@@ -250,6 +251,31 @@
 |-------|----------|--------|----------|
 | `quick-commit/references/branch-strategy.md` exists | File present and non-empty | ✅ PASS | File delivered by T9-02; confirmed present (T9-12 verification) |
 | File includes disclaimer that remote branch protection is authoritative | Text present in first paragraph | ✅ PASS | Section 1 heading: "Remote Branch Protection Is the Authoritative Gate" (T9-12 verification) |
+
+---
+
+### R-10: Advisory main-branch warning — false sense of safety for teams using branch protection
+
+- **Severity:** L | **Probability:** L | **Status:** 🔵 Accepted
+- **Description:** Teams that rely on remote branch protection rules (e.g., GitHub branch
+  protection, GitLab protected branches) may treat the `quick-commit` advisory warning as a
+  sufficient substitute for those controls. If a user acknowledges the advisory and pushes
+  directly to `main`, remote protection rules remain the actual enforcement point; the skill's
+  advisory is a best-effort guardrail only.
+- **Mitigation:** `references/branch-strategy.md` explicitly documents in its first section
+  that remote branch protection rules are the authoritative gate. The skill's advisory is
+  described as a best-effort UX nudge, not a security control.
+- **Residual risk:** Low. Users who require enforced protection must configure it at the remote.
+  The reference file makes this clear.
+- **Task:** T9-02 (create `branch-strategy.md`)
+- **Introduced:** Phase 9
+
+#### Validation Gate V-R10
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `quick-commit/references/branch-strategy.md` exists | File present and non-empty | ✅ PASS | File delivered by T9-02; confirmed present (T9-12 verification) |
+| File explicitly states that remote branch protection is the authoritative gate | Text present in first section | ✅ PASS | Section 1 heading: "Remote Branch Protection Is the Authoritative Gate" (T9-12 verification) |
 
 ---
 

@@ -1547,18 +1547,18 @@ ERROR: type "hotfix" is not a recognised conventional commit type
 
 ### Exit Criteria
 
-- [ ] `quick-commit/SKILL.md` supports any branch, is ≤ 500 lines, and passes `./scripts/ci-validate.sh`.
-- [ ] `quick-commit/references/branch-strategy.md` and `conventional-commits.md` exist.
-- [ ] `quick-commit/templates/commit-message.md` exists.
-- [ ] `quick-commit/scripts/validate_commit.py` exits 0 on valid messages and non-zero on invalid.
-- [ ] `agents/quick-commit-agent.yaml` exists and passes `scripts/validate_agent.py`.
-- [ ] `quick-commit/evals/evals.json` contains 6 prompts and all pass the grader.
-- [ ] `quick-commit/evals/train.json` contains ≥ 20 entries.
-- [ ] `scripts/ci-validate.sh` includes `quick-commit` in its eval pass.
-- [ ] `specs/decisions.md` contains DEC-020 and DEC-021.
-- [ ] `specs/risk-register.md` contains R-09 and R-10.
-- [ ] `specs/spec-index.md` updated with SPEC-048–SPEC-052.
-- [ ] `v1.9.0` tag published and GitHub release visible.
+- [x] `quick-commit/SKILL.md` supports any branch, is ≤ 500 lines, and passes `./scripts/ci-validate.sh`.
+- [x] `quick-commit/references/branch-strategy.md` and `conventional-commits.md` exist.
+- [x] `quick-commit/templates/commit-message.md` exists.
+- [x] `quick-commit/scripts/validate_commit.py` exits 0 on valid messages and non-zero on invalid.
+- [x] `agents/quick-commit-agent.yaml` exists and passes `scripts/validate_agent.py`.
+- [x] `quick-commit/evals/evals.json` contains 6 prompts and all pass the grader.
+- [x] `quick-commit/evals/train.json` contains ≥ 20 entries.
+- [x] `scripts/ci-validate.sh` includes `quick-commit` in its eval pass.
+- [x] `specs/decisions.md` contains DEC-020 and DEC-021.
+- [x] `specs/risk-register.md` contains R-09 and R-10.
+- [x] `specs/spec-index.md` updated with SPEC-048–SPEC-052.
+- [x] `v1.9.0` tag published and GitHub release visible.
 
 ---
 
@@ -1715,19 +1715,19 @@ bash go-qa/scripts/run_checks.sh [--project-dir <path>] [--scope unit|lint|all]
 
 ### Exit Criteria
 
-- [ ] `go-qa/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
-- [ ] `go-qa/references/testing-patterns.md`, `linting-config.md`, and `ci-templates.md` exist.
-- [ ] `go-qa/templates/table_test.go`, `.golangci.yml`, and `Makefile` exist.
-- [ ] `go-qa/scripts/bootstrap_qa.sh` exits 0 on a fresh Go module and skips existing configs.
-- [ ] `go-qa/scripts/run_checks.sh` exits 0 on a passing module and non-zero on failures.
-- [ ] `agents/go-qa-runner.yaml` exists and passes `scripts/validate_agent.py`.
-- [ ] `go-qa/evals/evals.json` contains 6 prompts and all pass the grader.
-- [ ] `go-qa/evals/train.json` contains ≥ 20 entries.
-- [ ] `scripts/ci-validate.sh` includes `go-qa` in its eval pass.
-- [ ] `specs/decisions.md` contains DEC-022.
-- [ ] `specs/risk-register.md` contains R-11 and R-12.
-- [ ] `specs/spec-index.md` updated with SPEC-053–SPEC-057.
-- [ ] `v1.10.0` tag published and GitHub release visible.
+- [x] `go-qa/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [x] `go-qa/references/testing-patterns.md`, `linting-config.md`, and `ci-templates.md` exist.
+- [x] `go-qa/templates/table_test.go`, `.golangci.yml`, and `Makefile` exist.
+- [x] `go-qa/scripts/bootstrap_qa.sh` exits 0 on a fresh Go module and skips existing configs.
+- [x] `go-qa/scripts/run_checks.sh` exits 0 on a passing module and non-zero on failures.
+- [x] `agents/go-qa-runner.yaml` exists and passes `scripts/validate_agent.py`.
+- [x] `go-qa/evals/evals.json` contains 6 prompts and all pass the grader.
+- [x] `go-qa/evals/train.json` contains ≥ 20 entries.
+- [x] `scripts/ci-validate.sh` includes `go-qa` in its eval pass.
+- [x] `specs/decisions.md` contains DEC-022.
+- [x] `specs/risk-register.md` contains R-11 and R-12.
+- [x] `specs/spec-index.md` updated with SPEC-053–SPEC-057.
+- [x] `v1.10.0` tag published and GitHub release visible.
 
 ---
 
@@ -1885,19 +1885,19 @@ bash rust-qa/scripts/run_checks.sh [--workspace <path>] [--scope unit|clippy|all
 
 ### Exit Criteria
 
-- [ ] `rust-qa/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
-- [ ] `rust-qa/references/testing-patterns.md`, `linting-config.md`, `ci-templates.md`, and `unsafe-guidelines.md` exist.
-- [ ] `rust-qa/templates/unit_test.rs`, `clippy.toml`, `rustfmt.toml`, and `criterion_bench.rs` exist.
-- [ ] `rust-qa/scripts/bootstrap_qa.sh` exits 0 on a fresh Rust workspace and skips existing configs.
-- [ ] `rust-qa/scripts/run_checks.sh` exits 0 on a passing workspace and non-zero on failures.
-- [ ] `agents/rust-qa-runner.yaml` exists and passes `scripts/validate_agent.py`.
-- [ ] `rust-qa/evals/evals.json` contains 6 prompts and all pass the grader.
-- [ ] `rust-qa/evals/train.json` contains ≥ 20 entries.
-- [ ] `scripts/ci-validate.sh` includes `rust-qa` in its eval pass.
-- [ ] `specs/decisions.md` contains DEC-023.
-- [ ] `specs/risk-register.md` contains R-13 and R-14.
-- [ ] `specs/spec-index.md` updated with SPEC-058–SPEC-062.
-- [ ] `v1.11.0` tag published and GitHub release visible.
+- [x] `rust-qa/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [x] `rust-qa/references/testing-patterns.md`, `linting-config.md`, `ci-templates.md`, and `unsafe-guidelines.md` exist.
+- [x] `rust-qa/templates/unit_test.rs`, `clippy.toml`, `rustfmt.toml`, and `criterion_bench.rs` exist.
+- [x] `rust-qa/scripts/bootstrap_qa.sh` exits 0 on a fresh Rust workspace and skips existing configs.
+- [x] `rust-qa/scripts/run_checks.sh` exits 0 on a passing workspace and non-zero on failures.
+- [x] `agents/rust-qa-runner.yaml` exists and passes `scripts/validate_agent.py`.
+- [x] `rust-qa/evals/evals.json` contains 6 prompts and all pass the grader.
+- [x] `rust-qa/evals/train.json` contains ≥ 20 entries.
+- [x] `scripts/ci-validate.sh` includes `rust-qa` in its eval pass.
+- [x] `specs/decisions.md` contains DEC-023.
+- [x] `specs/risk-register.md` contains R-13 and R-14.
+- [x] `specs/spec-index.md` updated with SPEC-058–SPEC-062.
+- [x] `v1.11.0` tag published and GitHub release visible.
 
 ---
 
@@ -2067,19 +2067,19 @@ bash python-qa/scripts/run_checks.sh [--project-dir <path>] [--scope unit|lint|t
 
 ### Exit Criteria
 
-- [ ] `python-qa/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
-- [ ] `python-qa/references/testing-patterns.md`, `linting-config.md`, `ci-templates.md`, and `type-annotation-guide.md` exist.
-- [ ] `python-qa/templates/test_module.py`, `ruff.toml`, `mypy.ini`, and `pre-commit-config.yaml` exist.
-- [ ] `python-qa/scripts/bootstrap_qa.sh` exits 0 on a fresh Python project and skips existing configs.
-- [ ] `python-qa/scripts/run_checks.sh` exits 0 on a passing project and non-zero on failures.
-- [ ] `agents/python-qa-runner.yaml` exists and passes `scripts/validate_agent.py`.
-- [ ] `python-qa/evals/evals.json` contains 6 prompts and all pass the grader.
-- [ ] `python-qa/evals/train.json` contains ≥ 20 entries.
-- [ ] `scripts/ci-validate.sh` includes `python-qa` in its eval pass.
-- [ ] `specs/decisions.md` contains DEC-024.
-- [ ] `specs/risk-register.md` contains R-15 and R-16.
-- [ ] `specs/spec-index.md` updated with SPEC-063–SPEC-067.
-- [ ] `v1.12.0` tag published and GitHub release visible.
+- [x] `python-qa/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [x] `python-qa/references/testing-patterns.md`, `linting-config.md`, `ci-templates.md`, and `type-annotation-guide.md` exist.
+- [x] `python-qa/templates/test_module.py`, `ruff.toml`, `mypy.ini`, and `pre-commit-config.yaml` exist.
+- [x] `python-qa/scripts/bootstrap_qa.sh` exits 0 on a fresh Python project and skips existing configs.
+- [x] `python-qa/scripts/run_checks.sh` exits 0 on a passing project and non-zero on failures.
+- [x] `agents/python-qa-runner.yaml` exists and passes `scripts/validate_agent.py`.
+- [x] `python-qa/evals/evals.json` contains 6 prompts and all pass the grader.
+- [x] `python-qa/evals/train.json` contains ≥ 20 entries.
+- [x] `scripts/ci-validate.sh` includes `python-qa` in its eval pass.
+- [x] `specs/decisions.md` contains DEC-024.
+- [x] `specs/risk-register.md` contains R-15 and R-16.
+- [x] `specs/spec-index.md` updated with SPEC-063–SPEC-067.
+- [x] `v1.12.0` tag published and GitHub release visible.
 
 ## Phase 13 — `git-workflows` Skill Enhancement
 
@@ -2405,26 +2405,26 @@ bash git-workflows/scripts/clean_branches.sh [--base <branch>] [--stale-days <n>
 
 ### Exit Criteria
 
-- [ ] `git-workflows/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
-- [ ] `git-workflows/reference/branching.md`, `commits.md`, `pull-requests.md`, and `troubleshooting.md` exist.
-- [ ] `git-workflows/templates/commit-message.txt`, `pr-description.md`, and `.gitmessage` exist.
+- [x] `git-workflows/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [x] `git-workflows/reference/branching.md`, `commits.md`, `pull-requests.md`, and `troubleshooting.md` exist.
+- [x] `git-workflows/templates/commit-message.txt`, `pr-description.md`, and `.gitmessage` exist.
 - [x] `git-workflows/scripts/setup_hooks.sh` exits 0 on a fresh repository and skips existing hooks.
-- [ ] `git-workflows/scripts/validate_commit.sh` exits 0 on a valid Conventional Commits message and non-zero on malformed messages.
-- [ ] `git-workflows/scripts/clean_branches.sh` exits 0 in dry-run mode and lists merged branches correctly.
-- [ ] `agents/git-workflows-runner.yaml` (local Git only) exists and passes `scripts/validate_agent.py`.
-- [ ] `agents/gh-workflows-runner.yaml` (GitHub `gh` only) exists and passes `scripts/validate_agent.py`.
-- [ ] `git-workflows/evals/evals.json` contains 6 prompts and all pass the grader.
-- [ ] `git-workflows/evals/train.json` contains ≥ 20 entries.
-- [ ] `scripts/ci-validate.sh` includes `git-workflows` in its eval pass.
-- [ ] `quick-commit/SKILL.md` cross-references `git-workflows/reference/branching.md`, `commits.md`, and `troubleshooting.md` (H1).
-- [ ] `quick-commit/scripts/validate_commit.py` type taxonomy matches `git-workflows/scripts/validate_commit.sh` (H2).
-- [ ] `quick-commit/templates/commit-message.md` references `git-workflows/templates/` as upstream source (H3).
-- [ ] `quick-commit/references/subagent-guide.md` documents E1/E2 delegation patterns and delegation decision table (H4).
-- [ ] `quick-commit/references/conventional-commits.md` defers to `git-workflows/reference/commits.md` for the full spec (H1/H2).
-- [ ] `specs/decisions.md` contains DEC-025 and DEC-026.
-- [ ] `specs/risk-register.md` contains R-17, R-18, and R-19.
-- [ ] `specs/spec-index.md` updated with SPEC-068–SPEC-074.
-- [ ] `v1.13.0` tag published and GitHub release visible.
+- [x] `git-workflows/scripts/validate_commit.sh` exits 0 on a valid Conventional Commits message and non-zero on malformed messages.
+- [x] `git-workflows/scripts/clean_branches.sh` exits 0 in dry-run mode and lists merged branches correctly.
+- [x] `agents/git-workflows-runner.yaml` (local Git only) exists and passes `scripts/validate_agent.py`.
+- [x] `agents/gh-workflows-runner.yaml` (GitHub `gh` only) exists and passes `scripts/validate_agent.py`.
+- [x] `git-workflows/evals/evals.json` contains 6 prompts and all pass the grader.
+- [x] `git-workflows/evals/train.json` contains ≥ 20 entries.
+- [x] `scripts/ci-validate.sh` includes `git-workflows` in its eval pass.
+- [x] `quick-commit/SKILL.md` cross-references `git-workflows/reference/branching.md`, `commits.md`, and `troubleshooting.md` (H1).
+- [x] `quick-commit/scripts/validate_commit.py` type taxonomy matches `git-workflows/scripts/validate_commit.sh` (H2).
+- [x] `quick-commit/templates/commit-message.md` references `git-workflows/templates/` as upstream source (H3).
+- [x] `quick-commit/references/subagent-guide.md` documents E1/E2 delegation patterns and delegation decision table (H4).
+- [x] `quick-commit/references/conventional-commits.md` defers to `git-workflows/reference/commits.md` for the full spec (H1/H2).
+- [x] `specs/decisions.md` contains DEC-025 and DEC-026.
+- [x] `specs/risk-register.md` contains R-17, R-18, and R-19.
+- [x] `specs/spec-index.md` updated with SPEC-068–SPEC-074.
+- [x] `v1.13.0` tag published and GitHub release visible.
 
 ## Phase 14 — `task-run` Skill Enhancement
 
