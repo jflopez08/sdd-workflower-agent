@@ -1,0 +1,99 @@
+# ruff.toml — opinionated ruff configuration for Python projects
+# Ruff is a fast Python linter and formatter written in Rust.
+# Docs: https://docs.astral.sh/ruff/configuration/
+
+# ── Target Python version ─────────────────────────────────────────────────────
+# Tells ruff which Python syntax and semantics to assume.
+# Set this to the *minimum* Python version your project must support, not the
+# version you happen to be running locally. Ruff uses this when choosing which
+# pyupgrade rules (UP) apply and which new syntax it can suggest.
+target-version = "py311"
+
+# ── Input / output settings ───────────────────────────────────────────────────
+# Maximum line length (also used by the formatter when line-wrapping).
+# 88 matches Black's default; change to 100+ if your team prefers wider lines.
+line-length = 88
+
+# Show the full path to each file in the output (useful in CI logs).
+output-format = "full"
+
+# ── Linting ───────────────────────────────────────────────────────────────────
+[lint]
+
+# Rule sets to enable.
+# We list every prefix explicitly so reviewers know exactly what is active and
+# why. Add a comment beside any non-obvious choice.
+select = [
+  # pycodestyle — PEP 8 style errors (E) and warnings (W).
+  # Catching whitespace, indentation, and blank-line issues keeps diffs clean.
+  "E",
+  "W",
+
+  # pyflakes — detects undefined names, unused imports, and similar bugs.
+  # These are almost always real mistakes; false-positive rate is very low.
+  "F",
+
+  # isort — import ordering (I).
+  # Consistent import order removes a whole class of trivial review comments.
+  "I",
+
+  # pep8-naming — enforces PEP 8 naming conventions (N).
+  # Catches CamelCase functions, lowercase class names, etc.
+  "N",
+
+  # pyupgrade — suggests modern Python syntax (UP).
+  # Bounded by `target-version` above; will not suggest syntax older Pythons
+  # cannot parse. Keeps the codebase idiomatic for the supported version floor.
+  "UP",
+
+  # flake8-bugbear — opinionated bug / performance checks (B).
+  # B006 (mutable default args) and B007 (unused loop variable) alone justify
+  # this rule set. Enable B9xx opinionated subset only when the team agrees.
+  "B",
+
+  # flake8-simplify — suggests simpler code patterns (SIM).
+  # Catches redundant `if … else` blocks and unnecessary `pass` statements.
+  "SIM",
+
+  # flake8-comprehensions — cleaner list/dict/set comprehensions (C4).
+  # Removes unnecessary calls to list() / dict() around comprehensions.
+  "C4",
+
+  # Ruff-specific rules (RUF).
+  # Contains ruff's own checks not available elsewhere (e.g. ambiguous unicode
+  # identifiers, unnecessary `noqa` directives).
+  "RUF",
+]
+
+# Rules to ignore globally.
+# Keep this list short; prefer per-file ignores for narrow suppressions.
+ignore = [
+  # E501 — line too long.
+  # The formatter handles wrapping; the linter flagging it too is redundant.
+  "E501",
+
+  # B008 — do not perform function calls in default argument values.
+  # FastAPI depends heavily on `Depends(…)` as a default argument; this rule
+  # must be disabled for FastAPI projects. Remove if not applicable.
+  "B008",
+]
+
+# Per-file overrides — apply narrower rule sets to files that need exceptions.
+[[lint.per-file-ignores]]
+# Test files: allow `assert` statements (S101) and magic values in assertions.
+# Ruff's S (flake8-bandit) rules are not selected above but guard this slot for
+# teams that add "S" to `select`.
+"tests/**/*.py" = ["S101"]
+
+# ── Formatter ─────────────────────────────────────────────────────────────────
+[format]
+# Use double quotes (Black-compatible default).
+quote-style = "double"
+
+# Indent with spaces, not tabs.
+indent-style = "space"
+
+# Preserve magic trailing commas (Black behaviour).
+# A trailing comma after the last function argument tells the formatter to keep
+# each argument on its own line even when they would fit on one line.
+magic-trailing-comma = true
