@@ -1,0 +1,68 @@
+# .pre-commit-config.yaml — local dev enforcement for Python projects
+#
+# Drop this file into the root of your project as `.pre-commit-config.yaml`.
+# Install the hooks once with:
+#
+#   pip install pre-commit
+#   pre-commit install
+#
+# After that, the hooks below run automatically on every `git commit`.
+# Run them manually against all files at any time with:
+#
+#   pre-commit run --all-files
+#
+# Docs: https://pre-commit.com/
+
+# Minimum pre-commit version required to parse this config.
+minimum_pre_commit_version: "3.0.0"
+
+repos:
+  # ── ruff — fast Python linter and formatter ──────────────────────────────────
+  # Replaces flake8, isort, pyupgrade, and black in a single tool.
+  # Docs: https://docs.astral.sh/ruff/
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Pin to a specific version so all contributors get identical results.
+    # Update by running: pre-commit autoupdate
+    rev: v0.4.4
+    hooks:
+      # Lint: runs all enabled rule sets from ruff.toml (or pyproject.toml).
+      - id: ruff
+        name: ruff lint
+        args: [--fix]       # auto-fix safe violations; unsafe fixes require --unsafe-fixes
+        types_or: [python, pyi]
+
+      # Format: enforces consistent code style (Black-compatible by default).
+      - id: ruff-format
+        name: ruff format
+        types_or: [python, pyi]
+
+  # ── mypy — static type checker ───────────────────────────────────────────────
+  # Reads configuration from mypy.ini (or pyproject.toml [tool.mypy]).
+  # Docs: https://mypy.readthedocs.io/
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        name: mypy type check
+        # Pass any additional args here; mypy.ini handles the rest.
+        args: []
+        # List third-party stubs that mypy needs at check time.
+        # Add packages here whenever mypy reports "cannot find stubs".
+        additional_dependencies: []
+        types_or: [python, pyi]
+
+  # ── pytest — run the test suite before each commit ───────────────────────────
+  # Blocks commits that break existing tests.
+  # Docs: https://docs.pytest.org/
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        language: system
+        # --tb=short keeps output concise in the commit log.
+        # --no-header suppresses the version banner for brevity.
+        entry: pytest --tb=short --no-header
+        types_or: [python]
+        # Run once across the whole repo rather than once per changed file.
+        pass_filenames: false
+        always_run: true
