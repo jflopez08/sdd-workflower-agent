@@ -28,4 +28,3 @@
 - **`specs/risk-register.md`** — R-17 (hook file overwrite), R-18 (`validate_commit.sh` blocking non-CC commits), and R-19 (Python/shell validator divergence) recorded with mitigations (T13-18).
 - **`specs/validation.md`** — Phase 13 validation gates documented (T13-18).
 - **`specs/tasks.md`** and **`specs/validation.md`** — rotated to Phase 14 stubs; Phase 13 tasks archived to `specs/phases/phase-13/` (T13-19).
-
