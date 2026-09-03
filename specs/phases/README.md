@@ -55,10 +55,18 @@ At the close of each phase:
 | Phase 9 | `quick-commit` Skill Enhancement | ✅ Complete | v1.8.0 → v1.9.0 | `specs/phases/phase-09/` |
 | Phase 10 | `go-qa` Skill Enhancement | ✅ Complete | v1.9.0 → v1.10.0 | `specs/phases/phase-10/` |
 | Phase 11 | `rust-qa` Skill Enhancement | ✅ Complete | v1.10.0 → v1.11.0 | `specs/phases/phase-11/` |
+| Phase 12 | `python-qa` Skill Enhancement | ✅ Complete | v1.11.0 → v1.12.0 | `specs/phases/phase-12/` |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 12 — `python-qa` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-12/`
+- **Closed:** 2026-09-02
+- **Version:** v1.12.0
+- **Files:** `tasks.md`, `validation.md`
 
 ### Phase 11 — `rust-qa` Skill Enhancement
 

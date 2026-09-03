@@ -1,45 +1,37 @@
-# Validation — Phase 12: `python-qa` Skill Enhancement
+# Validation — Phase 13: `git-workflows` Skill Enhancement
 
-**Phase:** 12 — `python-qa` Skill Enhancement
+**Phase:** 13 — `git-workflows` Skill Enhancement
 **Status:** 🔲 Planned
-**Target tag:** v1.12.0
+**Target tag:** v1.13.0
 
-> **Phase 11 validation** is archived at [`specs/phases/phase-11/validation.md`](phases/phase-11/validation.md).
-> This file will be snapshotted verbatim to [`specs/phases/phase-12/validation.md`](phases/phase-12/validation.md) at phase close.
+> **Phase 12 validation** is archived at [`specs/phases/phase-12/validation.md`](phases/phase-12/validation.md).
+> This file will be snapshotted verbatim to [`specs/phases/phase-13/validation.md`](phases/phase-13/validation.md) at phase close.
 
 ---
 
 > **Lifecycle notice**
 >
-> **At Phase 12 close:** This file will be snapshotted verbatim to `specs/phases/phase-12/validation.md`
+> **At Phase 13 close:** This file will be snapshotted verbatim to `specs/phases/phase-13/validation.md`
 > before any changes are made to the root file.
 
 ---
 
 ## Validation Gates
 
-> Validation gates will be populated when Phase 12 tasks are defined.
-> See [`plan.md §Phase 12`](plan.md) for the planned deliverables and acceptance criteria.
+> Validation gates will be populated when Phase 13 tasks are defined.
+> See [`plan.md §Phase 13`](plan.md) for the planned deliverables and acceptance criteria.
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| V12-01 | T12-01 | `python-qa/SKILL.md` exists and is non-empty | ⬜ PENDING | |
-| V12-02 | T12-01 | `wc -l python-qa/SKILL.md` ≤ 500 | ⬜ PENDING | |
-| V12-03 | T12-01 | `./scripts/ci-validate.sh` passes on `python-qa/SKILL.md` | ⬜ PENDING | |
-| V12-04 | T12-01 | `python-qa/SKILL.md` frontmatter `version` is `"1.12.0"` | ⬜ PENDING | |
-| V12-05 | T12-18 | `specs/spec-index.md` contains SPEC-063 through SPEC-067 | ✅ PASS | Delivered in T12-18 |
-| V12-06 | T12-18 | `specs/risk-register.md` contains R-15 and R-16 | ✅ PASS | Delivered in T12-18 |
-| V12-07 | T12-19 | `git tag --list v1.12.0` returns `v1.12.0` | ⬜ PENDING | |
-| V12-08 | T12-19 | `cat VERSION` returns `1.12.0` | ⬜ PENDING | |
 
 ---
 
 ## Merge Readiness Checklist
 
-Before merging Phase 12 work into `main`:
+Before merging Phase 13 work into `main`:
 
 - [ ] All gates above are `✅ PASS`.
-- [ ] Phase 11 snapshot committed to `specs/phases/phase-11/`.
+- [ ] Phase 12 snapshot committed to `specs/phases/phase-12/`.
 - [ ] No secrets or tokens in any committed file.
-- [ ] `CHANGELOG.md` updated with Phase 12 entries.
-- [ ] `specs/spec-index.md` updated with SPEC-063–SPEC-067 and Phase 12 version history entry.
+- [ ] `CHANGELOG.md` updated with Phase 13 entries.
+- [ ] `specs/spec-index.md` updated with Phase 13 deliverables.
