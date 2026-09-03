@@ -52,7 +52,7 @@ Workstream G closes the phase with SDD docs updates and the v1.13.0 release.
 | T13-02 | Create `git-workflows/reference/branching.md` | B | [x] |
 | T13-03 | Create `git-workflows/reference/commits.md` | B | [x] |
 | T13-04 | Create `git-workflows/reference/pull-requests.md` | B | [x] |
-| T13-05 | Create `git-workflows/reference/troubleshooting.md` | B | [ ] |
+| T13-05 | Create `git-workflows/reference/troubleshooting.md` | B | [x] |
 | T13-06 | Create commit message and PR templates | C | [ ] |
 | T13-07 | Create `git-workflows/scripts/setup_hooks.sh` | D | [ ] |
 | T13-08 | Create `git-workflows/scripts/validate_commit.sh` | D | [ ] |
