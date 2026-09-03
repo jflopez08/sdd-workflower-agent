@@ -102,6 +102,13 @@ Use this file to quickly answer:
 | SPEC-065 | `python-qa` templates (`test_module.py`, `ruff.toml`, `mypy.ini`, `pre-commit-config.yaml`) | Implemented | Phase 12 (v1.12.0) | [`plan.md §Phase 12 Workstream C`](plan.md), [`python-qa/templates/`](../python-qa/templates/) |
 | SPEC-066 | `python-qa` scripts (`bootstrap_qa.sh`, `run_checks.sh`) | Implemented | Phase 12 (v1.12.0) | [`plan.md §Phase 12 Workstream D`](plan.md), [`python-qa/scripts/`](../python-qa/scripts/) |
 | SPEC-067 | `python-qa-runner` agent persona and eval infrastructure | Implemented | Phase 12 (v1.12.0) | [`plan.md §Phase 12 Workstreams E+F`](plan.md), [`agents/python-qa-runner.yaml`](../agents/python-qa-runner.yaml), [`python-qa/evals/`](../python-qa/evals/), [`decisions.md DEC-025`](decisions.md) |
+| SPEC-068 | `git-workflows/SKILL.md` rewrite (≤ 500 lines, version 1.13.0) | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream A`](plan.md), [`git-workflows/SKILL.md`](../git-workflows/SKILL.md) |
+| SPEC-069 | `git-workflows` reference files (`branching.md`, `commits.md`, `pull-requests.md`, `troubleshooting.md`) | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream B`](plan.md), [`git-workflows/reference/`](../git-workflows/reference/) |
+| SPEC-070 | `git-workflows` templates (`commit-message.txt`, `pr-description.md`, `.gitmessage`) | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream C`](plan.md), [`git-workflows/templates/`](../git-workflows/templates/) |
+| SPEC-071 | `git-workflows` scripts (`setup_hooks.sh`, `validate_commit.sh`, `clean_branches.sh`) | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream D`](plan.md), [`git-workflows/scripts/`](../git-workflows/scripts/) |
+| SPEC-072 | `git-workflows-runner` and `gh-workflows-runner` agent personas | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream E`](plan.md), [`agents/git-workflows-runner.yaml`](../agents/git-workflows-runner.yaml), [`agents/gh-workflows-runner.yaml`](../agents/gh-workflows-runner.yaml), [`decisions.md DEC-026`](decisions.md) |
+| SPEC-073 | `git-workflows` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream F`](plan.md), [`git-workflows/evals/`](../git-workflows/evals/), [`git-workflows/eval-viewer/`](../git-workflows/eval-viewer/) |
+| SPEC-074 | `quick-commit` integration updates (cross-references, `validate_commit.py` alignment, template and subagent-guide updates) | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream H`](plan.md), [`quick-commit/SKILL.md`](../quick-commit/SKILL.md), [`decisions.md DEC-027`](decisions.md) |
 
 ---
 

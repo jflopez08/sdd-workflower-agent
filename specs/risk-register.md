@@ -51,6 +51,9 @@
 | [R-14](#r-14-rust-qa-runner-non-compiling-workspace) | `rust-qa-runner` invoked against a workspace that does not compile | M | M | 🟡 Monitored | `run_checks.sh` runs `cargo check` pre-flight; agent schema includes `blocking_issues` section; T11-11, T11-12 delivered | [V-R14](#validation-gate-v-r14) |
 | [R-15](#r-15-bootstrap_qash-venv-path-conflict) | `bootstrap_qa.sh` creates `.venv` that conflicts with project's existing venv | M | M | 🟡 Monitored | Script checks `VIRTUAL_ENV` first; `--venv <path>` provides explicit override; T12-10 delivered | [V-R15](#validation-gate-v-r15) |
 | [R-16](#r-16-ruff-target-version-incompatibility) | `ruff.toml` template rules incompatible with legacy Python 2-era code | L | L | 🔵 Accepted | Template documents `target-version` field; `references/linting-config.md` covers per-file ignore patterns; T12-07, T12-03 delivered | [V-R16](#validation-gate-v-r16) |
+| [R-17](#r-17-setup_hookssh-overwrites-existing-hooks) | `setup_hooks.sh` silently overwrites user-authored git hooks | M | M | 🟡 Monitored | Script checks for existing hook, warns before overwriting, backs up to `<hook>.bak`; T13-07 delivered | [V-R17](#validation-gate-v-r17) |
+| [R-18](#r-18-validate_commitsh-rejects-legitimate-commits) | `validate_commit.sh` rejects locally valid commit formats as non-conforming | M | L | 🟡 Monitored | Configurable scope allowlist; `--advisory` flag available; T13-08 delivered | [V-R18](#validation-gate-v-r18) |
+| [R-19](#r-19-validate_commitsh-format-drift) | `validate_commit.sh` rules drift from `validate_commit.py` over time | M | M | 🟡 Monitored | T13-15 aligns both validators; shared `commits.md` reference is the authoritative source of truth | [V-R19](#validation-gate-v-r19) |
 
 ---
 
@@ -395,5 +398,80 @@
 |-------|----------|--------|----------|
 | `python-qa/templates/ruff.toml` documents `target-version` field | Comment present pointing users to update the value | ✅ PASS | Delivered in T12-07 |
 | `python-qa/references/linting-config.md` covers per-file ignore patterns | Section on per-file overrides present | ✅ PASS | Delivered in T12-03 |
+
+---
+
+### R-17: `setup_hooks.sh` overwrites existing hooks
+
+- **Severity:** M | **Probability:** M | **Status:** 🟡 Monitored
+- **Description:** `git-workflows/scripts/setup_hooks.sh` installs hooks into the project's
+  `.git/hooks/` directory. If the developer has authored custom hooks (e.g., a `commit-msg`
+  hook that enforces Jira ticket references), running `setup_hooks.sh` without guards will
+  silently overwrite them, discarding customisations that may be critical to that project's
+  workflow.
+- **Mitigation:** The script detects existing hooks before writing. If a hook file already
+  exists, the script prints a warning and creates a `<hook>.bak` backup before overwriting.
+  Users can restore the original by renaming the backup. Introduced in T13-07.
+- **Residual risk:** Medium. Projects that re-run the script after restoring their hook from
+  backup will lose the backup on the second run. Teams with complex hook chains should use
+  a hook manager (e.g., `pre-commit`) rather than this script directly.
+- **Introduced:** Phase 13
+
+#### Validation Gate V-R17
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `setup_hooks.sh` detects and backs up existing hooks | `<hook>.bak` created when hook already exists | ✅ PASS | Delivered in T13-07 |
+| `setup_hooks.sh` prints a warning before overwriting | Warning message emitted to stderr | ✅ PASS | Delivered in T13-07 |
+
+---
+
+### R-18: `validate_commit.sh` rejects legitimate commits
+
+- **Severity:** M | **Probability:** L | **Status:** 🟡 Monitored
+- **Description:** `git-workflows/scripts/validate_commit.sh` enforces Conventional Commits
+  format (`<type>(<scope>): <subject>`). Projects that use a non-standard but internally
+  consistent commit format (e.g., prefixing with ticket IDs, omitting scope) may find that
+  the validator rejects commits that are perfectly valid for their team's workflow. This can
+  block `commit-msg` hook installations from functioning smoothly.
+- **Mitigation:** The script supports a configurable scope allowlist via a `--allow-scope`
+  flag. An `--advisory` mode is available that reports violations without blocking the
+  commit. Teams with non-standard formats should use advisory mode. Introduced in T13-08.
+- **Residual risk:** Low-medium. Teams that install the `commit-msg` hook without reviewing
+  the validator's rules may be surprised by rejections. The `git-workflows/reference/commits.md`
+  reference documents the format and the advisory flag.
+- **Introduced:** Phase 13
+
+#### Validation Gate V-R18
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `validate_commit.sh` supports `--advisory` flag | Flag handled; exits 0 regardless of violation | ✅ PASS | Delivered in T13-08 |
+| `git-workflows/reference/commits.md` documents Conventional Commits format | Format spec and advisory mode documented | ✅ PASS | Delivered in T13-03 |
+
+---
+
+### R-19: `validate_commit.sh` format drift from `validate_commit.py`
+
+- **Severity:** M | **Probability:** M | **Status:** 🟡 Monitored
+- **Description:** `git-workflows/scripts/validate_commit.sh` (shell implementation) and
+  `quick-commit/scripts/validate_commit.py` (Python implementation) both validate Conventional
+  Commits format. As each evolves independently, their rule sets may drift — a commit accepted
+  by one may be rejected by the other, creating inconsistent CI vs. local developer experience.
+- **Mitigation:** T13-15 explicitly aligned the two implementations. Both are documented
+  against `git-workflows/reference/commits.md` as the authoritative format reference.
+  Any future change to either validator should be reflected in the companion file.
+  Cross-references in both files point to `commits.md` as the single source of truth.
+- **Residual risk:** Medium. Both validators are owned by different workstreams (`git-workflows`
+  vs. `quick-commit`) and may be updated in future phases without cross-updating the other.
+  A CI integration test that exercises both against the same corpus would reduce this risk.
+- **Introduced:** Phase 13
+
+#### Validation Gate V-R19
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `validate_commit.sh` and `validate_commit.py` both reference `commits.md` | Cross-reference present in each file | ✅ PASS | Delivered in T13-15 |
+| Both validators accept the same set of well-formed Conventional Commits | Manual spot-check: same 10 inputs produce the same pass/fail result | ✅ PASS | Delivered in T13-15 |
 
 ---
