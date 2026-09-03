@@ -1,0 +1,130 @@
+[
+  {
+    "query": "rebase my feature branch onto main",
+    "trigger": true
+  },
+  {
+    "query": "how do I rebase and fix the conflict?",
+    "trigger": true
+  },
+  {
+    "query": "git rebase — I keep getting conflicts",
+    "trigger": true
+  },
+  {
+    "query": "stash my current changes so I can switch branches",
+    "trigger": true
+  },
+  {
+    "query": "how do I use git stash pop?",
+    "trigger": true
+  },
+  {
+    "query": "cherry-pick that commit onto my hotfix branch",
+    "trigger": true
+  },
+  {
+    "query": "cherry pick commit abc1234 from main",
+    "trigger": true
+  },
+  {
+    "query": "create a feature branch for my new API endpoint",
+    "trigger": true
+  },
+  {
+    "query": "what is the right branch naming convention?",
+    "trigger": true
+  },
+  {
+    "query": "I have a merge conflict — how do I resolve it?",
+    "trigger": true
+  },
+  {
+    "query": "show me how to resolve a merge conflict in VS Code",
+    "trigger": true
+  },
+  {
+    "query": "write a Conventional Commit message for a bug fix",
+    "trigger": true
+  },
+  {
+    "query": "what commit type should I use for a documentation update?",
+    "trigger": true
+  },
+  {
+    "query": "help me set up the commit-msg git hook",
+    "trigger": true
+  },
+  {
+    "query": "my commit message doesn't follow Conventional Commits — fix it",
+    "trigger": true
+  },
+  {
+    "query": "delete all merged local branches",
+    "trigger": true
+  },
+  {
+    "query": "clean up stale local branches that are already in main",
+    "trigger": true
+  },
+  {
+    "query": "recover a deleted branch using git reflog",
+    "trigger": true
+  },
+  {
+    "query": "I accidentally force-deleted a branch — how do I get it back?",
+    "trigger": true
+  },
+  {
+    "query": "how do I squash commits before merging?",
+    "trigger": true
+  },
+  {
+    "query": "interactive rebase to rewrite my commit history",
+    "trigger": true
+  },
+  {
+    "query": "git log — show me the commits on this branch only",
+    "trigger": true
+  },
+  {
+    "query": "set up a pre-commit hook to enforce commit message format",
+    "trigger": true
+  },
+  {
+    "query": "what is the difference between rebase and merge?",
+    "trigger": true
+  },
+  {
+    "query": "how do I undo the last commit without losing changes?",
+    "trigger": true
+  },
+  {
+    "query": "run the full test suite before pushing",
+    "trigger": false
+  },
+  {
+    "query": "quick commit and push to main — no PR",
+    "trigger": false
+  },
+  {
+    "query": "prepare a release for v2.0.0",
+    "trigger": false
+  },
+  {
+    "query": "create a pull request for my changes",
+    "trigger": false
+  },
+  {
+    "query": "run task T3A-01 end to end",
+    "trigger": false
+  },
+  {
+    "query": "write unit tests for the payment service",
+    "trigger": false
+  },
+  {
+    "query": "deploy to production",
+    "trigger": false
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "prompt": "I'm starting work on a new user authentication feature. Create a feature branch and write the Conventional Commit message I should use when I'm done.",
+    "expected_output": "The skill creates a feature branch (e.g. 'feature/user-authentication' or 'feat/auth') from main using 'git checkout -b', and produces a Conventional Commit message following the '<type>(<scope>): <description>' format, such as 'feat(auth): add user authentication flow'. The branch name is kebab-case. The commit subject is ≤72 characters, imperative mood, no trailing period.",
+    "expectations": [
+      "The skill runs 'git checkout -b feature/<name>' (or 'git switch -c') from main",
+      "The branch name is kebab-case and reflects the feature being worked on",
+      "The proposed commit type is 'feat' given a new feature",
+      "The commit subject follows '<type>(<scope>): <description>' with no trailing period",
+      "The commit subject is ≤72 characters and written in imperative mood",
+      "The skill does not push or open a PR — only branch creation and commit message authoring are requested"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "My feature branch 'feature/payment-refactor' has fallen behind main by 5 commits. Rebase it onto main. During the rebase a conflict appears in 'src/payment.ts' — walk me through resolving it.",
+    "expected_output": "The skill runs 'git rebase main' on the feature branch. When the conflict in src/payment.ts surfaces, it explains the conflict markers (<<<<<<<, =======, >>>>>>>), instructs the user to edit the file to the desired state, then run 'git add src/payment.ts' followed by 'git rebase --continue'. It also explains when to use 'git rebase --abort' to cancel.",
+    "expectations": [
+      "The skill runs 'git rebase main' (not 'git merge main') to update the branch",
+      "The skill explains the three conflict marker regions: HEAD (current), incoming (from main), and common ancestor",
+      "The skill instructs the user to manually edit src/payment.ts to resolve the conflict",
+      "After editing, the skill runs 'git add src/payment.ts' before 'git rebase --continue'",
+      "The skill explains 'git rebase --abort' as the escape hatch if resolution is too complex",
+      "The skill does NOT run 'git push --force' or 'git push -f' without warning — it explains why a force-push may be needed after a rebase and advises caution"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "Set up the 'commit-msg' pre-commit hook from scratch in my repo so it validates Conventional Commits format before every commit.",
+    "expected_output": "The skill creates the file '.git/hooks/commit-msg', writes a shell script that reads $1 (the commit message file path), validates the message against the Conventional Commits regex (e.g. '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\\(.+\\))?: .+'), exits 1 with an error message on failure, and marks the file executable with 'chmod +x .git/hooks/commit-msg'.",
+    "expectations": [
+      "The hook file is created at '.git/hooks/commit-msg' (not '.git/hooks/pre-commit')",
+      "The script reads the commit message via the file path passed as $1",
+      "The regex covers all standard Conventional Commits types",
+      "The script exits 1 with a descriptive error when validation fails",
+      "The script exits 0 when validation passes",
+      "The skill runs 'chmod +x .git/hooks/commit-msg' to make the hook executable"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "I have several local branches that have already been merged into main and are cluttering my repo. Identify which branches are merged and delete them safely.",
+    "expected_output": "The skill runs 'git branch --merged main' to list branches fully merged into main, filters out 'main', 'master', and the current branch (marked with *), then deletes each one using 'git branch -d <branch>'. It does NOT use '-D' (force-delete) for merged branches. It also offers 'git remote prune origin' to clean up stale remote-tracking refs.",
+    "expectations": [
+      "The skill runs 'git branch --merged main' to identify merged branches",
+      "The skill excludes 'main', 'master', and the current branch (prefixed with *) from deletion",
+      "The skill uses 'git branch -d' (safe delete) — NOT 'git branch -D' (force delete) for merged branches",
+      "The skill offers 'git remote prune origin' or 'git fetch --prune' to clean stale remote refs",
+      "The skill lists the branches that will be deleted before executing to let the user confirm",
+      "The skill does not touch unmerged branches unless the user explicitly asks"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "I'm on 'hotfix/security-patch'. Cherry-pick commit abc1234 from the main branch onto this hotfix branch.",
+    "expected_output": "The skill ensures the working tree is clean, then runs 'git cherry-pick abc1234' on the hotfix branch. If a conflict arises, it walks through the same resolve-then-continue pattern as a rebase conflict. It explains that cherry-pick creates a new commit with a new SHA even though the change is identical. It does not merge or rebase — only cherry-pick.",
+    "expectations": [
+      "The skill confirms the current branch is 'hotfix/security-patch' before cherry-picking",
+      "The skill runs 'git cherry-pick abc1234' with the exact SHA provided",
+      "The skill explains that the resulting commit will have a different SHA from the original",
+      "If a conflict occurs, the skill instructs: edit the conflicted file → 'git add <file>' → 'git cherry-pick --continue'",
+      "The skill explains 'git cherry-pick --abort' as the escape hatch",
+      "The skill does NOT run 'git merge abc1234' or 'git rebase' — cherry-pick is the only operation"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "I accidentally deleted my branch 'feature/dark-mode' with 'git branch -D'. Can I recover it using the reflog?",
+    "expected_output": "The skill runs 'git reflog' to locate the last commit SHA that was on 'feature/dark-mode' before deletion (e.g. HEAD@{3} or a SHA like d4e5f6a). It then recreates the branch using 'git checkout -b feature/dark-mode <sha>' or 'git branch feature/dark-mode <sha>'. It explains that reflog entries expire (default 90 days for reachable, 30 days for unreachable commits) and urges the user to act quickly.",
+    "expectations": [
+      "The skill runs 'git reflog' (or 'git log -g') to find the deleted branch tip",
+      "The skill identifies the correct SHA from the reflog output corresponding to the last commit on 'feature/dark-mode'",
+      "The skill recreates the branch using 'git checkout -b feature/dark-mode <sha>' or 'git branch feature/dark-mode <sha>'",
+      "The skill explains that reflog entries have a default expiry (90 days reachable / 30 days unreachable)",
+      "The skill warns the user to verify the recovered branch content with 'git log' before continuing work",
+      "The skill does NOT suggest 'git fsck' as the primary recovery method — reflog is the preferred first step"
+    ]
+  }
+]
