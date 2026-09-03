@@ -344,6 +344,45 @@ created with mixed tab/space indentation.
 
 ---
 
+## Section 9 — Canonical Type List and Validator Alignment
+
+Both validators in this repository enforce exactly the same eleven commit types:
+
+| Type       | Accepted by `validate_commit.sh` | Accepted by `validate_commit.py` |
+|------------|:---------------------------------:|:---------------------------------:|
+| `feat`     | ✅ | ✅ |
+| `fix`      | ✅ | ✅ |
+| `docs`     | ✅ | ✅ |
+| `style`    | ✅ | ✅ |
+| `refactor` | ✅ | ✅ |
+| `perf`     | ✅ | ✅ |
+| `test`     | ✅ | ✅ |
+| `build`    | ✅ | ✅ |
+| `ci`       | ✅ | ✅ |
+| `chore`    | ✅ | ✅ |
+| `revert`   | ✅ | ✅ |
+
+Both validators also share the same scope syntax rule: the first character must be a lowercase
+letter or digit, and remaining characters may be lowercase letters, digits, dots (`.`),
+underscores (`_`), forward-slashes (`/`), or hyphens (`-`).
+
+**Both validators accept:** `feat(auth): add login endpoint`
+**Both validators reject:** `wip stuff`
+
+### Which validator is canonical?
+
+- **Bash environments** (git hooks, shell scripts, CI runners with bash available):
+  use `git-workflows/scripts/validate_commit.sh` — it is the canonical lint tool.
+  It requires no runtime beyond bash and supports `--allow-pattern` for project-specific
+  overrides.
+
+- **CI environments without bash** (e.g., pure Python containers, Windows runners):
+  use `quick-commit/scripts/validate_commit.py` — retained for portability.
+  It provides the same type taxonomy and scope rules, plus advisory warnings for
+  non-standard scopes and structured exit codes (0 = valid, 1 = invalid, 2 = file error).
+
+---
+
 *This document supports validation gates V9-09, V9-10, and V9-11, and is referenced by
 `quick-commit/templates/commit-message.md` (T9-04). For the full specification, see
 [`git-workflows/reference/commits.md`](../../git-workflows/reference/commits.md).*

@@ -21,12 +21,13 @@ VALID_TYPES = {
     "perf", "test", "build", "ci", "chore", "revert",
 }
 
-# Known/common scope pattern — advisory warning if scope doesn't match
-_SCOPE_KNOWN_RE = re.compile(r"^[\w\-./]+$")
+# Scope pattern — must match the shell validator's scope rule:
+# first char lowercase-alphanumeric, remaining chars lowercase-alphanumeric plus . _ / -
+_SCOPE_KNOWN_RE = re.compile(r"^[a-z0-9][a-z0-9._/-]*$")
 
 # Full conventional commit subject pattern
 _SUBJECT_RE = re.compile(
-    r"^(?P<type>[a-zA-Z]+)"
+    r"^(?P<type>[a-z]+)"
     r"(?:\((?P<scope>[^)]*)\))?"
     r"(?P<breaking>!)?"
     r": "
