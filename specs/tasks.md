@@ -55,7 +55,7 @@ v1.12.0 release.
 | T12-07 | Create `python-qa/templates/ruff.toml` | C | [x] |
 | T12-08 | Create `python-qa/templates/mypy.ini` | C | [x] |
 | T12-09 | Create `python-qa/templates/pre-commit-config.yaml` | C | [x] |
-| T12-10 | Create `python-qa/scripts/bootstrap_qa.sh` | D | [ ] |
+| T12-10 | Create `python-qa/scripts/bootstrap_qa.sh` | D | [x] |
 | T12-11 | Create `python-qa/scripts/run_checks.sh` | D | [ ] |
 | T12-12 | Create `agents/python-qa-runner.yaml` | E | [ ] |
 | T12-13 | Create `python-qa/evals/evals.json` | F | [ ] |
