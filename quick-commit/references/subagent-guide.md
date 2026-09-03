@@ -124,3 +124,81 @@ The agent enforces the same advisory guard as the interactive `quick-commit` ski
   advisory warning and receiving an explicit "yes".
 - Do **not** retry a failed push with `--force`; surface the error and wait for user resolution.
 - Do **not** ignore a `push_outcome: "failed"` result and report success to the user.
+
+---
+
+## Delegating to agent personas (E1 / E2)
+
+Parent skills that need to extend beyond what `quick-commit` covers can delegate to two
+dedicated agent personas. Understanding their boundaries prevents incorrect tool usage.
+
+### E1 — `agents/git-workflows-runner.yaml`
+
+Handles **local Git operations only**: commit-message linting, branch hygiene audits, and
+pre-merge readiness checks. It never invokes `gh` or any GitHub remote commands.
+
+**Scope values:**
+
+| Scope | What it runs |
+|---|---|
+| `commit-lint` | Validates the last commit message via `validate_commit.sh` |
+| `branch-audit` | Dry-runs `clean_branches.sh` to identify merged/stale branches |
+| `pre-merge` | Runs `commit-lint` + `branch-audit` + checks for the commit-msg hook |
+| `all` | All of the above |
+
+**Required inputs:**
+
+| Field | Type | Description |
+|---|---|---|
+| `repository_path` | string | Absolute or relative path to the local git repository |
+| `scope` | string | One of the scope values above |
+
+### E2 — `agents/gh-workflows-runner.yaml`
+
+Handles **post-push GitHub operations** only: pull request status, CI workflow run results,
+issue backlog health, and release readiness. It never invokes raw `git` commands.
+
+**Scope values:**
+
+| Scope | What it checks |
+|---|---|
+| `pr-status` | Lists open PRs with CI status and review state |
+| `workflow-run` | Reports the latest run per workflow file; flags failures |
+| `issue-audit` | Summarises open issue backlog health |
+| `release-check` | Reports the latest release tag and unreleased commits |
+| `all` | All of the above |
+
+**Required inputs:**
+
+| Field | Type | Description |
+|---|---|---|
+| `repository` | string | GitHub repository in `owner/repo` format |
+| `scope` | string | One of the scope values above |
+
+---
+
+## Boundary rule
+
+> **`quick-commit` is a local-Git-only skill — it must never invoke `gh` commands.**
+
+When a caller needs both a local commit and a subsequent GitHub action, it sequences the two
+operations in order:
+
+1. Run `quick-commit` (or E1) to stage, commit, and push the branch.
+2. Only after a successful push, invoke E2 to open a PR or check CI status.
+
+Never merge these two steps into a single agent call.
+
+---
+
+## Delegation decision table
+
+Use this table to decide which component handles a given user intent:
+
+| User intent | Delegate to | Scope |
+|---|---|---|
+| Stage + commit + push on a feature branch | `quick-commit` skill or E1 (`agents/git-workflows-runner.yaml`) | `pre-merge` |
+| Validate commit message only | `git-workflows/scripts/validate_commit.sh` (D2) or `validate_commit.py` | — |
+| Check branch hygiene before committing | E1 (`agents/git-workflows-runner.yaml`) | `branch-audit` |
+| Open a PR after push | E2 (`agents/gh-workflows-runner.yaml`) | `pr-status` |
+| Check CI status after push | E2 (`agents/gh-workflows-runner.yaml`) | `workflow-run` |
