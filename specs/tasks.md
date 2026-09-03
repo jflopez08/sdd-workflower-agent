@@ -48,7 +48,7 @@ Workstream G closes the phase with SDD docs updates and the v1.13.0 release.
 
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
-| T13-01 | Rewrite `git-workflows/SKILL.md` (≤ 500 lines, version 1.13.0) | A | [ ] |
+| T13-01 | Rewrite `git-workflows/SKILL.md` (≤ 500 lines, version 1.13.0) | A | [x] |
 | T13-02 | Create `git-workflows/reference/branching.md` | B | [x] |
 | T13-03 | Create `git-workflows/reference/commits.md` | B | [x] |
 | T13-04 | Create `git-workflows/reference/pull-requests.md` | B | [x] |

@@ -8,7 +8,7 @@ description: >-
   "stash changes", "clean up branches", or "squash commits".
 metadata:
   author: Product Excellence Office
-  version: "1.12.0"
+  version: "1.13.0"
   display_name: Git Workflows
   short_description: Guides Git operations — branching, commits, rebasing, conflict resolution, and repo maintenance — with safe defaults.
   iconName: wrench
@@ -31,29 +31,32 @@ Use this skill when the user:
 - wants branch cleanup or repository maintenance guidance
 - needs help with Git history management or troubleshooting
 
+## Reference files
+
+Detailed command references, examples, and deep-dive guidance live in companion files. Read the
+relevant file when the user's request goes beyond the quick patterns below:
+
+| Topic | File |
+|-------|------|
+| Branch naming, trunk-based vs GitFlow, stale-branch cleanup | [`reference/branching.md`](reference/branching.md) |
+| Conventional Commits, type taxonomy, interactive rebase, `git log` recipes | [`reference/commits.md`](reference/commits.md) |
+| PR lifecycle, title format, review etiquette, merge strategies, post-merge cleanup | [`reference/pull-requests.md`](reference/pull-requests.md) |
+| Detached HEAD, undo commit, reflog recovery, conflict resolution, lost stash | [`reference/troubleshooting.md`](reference/troubleshooting.md) |
+
+---
+
 ## Core guidance
 
 ### Branch naming
 
-Format:
-```text
-<type>/<short-description>
-```
+Format: `<type>/<short-description>`
 
-Common types:
-- `feature/` — new features or enhancements
-- `fix/` — bug fixes
-- `hotfix/` — urgent production fixes
-- `refactor/` — code refactoring
-- `docs/` — documentation updates
-- `test/` — test additions or modifications
-- `chore/` — maintenance tasks
+Common types: `feature/`, `fix/`, `hotfix/`, `refactor/`, `docs/`, `test/`, `chore/`
 
-Examples:
-- `feature/add-csv-export`
-- `fix/handle-empty-input`
-- `refactor/improve-error-handling`
-- `docs/update-readme`
+Examples: `feature/add-csv-export`, `fix/handle-empty-input`, `docs/update-readme`
+
+For naming conventions, trunk-based vs GitFlow trade-offs, lifetime policies, and cleanup
+patterns — see [`reference/branching.md`](reference/branching.md).
 
 ### Commit messages
 
@@ -67,17 +70,9 @@ Use Conventional Commits:
 <footer>
 ```
 
-Common types:
-- `feat`
-- `fix`
-- `docs`
-- `style`
-- `refactor`
-- `test`
-- `chore`
-- `perf`
+Common types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `build`, `ci`, `revert`
 
-Examples:
+Example:
 ```text
 feat(api): add user authentication endpoint
 
@@ -87,27 +82,20 @@ Includes middleware for protected routes.
 Closes #123
 ```
 
-```text
-fix(validation): handle null values in form inputs
-
-Add null checks before validation to prevent crashes.
-Affects login and registration forms.
-
-Fixes #456
-```
+For the full type taxonomy, scope rules, body/footer conventions, amend patterns, interactive
+rebase workflows, and `git log` recipes — see [`reference/commits.md`](reference/commits.md).
 
 ### Pull request titles
 
-Format:
-```text
-<type>: <clear description>
-```
+Format: `<type>: <clear description>`
 
-Examples:
-- `feat: Add user authentication system`
-- `fix: Handle null values in form validation`
-- `docs: Update API documentation`
-- `refactor: Simplify database query logic`
+Examples: `feat: Add user authentication system`, `fix: Handle null values in form validation`
+
+For the full PR lifecycle — description templates, review etiquette, force-push safety,
+merge strategy trade-offs, draft PRs, and post-merge cleanup — see
+[`reference/pull-requests.md`](reference/pull-requests.md).
+
+---
 
 ## Common workflows
 
@@ -118,11 +106,7 @@ git checkout -b feature/new-feature
 git add .
 git commit -m "feat: implement new feature"
 git push -u origin feature/new-feature
-# Create PR using GitHub CLI (if available)
 gh pr create --title "feat: Add new feature" --body "Description"
-
-# Or push and create PR through web interface
-# Visit repository URL to create PR manually
 ```
 
 ### Update a feature branch
@@ -137,204 +121,86 @@ git push --force-with-lease
 
 ```bash
 git rebase origin/main
+# edit conflicted files, then:
 git add <resolved-files>
 git rebase --continue
-git rebase --abort
+# to abandon: git rebase --abort
 ```
 
-### Clean branches
-
-List merged branches:
-```bash
-# Local branches merged into main
-git branch --merged main | grep -v "^\*\|main\|develop"
-
-# Remote branches merged into main
-git branch -r --merged main | grep -v "main\|develop"
-```
-
-Delete local merged branches:
-```bash
-# Delete single branch
-git branch -d feature/completed-feature
-
-# Delete multiple branches (review list first)
-git branch --merged main | grep -v "^\*\|main\|develop" | xargs git branch -d
-```
-
-Delete remote branches:
-```bash
-# Delete single remote branch
-git push origin --delete feature/completed-feature
-
-# Prune remote tracking branches
-git fetch --prune
-git remote prune origin
-```
-
-List stale branches:
-```bash
-# Branches not updated in 30 days
-git for-each-ref --sort=-committerdate refs/heads/ \
-  --format='%(committerdate:short) %(refname:short)' | \
-  awk '$1 < "'$(date -d '30 days ago' +%Y-%m-%d)'"'
-```
-
-### Interactive rebase
-
-```bash
-git rebase -i HEAD~3
-```
-
-Useful actions:
-- `pick` — keep commit
-- `reword` — change commit message
-- `edit` — modify commit
-- `squash` — combine with previous commit
-- `fixup` — combine and discard message
-- `drop` — remove commit
-
-### Cherry-pick
-
-```bash
-git cherry-pick <commit-hash>
-git cherry-pick -n <commit-hash>
-```
-
-### Stash
+### Stash work in progress
 
 ```bash
 git stash save "WIP: feature description"
 git stash list
-git stash apply stash@{0}
-git stash pop
+git stash pop        # apply most-recent and drop it
+git stash apply stash@{0}  # apply without dropping
 ```
 
-### Amend last commit
+### Cherry-pick a commit
 
 ```bash
-# Amend commit message
-git commit --amend -m "new message"
-
-# Add forgotten files to last commit
-git add forgotten-file.txt
-git commit --amend --no-edit
-
-# Amend and update timestamp
-git commit --amend --reset-author
-```
-
-### View history
-
-```bash
-# Compact log
-git log --oneline --graph --decorate --all
-
-# Detailed log with diffs
-git log -p -2
-
-# Search commits by message
-git log --grep="keyword"
-
-# Search commits by author
-git log --author="name"
-
-# View file history
-git log --follow -- path/to/file
+git cherry-pick <commit-hash>          # apply and commit
+git cherry-pick -n <commit-hash>       # apply without committing
 ```
 
 ### Compare branches
 
 ```bash
-# Show commits in feature not in main
-git log main..feature
-
-# Show commits in either branch but not both
-git log main...feature
-
-# Show file differences between branches
-git diff main..feature -- path/to/file
+git log main..feature                  # commits in feature not in main
+git diff main..feature -- path/to/file # file differences
 ```
 
-### Tag releases
-
-```bash
-# Create annotated tag
-git tag -a v1.0.0 -m "Release version 1.0.0"
-
-# Create lightweight tag
-git tag v1.0.0
-
-# Push tags to remote
-git push origin v1.0.0
-git push origin --tags
-
-# List tags
-git tag -l
-
-# Delete tag
-git tag -d v1.0.0
-git push origin --delete v1.0.0
-```
+---
 
 ## Safety checks
 
 Before committing:
-- run tests
-- check types if applicable
-- run linting if applicable
+- run tests; check types and linting if applicable
 - review staged diff with `git diff --staged`
+- confirm no secrets or sensitive data are included
 
 Before pushing:
 - keep commits atomic and focused
 - ensure commit messages follow convention
-- confirm no secrets or sensitive data are included
 - verify tests pass on current branch
 
 Before merging:
-- ensure PR approval is complete
-- ensure CI passes
+- ensure PR approval is complete and CI passes
 - resolve conflicts
 - update branch against target if needed
 
+---
+
 ## Troubleshooting
 
-Undo last commit, keep changes:
-```bash
-git reset --soft HEAD~1
-```
+Quick reference for the most common recovery patterns:
 
-Undo last commit, discard changes:
-```bash
-git reset --hard HEAD~1
-```
+| Situation | Command |
+|-----------|---------|
+| Undo last commit, keep changes | `git reset --soft HEAD~1` |
+| Undo last commit, discard changes | `git reset --hard HEAD~1` |
+| Recover deleted branch | `git reflog` then `git checkout -b recovered <hash>` |
+| Move uncommitted work to correct branch | `git stash` → `git checkout correct-branch` → `git stash pop` |
 
-Recover deleted branch:
-```bash
-git reflog
-git checkout -b recovered-branch <commit-hash>
-```
+For full recovery procedures — detached HEAD, reflog-based branch recovery, conflict resolution
+during rebase, lost stash, and submodule sync — see
+[`reference/troubleshooting.md`](reference/troubleshooting.md).
 
-Move work to correct branch:
-```bash
-git stash
-git checkout correct-branch
-git stash pop
-```
+---
 
 ## Best practices
 
-- commit often with small, focused diffs
-- write clear messages
-- keep branches short-lived
-- review your own diff before opening a PR
-- rebase or sync regularly to reduce conflicts
-- test before pushing
-- never commit secrets or generated junk
-- clean up merged branches regularly
-- use descriptive branch and tag names
-- document complex Git operations in commit messages
+- Commit often with small, focused diffs
+- Write clear commit messages following Conventional Commits
+- Keep branches short-lived; clean up merged branches regularly
+- Review your own diff before opening a PR
+- Rebase or sync regularly to reduce conflicts
+- Test before pushing
+- Never commit secrets or generated artifacts
+- Use descriptive branch and tag names
+
+---
 
 ## Boundaries
 
-Provide guidance and commands, but do not assume destructive Git actions are safe without confirmation. Be extra explicit before force-push, hard reset, branch deletion, or history rewrite.
+Provide guidance and commands, but do not assume destructive Git actions are safe without confirmation. Be explicit before recommending force-push, hard reset, branch deletion, or history rewrite.
