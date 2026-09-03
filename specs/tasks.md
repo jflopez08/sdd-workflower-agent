@@ -47,7 +47,7 @@ v1.12.0 release.
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
 | T12-01 | Rewrite `python-qa/SKILL.md` (≤ 500 lines, version 1.12.0) | A | [x] |
-| T12-02 | Create `python-qa/references/testing-patterns.md` | B | [ ] |
+| T12-02 | Create `python-qa/references/testing-patterns.md` | B | [x] |
 | T12-03 | Create `python-qa/references/linting-config.md` | B | [ ] |
 | T12-04 | Create `python-qa/references/ci-templates.md` | B | [ ] |
 | T12-05 | Create `python-qa/references/type-annotation-guide.md` | B | [ ] |
