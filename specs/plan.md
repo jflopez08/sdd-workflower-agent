@@ -15,8 +15,8 @@
 | Phase 9 | `quick-commit` Skill Enhancement | ✅ Complete | v1.8.0 → v1.9.0 |
 | Phase 10 | `go-qa` Skill Enhancement | ✅ Complete | v1.9.0 → v1.10.0 |
 | Phase 11 | `rust-qa` Skill Enhancement | ✅ Complete | v1.10.0 → v1.11.0 |
-| Phase 12 | `python-qa` Skill Enhancement | 🔲 Planned | v1.11.0 → v1.12.0 |
-| Phase 13 | `git-workflows` Skill Enhancement | 🔲 Planned | v1.12.0 → v1.13.0 |
+| Phase 12 | `python-qa` Skill Enhancement | ✅ Complete | v1.11.0 → v1.12.0 |
+| Phase 13 | `git-workflows` Skill Enhancement | 🔧 In Progress | v1.12.0 → v1.13.0 |
 
 ### Phase Dependencies
 
@@ -677,6 +677,9 @@ The outcome of Phase 1 determines the canonical format going forward.
   Overview table; promoted Phase 5 status from Active → Complete. Added Phase 6 row (Active,
   TBD). Snapshot archived in `specs/phases/phase-05/`. Root `tasks.md` and `validation.md`
   rotated for Phase 6.
+- **Phase 12 close**: Marked Phase 12 Complete (v1.12.0 released 2026-09-03) and started
+  Phase 13. Snapshot archived in `specs/phases/phase-12/`; root `tasks.md` and
+  `validation.md` are prepared as Phase 13 stubs.
 
 ---
 
@@ -1886,7 +1889,7 @@ bash rust-qa/scripts/run_checks.sh [--workspace <path>] [--scope unit|clippy|all
 ## Phase 12 — `python-qa` Skill Enhancement
 
 **Target Release:** v1.12.0
-**Status:** 🔲 Planned
+**Status:** ✅ Complete
 **Depends On:** Phase 11 complete (v1.11.0 released)
 
 ### Objectives
@@ -2066,7 +2069,7 @@ bash python-qa/scripts/run_checks.sh [--project-dir <path>] [--scope unit|lint|t
 ## Phase 13 — `git-workflows` Skill Enhancement
 
 **Target Release:** v1.13.0
-**Status:** 🔲 Planned
+**Status:** 🔧 In Progress
 **Depends On:** Phase 12 complete (v1.12.0 released)
 
 ### Objectives
@@ -2121,7 +2124,9 @@ Directory: `git-workflows/reference/` (mirrors `external-references/github-cli/r
   suitable for use as a `git commit --template` target.
 - **C2** — `git-workflows/templates/pr-description.md` — pull request description
   template with sections: Summary, Motivation & Context, Changes Made, Testing Done,
-  Checklist (tests pass, no secrets, branch up to date, self-reviewed diff).
+  Commits (list of commit SHAs and subjects contributing to this PR, generated via
+  `git log <base>..<head> --oneline`), Checklist (tests pass, no secrets, branch up
+  to date, self-reviewed diff).
 - **C3** — `git-workflows/templates/.gitmessage` — minimal one-file commit message
   template for teams who prefer `git config commit.template`.
 

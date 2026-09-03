@@ -35,6 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`specs/validation.md`** — Phase 12 validation gates documented (T12-18).
 - **`specs/tasks.md`** and **`specs/validation.md`** — rotated to Phase 13 stubs; Phase 12 tasks archived to `specs/phases/phase-12/` (T12-19).
 
+---
+
 ## [v1.11.0] - 2026-09-03
 
 ### Added
@@ -63,28 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`specs/validation.md`** — Phase 11 validation gates documented (T11-18).
 - **`specs/tasks.md`** and **`specs/validation.md`** — rotated to Phase 12 stubs; Phase 11 tasks archived to `specs/phases/phase-11/` (T11-18).
 
-## [v1.11.0] - 2026-09-03
-
-### Added
-- `rust-qa` skill: rewrote `SKILL.md` to ≤ 500 lines, bumped internal version to `"1.11.0"` (`rust-qa/SKILL.md`) (T11-01)
-- `rust-qa` references: `testing-patterns.md` covering unit, integration, doc tests, async, mocking, and property-based testing (`rust-qa/references/testing-patterns.md`) (T11-02)
-- `rust-qa` references: `linting-config.md` with annotated `clippy.toml` and `rustfmt.toml` reference configurations (`rust-qa/references/linting-config.md`) (T11-03)
-- `rust-qa` references: `ci-templates.md` with GitHub Actions and GitLab CI YAML snippets for Rust projects (`rust-qa/references/ci-templates.md`) (T11-04)
-- `rust-qa` references: `unsafe-guidelines.md` with `unsafe` Rust usage guidelines and audit checklist (`rust-qa/references/unsafe-guidelines.md`) (T11-05)
-- `rust-qa` templates: `unit_test.rs` annotated test scaffold with common patterns (`rust-qa/templates/unit_test.rs`) (T11-06)
-- `rust-qa` templates: opinionated `clippy.toml` with rationale comments (`rust-qa/templates/clippy.toml`) (T11-07)
-- `rust-qa` templates: opinionated `rustfmt.toml` with rationale comments (`rust-qa/templates/rustfmt.toml`) (T11-08)
-- `rust-qa` templates: `criterion_bench.rs` benchmark scaffold using the Criterion framework (`rust-qa/templates/criterion_bench.rs`) (T11-09)
-- `rust-qa` scripts: `bootstrap_qa.sh` idempotent setup script for Rust QA environment (`rust-qa/scripts/bootstrap_qa.sh`) (T11-10)
-- `rust-qa` scripts: `run_checks.sh` QA check runner for `cargo check`, `clippy`, `fmt`, `test`, and `audit` (`rust-qa/scripts/run_checks.sh`) (T11-11)
-- `agents`: `rust-qa-runner` headless QA agent definition (`agents/rust-qa-runner.yaml`) (T11-12)
-- `rust-qa` evals: `evals.json` with 6 execution-quality evaluation prompts (`rust-qa/evals/evals.json`) (T11-13)
-- `rust-qa` evals: `train.json` trigger-training eval set (`rust-qa/evals/train.json`) (T11-14)
-- `rust-qa` eval-viewer: `eval-viewer` UI copied into `rust-qa/eval-viewer/` (T11-15)
-- `rust-qa` scripts: `validate_skill.py` per-skill validation script wrapper (`rust-qa/scripts/validate_skill.py`) (T11-16)
-- `ci`: `rust-qa` validation step added to `scripts/ci-validate.sh` structure checks (T11-17)
-- `docs`: SDD specs and spec-index updated for Phase 11 close (T11-18)
-
+---
 
 ## [v1.10.0] - 2026-09-02
 
@@ -108,34 +89,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `go-qa` skill: rewrote `SKILL.md` to ≤500 lines, bumped internal version to v1.10.0
-## [v1.10.0] - 2026-09-01
-
-### Added
-- **`go-qa/SKILL.md`** — rewritten to ≤ 500 lines; heavy reference content extracted to companion files; frontmatter `version` bumped to `"1.10.0"` (T10-01).
-- **`go-qa/references/testing-patterns.md`** — table-driven tests, golden files, async patterns, race detection, testify usage, and benchmark templates with full annotated examples (T10-02).
-- **`go-qa/references/linting-config.md`** — full `.golangci.yml` configuration reference with all key linter explanations, severity levels, and rationale (T10-03).
-- **`go-qa/references/ci-templates.md`** — GitHub Actions and GitLab CI YAML snippets ready to copy-paste, parameterised for Go version and module path (T10-04).
-- **`go-qa/templates/table_test.go`** — annotated table-driven test scaffold with subtests and error-case coverage (T10-05).
-- **`go-qa/templates/.golangci.yml`** — production-ready golangci-lint config with commented rationale for each enabled linter (T10-06).
-- **`go-qa/templates/Makefile`** — standard Go QA Makefile with `test`, `lint`, `vet`, `fmt`, and `coverage` targets (T10-07).
-- **`go-qa/scripts/bootstrap_qa.sh`** — idempotent script that installs `golangci-lint` and `goimports`, writes the template `.golangci.yml` if absent, and adds pre-commit hooks; supports `--project-dir`, `--dry-run`, and `--force` flags (T10-08).
-- **`go-qa/scripts/run_checks.sh`** — runs `go vet`, `golangci-lint run`, `gofmt -l`, and `go test ./... -race -cover`; outputs `[PASS]`/`[FAIL]` per-check summary; supports `--scope unit|lint|all` (T10-09).
-- **`agents/go-qa-runner.yaml`** — headless `go-qa-runner` agent persona: accepts `module_root` and `scope`; runs `run_checks.sh`; returns a structured QA report with Test Results, Lint Findings, Coverage, Recommendations, and Blocking Issues; constrained against destructive operations (T10-10, DEC-022).
-- **`go-qa/evals/evals.json`** — 6 execution-quality eval prompts covering table-driven tests, golangci-lint setup, race detection, pre-commit hooks, lint failure interpretation, and benchmark authoring (T10-11).
-- **`go-qa/evals/train.json`** — ≥ 20 trigger-training entries for `go-qa` skill activation (T10-12).
-- **`go-qa/eval-viewer/`** — interactive eval result viewer copied from `scripts/eval-viewer/` with path references updated for `go-qa/evals/` (T10-13).
-- **`go-qa/scripts/validate_skill.py`** — per-skill validation wrapper matching the project-wide pattern; validates `evals.json` and `train.json` for `go-qa` (T10-14).
-
-### Changed
-- **`scripts/ci-validate.sh`** — `go-qa` added to the skill eval validation loop so it participates in the CI eval gate (T10-15).
-- **`specs/spec-index.md`** — SPEC-053 through SPEC-057 registered covering Phase 10 deliverables: `go-qa` SKILL.md rewrite, reference files, templates, scripts, and the `go-qa-runner` agent (T10-16).
-- **`specs/decisions.md`** — DEC-022 (`go-qa-runner` disposition: Go) recorded (T10-16).
-- **`specs/risk-register.md`** — R-11 and R-12 recorded with mitigations (T10-16).
-- **`specs/validation.md`** — Phase 10 validation gates documented (T10-16).
 
 ---
-
-
 
 ## [v1.9.0] - 2026-08-31
 
@@ -159,6 +114,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`specs/risk-register.md`** — R-08 (scope validation advisory-only) and R-09 (protected-branch advisory vs. hard-stop) recorded with mitigations verified (T9-12).
 - **`install.sh`** and **`install.ps1`** — `quick-commit` eval infrastructure files added to both install scripts so the full skill bundle is included in fresh installs and upgrades (T9-11).
 
+---
+
 ## [v1.8.0] - 2026-08-31
 
 ### Added
@@ -179,31 +136,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`specs/new-skill-candidates.md`** — Phase 8 re-evaluation results recorded for `sdd-eval-runner` (Deferred), `sdd-review-pr` (Deferred), and `sdd-risk-update` (Deferred); evidence notes added for all three (T8-10–T8-13).
 - **`specs/spec-index.md`** — SPEC-043–SPEC-047 registered covering Phase 8 deliverables: `sdd-populate-tasks` skill, persona agents, `release-prepare` and `release-run` subagent guides, and Phase 8 candidate re-evaluations (T8-14).
 
-## [v1.7.0] - 2026-08-28
-
-### Added
-- **`release-prepare/references/changelog-format.md`** — canonical Keep a Changelog format reference, used by `validate-changelog.sh` and as an authoritative guide for release notes authors (T7-01).
-- **`scripts/validate-changelog.sh`** — validates `release-notes/RELEASE_NOTES.md` for correct Keep a Changelog structure before prepending to `CHANGELOG.md`; called automatically by `cleanup.sh` (T7-02).
-- **`release-prepare/evals/evals.json`** — 6 execution-quality eval prompts covering the full release-prepare workflow (T7-05).
-- **`release-prepare/evals/train.json`** — trigger-training eval set for release-prepare skill activation (T7-06).
-- **`release-publish/evals/evals.json`** — 6 execution-quality eval prompts covering the full release-publish workflow (T7-07).
-- **`release-publish/evals/train.json`** — trigger-training eval set for release-publish skill activation (T7-08).
-- **`release-run/evals/evals.json`** — 6 execution-quality eval prompts covering the full release-run orchestration workflow (T7-09).
-- **`release-run/evals/train.json`** — trigger-training eval set for release-run skill activation (T7-10).
-- **`*/eval-viewer/`** — interactive eval result viewer added to all three release skill directories (`release-prepare/`, `release-publish/`, `release-run/`) (T7-11).
-- **`*/scripts/validate_skill.py`** — skill validation script added to all three release skill directories (T7-12).
-- **`release-prepare/references/testing-workflow.md`** — eval testing workflow reference for release-prepare (T7-14).
-- **`release-prepare/references/eval-schemas.md`** — eval schema reference for release-prepare (T7-15).
-- **`release-publish/references/testing-workflow.md`** — eval testing workflow reference for release-publish (T7-16).
-- **`release-publish/references/eval-schemas.md`** — eval schema reference for release-publish (T7-17).
-- **`release-run/references/testing-workflow.md`** — eval testing workflow reference for release-run (T7-18).
-- **`release-run/references/eval-schemas.md`** — eval schema reference for release-run (T7-19).
-- **`specs/spec-index.md`** — SPEC-038–SPEC-042 registered covering eval infrastructure and CHANGELOG format enforcement (T7-20).
-
-### Changed
-- **`scripts/cleanup.sh`** — now calls `validate-changelog.sh` as a pre-flight check before prepending `release-notes/RELEASE_NOTES.md` to `CHANGELOG.md`; aborts with a non-zero exit code if validation fails (T7-03).
-- **`release-prepare/SKILL.md`** — `## Format Requirements` section added documenting the mandatory Keep a Changelog structure, valid section headings, and linking to `changelog-format.md` (T7-04).
-- **`scripts/ci-validate.sh`** — structure validation extended to cover all three release skill directories (`release-prepare/`, `release-publish/`, `release-run/`), including their `evals/`, `eval-viewer/`, and `scripts/` sub-directories (T7-13).
+---
 
 ## [v1.7.0] - 2026-08-28
 
@@ -230,6 +163,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`scripts/cleanup.sh`** — now calls `validate-changelog.sh` as a pre-flight check before prepending `release-notes/RELEASE_NOTES.md` to `CHANGELOG.md`; aborts with a non-zero exit code if validation fails (T7-03).
 - **`release-prepare/SKILL.md`** — `## Format Requirements` section added documenting the mandatory Keep a Changelog structure, valid section headings, and linking to `changelog-format.md` (T7-04).
 - **`scripts/ci-validate.sh`** — structure validation extended to cover all three release skill directories (`release-prepare/`, `release-publish/`, `release-run/`), including their `evals/`, `eval-viewer/`, and `scripts/` sub-directories (T7-13).
+
+---
 
 ## [v1.6.0] - 2026-08-28
 
@@ -247,7 +182,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`specs/`** — Phase 6 tasks and roadmap populated; Phase 5 snapshot rotated to `specs/phases/phase-05/`; Phase 6 validation gates V6-01–V6-35 set to ✅ PASS; Phase 6 snapshot committed to `specs/phases/phase-06/` (T6-09, T6-10).
 
 ---
-
 
 ## [v1.5.0] - 2026-08-27
 
@@ -269,6 +203,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`install.ps1`** — added `sdd-validate` and `sdd-plan-next-phase` to the skills array (`install.ps1`, T5-05).
 - **`docs/INSTALL.md`** — updated skills table and count to reflect 19 managed skills (`docs/INSTALL.md`, T5-05).
 - **`specs/`** — updated for Phase 5 close: `plan.md` advances Phase 5 to Active and marks exit criteria met, `validation.md` gates V5-01 through V5-05 set to PASS, `spec-index.md` promotes SPEC-032 and SPEC-033 to Implemented, `decisions.md` adds DEC-017 (subagent delegation strategy) and DEC-018 (scope boundaries for new skills), Phase 4 snapshot archived to `specs/phases/phase-04/` (`specs/`, T5-06–T5-08).
+
+---
 
 ## [v1.4.0] - 2026-08-27
 
@@ -295,6 +231,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`scripts/ci-validate.sh`** — updated to call `validate-skill.sh` for each skill directory (T4-10).
 - **`specs/`** — updated for Phase 4 close: `spec-index.md` (SPEC-028+), `decisions.md` (DEC-015+), and Phase 3 snapshot in `specs/phases/phase-03/` (T4-19, T4-20, T4-21).
 
+---
+
 ## [v1.3.0] - 2026-08-26
 
 ### Added
@@ -313,6 +251,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`status-sdd/SKILL.md`** — rewritten with companion skill links, explicit validation gates, and subagent guidelines (T3-07).
 - **`specs/` SDD documentation** — updated specification files, created `specs/phases/phase-02/` snapshot, and updated decisions/index (T3-16, T3-17, T3-18).
 - **Installer configurations** — removed `release-notes` from the managed installer list in `install.sh` and `install.ps1`.
+
+---
 
 ## [v1.2.0] - 2025-08-14
 

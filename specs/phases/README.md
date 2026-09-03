@@ -56,6 +56,7 @@ At the close of each phase:
 | Phase 10 | `go-qa` Skill Enhancement | ✅ Complete | v1.9.0 → v1.10.0 | `specs/phases/phase-10/` |
 | Phase 11 | `rust-qa` Skill Enhancement | ✅ Complete | v1.10.0 → v1.11.0 | `specs/phases/phase-11/` |
 | Phase 12 | `python-qa` Skill Enhancement | ✅ Complete | v1.11.0 → v1.12.0 | `specs/phases/phase-12/` |
+| Phase 13 | `git-workflows` Skill Enhancement | 🔧 In Progress | v1.12.0 → v1.13.0 | — |
 
 ---
 
@@ -64,9 +65,9 @@ At the close of each phase:
 ### Phase 12 — `python-qa` Skill Enhancement
 
 - **Snapshot:** `specs/phases/phase-12/`
-- **Closed:** 2026-09-02
+- **Closed:** 2026-09-03
 - **Version:** v1.12.0
-- **Files:** `tasks.md`, `validation.md`
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 11 — `rust-qa` Skill Enhancement
 
@@ -78,21 +79,21 @@ At the close of each phase:
 ### Phase 10 — `go-qa` Skill Enhancement
 
 - **Snapshot:** `specs/phases/phase-10/`
-- **Closed:** <!-- Fill in completion date -->
+- **Closed:** 2026-09-02
 - **Version:** v1.10.0
 - **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 9 — `quick-commit` Skill Enhancement
 
 - **Snapshot:** `specs/phases/phase-09/`
-- **Closed:** <!-- Fill in completion date -->
+- **Closed:** 2026-08-31
 - **Version:** v1.9.0
 - **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 8 — Subagent Personas for Release Skills & Deferred Skill Candidates
 
 - **Snapshot:** `specs/phases/phase-08/`
-- **Closed:** <!-- Fill in completion date -->
+- **Closed:** 2026-08-31
 - **Version:** v1.8.0
 - **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
