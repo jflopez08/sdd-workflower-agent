@@ -16,7 +16,12 @@
 | Phase 10 | `go-qa` Skill Enhancement | ✅ Complete | v1.9.0 → v1.10.0 |
 | Phase 11 | `rust-qa` Skill Enhancement | ✅ Complete | v1.10.0 → v1.11.0 |
 | Phase 12 | `python-qa` Skill Enhancement | ✅ Complete | v1.11.0 → v1.12.0 |
-| Phase 13 | `git-workflows` Skill Enhancement | 🔒 Frozen / Complete | v1.12.0 → v1.13.0 |
+| Phase 13 | `git-workflows` Skill Enhancement | ✅ Complete | v1.12.0 → v1.13.0 |
+| Phase 14 | `task-run` Skill Enhancement | 🔲 Planned | v1.13.0 → v1.14.0 |
+| Phase 15 | `task-merge` Skill Enhancement | 🔲 Planned | v1.14.0 → v1.15.0 |
+| Phase 16 | `task-commit` Skill Enhancement | 🔲 Planned | v1.15.0 → v1.16.0 |
+| Phase 17 | `task-implement` Skill Enhancement | 🔲 Planned | v1.16.0 → v1.17.0 |
+| Phase 18 | `task-verify` Skill Enhancement | 🔲 Planned | v1.17.0 → v1.18.0 |
 
 ### Phase Dependencies
 
@@ -40,6 +45,16 @@
 - Phase 12 depends on Phase 11: Phase 11 must be complete (v1.11.0 released) before Phase 12
   work begins.
 - Phase 13 depends on Phase 12: Phase 12 must be complete (v1.12.0 released) before Phase 13
+  work begins.
+- Phase 14 depends on Phase 13: Phase 13 must be complete (v1.13.0 released) before Phase 14
+  work begins.
+- Phase 15 depends on Phase 14: Phase 14 must be complete (v1.14.0 released) before Phase 15
+  work begins.
+- Phase 16 depends on Phase 15: Phase 15 must be complete (v1.15.0 released) before Phase 16
+  work begins.
+- Phase 17 depends on Phase 16: Phase 16 must be complete (v1.16.0 released) before Phase 17
+  work begins.
+- Phase 18 depends on Phase 17: Phase 17 must be complete (v1.17.0 released) before Phase 18
   work begins.
 
 ---
@@ -2410,3 +2425,758 @@ bash git-workflows/scripts/clean_branches.sh [--base <branch>] [--stale-days <n>
 - [ ] `specs/risk-register.md` contains R-17, R-18, and R-19.
 - [ ] `specs/spec-index.md` updated with SPEC-068–SPEC-074.
 - [ ] `v1.13.0` tag published and GitHub release visible.
+
+## Phase 14 — `task-run` Skill Enhancement
+
+**Target Release:** v1.14.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 13 complete (v1.13.0 released)
+
+### Objectives
+
+- Slim `task-run/SKILL.md` to ≤ 500 lines by extracting heavy procedural content into
+  companion reference and template files, following the `external-references/persona-creator/`
+  directory pattern.
+- Add companion skills cross-references to `qa-go`, `qa-rust`, `qa-python`, `git-workflows`,
+  `github-cli`, `release-publish`, and `release-prepare` where they are contextually relevant
+  to the task pipeline.
+- Evaluate agent personas from `agents/` for reuse; author new personas (via `persona-creator`)
+  if a new subagent role would meaningfully improve orchestration.
+- Add eval infrastructure so `task-run` participates in the CI eval gate.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Activate `skill-creator` before modifying (per DEC-007 and §7.5). Rewrite
+  `task-run/SKILL.md` to ≤ 500 lines. Move verbose command examples for the implement,
+  verify, and commit sub-phases into reference files under `task-run/references/`.
+  Add a **Companion Skills** section near the top listing:
+  - `git-workflows` — branching, commit conventions, pre-merge hygiene
+  - `github-cli` — PR creation, CI status, review operations
+  - `qa-go` / `qa-rust` / `qa-python` — language-specific verify-phase test runners
+  - `release-prepare` / `release-publish` — when the completed task triggers a release
+  Version bumped to `"1.14.0"` in frontmatter.
+
+#### Workstream B — Reference Files
+
+Directory: `task-run/references/` (mirrors `external-references/persona-creator/references/`)
+
+- **B1** — `task-run/references/pipeline-overview.md` — narrative description of the four
+  phases (branch, implement, verify, commit), data flow between phases, confirmation pause
+  contract, and stop/restart semantics. Includes decision table for when each sub-skill
+  (`task-implement`, `task-verify`, `task-commit`) is invoked standalone vs. orchestrated.
+- **B2** — `task-run/references/companion-skills.md` — concise catalogue of all companion
+  skills: when to invoke each, which phase of the pipeline they serve, and example invocation
+  patterns. Covers `git-workflows`, `github-cli`, `qa-go`, `qa-rust`, `qa-python`,
+  `release-prepare`, `release-publish`.
+- **B3** — `task-run/references/verify-phase-guide.md` — expand on Phase 2 (Verify):
+  parallel subagent strategy for multi-suite projects, toolchain detection heuristics
+  (Makefile, package.json, pyproject.toml, go.mod, Cargo.toml), and known edge cases.
+- **B4** — `task-run/references/troubleshooting.md` — common failure patterns during the
+  pipeline: dirty working tree on branch creation, task ID ambiguity, dependency task
+  incomplete, test suite flakiness, push rejection, PR creation unavailable.
+
+#### Workstream C — Templates
+
+- **C1** — `task-run/templates/confirmation-pause.md` — structured template for the
+  Confirmation Pause message (files changed, proposed commit, proceed prompt); annotated
+  with the decision rules (yes / no / edit message).
+- **C2** — `task-run/templates/final-report.md` — template for the Final Report output
+  (task ID + goal, files, verification results, commit SHA, PR URL, next task).
+
+#### Workstream D — Agent Personas
+
+Evaluate existing agent personas in `agents/` for potential reuse in the `task-run` pipeline:
+
+- **D1 — Evaluation:** Review `agents/git-workflows-runner.yaml` (local Git, pre-merge
+  checks), `agents/gh-workflows-runner.yaml` (GitHub remote ops), `agents/quick-commit-agent.yaml`
+  (commit + push delegate), and language-specific QA runners (`go-qa-runner.yaml`,
+  `rust-qa-runner.yaml`, `python-qa-runner.yaml`). Assess whether any current persona
+  can be delegated to during Phase 2 (Verify) or Phase 3 (Commit) without modification.
+  Record assessment in `specs/decisions.md` as **DEC-028**.
+
+- **D2 — New Persona (if warranted):** If DEC-028 concludes that a `task-run` orchestrator
+  persona would provide meaningful value (e.g., a single entry-point agent that sequences
+  implement → verify → commit delegation), activate `persona-creator` and author
+  `agents/task-run-orchestrator.yaml`. The persona must define a strict canonical output
+  schema (task result, files changed, verification status, commit SHA, PR URL, blocking
+  issues) and a hard boundary on what it may and may not do (no force-push, no direct push
+  to main, no auto-merge without user confirmation).
+
+#### Workstream E — Eval Infrastructure
+
+- **E1** — `task-run/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) run a simple Go task end-to-end,
+  (2) stop at a failing verify step and report the error correctly,
+  (3) present the Confirmation Pause and honor a user "no" response,
+  (4) open a PR after a successful run,
+  (5) handle a task with a dependency that is not yet complete,
+  (6) delegate verify to a parallel subagent for a multi-suite project.
+- **E2** — `task-run/evals/train.json` — trigger-training eval set (≥ 20 entries) covering
+  task pipeline vocabulary.
+- **E3** — `task-run/eval-viewer/` — copy shared eval-viewer pattern.
+- **E4** — `task-run/scripts/validate_skill.py` — per-skill validation wrapper.
+- **E5** — Update `scripts/ci-validate.sh` to include `task-run` in the eval pass.
+
+#### Workstream F — SDD Docs Phase 14
+
+- Update `specs/spec-index.md` with SPEC-075–SPEC-079.
+- Update `specs/tasks.md` with Phase 14 tasks.
+- Update `specs/validation.md` with Phase 14 validation gates.
+- Update `specs/decisions.md` with DEC-028 (persona evaluation for `task-run`).
+- Snapshot Phase 13 → `specs/phases/phase-13/` and rotate root files.
+- Cut `v1.14.0` release.
+
+### Target Directory Structure
+
+```text
+task-run/
+├── SKILL.md                              # LLM-facing instructions, ≤ 500 lines (rewritten)
+├── references/
+│   ├── pipeline-overview.md              # B1
+│   ├── companion-skills.md               # B2
+│   ├── verify-phase-guide.md             # B3
+│   └── troubleshooting.md                # B4
+├── templates/
+│   ├── confirmation-pause.md             # C1
+│   └── final-report.md                   # C2
+├── evals/
+│   ├── evals.json                        # E1
+│   └── train.json                        # E2
+├── eval-viewer/                          # E3 (shared pattern copy)
+└── scripts/
+    └── validate_skill.py                 # E4
+```
+
+### Non-Goals for Phase 14
+
+- Do **not** change the functional behavior of `task-run` — this is documentation and
+  structure only.
+- Do **not** add new pipeline phases or steps beyond what the current SKILL.md defines.
+- Do **not** integrate a CI runner or GitHub Actions workflow specific to `task-run`.
+- Do **not** change the skill's frontmatter `name` field.
+
+### Dependencies
+
+- Phase 13 must be complete.
+- `skill-creator` must be activated before modifying `task-run/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring any new agent YAML (§7.6).
+- DEC-028 (persona evaluation) must be recorded before D2 is authored.
+- Workstream B must be complete before Workstream A is written, as A1 references
+  the `task-run/references/` files.
+
+### Exit Criteria
+
+- [ ] `task-run/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [ ] `task-run/references/pipeline-overview.md`, `companion-skills.md`, `verify-phase-guide.md`, and `troubleshooting.md` exist.
+- [ ] `task-run/templates/confirmation-pause.md` and `final-report.md` exist.
+- [ ] Companion skills cross-references (`git-workflows`, `github-cli`, `qa-go`, `qa-rust`, `qa-python`, `release-prepare`, `release-publish`) are present in `task-run/SKILL.md`.
+- [ ] DEC-028 recorded in `specs/decisions.md` (persona evaluation result).
+- [ ] If a new persona was created: `agents/task-run-orchestrator.yaml` exists and passes `scripts/validate_agent.py`.
+- [ ] `task-run/evals/evals.json` contains 6 prompts.
+- [ ] `task-run/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `task-run` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-028.
+- [ ] `specs/spec-index.md` updated with SPEC-075–SPEC-079.
+- [ ] `v1.14.0` tag published and GitHub release visible.
+
+---
+
+## Phase 15 — `task-merge` Skill Enhancement
+
+**Target Release:** v1.15.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 14 complete (v1.14.0 released)
+
+### Objectives
+
+- Slim `task-merge/SKILL.md` to ≤ 500 lines by extracting heavy procedural content into
+  companion reference and template files, following the `external-references/persona-creator/`
+  directory pattern.
+- Add companion skills cross-references to `qa-go`, `qa-rust`, `qa-python`, `git-workflows`,
+  `github-cli`, `release-publish`, and `release-prepare`.
+- **Fix the post-merge branch cleanup sequence:** After `gh pr merge --rebase --delete-branch`
+  succeeds, the next step must check whether the local feature branch still exists using
+  `git branch --list <branch>` (not `git branch -d <branch>`). If the branch is found
+  locally, it is then deleted with `git branch -d <branch>`. This prevents an error when
+  the branch was already deleted or had not been checked out locally.
+- Evaluate agent personas from `agents/` for reuse; author new personas (via `persona-creator`)
+  if a new subagent role would meaningfully improve the review-and-merge workflow.
+- Add eval infrastructure so `task-merge` participates in the CI eval gate.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Activate `skill-creator` before modifying (per DEC-007 and §7.5). Rewrite
+  `task-merge/SKILL.md` to ≤ 500 lines. Move the full five-dimension code review
+  checklist and the manual gh-unavailable fallback sequence into reference files under
+  `task-merge/references/`.
+  Add a **Companion Skills** section listing:
+  - `git-workflows` — local rebase, branch hygiene, force-with-lease patterns
+  - `github-cli` — PR status, review operations, merge strategy guidance
+  - `qa-go` / `qa-rust` / `qa-python` — re-running the test suite during Phase 2 review
+  - `release-prepare` / `release-publish` — when a merge triggers a release workflow
+  Version bumped to `"1.15.0"` in frontmatter.
+
+- **A2 — Post-merge branch cleanup fix (Phase 4, Step 6):** Replace the current step:
+  ```bash
+  git branch -d <branch>
+  ```
+  with the safe two-step sequence:
+  ```bash
+  # Check whether the local branch still exists before attempting deletion
+  git branch --list <branch>
+  # Only delete if the branch is present locally (non-empty output from above)
+  git branch -d <branch>
+  ```
+  Add an inline comment: "The remote branch was already removed by `--delete-branch`;
+  the local copy may or may not exist — check first to avoid a fatal error."
+  This change is the normative fix; the old unconditional `git branch -d` is removed.
+
+#### Workstream B — Reference Files
+
+Directory: `task-merge/references/`
+
+- **B1** — `task-merge/references/review-checklist.md` — complete five-dimension code
+  review checklist (Correctness, Tests, Naming & Style, Security, Architecture & Alignment)
+  with scoring guide (✅ / ⚠️ / ❌), blocking rules, and example findings for each dimension.
+- **B2** — `task-merge/references/merge-strategies.md` — rebase vs. merge vs. squash trade-offs,
+  when to use `--force-with-lease`, GitHub Enterprise merge recording semantics, and the
+  manual fallback sequence for when `gh` is unavailable.
+- **B3** — `task-merge/references/companion-skills.md` — concise catalogue of companion
+  skills: `git-workflows`, `github-cli`, `qa-go`, `qa-rust`, `qa-python`, `release-prepare`,
+  `release-publish`, with usage patterns for each.
+- **B4** — `task-merge/references/troubleshooting.md` — common failure patterns: rebase
+  conflicts, `--force-with-lease` rejection, `gh` unavailable, local branch already deleted,
+  PR not found, GHE records PR as closed vs. merged.
+
+#### Workstream C — Templates
+
+- **C1** — `task-merge/templates/review-report.md` — structured template for Phase 3
+  review report output (five-dimension results, overall verdict, proceed prompt).
+- **C2** — `task-merge/templates/final-report.md` — template for Phase 5 final report
+  (branch merged, strategy, PR status, commits landed, branch cleanup, next step).
+
+#### Workstream D — Agent Personas
+
+- **D1 — Evaluation:** Review `agents/git-workflows-runner.yaml` (local Git, pre-merge
+  checks) and `agents/gh-workflows-runner.yaml` (GitHub remote ops, PR status). Assess
+  whether the merge review and/or merge execution steps can delegate to existing personas.
+  Record assessment in `specs/decisions.md` as **DEC-029**.
+
+- **D2 — New Persona (if warranted):** If DEC-029 concludes that a `task-merge` reviewer
+  persona provides value, activate `persona-creator` and author
+  `agents/task-merge-reviewer.yaml`. The persona must accept a branch name and PR number,
+  run the five-dimension review, return a structured verdict (approved / needs-changes /
+  blocked), and must never auto-merge.
+
+#### Workstream E — Eval Infrastructure
+
+- **E1** — `task-merge/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) review a clean diff and return APPROVED,
+  (2) block merge due to a hardcoded secret found in Phase 2d (Security),
+  (3) handle a rebase conflict correctly (stop, display files, wait),
+  (4) succeed when the local branch was already deleted before step 6 cleanup,
+  (5) fall back to the manual sequence when `gh` is unavailable,
+  (6) confirm PR state as Merged via `gh pr view` in Phase 5.
+- **E2** — `task-merge/evals/train.json` — trigger-training eval set (≥ 20 entries).
+- **E3** — `task-merge/eval-viewer/` — copy shared eval-viewer pattern.
+- **E4** — `task-merge/scripts/validate_skill.py` — per-skill validation wrapper.
+- **E5** — Update `scripts/ci-validate.sh` to include `task-merge` in the eval pass.
+
+#### Workstream F — SDD Docs Phase 15
+
+- Update `specs/spec-index.md` with SPEC-080–SPEC-084.
+- Update `specs/tasks.md` with Phase 15 tasks.
+- Update `specs/validation.md` with Phase 15 validation gates.
+- Update `specs/decisions.md` with DEC-029 (persona evaluation for `task-merge`).
+- Snapshot Phase 14 → `specs/phases/phase-14/` and rotate root files.
+- Cut `v1.15.0` release.
+
+### Target Directory Structure
+
+```text
+task-merge/
+├── SKILL.md                              # LLM-facing instructions, ≤ 500 lines (rewritten)
+├── references/
+│   ├── review-checklist.md               # B1
+│   ├── merge-strategies.md               # B2
+│   ├── companion-skills.md               # B3
+│   └── troubleshooting.md                # B4
+├── templates/
+│   ├── review-report.md                  # C1
+│   └── final-report.md                   # C2
+├── evals/
+│   ├── evals.json                        # E1
+│   └── train.json                        # E2
+├── eval-viewer/                          # E3 (shared pattern copy)
+└── scripts/
+    └── validate_skill.py                 # E4
+```
+
+### Non-Goals for Phase 15
+
+- Do **not** add support for squash-merge or fast-forward merge as defaults — rebase
+  remains the mandated merge strategy.
+- Do **not** add GitHub Actions CI integration specific to `task-merge`.
+- Do **not** change the skill's frontmatter `name` field.
+- Do **not** change the fundamental Phase 1–5 pipeline structure.
+
+### Dependencies
+
+- Phase 14 must be complete.
+- `skill-creator` must be activated before modifying `task-merge/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring any new agent YAML (§7.6).
+- DEC-029 (persona evaluation) must be recorded before D2 is authored.
+- Workstream B and the A2 fix must both be complete before Workstream A (A1) finalises,
+  as the rewrite must incorporate the branch-cleanup fix.
+
+### Exit Criteria
+
+- [ ] `task-merge/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [ ] Phase 4 Step 6 uses `git branch --list <branch>` to check existence before `git branch -d <branch>`.
+- [ ] `task-merge/references/review-checklist.md`, `merge-strategies.md`, `companion-skills.md`, and `troubleshooting.md` exist.
+- [ ] `task-merge/templates/review-report.md` and `final-report.md` exist.
+- [ ] Companion skills cross-references are present in `task-merge/SKILL.md`.
+- [ ] DEC-029 recorded in `specs/decisions.md`.
+- [ ] If a new persona was created: `agents/task-merge-reviewer.yaml` exists and passes `scripts/validate_agent.py`.
+- [ ] `task-merge/evals/evals.json` contains 6 prompts including a local-branch-already-deleted scenario.
+- [ ] `task-merge/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `task-merge` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-029.
+- [ ] `specs/spec-index.md` updated with SPEC-080–SPEC-084.
+- [ ] `v1.15.0` tag published and GitHub release visible.
+
+---
+
+## Phase 16 — `task-commit` Skill Enhancement
+
+**Target Release:** v1.16.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 15 complete (v1.15.0 released)
+
+### Objectives
+
+- Slim `task-commit/SKILL.md` to ≤ 500 lines by extracting supporting content into
+  companion reference and template files, following the `external-references/persona-creator/`
+  directory pattern.
+- Add companion skills cross-references to `qa-go`, `qa-rust`, `qa-python`, `git-workflows`,
+  `github-cli`, `release-publish`, and `release-prepare`.
+- Evaluate agent personas from `agents/` for reuse; author new personas (via `persona-creator`)
+  if a subagent role would meaningfully improve the commit workflow.
+- Add eval infrastructure so `task-commit` participates in the CI eval gate.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Activate `skill-creator` before modifying (per DEC-007 and §7.5). Rewrite
+  `task-commit/SKILL.md` to ≤ 500 lines. Move the commit message format guide and PR
+  body template into reference/template files. Keep the nine steps lean and
+  cross-reference companion files for additional detail.
+  Add a **Companion Skills** section listing:
+  - `git-workflows` — commit message conventions, branch strategy, push troubleshooting
+  - `github-cli` — PR creation, base branch detection, PR body construction
+  - `qa-go` / `qa-rust` / `qa-python` — re-confirming verification passed before commit
+  - `release-prepare` / `release-publish` — when the commit feeds a release
+  Version bumped to `"1.16.0"` in frontmatter.
+
+#### Workstream B — Reference Files
+
+Directory: `task-commit/references/`
+
+- **B1** — `task-commit/references/commit-message-guide.md` — conventional commit format
+  reference: type taxonomy, scope guidelines, subject-line rules, body/footer conventions,
+  cross-referencing `git-workflows/reference/commits.md` as the upstream authoritative source.
+- **B2** — `task-commit/references/pr-creation-guide.md` — PR body structure, base branch
+  detection (`git branch -r | grep -E 'origin/main|origin/master'`), `create_pull_request`
+  tool vs. `gh pr create` fallback, and cross-reference to `github-cli` skill.
+- **B3** — `task-commit/references/companion-skills.md` — concise catalogue of companion
+  skills with invocation patterns.
+- **B4** — `task-commit/references/troubleshooting.md` — common failures: no upstream set,
+  non-fast-forward push rejection, PR creation unavailable, unexpected files in diff.
+
+#### Workstream C — Templates
+
+- **C1** — `task-commit/templates/commit-message.md` — annotated commit message template
+  (cross-references `git-workflows/templates/commit-message.txt` as upstream source).
+- **C2** — `task-commit/templates/pr-body.md` — template for the pull request body
+  (task ID, goal, summary of changes, verification status link).
+
+#### Workstream D — Agent Personas
+
+- **D1 — Evaluation:** Review `agents/quick-commit-agent.yaml` (headless commit + push
+  delegate) and `agents/git-workflows-runner.yaml` (local Git hygiene). Assess whether
+  `task-commit` can delegate its commit + push steps to `quick-commit-agent` or
+  `git-workflows-runner` without duplication. Record in `specs/decisions.md` as **DEC-030**.
+
+- **D2 — New Persona (if warranted):** If DEC-030 concludes that a `task-commit` specific
+  persona is needed (e.g., one that handles the full nine-step workflow including PR
+  creation), activate `persona-creator` and author `agents/task-commit-agent.yaml`.
+
+#### Workstream E — Eval Infrastructure
+
+- **E1** — `task-commit/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) commit and push on a clean feature branch,
+  (2) flag unexpected files in the diff and wait for user input,
+  (3) create a PR via `create_pull_request` tool,
+  (4) fall back to `gh pr create` when the tool is unavailable,
+  (5) detect that `task-verify` has not been run and stop,
+  (6) handle a push rejection (no upstream set) by retrying with `--set-upstream`.
+- **E2** — `task-commit/evals/train.json` — trigger-training eval set (≥ 20 entries).
+- **E3** — `task-commit/eval-viewer/` — copy shared eval-viewer pattern.
+- **E4** — `task-commit/scripts/validate_skill.py` — per-skill validation wrapper.
+- **E5** — Update `scripts/ci-validate.sh` to include `task-commit` in the eval pass.
+
+#### Workstream F — SDD Docs Phase 16
+
+- Update `specs/spec-index.md` with SPEC-085–SPEC-089.
+- Update `specs/tasks.md` with Phase 16 tasks.
+- Update `specs/validation.md` with Phase 16 validation gates.
+- Update `specs/decisions.md` with DEC-030 (persona evaluation for `task-commit`).
+- Snapshot Phase 15 → `specs/phases/phase-15/` and rotate root files.
+- Cut `v1.16.0` release.
+
+### Target Directory Structure
+
+```text
+task-commit/
+├── SKILL.md                              # LLM-facing instructions, ≤ 500 lines (rewritten)
+├── references/
+│   ├── commit-message-guide.md           # B1
+│   ├── pr-creation-guide.md              # B2
+│   ├── companion-skills.md               # B3
+│   └── troubleshooting.md                # B4
+├── templates/
+│   ├── commit-message.md                 # C1
+│   └── pr-body.md                        # C2
+├── evals/
+│   ├── evals.json                        # E1
+│   └── train.json                        # E2
+├── eval-viewer/                          # E3 (shared pattern copy)
+└── scripts/
+    └── validate_skill.py                 # E4
+```
+
+### Non-Goals for Phase 16
+
+- Do **not** change the nine-step commit workflow structure.
+- Do **not** integrate a CI runner specific to `task-commit`.
+- Do **not** change the skill's frontmatter `name` field.
+- Do **not** duplicate `git-workflows/reference/commits.md` — cross-reference it instead.
+
+### Dependencies
+
+- Phase 15 must be complete.
+- `skill-creator` must be activated before modifying `task-commit/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring any new agent YAML (§7.6).
+- DEC-030 (persona evaluation) must be recorded before D2 is authored.
+- `git-workflows/reference/commits.md` must exist (delivered in Phase 13) before B1 is written.
+
+### Exit Criteria
+
+- [ ] `task-commit/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [ ] `task-commit/references/commit-message-guide.md`, `pr-creation-guide.md`, `companion-skills.md`, and `troubleshooting.md` exist.
+- [ ] `task-commit/templates/commit-message.md` and `pr-body.md` exist.
+- [ ] Companion skills cross-references are present in `task-commit/SKILL.md`.
+- [ ] DEC-030 recorded in `specs/decisions.md`.
+- [ ] If a new persona was created: `agents/task-commit-agent.yaml` exists and passes `scripts/validate_agent.py`.
+- [ ] `task-commit/evals/evals.json` contains 6 prompts.
+- [ ] `task-commit/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `task-commit` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-030.
+- [ ] `specs/spec-index.md` updated with SPEC-085–SPEC-089.
+- [ ] `v1.16.0` tag published and GitHub release visible.
+
+---
+
+## Phase 17 — `task-implement` Skill Enhancement
+
+**Target Release:** v1.17.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 16 complete (v1.16.0 released)
+
+### Objectives
+
+- Slim `task-implement/SKILL.md` to ≤ 500 lines by extracting supporting content into
+  companion reference files, following the `external-references/persona-creator/` directory
+  pattern.
+- Add companion skills cross-references to `qa-go`, `qa-rust`, `qa-python`, `git-workflows`,
+  `github-cli`, `release-publish`, and `release-prepare`.
+- Evaluate agent personas from `agents/` for reuse; author new personas (via `persona-creator`)
+  if a subagent role would meaningfully improve the implementation workflow.
+- Add eval infrastructure so `task-implement` participates in the CI eval gate.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Activate `skill-creator` before modifying (per DEC-007 and §7.5). Rewrite
+  `task-implement/SKILL.md` to ≤ 500 lines. Move the detailed step-by-step tool selection
+  guidance and dependency checking heuristics to reference files.
+  Add a **Companion Skills** section listing:
+  - `git-workflows` — branch strategy, commit conventions (referenced at report time)
+  - `github-cli` — PR context for dependency look-up
+  - `qa-go` / `qa-rust` / `qa-python` — running per-step verification commands
+  - `release-prepare` / `release-publish` — when the implemented task feeds a release
+  Version bumped to `"1.17.0"` in frontmatter.
+
+#### Workstream B — Reference Files
+
+Directory: `task-implement/references/`
+
+- **B1** — `task-implement/references/implementation-guide.md` — detailed tool-selection
+  guide: when to use `apply_diff` vs `search_and_replace` vs `write_file`, how to read
+  context before writing, minimal-change discipline, and deviation reporting.
+- **B2** — `task-implement/references/dependency-checking.md` — how to evaluate task
+  Dependencies fields, how to detect incomplete predecessor tasks, and escalation paths.
+- **B3** — `task-implement/references/companion-skills.md` — catalogue of companion skills
+  with invocation patterns for each phase of implementation.
+- **B4** — `task-implement/references/troubleshooting.md` — common failures: task ID not
+  found, spec file missing, dependency task incomplete, unexpected file state, step
+  verification failure.
+
+#### Workstream C — Templates
+
+- **C1** — `task-implement/templates/todo-list.md` — annotated example of a task todo list
+  structure (`[-]` / `[x]` convention, one item per task step, final `Run verification` item).
+- **C2** — `task-implement/templates/completion-report.md` — template for the Step 6
+  completion report (files created/modified, verification output, deviations, next step).
+
+#### Workstream D — Agent Personas
+
+- **D1 — Evaluation:** Review all existing `agents/` personas for relevance to the
+  implementation workflow. Specifically assess whether `agents/sdd-snapshot-agent.yaml` or
+  `agents/sdd-status-analyzer.yaml` could be used to read task state or dependency status.
+  Record in `specs/decisions.md` as **DEC-031**.
+
+- **D2 — New Persona (if warranted):** If DEC-031 concludes that an implementation assistant
+  persona would add value (e.g., a headless agent that reads a task block and returns a
+  structured implementation plan with file list, steps, and expected verification commands),
+  activate `persona-creator` and author `agents/task-implement-assistant.yaml`.
+
+#### Workstream E — Eval Infrastructure
+
+- **E1** — `task-implement/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) locate a task by ID and implement all steps,
+  (2) stop when a dependency task is incomplete and name the blocking task,
+  (3) read a target file before editing (never overwrite blind),
+  (4) apply a minimal change (no unrelated refactoring),
+  (5) mark each step `[-]` then `[x]` correctly in the todo list,
+  (6) run verification commands and report a failure with diagnosis.
+- **E2** — `task-implement/evals/train.json` — trigger-training eval set (≥ 20 entries).
+- **E3** — `task-implement/eval-viewer/` — copy shared eval-viewer pattern.
+- **E4** — `task-implement/scripts/validate_skill.py` — per-skill validation wrapper.
+- **E5** — Update `scripts/ci-validate.sh` to include `task-implement` in the eval pass.
+
+#### Workstream F — SDD Docs Phase 17
+
+- Update `specs/spec-index.md` with SPEC-090–SPEC-094.
+- Update `specs/tasks.md` with Phase 17 tasks.
+- Update `specs/validation.md` with Phase 17 validation gates.
+- Update `specs/decisions.md` with DEC-031 (persona evaluation for `task-implement`).
+- Snapshot Phase 16 → `specs/phases/phase-16/` and rotate root files.
+- Cut `v1.17.0` release.
+
+### Target Directory Structure
+
+```text
+task-implement/
+├── SKILL.md                              # LLM-facing instructions, ≤ 500 lines (rewritten)
+├── references/
+│   ├── implementation-guide.md           # B1
+│   ├── dependency-checking.md            # B2
+│   ├── companion-skills.md               # B3
+│   └── troubleshooting.md                # B4
+├── templates/
+│   ├── todo-list.md                      # C1
+│   └── completion-report.md              # C2
+├── evals/
+│   ├── evals.json                        # E1
+│   └── train.json                        # E2
+├── eval-viewer/                          # E3 (shared pattern copy)
+└── scripts/
+    └── validate_skill.py                 # E4
+```
+
+### Non-Goals for Phase 17
+
+- Do **not** change the six-step implementation workflow structure.
+- Do **not** add language-specific code generation logic — keep `task-implement` language-agnostic.
+- Do **not** integrate a CI runner specific to `task-implement`.
+- Do **not** change the skill's frontmatter `name` field.
+
+### Dependencies
+
+- Phase 16 must be complete.
+- `skill-creator` must be activated before modifying `task-implement/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring any new agent YAML (§7.6).
+- DEC-031 (persona evaluation) must be recorded before D2 is authored.
+
+### Exit Criteria
+
+- [ ] `task-implement/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [ ] `task-implement/references/implementation-guide.md`, `dependency-checking.md`, `companion-skills.md`, and `troubleshooting.md` exist.
+- [ ] `task-implement/templates/todo-list.md` and `completion-report.md` exist.
+- [ ] Companion skills cross-references are present in `task-implement/SKILL.md`.
+- [ ] DEC-031 recorded in `specs/decisions.md`.
+- [ ] If a new persona was created: `agents/task-implement-assistant.yaml` exists and passes `scripts/validate_agent.py`.
+- [ ] `task-implement/evals/evals.json` contains 6 prompts.
+- [ ] `task-implement/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `task-implement` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-031.
+- [ ] `specs/spec-index.md` updated with SPEC-090–SPEC-094.
+- [ ] `v1.17.0` tag published and GitHub release visible.
+
+---
+
+## Phase 18 — `task-verify` Skill Enhancement
+
+**Target Release:** v1.18.0
+**Status:** 🔲 Planned
+**Depends On:** Phase 17 complete (v1.17.0 released)
+
+### Objectives
+
+- Slim `task-verify/SKILL.md` to ≤ 500 lines by extracting supporting content into
+  companion reference files, following the `external-references/persona-creator/` directory
+  pattern.
+- Add companion skills cross-references to `qa-go`, `qa-rust`, `qa-python`, `git-workflows`,
+  `github-cli`, `release-publish`, and `release-prepare`.
+- Evaluate agent personas from `agents/` for reuse; author new personas (via `persona-creator`)
+  if a subagent role would meaningfully improve the verification workflow. The language-specific
+  QA runner personas (`go-qa-runner`, `rust-qa-runner`, `python-qa-runner`) are prime candidates
+  for delegation from the verify phase.
+- Add eval infrastructure so `task-verify` participates in the CI eval gate.
+
+### Deliverables
+
+#### Workstream A — SKILL.md Rewrite
+
+- **A1** — Activate `skill-creator` before modifying (per DEC-007 and §7.5). Rewrite
+  `task-verify/SKILL.md` to ≤ 500 lines. Move the toolchain detection heuristics and
+  verbose command examples into reference files.
+  Add a **Companion Skills** section listing:
+  - `qa-go` — delegate Go test and vet runs; spawn `go-qa-runner` for parallel execution
+  - `qa-rust` — delegate Cargo test and Clippy runs; spawn `rust-qa-runner`
+  - `qa-python` — delegate pytest and ruff runs; spawn `python-qa-runner`
+  - `git-workflows` — pre-merge hygiene checks alongside verify
+  - `github-cli` — check CI workflow run status as a verify gate
+  - `release-prepare` / `release-publish` — when verify is a release pre-flight
+  Version bumped to `"1.18.0"` in frontmatter.
+
+#### Workstream B — Reference Files
+
+Directory: `task-verify/references/`
+
+- **B1** — `task-verify/references/toolchain-detection.md` — heuristics for identifying
+  the project's test toolchain: Makefile targets, `package.json` scripts, `pyproject.toml`
+  tool sections, `go.mod` presence, `Cargo.toml` presence, fallback order, and how to
+  report ambiguity.
+- **B2** — `task-verify/references/parallel-verification.md` — strategy for spawning
+  independent test suites as parallel subagents: which test targets can safely run in
+  parallel, how to collect results, fail-fast semantics, and integration with QA runner
+  agents (`go-qa-runner`, `rust-qa-runner`, `python-qa-runner`).
+- **B3** — `task-verify/references/companion-skills.md` — catalogue of companion skills
+  with invocation patterns: when to invoke each QA runner agent, when to use `github-cli`
+  for CI status, and when `release-prepare` verification applies.
+- **B4** — `task-verify/references/troubleshooting.md` — common failures: missing expected
+  files, test command not found, flaky tests, partial test suite failure, coverage delta
+  reporting, lint/vet failures vs. test failures.
+
+#### Workstream C — Templates
+
+- **C1** — `task-verify/templates/verification-report.md` — template for the Step 5
+  verification report (per-command ✅ / ❌, full suite result, lint result, failure
+  details with file path and line number, coverage delta, readiness conclusion).
+
+#### Workstream D — Agent Personas
+
+- **D1 — Evaluation:** Assess whether the existing language-specific QA runner personas
+  (`agents/go-qa-runner.yaml`, `agents/rust-qa-runner.yaml`, `agents/python-qa-runner.yaml`)
+  can be directly delegated to from the `task-verify` Phase 4 step (Broader Test Suite).
+  Also assess `agents/git-workflows-runner.yaml` for pre-verify branch hygiene.
+  Record in `specs/decisions.md` as **DEC-032**.
+
+- **D2 — New Persona (if warranted):** If DEC-032 concludes that a language-agnostic
+  verification coordinator persona would provide value — one that detects the toolchain
+  and dispatches to the appropriate QA runner — activate `persona-creator` and author
+  `agents/task-verify-coordinator.yaml`. The persona must accept a repository path,
+  detect the active toolchain, delegate to the appropriate QA runner agent, and return
+  a consolidated structured verification report.
+
+#### Workstream E — Eval Infrastructure
+
+- **E1** — `task-verify/evals/evals.json` — 6 execution-quality eval prompts covering:
+  (1) verify a Go task with passing tests,
+  (2) detect a missing expected file and stop with a clear report,
+  (3) run a task verification command that fails and diagnose the error,
+  (4) detect the toolchain from `pyproject.toml` and run the correct commands,
+  (5) spawn parallel subagents for independent test suites,
+  (6) report a coverage delta when the test runner provides it.
+- **E2** — `task-verify/evals/train.json` — trigger-training eval set (≥ 20 entries).
+- **E3** — `task-verify/eval-viewer/` — copy shared eval-viewer pattern.
+- **E4** — `task-verify/scripts/validate_skill.py` — per-skill validation wrapper.
+- **E5** — Update `scripts/ci-validate.sh` to include `task-verify` in the eval pass.
+
+#### Workstream F — SDD Docs Phase 18
+
+- Update `specs/spec-index.md` with SPEC-095–SPEC-099.
+- Update `specs/tasks.md` with Phase 18 tasks.
+- Update `specs/validation.md` with Phase 18 validation gates.
+- Update `specs/decisions.md` with DEC-032 (persona evaluation for `task-verify`).
+- Snapshot Phase 17 → `specs/phases/phase-17/` and rotate root files.
+- Cut `v1.18.0` release.
+
+### Target Directory Structure
+
+```text
+task-verify/
+├── SKILL.md                              # LLM-facing instructions, ≤ 500 lines (rewritten)
+├── references/
+│   ├── toolchain-detection.md            # B1
+│   ├── parallel-verification.md          # B2
+│   ├── companion-skills.md               # B3
+│   └── troubleshooting.md                # B4
+├── templates/
+│   └── verification-report.md            # C1
+├── evals/
+│   ├── evals.json                        # E1
+│   └── train.json                        # E2
+├── eval-viewer/                          # E3 (shared pattern copy)
+└── scripts/
+    └── validate_skill.py                 # E4
+```
+
+### Non-Goals for Phase 18
+
+- Do **not** change the five-step verification workflow structure.
+- Do **not** add language-specific QA logic inline — delegate to QA skill companions instead.
+- Do **not** integrate a CI runner specific to `task-verify`.
+- Do **not** change the skill's frontmatter `name` field.
+
+### Dependencies
+
+- Phase 17 must be complete.
+- `skill-creator` must be activated before modifying `task-verify/SKILL.md` (§7.5).
+- `persona-creator` must be activated before authoring any new agent YAML (§7.6).
+- DEC-032 (persona evaluation) must be recorded before D2 is authored.
+- Phase 10, 11, and 12 QA runner agents (`go-qa-runner.yaml`, `rust-qa-runner.yaml`,
+  `python-qa-runner.yaml`) must exist (already delivered) for D1 evaluation and D2 authoring.
+
+### Exit Criteria
+
+- [ ] `task-verify/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [ ] `task-verify/references/toolchain-detection.md`, `parallel-verification.md`, `companion-skills.md`, and `troubleshooting.md` exist.
+- [ ] `task-verify/templates/verification-report.md` exists.
+- [ ] Companion skills cross-references (`qa-go`, `qa-rust`, `qa-python`, `git-workflows`, `github-cli`, `release-prepare`, `release-publish`) are present in `task-verify/SKILL.md`.
+- [ ] DEC-032 recorded in `specs/decisions.md`.
+- [ ] If a new persona was created: `agents/task-verify-coordinator.yaml` exists and passes `scripts/validate_agent.py`.
+- [ ] `task-verify/evals/evals.json` contains 6 prompts.
+- [ ] `task-verify/evals/train.json` contains ≥ 20 entries.
+- [ ] `scripts/ci-validate.sh` includes `task-verify` in its eval pass.
+- [ ] `specs/decisions.md` contains DEC-032.
+- [ ] `specs/spec-index.md` updated with SPEC-095–SPEC-099.
+- [ ] `v1.18.0` tag published and GitHub release visible.
