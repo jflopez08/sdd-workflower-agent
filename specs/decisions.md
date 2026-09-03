@@ -1236,16 +1236,16 @@ Create `agents/python-qa-runner.yaml` as a Python-verdict headless persona. The 
  
  ---
  
- ## DEC-025: Persona Architecture Decision — Two Focused Git/GH Personas
+## DEC-026: Persona Architecture Decision — Two Focused Git/GH Personas
 
 - **Date:** Phase 13
 - **Status:** Accepted
 - **Scope:** Architecture — agent persona creation and boundaries
-- **Related Docs:** [`plan.md §Phase 13 Workstream E`](plan.md), [`tasks.md T13-10`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files)
+- **Related Docs:** [`plan.md §Phase 13 Workstream E`](plan.md), [`tasks.md T13-10`](tasks.md), [`tasks.md T13-11`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files)
 
 ### Context
 
-Phase 13 Workstream E requires the creation of automated runner personas to support Git and GitHub workflows. During design, we must choose whether to build a single monolithic agent that handles both local Git and GitHub remote commands, or to split them into focused specialist sub-agents. 
+Phase 13 Workstream E requires the creation of automated runner personas to support Git and GitHub workflows. During design, we must choose whether to build a single monolithic agent that handles both local Git and GitHub remote commands, or to split them into focused specialist sub-agents.
 
 A three-criterion framework was applied:
 
@@ -1275,6 +1275,50 @@ Create two dedicated agent personas with a hard boundary:
 
 ### Consequences
 
-- `agents/git-workflows-runner.yaml` is created.
-- `agents/gh-workflows-runner.yaml` will be created in T13-11.
-- Both agents will be validated with `scripts/validate_agent.py` to ensure they meet the structural standards.
+- `agents/git-workflows-runner.yaml` is created in T13-10.
+- `agents/gh-workflows-runner.yaml` is created in T13-11.
+- Both agents are validated with `scripts/validate_agent.py` to ensure they meet the structural standards.
+
+---
+
+## DEC-027: `quick-commit` delegation strategy — when to spawn `quick-commit-agent`
+
+- **Date:** Phase 13
+- **Status:** Accepted
+- **Scope:** Architecture — skill-to-agent delegation
+- **Related Docs:** [`tasks.md T13-11`](tasks.md), [`DEC-022`](#dec-022-quick-commit-agent-persona-headless-commit-delegate), [`quick-commit/SKILL.md`](../quick-commit/SKILL.md)
+
+### Context
+
+`quick-commit/SKILL.md` handles ad-hoc commits directly in the main agent context. With the introduction of `agents/quick-commit-agent.yaml` in DEC-022, a question arises: when should the `quick-commit` skill delegate to the headless agent subagent vs. running commit steps inline?
+
+The three-criterion framework from DEC-017 was applied:
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — Delegating to `quick-commit-agent` isolates commit side-effects (staging, committing, pushing) from the parent context. If the agent errors, the parent context is unaffected. |
+| Context size savings | ✅ Pass — Offloading the commit loop to a subagent frees the parent context from tracking intermediate git output when the user only needs the final commit SHA and push result. |
+| Idempotency | ✅ Pass — The agent performs a single atomic commit + push and returns a structured result. Re-running is safe as long as the working tree state is the same. |
+
+**Verdict: Delegate to `quick-commit-agent` for non-interactive, single-shot commit-and-push operations.**
+
+### Decision
+
+The `quick-commit` skill MUST delegate to `agents/quick-commit-agent.yaml` via `spawn_subagent` when **all** of the following conditions are met:
+
+1. The user invokes `/quick-commit` explicitly (or an equivalent trigger phrase).
+2. The working tree has changes that are clearly unambiguous — no unexpected artefacts or secrets flagged.
+3. The push target is a non-protected branch (or the user has already confirmed the protected-branch advisory).
+
+When any condition is not met (ambiguous changes, secrets detected, protected-branch advisory pending), the skill runs inline to preserve interactive confirmation capability.
+
+### Alternatives Considered
+
+- **Always delegate** — Rejected. Delegation removes the ability to surface interactive confirmations (e.g., protected-branch advisory, flagged artefacts) before staging.
+- **Never delegate** — Rejected. Inline execution inflates the parent context with git output when the user only needs the commit result.
+
+### Consequences
+
+- `quick-commit` skill uses `spawn_subagent` with `agents/quick-commit-agent.yaml` for clean, single-shot commit-and-push operations.
+- Interactive confirmation steps (protected-branch advisory, artefact flagging) remain inline in the skill.
+- `scripts/validate_agent.py` must continue to exit 0 for `agents/quick-commit-agent.yaml`.
