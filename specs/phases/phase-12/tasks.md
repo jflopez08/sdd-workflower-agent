@@ -65,7 +65,7 @@ v1.12.0 release.
 | T12-17 | Update `scripts/ci-validate.sh` to include `python-qa` | F | [x] |
 | T12-18 | Update SDD docs (decisions, risks, validation, spec-index) | G | [x] |
 | T12-19 | Snapshot Phase 11 and rotate root files | G | [x] |
-| T12-20 | Cut Release `v1.12.0` | G | [ ] |
+| T12-20 | Cut Release `v1.12.0` | G | [x] |
 
 ---
 
