@@ -59,7 +59,7 @@ v1.12.0 release.
 | T12-11 | Create `python-qa/scripts/run_checks.sh` | D | [x] |
 | T12-12 | Create `agents/python-qa-runner.yaml` | E | [x] |
 | T12-13 | Create `python-qa/evals/evals.json` | F | [x] |
-| T12-14 | Create `python-qa/evals/train.json` | F | [ ] |
+| T12-14 | Create `python-qa/evals/train.json` | F | [x] |
 | T12-15 | Copy eval-viewer into `python-qa/eval-viewer/` | F | [ ] |
 | T12-16 | Create `python-qa/scripts/validate_skill.py` | F | [ ] |
 | T12-17 | Update `scripts/ci-validate.sh` to include `python-qa` | F | [ ] |

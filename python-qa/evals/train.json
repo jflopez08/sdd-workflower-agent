@@ -1,0 +1,138 @@
+[
+  {
+    "query": "Write pytest tests for this Python function",
+    "trigger": true
+  },
+  {
+    "query": "Set up ruff linting for my Python project",
+    "trigger": true
+  },
+  {
+    "query": "Add type hints and configure mypy",
+    "trigger": true
+  },
+  {
+    "query": "Create parametrized test cases with pytest",
+    "trigger": true
+  },
+  {
+    "query": "Configure pre-commit hooks for Python",
+    "trigger": true
+  },
+  {
+    "query": "Add pytest fixtures to my test suite",
+    "trigger": true
+  },
+  {
+    "query": "How do I improve test coverage in my Python project?",
+    "trigger": true
+  },
+  {
+    "query": "Set up mypy strict mode for my Python codebase",
+    "trigger": true
+  },
+  {
+    "query": "Configure ruff to replace flake8 and black in my project",
+    "trigger": true
+  },
+  {
+    "query": "Write parametrized pytest tests with @pytest.mark.parametrize",
+    "trigger": true
+  },
+  {
+    "query": "Add a GitHub Actions workflow that runs pytest and ruff",
+    "trigger": true
+  },
+  {
+    "query": "Set up pyright for type checking in my Python project",
+    "trigger": true
+  },
+  {
+    "query": "How do I mock dependencies in pytest using unittest.mock?",
+    "trigger": true
+  },
+  {
+    "query": "Configure pytest-cov to generate a coverage report",
+    "trigger": true
+  },
+  {
+    "query": "Fix these mypy type errors in my Python module",
+    "trigger": true
+  },
+  {
+    "query": "Add async tests with pytest-asyncio to my Python project",
+    "trigger": true
+  },
+  {
+    "query": "Set up a Makefile target that runs ruff check and mypy",
+    "trigger": true
+  },
+  {
+    "query": "Write integration tests for my Python HTTP service",
+    "trigger": true
+  },
+  {
+    "query": "How do I use @pytest.fixture with scope='session' in Python?",
+    "trigger": true
+  },
+  {
+    "query": "Configure ruff.toml with the E, W, F, I, and B rule groups",
+    "trigger": true
+  },
+  {
+    "query": "Add snapshot testing with syrupy to my pytest test suite",
+    "trigger": true
+  },
+  {
+    "query": "How do I annotate a function that accepts a list of TypedDicts?",
+    "trigger": true
+  },
+  {
+    "query": "Run ruff format --check on my Python project and fix formatting issues",
+    "trigger": true
+  },
+  {
+    "query": "Set up hypothesis for property-based testing in Python",
+    "trigger": true
+  },
+  {
+    "query": "Write doc tests for my public Python API functions",
+    "trigger": true
+  },
+  {
+    "query": "Deploy my Python application to Kubernetes",
+    "trigger": false
+  },
+  {
+    "query": "Set up golangci-lint for my Go project",
+    "trigger": false
+  },
+  {
+    "query": "Write unit tests for my React component",
+    "trigger": false
+  },
+  {
+    "query": "Fix the 500 error in my Python Django app — the database query is failing",
+    "trigger": false
+  },
+  {
+    "query": "Implement a REST API endpoint in FastAPI",
+    "trigger": false
+  },
+  {
+    "query": "Generate a commit message for my Python refactor",
+    "trigger": false
+  },
+  {
+    "query": "Create a Jira ticket for this Python bug",
+    "trigger": false
+  },
+  {
+    "query": "Add ESLint to my TypeScript project",
+    "trigger": false
+  },
+  {
+    "query": "Configure clippy for my Rust project",
+    "trigger": false
+  }
+]
