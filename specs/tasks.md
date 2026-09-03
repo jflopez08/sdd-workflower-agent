@@ -51,7 +51,7 @@ v1.12.0 release.
 | T12-03 | Create `python-qa/references/linting-config.md` | B | [x] |
 | T12-04 | Create `python-qa/references/ci-templates.md` | B | [x] |
 | T12-05 | Create `python-qa/references/type-annotation-guide.md` | B | [x] |
-| T12-06 | Create `python-qa/templates/test_module.py` | C | [ ] |
+| T12-06 | Create `python-qa/templates/test_module.py` | C | [x] |
 | T12-07 | Create `python-qa/templates/ruff.toml` | C | [ ] |
 | T12-08 | Create `python-qa/templates/mypy.ini` | C | [ ] |
 | T12-09 | Create `python-qa/templates/pre-commit-config.yaml` | C | [ ] |
