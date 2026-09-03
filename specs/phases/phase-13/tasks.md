@@ -6,7 +6,7 @@
 
 **Target Release:** `v1.13.0`
 
-**Status:** ✅ Complete (T13-20 deferred to release task)
+**Status:** ✅ Complete
 
 ---
 
@@ -67,7 +67,7 @@ Workstream G closes the phase with SDD docs updates and the v1.13.0 release.
 | T13-17 | Update `quick-commit/references/subagent-guide.md` (H4) | H | [x] |
 | T13-18 | Update SDD docs (decisions, risks, validation, spec-index) | G | [x] |
 | T13-19 | Snapshot Phase 12 and rotate root files | G | [x] |
-| T13-20 | Cut Release `v1.13.0` | G | [ ] |
+| T13-20 | Cut Release `v1.13.0` | G | [x] |
 
 ---
 

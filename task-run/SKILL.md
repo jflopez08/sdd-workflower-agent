@@ -7,7 +7,7 @@ description: >
   Stops at any failure and requires explicit user confirmation before committing.
 metadata:
   author: Product Excellence Office
-  version: "1.12.0"
+  version: "1.13.0"
   display_name: Task Run
   short_description: Full end-to-end pipeline for a tasks.md task — implement, verify, confirm, then commit and open a PR.
   iconName: run
