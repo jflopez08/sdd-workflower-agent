@@ -272,10 +272,18 @@ Idempotent script that installs ruff, mypy, and pytest into the active virtual e
 Must be cross-platform (macOS + Linux). Implements the interface defined in
 [`plan.md §bootstrap_qa.sh Interface`](plan.md:1970).
 
+**Virtual environment handling:**
+The script must check the `VIRTUAL_ENV` environment variable before creating a new venv.
+If `VIRTUAL_ENV` is set, install packages into the already-active venv instead of creating `.venv`.
+Only create `.venv` when no venv is active and `--venv` is not supplied. This avoids the
+path-conflict risk documented as R-15 in `specs/risk-register.md`.
+
 **Acceptance criteria:**
 - File exists and is executable (`chmod +x`)
 - Accepts `--project-dir <path>` and `--venv <path>` flags
 - Accepts `--dry-run` flag; prints `[DRY RUN]` lines without writing
+- Accepts `--force` flag; allows overwriting existing `ruff.toml`/`mypy.ini` (without `--force` those writes are skipped)
+- If `VIRTUAL_ENV` is set, installs into the active venv — does **not** create `.venv`
 - Exits 0 when venv is active and packages are installed
 - Skips existing `ruff.toml`/`mypy.ini` with `[SKIP]` message; never overwrites without `--force`
 - Exits 1 if `python3` not found
@@ -293,6 +301,13 @@ Runs `ruff check .`, `ruff format --check .`, `mypy .`, and `pytest --tb=short`;
 on any failure with a `[PASS]` / `[FAIL]` per-check summary. Implements the interface defined in
 [`plan.md §run_checks.sh Interface`](plan.md:1988).
 
+**Virtual environment note:**
+This script does not manage venv activation — it expects `ruff`, `mypy`, and `pytest` to be
+available on `PATH` (i.e. the caller has already activated a venv or installed tools system-wide).
+If a required tool is missing, print `ERROR: <tool> not found — run bootstrap_qa.sh first, or
+activate your venv` and exit 1. Do **not** invoke `python3 -m venv` or `pip install` from within
+this script.
+
 **Acceptance criteria:**
 - File exists and is executable
 - Accepts `--project-dir <path>` flag
@@ -300,6 +315,7 @@ on any failure with a `[PASS]` / `[FAIL]` per-check summary. Implements the inte
 - Outputs `[PASS]` or `[FAIL]` prefix for each check
 - Exits 0 only when all checks in scope pass
 - Exits 1 with summary when one or more checks fail
+- Exits 1 with a clear `ERROR: <tool> not found` message if `ruff`, `mypy`, or `pytest` is absent from `PATH`
 
 ---
 
@@ -382,10 +398,14 @@ Copy the shared eval-viewer pattern from `scripts/eval-viewer/` into `python-qa/
 
 **Description:**
 Per-skill validation wrapper matching the pattern in `sdd-docs/scripts/validate_skill.py`.
+This script delegates to `scripts/validate-skill.sh` (which handles its own temporary venv
+for `pyyaml` internally). `validate_skill.py` itself must use **stdlib only** (`json`, `re`,
+`subprocess`, `sys`, `pathlib`) — no third-party imports, no venv required to run it.
 
 **Acceptance criteria:**
 - File exists
-- `python3 python-qa/scripts/validate_skill.py` exits 0
+- Uses stdlib only — no `import yaml`, no third-party dependencies
+- `python3 python-qa/scripts/validate_skill.py` exits 0 without any venv activation
 
 ---
 
@@ -395,10 +415,12 @@ Per-skill validation wrapper matching the pattern in `sdd-docs/scripts/validate_
 **Depends on:** T12-16
 
 **Description:**
-Add `python-qa` to the eval validation pass in `scripts/ci-validate.sh`.
+Add `python-qa` to the `sdd_skills` array in `scripts/ci-validate.sh` so it is included in the
+structure validation pass (`validate-skill.sh`). The CI script already manages its own temporary
+venv for `pyyaml` — no additional venv wiring is needed.
 
 **Acceptance criteria:**
-- `grep 'python-qa' scripts/ci-validate.sh` returns a match
+- `python-qa` appears in the `sdd_skills` array in `scripts/ci-validate.sh` (not just any line — use `grep 'sdd_skills' -A 20 scripts/ci-validate.sh | grep 'python-qa'` to confirm)
 - `./scripts/ci-validate.sh` exits 0 after the update
 
 ---

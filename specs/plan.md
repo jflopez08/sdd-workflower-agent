@@ -1932,8 +1932,12 @@ bash rust-qa/scripts/run_checks.sh [--workspace <path>] [--scope unit|clippy|all
 - **D1** — `python-qa/scripts/bootstrap_qa.sh` — idempotent script that installs ruff, mypy,
   and pytest into the active virtual environment (or creates one at `.venv`); writes template
   config files if absent; installs pre-commit hooks. Must be cross-platform (macOS + Linux).
+  Checks `VIRTUAL_ENV` first — if set, installs into the active venv rather than creating `.venv`
+  (R-15 mitigation). Accepts `--force` to overwrite existing config files.
 - **D2** — `python-qa/scripts/run_checks.sh` — runs `ruff check .`, `ruff format --check .`,
   `mypy .`, and `pytest --tb=short`; exits non-zero on any failure with a per-check summary.
+  Does **not** manage venv activation; expects tools on `PATH`. Exits 1 with a clear
+  `ERROR: <tool> not found` message when a required tool is absent.
 
 #### Workstream E — Agent Persona
 
@@ -1952,8 +1956,12 @@ bash rust-qa/scripts/run_checks.sh [--workspace <path>] [--scope unit|clippy|all
   an edge-case-heavy function.
 - **F2** — `python-qa/evals/train.json` — trigger-training eval set (≥ 20 entries).
 - **F3** — `python-qa/eval-viewer/` — copy shared eval-viewer pattern.
-- **F4** — `python-qa/scripts/validate_skill.py` — per-skill validation wrapper.
-- **F5** — Update `scripts/ci-validate.sh` to include `python-qa` in the eval pass.
+- **F4** — `python-qa/scripts/validate_skill.py` — per-skill validation wrapper; stdlib-only
+  (`json`, `re`, `subprocess`, `sys`, `pathlib`) — no third-party deps, no venv required.
+  Delegates to `scripts/validate-skill.sh`, which manages its own temporary venv for `pyyaml`.
+- **F5** — Update `scripts/ci-validate.sh` to add `python-qa` to the `sdd_skills` array so
+  `validate-skill.sh` runs against it. The CI script already owns its temporary venv — no
+  additional venv wiring is needed.
 
 #### Workstream G — SDD Docs Phase 12
 
@@ -1971,7 +1979,12 @@ bash rust-qa/scripts/run_checks.sh [--workspace <path>] [--scope unit|clippy|all
 
 ```bash
 # Usage
-bash python-qa/scripts/bootstrap_qa.sh [--project-dir <path>] [--venv <path>] [--dry-run]
+bash python-qa/scripts/bootstrap_qa.sh [--project-dir <path>] [--venv <path>] [--dry-run] [--force]
+
+# Venv resolution order (first match wins):
+#   1. $VIRTUAL_ENV is set      → install into the active venv
+#   2. --venv <path> supplied   → use (or create) the specified path
+#   3. default                  → create/use <project-dir>/.venv
 
 # Exit codes
 0   Bootstrap complete (or already up-to-date)
@@ -1982,7 +1995,7 @@ bash python-qa/scripts/bootstrap_qa.sh [--project-dir <path>] [--venv <path>] [-
 [DRY RUN] Would create venv: <project-dir>/.venv
 [DRY RUN] Would install: ruff mypy pytest pytest-cov
 [DRY RUN] Would write: <project-dir>/ruff.toml (template)
-[SKIP] ruff.toml already exists — not overwriting
+[SKIP] ruff.toml already exists — not overwriting (use --force to overwrite)
 ```
 
 #### `python-qa/scripts/run_checks.sh` Interface
@@ -2007,16 +2020,19 @@ bash python-qa/scripts/run_checks.sh [--project-dir <path>] [--scope unit|lint|t
 | Scenario | Behaviour |
 |----------|-----------|
 | `bootstrap_qa.sh` run with no active venv and `python3` not on PATH | Exits 1 with message: `ERROR: python3 not found; install Python 3.9 or later` |
-| `bootstrap_qa.sh` detects existing `ruff.toml` or `mypy.ini` | Skips write, prints `[SKIP]`; never overwrites without `--force` |
-| `run_checks.sh` invoked when no venv is active and no system install of ruff/mypy/pytest | Exits 1 with hint: `Run bootstrap_qa.sh first, or activate your venv` |
+| `bootstrap_qa.sh` detects existing `ruff.toml` or `mypy.ini` | Skips write, prints `[SKIP] <file> already exists — not overwriting (use --force to overwrite)`; never overwrites without `--force` |
+| `bootstrap_qa.sh` run while `VIRTUAL_ENV` is set | Installs packages into the active venv; does not create `.venv`; prints `[INFO] Using active venv: $VIRTUAL_ENV` |
+| `run_checks.sh` invoked when `ruff`, `mypy`, or `pytest` is not on PATH | Exits 1 with message: `ERROR: <tool> not found — run bootstrap_qa.sh first, or activate your venv` |
 | `mypy` reports errors in a third-party library with missing stubs | Prints note pointing to `references/linting-config.md` for the `[[mypy.overrides]]` pattern; does not suppress errors automatically |
+| `validate_skill.py` run without a venv | Runs successfully — stdlib only, no third-party deps required |
 
 ### Risks
 
 | ID | Risk | Severity | Probability | Mitigation |
 |----|------|----------|-------------|------------|
-| R-15 | `bootstrap_qa.sh` creates a venv at `.venv` that conflicts with an existing project venv at a different path | M | M | Script checks for `VIRTUAL_ENV` env var first; if set, installs into the active venv rather than creating `.venv` |
+| R-15 | `bootstrap_qa.sh` creates a venv at `.venv` that conflicts with an existing project venv at a different path | M | M | Script checks `VIRTUAL_ENV` env var first; if set, installs into the active venv rather than creating `.venv`. `--venv <path>` gives explicit override. |
 | R-16 | `ruff.toml` template rules are incompatible with legacy Python 2-era code in the project | L | L | Template documents the `target-version` field; `references/linting-config.md` covers per-file ignore patterns for legacy files |
+| R-17 | Developer runs `run_checks.sh` without activating a venv, causing silent tool-not-found errors | L | M | `run_checks.sh` pre-flight checks each required tool (`ruff`, `mypy`, `pytest`) with `command -v`; exits 1 with an actionable message before running any checks |
 
 ### Non-Goals for Phase 12
 
