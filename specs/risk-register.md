@@ -49,6 +49,8 @@
 | [R-12](#r-12-go-qa-runner-non-compiling-module) | `go-qa-runner` invoked against a module that does not compile | M | M | 🟡 Monitored | `run_checks.sh` runs `go build ./...` pre-flight; agent schema includes Blocking Issues section; T10-09, T10-10 delivered | [V-R12](#validation-gate-v-r12) |
 | [R-13](#r-13-clippy-version-divergence) | `clippy.toml` lint entry unsupported by installed `clippy` version | M | M | 🟡 Monitored | Template header documents minimum Rust toolchain version; `bootstrap_qa.sh` ensures toolchain components present; T11-07, T11-10 delivered | [V-R13](#validation-gate-v-r13) |
 | [R-14](#r-14-rust-qa-runner-non-compiling-workspace) | `rust-qa-runner` invoked against a workspace that does not compile | M | M | 🟡 Monitored | `run_checks.sh` runs `cargo check` pre-flight; agent schema includes `blocking_issues` section; T11-11, T11-12 delivered | [V-R14](#validation-gate-v-r14) |
+| [R-15](#r-15-bootstrap_qash-venv-path-conflict) | `bootstrap_qa.sh` creates `.venv` that conflicts with project's existing venv | M | M | 🟡 Monitored | Script checks `VIRTUAL_ENV` first; `--venv <path>` provides explicit override; T12-10 delivered | [V-R15](#validation-gate-v-r15) |
+| [R-16](#r-16-ruff-target-version-incompatibility) | `ruff.toml` template rules incompatible with legacy Python 2-era code | L | L | 🔵 Accepted | Template documents `target-version` field; `references/linting-config.md` covers per-file ignore patterns; T12-07, T12-03 delivered | [V-R16](#validation-gate-v-r16) |
 
 ---
 
@@ -342,5 +344,56 @@
 |-------|----------|--------|----------|
 | `run_checks.sh` runs `cargo check` as first check | `cargo check` step present and exits non-zero on failure | ✅ PASS | Delivered in T11-11 |
 | `agents/rust-qa-runner.yaml` includes `blocking_issues` in output schema | Field present in agent YAML | ✅ PASS | Delivered in T11-12 |
+
+---
+
+### R-15: `bootstrap_qa.sh` venv path conflict
+
+- **Severity:** M | **Probability:** M | **Status:** 🟡 Monitored
+- **Description:** `bootstrap_qa.sh` defaults to creating a virtual environment at
+  `<project-dir>/.venv`. If the project already uses a venv at a different path (e.g.
+  `venv/`, `.virtualenv/`, or a path managed by `pyenv-virtualenv`), running the script
+  without flags will create a second, conflicting venv and install packages into the wrong
+  location.
+- **Mitigation:** The script inspects `$VIRTUAL_ENV` first; if set, it installs packages
+  into the active venv rather than creating `.venv`. The `--venv <path>` flag provides an
+  explicit override. Prints `[INFO] Using active venv: $VIRTUAL_ENV` when deferring to the
+  environment variable. T12-10 (`bootstrap_qa.sh`) delivered the control.
+- **Residual risk:** Medium. Projects that do not activate a venv before running the script
+  and do not pass `--venv` will still get a `.venv` at the project root. The `references/`
+  docs and `--dry-run` mode make the behaviour transparent.
+- **Introduced:** Phase 12
+
+#### Validation Gate V-R15
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `bootstrap_qa.sh` checks `$VIRTUAL_ENV` before creating `.venv` | `VIRTUAL_ENV` check present and skips creation when set | ✅ PASS | Delivered in T12-10 |
+| `bootstrap_qa.sh` accepts `--venv <path>` flag | Flag handled in argument parsing | ✅ PASS | Delivered in T12-10 |
+
+---
+
+### R-16: `ruff.toml` target-version incompatibility
+
+- **Severity:** L | **Probability:** L | **Status:** 🔵 Accepted
+- **Description:** The `python-qa/templates/ruff.toml` sets `target-version = "py311"`.
+  Projects targeting Python 3.8 or earlier may see `ruff` reject rules that are not
+  available for their target version, or apply rules that produce false positives against
+  legacy syntax.
+- **Mitigation:** The template includes a comment documenting the `target-version` field
+  and directs users to update it to match their project's minimum supported Python version.
+  `references/linting-config.md` covers per-file ignore patterns for legacy files.
+  T12-07 (`ruff.toml`) and T12-03 (`linting-config.md`) delivered the controls.
+- **Residual risk:** Low. The risk only affects teams that copy the template without reading
+  the inline comment. The `--dry-run` flag on `bootstrap_qa.sh` makes the template write
+  transparent before it occurs.
+- **Introduced:** Phase 12
+
+#### Validation Gate V-R16
+
+| Check | Required | Result | Evidence |
+|-------|----------|--------|----------|
+| `python-qa/templates/ruff.toml` documents `target-version` field | Comment present pointing users to update the value | ✅ PASS | Delivered in T12-07 |
+| `python-qa/references/linting-config.md` covers per-file ignore patterns | Section on per-file overrides present | ✅ PASS | Delivered in T12-03 |
 
 ---

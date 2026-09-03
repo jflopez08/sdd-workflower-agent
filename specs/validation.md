@@ -27,8 +27,8 @@
 | V12-02 | T12-01 | `wc -l python-qa/SKILL.md` ≤ 500 | ⬜ PENDING | |
 | V12-03 | T12-01 | `./scripts/ci-validate.sh` passes on `python-qa/SKILL.md` | ⬜ PENDING | |
 | V12-04 | T12-01 | `python-qa/SKILL.md` frontmatter `version` is `"1.12.0"` | ⬜ PENDING | |
-| V12-05 | T12-18 | `specs/spec-index.md` contains SPEC-063 through SPEC-067 | ⬜ PENDING | |
-| V12-06 | T12-18 | `specs/risk-register.md` contains R-15 and R-16 | ⬜ PENDING | |
+| V12-05 | T12-18 | `specs/spec-index.md` contains SPEC-063 through SPEC-067 | ✅ PASS | Delivered in T12-18 |
+| V12-06 | T12-18 | `specs/risk-register.md` contains R-15 and R-16 | ✅ PASS | Delivered in T12-18 |
 | V12-07 | T12-19 | `git tag --list v1.12.0` returns `v1.12.0` | ⬜ PENDING | |
 | V12-08 | T12-19 | `cat VERSION` returns `1.12.0` | ⬜ PENDING | |
 

@@ -97,6 +97,11 @@ Use this file to quickly answer:
 | SPEC-060 | `rust-qa` templates (`unit_test.rs`, `clippy.toml`, `rustfmt.toml`, `criterion_bench.rs`) | Implemented | Phase 11 (v1.11.0) | [`plan.md §Phase 11 Workstream C`](plan.md), [`rust-qa/templates/`](../rust-qa/templates/) |
 | SPEC-061 | `rust-qa` scripts (`bootstrap_qa.sh`, `run_checks.sh`) | Implemented | Phase 11 (v1.11.0) | [`plan.md §Phase 11 Workstream D`](plan.md), [`rust-qa/scripts/`](../rust-qa/scripts/) |
 | SPEC-062 | `rust-qa-runner` agent persona and eval infrastructure | Implemented | Phase 11 (v1.11.0) | [`plan.md §Phase 11 Workstreams E+F`](plan.md), [`agents/rust-qa-runner.yaml`](../agents/rust-qa-runner.yaml), [`rust-qa/evals/`](../rust-qa/evals/), [`decisions.md DEC-024`](decisions.md) |
+| SPEC-063 | `python-qa/SKILL.md` rewrite (≤ 500 lines, version 1.12.0) | Implemented | Phase 12 (v1.12.0) | [`plan.md §Phase 12 Workstream A`](plan.md), [`python-qa/SKILL.md`](../python-qa/SKILL.md) |
+| SPEC-064 | `python-qa` reference files (`testing-patterns.md`, `linting-config.md`, `ci-templates.md`, `type-annotation-guide.md`) | Implemented | Phase 12 (v1.12.0) | [`plan.md §Phase 12 Workstream B`](plan.md), [`python-qa/references/`](../python-qa/references/) |
+| SPEC-065 | `python-qa` templates (`test_module.py`, `ruff.toml`, `mypy.ini`, `pre-commit-config.yaml`) | Implemented | Phase 12 (v1.12.0) | [`plan.md §Phase 12 Workstream C`](plan.md), [`python-qa/templates/`](../python-qa/templates/) |
+| SPEC-066 | `python-qa` scripts (`bootstrap_qa.sh`, `run_checks.sh`) | Implemented | Phase 12 (v1.12.0) | [`plan.md §Phase 12 Workstream D`](plan.md), [`python-qa/scripts/`](../python-qa/scripts/) |
+| SPEC-067 | `python-qa-runner` agent persona and eval infrastructure | Implemented | Phase 12 (v1.12.0) | [`plan.md §Phase 12 Workstreams E+F`](plan.md), [`agents/python-qa-runner.yaml`](../agents/python-qa-runner.yaml), [`python-qa/evals/`](../python-qa/evals/), [`decisions.md DEC-025`](decisions.md) |
 
 ---
 
@@ -309,3 +314,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   (reference files), SPEC-060 (templates), SPEC-061 (scripts), SPEC-062 (`rust-qa-runner`
   persona + eval infrastructure) as Implemented Phase 11 items. Added R-13 and R-14 to
   `risk-register.md`. DEC-024 (`rust-qa-runner`) recorded in `decisions.md`.
+- **v2.7** (Phase 12 close, T12-18): Added SPEC-063 (`python-qa/SKILL.md` rewrite), SPEC-064
+  (reference files), SPEC-065 (templates), SPEC-066 (scripts), SPEC-067 (`python-qa-runner`
+  persona + eval infrastructure) as Implemented Phase 12 items. Added R-15 and R-16 to
+  `risk-register.md`. DEC-025 (`python-qa-runner`) recorded in `decisions.md`.
