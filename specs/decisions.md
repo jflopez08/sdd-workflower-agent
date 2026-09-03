@@ -1175,3 +1175,63 @@ Create `agents/rust-qa-runner.yaml` as a Rust-verdict headless persona. The pers
 - `scripts/validate_agent.py` must exit 0 after the persona is created.
 
 ---
+
+## DEC-025: `python-qa-runner` agent persona — headless Python QA delegate
+
+- **Date:** Phase 12
+- **Status:** Accepted
+- **Scope:** Architecture — agent persona creation
+- **Related Docs:** [`plan.md §Phase 12 Workstream E`](plan.md), [`tasks.md T12-12`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-023`](#dec-023-go-qa-runner-agent-persona-headless-go-qa-delegate)
+
+### Context
+
+Phase 12 Workstream E requires an agent persona (`agents/python-qa-runner.yaml`) that the
+`python-qa` skill can delegate QA execution to without carrying full check-runner logic in the
+parent skill context. The agent wraps `python-qa/scripts/run_checks.sh` and returns a structured
+QA report. This mirrors the pattern established in DEC-023 for the Go QA runner and DEC-024 for
+the Rust QA runner.
+
+The three-criterion framework from DEC-017 was applied:
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — accepts `project_root` and `scope`; returns `test_results`, `ruff_findings`, `type_errors`, `format_issues`, `coverage`, and `blocking_issues`. Parent needs only the structured result to decide next steps. |
+| Context size savings | ✅ Pass — keeps check-runner logic and output parsing outside parent skills; reduces context pressure when `python-qa` SKILL.md is already loaded alongside project files. |
+| Idempotency | ✅ Pass — `run_checks.sh` is read-only (no venv modification, no file writes); if it exits non-zero the agent reports the failure without partial state; caller can retry or abort cleanly. |
+
+**Verdict: Go.**
+
+### Decision
+
+Create `agents/python-qa-runner.yaml` as a Python-verdict headless persona. The persona:
+
+- Accepts: `project_root` (string), `scope` (string — `unit | lint | types | all`).
+- Runs: `bash python-qa/scripts/run_checks.sh --project-dir <project_root> --scope <scope>`.
+- Returns structured result:
+  ```json
+  {
+    "test_results": "...",
+    "ruff_findings": "...",
+    "type_errors": "...",
+    "format_issues": "...",
+    "coverage": "...",
+    "blocking_issues": "..."
+  }
+  ```
+- Constrains against all destructive operations: no venv activation/destruction, no file
+  deletion, no pip commands of any kind, no `git` commands of any kind.
+
+### Alternatives Considered
+
+- **Inline logic in `python-qa` SKILL.md** — Rejected; embedding check-runner parsing in the
+  skill inflates the SKILL.md body and violates the 500-line limit (DEC-013). Agent delegation
+  keeps each file focused.
+
+### Consequences
+
+- `agents/python-qa-runner.yaml` is created in T12-12.
+- The agent can be invoked via `spawn_subagent` from `python-qa` skill to run checks
+  concurrently with other work.
+- `scripts/validate_agent.py` must exit 0 after the persona is created.
+
+---
