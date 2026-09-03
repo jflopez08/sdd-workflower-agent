@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "prompt": "I have a Python function `def calculate_discount(price: float, pct: float) -> float` that applies a percentage discount — it clamps the percentage to [0, 100] and returns the discounted price. Write pytest tests using fixtures and @pytest.mark.parametrize to cover: valid discounts, zero discount, 100% discount, clamping a percentage below 0, and clamping a percentage above 100.",
+    "expected_output": "A test file with a @pytest.fixture providing a base price, and a @pytest.mark.parametrize decorator supplying (pct, expected) pairs for all five scenarios. Each parametrized case calls calculate_discount(price, pct) and asserts the result with pytest.approx for float comparisons. A separate test uses pytest.raises to verify that non-numeric input raises TypeError.",
+    "expectations": [
+      "Defines at least one @pytest.fixture (e.g. a base price or a factory fixture)",
+      "Uses @pytest.mark.parametrize with at least 5 parameter sets covering valid discount, zero, 100%, negative clamp, and over-100 clamp",
+      "Assertions use pytest.approx for floating-point comparisons",
+      "Test function names follow the pattern test_<function>_<scenario>_<expected>",
+      "Does not write a separate top-level test function per case instead of parametrizing",
+      "Imports pytest and the function under test at the top of the file"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "My Python project has no linting configured. Walk me through setting up ruff from scratch — installation, a minimal pyproject.toml or ruff.toml config, and a Makefile target to run both lint and format checks.",
+    "expected_output": "Step-by-step instructions: install ruff via pip (pip install ruff) or add it to dev dependencies. Create a [tool.ruff] section in pyproject.toml (or a standalone ruff.toml) with line-length, target-version, and a [tool.ruff.lint] section enabling at least the E, W, F, I, and B rule groups. Add a Makefile lint target running `ruff check .` and a format target running `ruff format --check .`. Explain that ruff replaces flake8, isort, and black.",
+    "expectations": [
+      "Provides a concrete installation command (pip install ruff or pyproject.toml dev dependency)",
+      "Creates a [tool.ruff] config section with line-length and target-version",
+      "Creates a [tool.ruff.lint] section with a select list enabling at least E, W, F, and I rule groups",
+      "Adds a Makefile lint target that runs ruff check . (optionally with --fix) and a format check that runs ruff format --check .",
+      "Explains that ruff consolidates flake8, isort, and black into a single tool",
+      "Does not suggest running ruff without any configuration as the final setup"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "I have an existing Python module `src/processor.py` with several functions that have no type annotations. Add type hints to the public functions and configure mypy to enforce strict typing. Show me the annotated functions and the mypy config.",
+    "expected_output": "Annotated versions of the functions using Python 3.10+ union syntax (X | Y) or typing module types. A [tool.mypy] section in pyproject.toml with python_version, disallow_untyped_defs = true, warn_return_any = true, and strict_equality = true. A [[tool.mypy.overrides]] section relaxing rules for tests.*. The command `mypy src/` to verify. Explanation of common annotation patterns: list[str], dict[str, int], Optional (as X | None), and Callable.",
+    "expectations": [
+      "Adds return type annotations and parameter annotations to all public functions shown",
+      "Uses modern Python 3.10+ union syntax (str | None) or typing.Optional where appropriate",
+      "Creates a [tool.mypy] config section with at least python_version, disallow_untyped_defs = true, and warn_return_any = true",
+      "Adds a [[tool.mypy.overrides]] section to relax strictness for test files",
+      "Shows the mypy . or mypy src/ command to verify",
+      "Explains at least one annotation pattern (Optional/None, list, dict, or Callable)"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "Walk me through configuring pre-commit hooks for a Python project so that ruff check, ruff format --check, and mypy run automatically before every commit.",
+    "expected_output": "Install pre-commit (pip install pre-commit or add to dev dependencies). Create a .pre-commit-config.yaml using the astral-sh/ruff-pre-commit repo for two hooks (ruff for linting with --fix and ruff-format for formatting) and a local or mirror-repo hook for mypy. Run `pre-commit install` to register the hooks. Explain that hooks block the commit on failure and show the output. Optionally show `pre-commit run --all-files` to test the config before the first commit.",
+    "expectations": [
+      "Provides a concrete installation command for pre-commit (pip install pre-commit or dev dependency)",
+      "Creates a .pre-commit-config.yaml with at least three hooks: ruff check, ruff format --check, and mypy",
+      "Uses the astral-sh/ruff-pre-commit repo or language: system hooks for ruff",
+      "Includes pre-commit install to register the hooks with Git",
+      "Explains that failing hooks block the commit and display the error",
+      "Shows pre-commit run --all-files as the command to test the config immediately"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "mypy output:\n\nsrc/api/client.py:34: error: Argument 1 to \"get_user\" has incompatible type \"int | None\"; expected \"int\"  [arg-type]\nsrc/api/client.py:51: error: Item \"None\" of \"str | None\" has no attribute \"upper\"  [union-attr]\nsrc/models/record.py:12: error: Function is missing a return type annotation  [no-untyped-def]\nsrc/models/record.py:28: error: Incompatible return value type (got \"str\", expected \"int\")  [return-value]\n\nExplain what each mypy error means and provide the concrete fix for each one.",
+    "expected_output": "Four distinct explanations with fixes: (1) arg-type — get_user expects int but receives int | None; fix is to guard with `if user_id is None: return` or narrow with `assert user_id is not None` before the call; (2) union-attr — the variable is str | None so calling .upper() is unsafe when it is None; fix is to add a None guard (`if value is not None: value.upper()`) or use `(value or '').upper()`; (3) no-untyped-def — the function has no return type annotation; fix is to add `-> ReturnType:`; (4) return-value — the function is annotated to return int but the implementation returns a str; fix is to return int(value) or correct the annotation.",
+    "expectations": [
+      "Explains arg-type error: get_user requires int but the argument can be None; shows a None guard or assertion to narrow the type before the call",
+      "Explains union-attr error: the value can be None so attribute access is unsafe; shows a None check or safe default to fix it",
+      "Explains no-untyped-def error: the function lacks a return type annotation; shows adding -> ReturnType: to the signature",
+      "Explains return-value error: the annotated return type and the actual returned value disagree; shows either correcting the return statement or the annotation",
+      "Provides a concrete code snippet fix for all four errors",
+      "Does not suggest adding `# type: ignore` comments as the primary resolution"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "I have a Python function `def parse_date(s: str) -> date` that handles many edge cases: empty string, invalid format, leap-year dates, dates before 1900, and dates with leading/trailing whitespace. Create parametrized pytest test cases covering all these edge cases, including both valid and invalid inputs.",
+    "expected_output": "A test file with @pytest.mark.parametrize covering at least 8 cases: a valid ISO date, a date with leading/trailing whitespace (expect success after strip or failure), an empty string (expect ValueError), an invalid format like '13/45/2024' (expect ValueError), a leap-year date like '2024-02-29' (expect success), a non-leap-year Feb 29 like '2023-02-29' (expect ValueError), a date before 1900 if applicable, and a None or wrong-type input (expect TypeError or ValueError). Uses pytest.raises as a context manager for all error cases and date equality assertions for success cases.",
+    "expectations": [
+      "Uses @pytest.mark.parametrize with at least 8 parameter sets",
+      "Covers at least these scenarios: valid ISO date, whitespace-padded input, empty string, invalid format, valid leap day, invalid Feb 29 on non-leap year",
+      "Uses pytest.raises as a context manager for all expected error cases (ValueError or TypeError)",
+      "Uses equality assertion (== or assert result == expected) for success cases",
+      "Parametrize IDs or parameter names make the test output readable (e.g. pytest.param(..., id='leap_day'))",
+      "Does not write a separate top-level test function for each edge case instead of parametrizing"
+    ]
+  }
+]
