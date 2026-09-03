@@ -8,7 +8,7 @@ description: >-
   "stash changes", "clean up branches", or "squash commits".
 metadata:
   author: Product Excellence Office
-  version: "1.11.0"
+  version: "1.12.0"
   display_name: Git Workflows
   short_description: Guides Git operations — branching, commits, rebasing, conflict resolution, and repo maintenance — with safe defaults.
   iconName: wrench
