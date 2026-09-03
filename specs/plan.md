@@ -2393,7 +2393,7 @@ bash git-workflows/scripts/clean_branches.sh [--base <branch>] [--stale-days <n>
 - [ ] `git-workflows/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
 - [ ] `git-workflows/reference/branching.md`, `commits.md`, `pull-requests.md`, and `troubleshooting.md` exist.
 - [ ] `git-workflows/templates/commit-message.txt`, `pr-description.md`, and `.gitmessage` exist.
-- [ ] `git-workflows/scripts/setup_hooks.sh` exits 0 on a fresh repository and skips existing hooks.
+- [x] `git-workflows/scripts/setup_hooks.sh` exits 0 on a fresh repository and skips existing hooks.
 - [ ] `git-workflows/scripts/validate_commit.sh` exits 0 on a valid Conventional Commits message and non-zero on malformed messages.
 - [ ] `git-workflows/scripts/clean_branches.sh` exits 0 in dry-run mode and lists merged branches correctly.
 - [ ] `agents/git-workflows-runner.yaml` (local Git only) exists and passes `scripts/validate_agent.py`.
