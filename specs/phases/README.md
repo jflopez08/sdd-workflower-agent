@@ -56,11 +56,18 @@ At the close of each phase:
 | Phase 10 | `go-qa` Skill Enhancement | ✅ Complete | v1.9.0 → v1.10.0 | `specs/phases/phase-10/` |
 | Phase 11 | `rust-qa` Skill Enhancement | ✅ Complete | v1.10.0 → v1.11.0 | `specs/phases/phase-11/` |
 | Phase 12 | `python-qa` Skill Enhancement | ✅ Complete | v1.11.0 → v1.12.0 | `specs/phases/phase-12/` |
-| Phase 13 | `git-workflows` Skill Enhancement | 🔧 In Progress | v1.12.0 → v1.13.0 | — |
+| Phase 13 | `git-workflows` Skill Enhancement | 🔒 Frozen | v1.12.0 → v1.13.0 | `specs/phases/phase-13/` |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 13 — `git-workflows` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-13/`
+- **Closed:** 2026-09-04
+- **Version:** v1.13.0 (pending release tag)
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 12 — `python-qa` Skill Enhancement
 
