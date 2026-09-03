@@ -61,7 +61,7 @@ Workstream G closes the phase with SDD docs updates and the v1.13.0 release.
 | T13-11 | Create `agents/gh-workflows-runner.yaml` | E | [x] |
 | T13-12 | Create `git-workflows/evals/evals.json` and `train.json` | F | [x] |
 | T13-13 | Add eval-viewer, `validate_skill.py`, and update `ci-validate.sh` | F | [x] |
-| T13-14 | Update `quick-commit/SKILL.md` with cross-references (H1) | H | [ ] |
+| T13-14 | Update `quick-commit/SKILL.md` with cross-references (H1) | H | [x] |
 | T13-15 | Align `validate_commit.py` with `validate_commit.sh` (H2) | H | [ ] |
 | T13-16 | Update `quick-commit/templates/commit-message.md` (H3) | H | [ ] |
 | T13-17 | Update `quick-commit/references/subagent-guide.md` (H4) | H | [ ] |

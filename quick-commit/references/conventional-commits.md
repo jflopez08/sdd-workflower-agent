@@ -1,13 +1,19 @@
 # Conventional Commits Reference
 
 > **quick-commit skill — commit message format, types, and annotated examples**
+>
+> **Full specification:** [`git-workflows/reference/commits.md`](../../git-workflows/reference/commits.md)
+> contains the complete Conventional Commits reference including the full type taxonomy, scope
+> guidelines, subject/body/footer rules, squash strategies, rebase workflows, and `git log` recipes.
+> The sections below are a concise summary; defer to that file for authoritative detail.
 
 ---
 
 ## Section 1 — Commit Types
 
 Every conventional commit message begins with a type that describes the nature of the change.
-The full list of recognised types is:
+The types below are a summary; see `git-workflows/reference/commits.md` §Type Taxonomy for the
+authoritative list:
 
 | Type       | Purpose |
 |------------|---------|
@@ -339,4 +345,5 @@ created with mixed tab/space indentation.
 ---
 
 *This document supports validation gates V9-09, V9-10, and V9-11, and is referenced by
-`quick-commit/templates/commit-message.md` (T9-04).*
+`quick-commit/templates/commit-message.md` (T9-04). For the full specification, see
+[`git-workflows/reference/commits.md`](../../git-workflows/reference/commits.md).*

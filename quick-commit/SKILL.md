@@ -80,8 +80,9 @@ was cancelled — the staged changes are preserved locally.
 
 **Any other branch:** Confirm the branch name and continue without a warning.
 
-> **Reference:** `references/branch-strategy.md` documents which branch patterns trigger the
-> advisory and explains the bypass guidance in full.
+> **Reference:** `git-workflows/reference/branching.md` documents which branch patterns trigger
+> the advisory, the full branch-naming convention, and the bypass guidance in full.
+> `references/branch-strategy.md` remains available for a concise summary.
 
 ---
 
@@ -129,9 +130,11 @@ BREAKING CHANGE: /v1/commit is no longer served; migrate to /v2/commit
 
 Show the proposed message to the user and wait for approval before committing.
 
-> **Reference:** `references/conventional-commits.md` lists all types, scope conventions, and
-> common examples for this project. `scripts/validate_commit.py` can validate a message
-> before committing.
+> **Reference:** `git-workflows/reference/commits.md` is the canonical Conventional Commits
+> reference — full type taxonomy, scope guidelines, subject/body/footer rules, and annotated
+> examples. `references/conventional-commits.md` is a thin adapter that summarises the key
+> types and defers to `git-workflows/reference/commits.md` for the full specification.
+> `scripts/validate_commit.py` can validate a message before committing.
 
 ---
 
@@ -166,6 +169,10 @@ the divergence manually before retrying.
 ```bash
 git push --set-upstream origin <branch>
 ```
+
+> **Reference:** `git-workflows/reference/troubleshooting.md` contains detailed recovery
+> patterns for non-fast-forward rejections, missing upstream configuration, and other common
+> push failure modes.
 
 ---
 
