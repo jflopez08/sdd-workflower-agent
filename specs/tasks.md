@@ -43,7 +43,7 @@ gate.
 | T14-01 | Rewrite `task-run/SKILL.md` (≤ 500 lines, v1.14.0) | A | [ ] |
 | T14-02 | Create `task-run/references/pipeline-overview.md` | B | [x] |
 | T14-03 | Create `task-run/references/companion-skills.md` | B | [x] |
-| T14-04 | Create `task-run/references/verify-phase-guide.md` | B | [ ] |
+| T14-04 | Create `task-run/references/verify-phase-guide.md` | B | [x] |
 | T14-05 | Create `task-run/references/troubleshooting.md` | B | [ ] |
 | T14-06 | Create `task-run/templates/confirmation-pause.md` | C | [ ] |
 | T14-07 | Create `task-run/templates/final-report.md` | C | [ ] |
