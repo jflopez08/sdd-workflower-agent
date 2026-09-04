@@ -44,7 +44,7 @@ gate.
 | T14-02 | Create `task-run/references/pipeline-overview.md` | B | [x] |
 | T14-03 | Create `task-run/references/companion-skills.md` | B | [x] |
 | T14-04 | Create `task-run/references/verify-phase-guide.md` | B | [x] |
-| T14-05 | Create `task-run/references/troubleshooting.md` | B | [ ] |
+| T14-05 | Create `task-run/references/troubleshooting.md` | B | [x] |
 | T14-06 | Create `task-run/templates/confirmation-pause.md` | C | [ ] |
 | T14-07 | Create `task-run/templates/final-report.md` | C | [ ] |
 | T14-08 | Evaluate existing personas for `task-run` reuse (DEC-028) | D | [ ] |
