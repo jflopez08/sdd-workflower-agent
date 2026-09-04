@@ -41,7 +41,7 @@ gate.
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
 | T14-01 | Rewrite `task-run/SKILL.md` (≤ 500 lines, v1.14.0) | A | [ ] |
-| T14-02 | Create `task-run/references/pipeline-overview.md` | B | [ ] |
+| T14-02 | Create `task-run/references/pipeline-overview.md` | B | [x] |
 | T14-03 | Create `task-run/references/companion-skills.md` | B | [ ] |
 | T14-04 | Create `task-run/references/verify-phase-guide.md` | B | [ ] |
 | T14-05 | Create `task-run/references/troubleshooting.md` | B | [ ] |
