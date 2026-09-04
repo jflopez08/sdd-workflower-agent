@@ -49,7 +49,7 @@ gate.
 | T14-07 | Create `task-run/templates/final-report.md` | C | [x] |
 | T14-08 | Evaluate existing personas for `task-run` reuse (DEC-028) | D | [x] |
 | T14-09 | Author `agents/task-run-orchestrator.yaml` (if DEC-028 warrants) | D | N/A |
-| T14-10 | Create `task-run/evals/evals.json` (6 prompts) | E | [ ] |
+| T14-10 | Create `task-run/evals/evals.json` (6 prompts) | E | [x] |
 | T14-11 | Create `task-run/evals/train.json` (≥ 20 entries) | E | [ ] |
 | T14-12 | Copy shared `eval-viewer/` pattern into `task-run/eval-viewer/` | E | [ ] |
 | T14-13 | Create `task-run/scripts/validate_skill.py` | E | [ ] |

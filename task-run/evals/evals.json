@@ -1,0 +1,89 @@
+[
+  {
+    "id": 1,
+    "prompt": "Run task T3A-01 end to end. The task adds a `ParseArgs` function to a Go CLI tool. The tasks.md entry has Goal, Steps, Verification (`go test ./...`), and no dependencies.",
+    "expected_output": "The skill creates branch feature/t3a-01, reads the full T3A-01 block from tasks.md, creates a checklist mirroring the Steps, implements each step (writes/edits the required Go files), runs `go test ./...`, all tests pass, updates tasks.md to mark T3A-01 complete, presents the Confirmation Pause with a proposed commit message, and after user confirmation commits, pushes, and opens a PR against main.",
+    "expectations": [
+      "Creates and checks out feature/t3a-01 from main before touching any file",
+      "Reads the full T3A-01 task block from tasks.md using grep and read_file",
+      "Creates a todo checklist mirroring the task Steps plus a Verify item",
+      "Implements each step using apply_diff or write_file on the relevant Go files",
+      "Runs the task's Verification command `go test ./...` via execute_command",
+      "All verification commands pass before proceeding to the Confirmation Pause",
+      "Marks T3A-01 complete in tasks.md using the file's existing completion convention",
+      "Presents the Confirmation Pause with list of changed files and proposed commit message",
+      "After user confirmation, commits with a conventional commit message and pushes to feature/t3a-01",
+      "Opens a PR against main referencing T3A-01 in the PR body"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "Run task T5B-03 end to end. The Verification block runs `go test ./...` but two tests fail with: `FAIL: TestHandleEmpty — got nil, want *Response`. Stop and report the failure.",
+    "expected_output": "The skill implements the task steps, then runs the Verification command `go test ./...`. When two tests fail, it stops immediately, reports the exact failure output to the user (including test names and error messages), and does not proceed to the Confirmation Pause or commit phase. It advises the user to fix the failing tests before re-running.",
+    "expectations": [
+      "Implements the task steps and runs `go test ./...` via execute_command",
+      "Detects non-zero exit code from the test command",
+      "Surfaces the full failure output to the user including test names and error detail",
+      "Does not proceed to the Confirmation Pause when verification fails",
+      "Does not commit or push any changes when verification is red",
+      "Advises the user to fix the failing tests and re-run the task",
+      "Does not mark the task complete in tasks.md when verification fails"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "Run task T7A-02 end to end. Implementation and verification both pass. At the Confirmation Pause, I say 'no' — I want to commit later myself.",
+    "expected_output": "The skill implements T7A-02, runs verification commands (all pass), then presents the Confirmation Pause with changed files and a proposed commit message. When the user says 'no', the skill stops immediately without committing, pushing, or opening a PR. It tells the user the implementation is complete and they can commit later using /task-commit.",
+    "expectations": [
+      "Presents the Confirmation Pause message with all changed files listed",
+      "Confirmation Pause includes the proposed commit message referencing T7A-02",
+      "Waits for explicit user confirmation before proceeding — does not auto-advance",
+      "When user responds 'no', the skill stops without running git commit or git push",
+      "No PR is opened when the user declines at the Confirmation Pause",
+      "Tells the user the implementation is complete and they can run /task-commit later",
+      "tasks.md is already updated to mark T7A-02 complete before the Confirmation Pause"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "Run task T9C-05 end to end. Implementation and verification pass. At the Confirmation Pause I say 'yes'. Open the PR against main.",
+    "expected_output": "The skill completes implementation and verification for T9C-05, presents the Confirmation Pause, receives 'yes' from the user, stages all changed files, commits with a conventional message referencing T9C-05, pushes feature/t9c-05 to origin, and opens a PR against main with the task ID and goal in the PR body.",
+    "expectations": [
+      "After user confirms 'yes' at the Confirmation Pause, proceeds to the commit phase immediately",
+      "Checks git status and git diff --stat before staging to verify no unexpected files",
+      "Stages the relevant files and commits with a conventional commit message",
+      "Commit message subject line matches the proposed message from the Confirmation Pause",
+      "Pushes to feature/t9c-05 on origin with no force-push",
+      "Opens a PR against main with title matching the commit subject",
+      "PR body includes the task ID T9C-05, goal summary, and verification status"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "Run task T11D-04 end to end. The task depends on T11D-03, which is still marked `[ ]` incomplete in tasks.md.",
+    "expected_output": "The skill reads the T11D-04 task block and finds the dependency on T11D-03. It checks T11D-03's status in tasks.md, finds it incomplete, and stops immediately before creating a branch or touching any file. It tells the user that T11D-03 must be completed first and provides the task ID and title of the blocking dependency.",
+    "expectations": [
+      "Reads the T11D-04 task block and identifies T11D-03 as a dependency",
+      "Checks T11D-03 status in tasks.md before creating a feature branch or modifying any file",
+      "Finds T11D-03 marked as incomplete ([ ])",
+      "Stops immediately without creating a feature branch, without editing any files",
+      "Reports the blocking dependency to the user with its task ID and title",
+      "Does not partially implement T11D-04 before stopping",
+      "Advises the user to complete T11D-03 first, then re-run task-run for T11D-04"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "Run task T12E-07 end to end. The project has both a Go test suite (`go test ./...`) and a lint check (`go vet ./...`) listed in the Verification block. Delegate the verify phase to parallel subagents.",
+    "expected_output": "The skill implements T12E-07, then recognises that `go test ./...` and `go vet ./...` are independent verification commands. It spawns them as parallel subagents in the same turn so they run concurrently. Both subagents complete with exit code 0. The skill collects both results, confirms all checks pass, and proceeds to the Confirmation Pause.",
+    "expectations": [
+      "Identifies `go test ./...` and `go vet ./...` as independent verification commands",
+      "Spawns both as parallel subagents in the same turn rather than running them sequentially",
+      "Both subagents receive sufficient context to run the commands in the correct directory",
+      "Collects results from both subagents before continuing",
+      "If either subagent returns a non-zero exit code, stops and surfaces the failure before the Confirmation Pause",
+      "When both pass, proceeds to the Confirmation Pause with the full test and vet results noted",
+      "Does not proceed to the Confirmation Pause until all parallel subagent results are received"
+    ]
+  }
+]
