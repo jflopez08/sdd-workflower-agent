@@ -1322,3 +1322,45 @@ When any condition is not met (ambiguous changes, secrets detected, protected-br
 - `quick-commit` skill uses `spawn_subagent` with `agents/quick-commit-agent.yaml` for clean, single-shot commit-and-push operations.
 - Interactive confirmation steps (protected-branch advisory, artefact flagging) remain inline in the skill.
 - `scripts/validate_agent.py` must continue to exit 0 for `agents/quick-commit-agent.yaml`.
+
+---
+
+## DEC-028: `task-run` persona reuse evaluation — orchestrator vs. delegate strategy
+
+- **Date:** Phase 14
+- **Status:** Proposed
+- **Scope:** Architecture — agent persona evaluation for `task-run` pipeline
+- **Related Docs:** [`plan.md §Phase 14 Workstream D`](plan.md), [`tasks.md T14-08`](tasks.md), [`tasks.md T14-09`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-persona-disposition-framework)
+
+### Context
+
+Phase 14 Workstream D requires evaluating whether existing agent personas can be reused
+in the `task-run` pipeline (specifically in Phase 2 Verify and Phase 3 Commit), and whether
+a new `task-run-orchestrator` persona would add meaningful value.
+
+Candidate personas to evaluate:
+- `agents/git-workflows-runner.yaml` — local Git operations (setup hooks, validate commit, clean branches)
+- `agents/gh-workflows-runner.yaml` — GitHub remote operations (PR creation, CI status, review)
+- `agents/quick-commit-agent.yaml` — headless commit + push delegate
+- `agents/go-qa-runner.yaml`, `agents/rust-qa-runner.yaml`, `agents/python-qa-runner.yaml` — language-specific QA runners
+
+The three-criterion framework from DEC-017 must be applied:
+1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
+2. **Context size savings** — does offloading save meaningful context tokens?
+3. **Idempotency** — is re-running the delegated operation safe?
+
+### Decision
+
+> ⚠️ **Pending** — This entry is a placeholder. It will be finalized during task T14-08 execution.
+>
+> The verdict (go / no-go for `agents/task-run-orchestrator.yaml`) must be recorded here before T14-09 may proceed.
+
+### Alternatives to evaluate
+
+- **Reuse `quick-commit-agent` for Phase 3 Commit** — Likely viable. `quick-commit-agent` already handles commit + push; `task-run` could delegate the Commit phase to it directly.
+- **Reuse language QA runners for Phase 2 Verify** — Each runner is scoped to its language. Multi-suite projects may invoke multiple runners in parallel; single-suite projects can delegate directly.
+- **New `task-run-orchestrator` persona** — Only warranted if a single entry-point persona would provide meaningful sequencing value beyond what inline orchestration in the skill already provides.
+
+### Consequences
+
+> Consequences will be recorded when the verdict is confirmed.
