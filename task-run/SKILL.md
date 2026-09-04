@@ -7,7 +7,7 @@ description: >
   Stops at any failure and requires explicit user confirmation before committing.
 metadata:
   author: Product Excellence Office
-  version: "1.13.0"
+  version: "1.14.0"
   display_name: Task Run
   short_description: Full end-to-end pipeline for a tasks.md task — implement, verify, confirm, then commit and open a PR.
   iconName: run
@@ -25,6 +25,24 @@ Full pipeline orchestrator: implement → verify → commit. Runs all three phas
 a single context. Stops on any failure. Requires explicit confirmation before the commit phase.
 
 > **Subagent tip:** In Agent mode you have access to `spawn_subagent`. The verify phase (Phase 2) often involves multiple independent test commands (unit tests, vet/lint, integration tests) that can be run in parallel. If the project has clearly independent test suites, spawn each as a separate subagent in the same turn so they all run concurrently, then fail-fast if any returns a non-zero exit code. Do not parallelize steps that depend on each other (e.g., build must complete before tests can run).
+
+---
+
+## Companion Skills
+
+Delegate to these skills rather than reimplementing their logic inline. Full entries — when to
+invoke, which phase each serves, and example invocation patterns — are in
+[`task-run/references/companion-skills.md`](references/companion-skills.md).
+
+| Companion | Domain | Phase |
+|-----------|--------|-------|
+| `git-workflows` | Branching, commit conventions, pre-merge hygiene | Phase 0, Phase 3 |
+| `github-cli` | PR creation, CI status, review operations | Phase 3 |
+| `qa-go` | Go test runners, `go vet`, and lint | Phase 2 |
+| `qa-rust` | Rust test runners and Clippy | Phase 2 |
+| `qa-python` | Python test runners and linting | Phase 2 |
+| `release-prepare` | Next-version decision and release notes | Post Phase 3 |
+| `release-publish` | Tag creation and GitHub release publication | Post Phase 3 |
 
 ---
 
