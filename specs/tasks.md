@@ -46,7 +46,7 @@ gate.
 | T14-04 | Create `task-run/references/verify-phase-guide.md` | B | [x] |
 | T14-05 | Create `task-run/references/troubleshooting.md` | B | [x] |
 | T14-06 | Create `task-run/templates/confirmation-pause.md` | C | [x] |
-| T14-07 | Create `task-run/templates/final-report.md` | C | [ ] |
+| T14-07 | Create `task-run/templates/final-report.md` | C | [x] |
 | T14-08 | Evaluate existing personas for `task-run` reuse (DEC-028) | D | [ ] |
 | T14-09 | Author `agents/task-run-orchestrator.yaml` (if DEC-028 warrants) | D | [ ] |
 | T14-10 | Create `task-run/evals/evals.json` (6 prompts) | E | [ ] |
