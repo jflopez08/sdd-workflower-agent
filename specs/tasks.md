@@ -47,8 +47,8 @@ gate.
 | T14-05 | Create `task-run/references/troubleshooting.md` | B | [x] |
 | T14-06 | Create `task-run/templates/confirmation-pause.md` | C | [x] |
 | T14-07 | Create `task-run/templates/final-report.md` | C | [x] |
-| T14-08 | Evaluate existing personas for `task-run` reuse (DEC-028) | D | [ ] |
-| T14-09 | Author `agents/task-run-orchestrator.yaml` (if DEC-028 warrants) | D | [ ] |
+| T14-08 | Evaluate existing personas for `task-run` reuse (DEC-028) | D | [x] |
+| T14-09 | Author `agents/task-run-orchestrator.yaml` (if DEC-028 warrants) | D | N/A |
 | T14-10 | Create `task-run/evals/evals.json` (6 prompts) | E | [ ] |
 | T14-11 | Create `task-run/evals/train.json` (≥ 20 entries) | E | [ ] |
 | T14-12 | Copy shared `eval-viewer/` pattern into `task-run/eval-viewer/` | E | [ ] |
@@ -57,7 +57,7 @@ gate.
 | T14-15 | Update `specs/spec-index.md` (SPEC-075 – SPEC-079) | F | [ ] |
 | T14-16 | Update `specs/tasks.md` (this file) | F | [ ] |
 | T14-17 | Update `specs/validation.md` with Phase 14 gates | F | [ ] |
-| T14-18 | Record DEC-028 in `specs/decisions.md` | F | [ ] |
+| T14-18 | Record DEC-028 in `specs/decisions.md` | F | [x] |
 | T14-19 | Snapshot Phase 13 → `specs/phases/phase-13/` and cut v1.14.0 | F | [ ] |
 
 ---

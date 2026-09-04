@@ -1328,9 +1328,9 @@ When any condition is not met (ambiguous changes, secrets detected, protected-br
 ## DEC-028: `task-run` persona reuse evaluation — orchestrator vs. delegate strategy
 
 - **Date:** Phase 14
-- **Status:** Proposed
+- **Status:** Accepted
 - **Scope:** Architecture — agent persona evaluation for `task-run` pipeline
-- **Related Docs:** [`plan.md §Phase 14 Workstream D`](plan.md), [`tasks.md T14-08`](tasks.md), [`tasks.md T14-09`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-persona-disposition-framework)
+- **Related Docs:** [`plan.md §Phase 14 Workstream D`](plan.md), [`tasks.md T14-08`](tasks.md), [`tasks.md T14-09`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills)
 
 ### Context
 
@@ -1344,23 +1344,124 @@ Candidate personas to evaluate:
 - `agents/quick-commit-agent.yaml` — headless commit + push delegate
 - `agents/go-qa-runner.yaml`, `agents/rust-qa-runner.yaml`, `agents/python-qa-runner.yaml` — language-specific QA runners
 
-The three-criterion framework from DEC-017 must be applied:
+The three-criterion framework from DEC-017 was applied to each candidate and to the proposed
+`task-run-orchestrator` persona:
+
 1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
 2. **Context size savings** — does offloading save meaningful context tokens?
 3. **Idempotency** — is re-running the delegated operation safe?
 
+### Evaluation
+
+#### `agents/git-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable to `task-run` — scoped exclusively to local git checks (commit-lint, branch-audit, pre-merge); explicitly forbidden from writing, committing, or pushing. Cannot fulfil Phase 3 Commit responsibilities. |
+| Context size savings | ❌ Not applicable — Phase 2 Verify requires language-aware QA execution, not git-linting. No meaningful context savings for the `task-run` pipeline. |
+| Idempotency | ✅ Pass — read-only operations are inherently idempotent. |
+
+**Verdict for Phase 2 / Phase 3 reuse: No-go.** `git-workflows-runner` is not suited to either phase of `task-run`. Its read-only git-check scope does not overlap with what `task-run` needs.
+
+---
+
+#### `agents/gh-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable to `task-run` — scoped exclusively to GitHub remote read queries (PR list, CI status, issue audit, release check); explicitly forbidden from creating PRs, pushing code, or writing anything. Cannot fulfil Phase 3 PR-creation responsibilities. |
+| Context size savings | ❌ Not applicable — `task-run` Phase 3 requires PR creation, not repository health reporting. The output schema (`open_prs`, `failing_workflows`, `issue_backlog_health`, `release_readiness`) has no role in the `task-run` commit pipeline. |
+| Idempotency | ✅ Pass — read-only queries are inherently idempotent. |
+
+**Verdict for Phase 2 / Phase 3 reuse: No-go.** `gh-workflows-runner` is read-only and cannot create PRs or push commits. It has no role in the `task-run` pipeline.
+
+---
+
+#### `agents/quick-commit-agent.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — accepts `branch`, `staged_files`, and `change_summary`; performs commit + push as a self-contained operation; returns `commit_sha`, `pushed_branch`, `push_outcome`, and `error`. The parent skill needs only the structured result to proceed to PR creation. Commit side-effects are isolated from parent context. |
+| Context size savings | ✅ Pass — offloading commit-and-push logic (including git command output, SHA capture, and error handling) keeps the parent skill free from intermediate git noise. Particularly valuable when `task-run` SKILL.md, `tasks.md`, and project files are all loaded concurrently. |
+| Idempotency | ✅ Pass — performing a git commit is atomic; if push fails with non-fast-forward the agent surfaces the error without partial state, and the parent can abort cleanly. The protected-branch guard (`confirmed_main_push`) ensures the Phase 0 feature-branch invariant is respected. |
+
+**Verdict: Go.** `quick-commit-agent` is directly reusable for Phase 3 Commit — specifically the commit + push step (before PR creation). The `task-run` SKILL.md SHOULD delegate the commit-and-push sub-step to `agents/quick-commit-agent.yaml` via `spawn_subagent` when the working tree is clean and the push target is a non-protected branch (following the delegation rules already established in DEC-027). PR creation via `create_pull_request` (or `gh pr create`) must remain inline because it is not within the agent's scope.
+
+---
+
+#### `agents/go-qa-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — accepts `module_root` and `scope`; runs `run_checks.sh` in isolation; returns structured `test_results`, `lint_findings`, `coverage`, `recommendations`, and `blocking_issues`. Parent skill needs only the report to decide whether Phase 2 passes. |
+| Context size savings | ✅ Pass — Go test output can be verbose (many package lines, coverage lines); keeping it in a subagent prevents it from flooding the parent context when project files and SKILL.md are already loaded. |
+| Idempotency | ✅ Pass — `run_checks.sh` is read-only for Go modules (`go vet`, `go test`, `golangci-lint`); retrying is safe. |
+
+**Verdict: Go.** `go-qa-runner` is directly reusable for Phase 2 Verify when the project under test is a Go module. The `task-run` SKILL.md tip to spawn parallel subagents for independent test suites aligns perfectly with this agent.
+
+---
+
+#### `agents/rust-qa-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — accepts `workspace_root` and `scope`; runs `run_checks.sh` in isolation; returns structured `test_results`, `clippy_findings`, `format_issues`, `coverage`, `unsafe_usage`, and `blocking_issues`. Parent skill needs only the report. |
+| Context size savings | ✅ Pass — Cargo output is verbose (compilation units, test output per crate); subagent isolation prevents context inflation. |
+| Idempotency | ✅ Pass — read-only (`cargo test`, `cargo clippy`, `cargo fmt --check`); no `cargo clean` or file writes; retrying is safe. |
+
+**Verdict: Go.** `rust-qa-runner` is directly reusable for Phase 2 Verify when the project under test is a Rust workspace. Parallel subagent invocation alongside `go-qa-runner` or `python-qa-runner` is supported by the existing agent contracts.
+
+---
+
+#### `agents/python-qa-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — accepts `project_root` and `scope`; runs `run_checks.sh` in isolation; returns structured `test_results`, `ruff_findings`, `type_errors`, `format_issues`, `coverage`, and `blocking_issues`. Parent skill needs only the report. |
+| Context size savings | ✅ Pass — pytest output and mypy type-check output can be extensive; subagent isolation prevents context inflation when `task-run` SKILL.md and project files are loaded. |
+| Idempotency | ✅ Pass — read-only (no venv modification, no pip installs, no file writes); retrying is safe. |
+
+**Verdict: Go.** `python-qa-runner` is directly reusable for Phase 2 Verify when the project under test is a Python project. Parallel invocation alongside other QA runners is supported.
+
+---
+
+#### Proposed `agents/task-run-orchestrator.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Fail — the `task-run` pipeline requires an interactive **Confirmation Pause** between Phase 2 and Phase 3 where the user must explicitly approve the commit. A headless subagent persona cannot surface this confirmation to the user; it must run to completion without interruption. Wrapping the whole pipeline in an orchestrator persona eliminates the user's veto point and violates the fundamental safety contract of `task-run`. |
+| Context size savings | ❌ Fail — the orchestrator would need to receive the full task definition, file change list, verification results, and commit message as inputs, then relay all of those back as outputs. There is no meaningful context reduction compared to running inline. |
+| Idempotency | ❌ Fail — the pipeline includes `git commit` and `git push`, which are not safely repeatable without coordination; the orchestrator persona would have no mechanism to detect whether a prior run partially succeeded. |
+
+**Verdict: No-go.** A `task-run-orchestrator` persona is not warranted. The `task-run` pipeline is not self-contained (requires user confirmation mid-run), does not benefit from context isolation (the parent needs all intermediate results to present the Confirmation Pause summary), and is not safely idempotent end-to-end. This is a textbook case where the DEC-017 rule "when in doubt, execute inline — subagents are an optimisation, not the default" applies.
+
 ### Decision
 
-> ⚠️ **Pending** — This entry is a placeholder. It will be finalized during task T14-08 execution.
->
-> The verdict (go / no-go for `agents/task-run-orchestrator.yaml`) must be recorded here before T14-09 may proceed.
+**Reuse verdict for existing personas:**
 
-### Alternatives to evaluate
+1. **`agents/quick-commit-agent.yaml`** — ✅ **Reuse in Phase 3 Commit.** The `task-run` skill SHOULD delegate the commit-and-push sub-step to this agent via `spawn_subagent` (following DEC-027 delegation conditions: non-interactive, clean working tree, non-protected branch). PR creation remains inline.
 
-- **Reuse `quick-commit-agent` for Phase 3 Commit** — Likely viable. `quick-commit-agent` already handles commit + push; `task-run` could delegate the Commit phase to it directly.
-- **Reuse language QA runners for Phase 2 Verify** — Each runner is scoped to its language. Multi-suite projects may invoke multiple runners in parallel; single-suite projects can delegate directly.
-- **New `task-run-orchestrator` persona** — Only warranted if a single entry-point persona would provide meaningful sequencing value beyond what inline orchestration in the skill already provides.
+2. **`agents/go-qa-runner.yaml`** — ✅ **Reuse in Phase 2 Verify** for Go projects. The `task-run` skill SHOULD spawn this agent to run `go test ./...` and `go vet ./...` concurrently when the project toolchain is Go.
+
+3. **`agents/rust-qa-runner.yaml`** — ✅ **Reuse in Phase 2 Verify** for Rust projects. Parallel spawning alongside `go-qa-runner` or `python-qa-runner` is supported.
+
+4. **`agents/python-qa-runner.yaml`** — ✅ **Reuse in Phase 2 Verify** for Python projects. Parallel spawning alongside other QA runners is supported.
+
+5. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only git-check scope does not overlap with any `task-run` phase responsibility.
+
+6. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Read-only GitHub query scope; cannot create PRs or push commits.
+
+**New persona verdict:** ❌ **No-go for `agents/task-run-orchestrator.yaml`.** The pipeline's mandatory Confirmation Pause makes end-to-end orchestration via a headless persona incompatible with the safety contract. Task T14-09 is **marked N/A**.
+
+### Alternatives Considered
+
+- **Reuse `git-workflows-runner` for Phase 3 pre-commit validation** — Rejected. The agent's `pre-merge` scope is useful for lint and hook-check but it cannot perform the commit itself. Adding a pre-commit lint pass via this agent would add overhead without meaningful value given that `quick-commit-agent` already validates the commit subject via `validate_commit.py`.
+- **Reuse `gh-workflows-runner` for post-push PR status check** — Rejected. Checking PR CI status after push is outside the scope of `task-run`'s Confirmation Pause summary. The PR URL returned by `create_pull_request` is sufficient.
+- **New `task-run-orchestrator` persona** — Rejected (see full evaluation above). The Confirmation Pause makes end-to-end orchestration via a headless subagent incompatible with the safety contract of `task-run`.
 
 ### Consequences
 
-> Consequences will be recorded when the verdict is confirmed.
+- T14-09 (`agents/task-run-orchestrator.yaml`) is **N/A** — no new orchestrator persona will be created.
+- `task-run/SKILL.md` guidance on Phase 2 Verify SHOULD reference `agents/go-qa-runner.yaml`, `agents/rust-qa-runner.yaml`, and `agents/python-qa-runner.yaml` as the preferred parallel subagent delegates for language-specific QA suites.
+- `task-run/SKILL.md` guidance on Phase 3 Commit SHOULD reference `agents/quick-commit-agent.yaml` for the commit-and-push step, following the delegation conditions from DEC-027.
+- No new agent persona files are created as part of this decision.
