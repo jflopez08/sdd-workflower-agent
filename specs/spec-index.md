@@ -109,11 +109,11 @@ Use this file to quickly answer:
 | SPEC-072 | `git-workflows-runner` and `gh-workflows-runner` agent personas | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream E`](plan.md), [`agents/git-workflows-runner.yaml`](../agents/git-workflows-runner.yaml), [`agents/gh-workflows-runner.yaml`](../agents/gh-workflows-runner.yaml), [`decisions.md DEC-026`](decisions.md) |
 | SPEC-073 | `git-workflows` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream F`](plan.md), [`git-workflows/evals/`](../git-workflows/evals/), [`git-workflows/eval-viewer/`](../git-workflows/eval-viewer/) |
 | SPEC-074 | `quick-commit` integration updates (cross-references, `validate_commit.py` alignment, template and subagent-guide updates) | Implemented | Phase 13 (v1.13.0) | [`plan.md §Phase 13 Workstream H`](plan.md), [`quick-commit/SKILL.md`](../quick-commit/SKILL.md), [`decisions.md DEC-027`](decisions.md) |
-| SPEC-075 | `task-run/SKILL.md` rewrite (≤ 500 lines, version 1.14.0, companion skills section) | Planned | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream A`](plan.md), [`task-run/SKILL.md`](../task-run/SKILL.md) |
-| SPEC-076 | `task-run` reference files (`pipeline-overview.md`, `companion-skills.md`, `verify-phase-guide.md`, `troubleshooting.md`) | Planned | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream B`](plan.md), [`task-run/references/`](../task-run/references/) |
-| SPEC-077 | `task-run` templates (`confirmation-pause.md`, `final-report.md`) | Planned | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream C`](plan.md), [`task-run/templates/`](../task-run/templates/) |
-| SPEC-078 | `task-run` agent persona evaluation and optional `task-run-orchestrator` persona (DEC-028) | Planned | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream D`](plan.md), [`decisions.md DEC-028`](decisions.md) |
-| SPEC-079 | `task-run` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Planned | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream E`](plan.md), [`task-run/evals/`](../task-run/evals/) |
+| SPEC-075 | `task-run/SKILL.md` rewrite (≤ 500 lines, version 1.14.0, companion skills section) | Implemented | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream A`](plan.md), [`task-run/SKILL.md`](../task-run/SKILL.md) |
+| SPEC-076 | `task-run` reference files (`pipeline-overview.md`, `companion-skills.md`, `verify-phase-guide.md`, `troubleshooting.md`) | Implemented | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream B`](plan.md), [`task-run/references/`](../task-run/references/) |
+| SPEC-077 | `task-run` templates (`confirmation-pause.md`, `final-report.md`) | Implemented | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream C`](plan.md), [`task-run/templates/`](../task-run/templates/) |
+| SPEC-078 | `task-run` agent persona evaluation and optional `task-run-orchestrator` persona (DEC-028) | Implemented | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream D`](plan.md), [`decisions.md DEC-028`](decisions.md) |
+| SPEC-079 | `task-run` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Implemented | Phase 14 (v1.14.0) | [`plan.md §Phase 14 Workstream E`](plan.md), [`task-run/evals/`](../task-run/evals/) |
 | SPEC-080 | `task-merge/SKILL.md` rewrite (≤ 500 lines, version 1.15.0, companion skills section, post-merge branch-cleanup fix) | Planned | Phase 15 (v1.15.0) | [`plan.md §Phase 15 Workstream A`](plan.md), [`task-merge/SKILL.md`](../task-merge/SKILL.md) |
 | SPEC-081 | `task-merge` reference files (`review-checklist.md`, `merge-strategies.md`, `companion-skills.md`, `troubleshooting.md`) | Planned | Phase 15 (v1.15.0) | [`plan.md §Phase 15 Workstream B`](plan.md), [`task-merge/references/`](../task-merge/references/) |
 | SPEC-082 | `task-merge` templates (`review-report.md`, `final-report.md`) | Planned | Phase 15 (v1.15.0) | [`plan.md §Phase 15 Workstream C`](plan.md), [`task-merge/templates/`](../task-merge/templates/) |
@@ -350,3 +350,13 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   (reference files), SPEC-065 (templates), SPEC-066 (scripts), SPEC-067 (`python-qa-runner`
   persona + eval infrastructure) as Implemented Phase 12 items. Added R-15 and R-16 to
   `risk-register.md`. DEC-025 (`python-qa-runner`) recorded in `decisions.md`.
+- **v2.8** (Phase 13 close, T13-18): Added SPEC-068 (`git-workflows/SKILL.md` rewrite),
+  SPEC-069 (reference files), SPEC-070 (templates), SPEC-071 (scripts), SPEC-072
+  (`git-workflows-runner` + `gh-workflows-runner` personas), SPEC-073 (eval infrastructure),
+  SPEC-074 (`quick-commit` integration updates) as Implemented Phase 13 items. DEC-026
+  (`git-workflows-runner` / `gh-workflows-runner`) and DEC-027 (`quick-commit` delegation)
+  recorded in `decisions.md`.
+- **v2.9** (Phase 14 close, T14-15): Marked SPEC-075 (`task-run/SKILL.md` rewrite),
+  SPEC-076 (reference files), SPEC-077 (templates), SPEC-078 (persona evaluation, DEC-028,
+  T14-09 N/A), and SPEC-079 (eval infrastructure) as Implemented Phase 14 items.
+  DEC-028 (`task-run` persona reuse evaluation) recorded in `decisions.md`.

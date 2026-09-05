@@ -54,7 +54,7 @@ gate.
 | T14-12 | Copy shared `eval-viewer/` pattern into `task-run/eval-viewer/` | E | [x] |
 | T14-13 | Create `task-run/scripts/validate_skill.py` | E | [x] |
 | T14-14 | Update `scripts/ci-validate.sh` to include `task-run` | E | [x] |
-| T14-15 | Update `specs/spec-index.md` (SPEC-075 – SPEC-079) | F | [ ] |
+| T14-15 | Update `specs/spec-index.md` (SPEC-075 – SPEC-079) | F | [x] |
 | T14-16 | Update `specs/tasks.md` (this file) | F | [ ] |
 | T14-17 | Update `specs/validation.md` with Phase 14 gates | F | [ ] |
 | T14-18 | Record DEC-028 in `specs/decisions.md` | F | [x] |
