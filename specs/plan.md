@@ -2568,18 +2568,18 @@ task-run/
 
 ### Exit Criteria
 
-- [ ] `task-run/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
-- [ ] `task-run/references/pipeline-overview.md`, `companion-skills.md`, `verify-phase-guide.md`, and `troubleshooting.md` exist.
-- [ ] `task-run/templates/confirmation-pause.md` and `final-report.md` exist.
-- [ ] Companion skills cross-references (`git-workflows`, `github-cli`, `qa-go`, `qa-rust`, `qa-python`, `release-prepare`, `release-publish`) are present in `task-run/SKILL.md`.
-- [ ] DEC-028 recorded in `specs/decisions.md` (persona evaluation result).
-- [ ] If a new persona was created: `agents/task-run-orchestrator.yaml` exists and passes `scripts/validate_agent.py`.
-- [ ] `task-run/evals/evals.json` contains 6 prompts.
-- [ ] `task-run/evals/train.json` contains ≥ 20 entries.
-- [ ] `scripts/ci-validate.sh` includes `task-run` in its eval pass.
-- [ ] `specs/decisions.md` contains DEC-028.
-- [ ] `specs/spec-index.md` updated with SPEC-075–SPEC-079.
-- [ ] `v1.14.0` tag published and GitHub release visible.
+- [x] `task-run/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [x] `task-run/references/pipeline-overview.md`, `companion-skills.md`, `verify-phase-guide.md`, and `troubleshooting.md` exist.
+- [x] `task-run/templates/confirmation-pause.md` and `final-report.md` exist.
+- [x] Companion skills cross-references (`git-workflows`, `github-cli`, `qa-go`, `qa-rust`, `qa-python`, `release-prepare`, `release-publish`) are present in `task-run/SKILL.md`.
+- [x] DEC-028 recorded in `specs/decisions.md` (persona evaluation result).
+- [x] If a new persona was created: `agents/task-run-orchestrator.yaml` exists and passes `scripts/validate_agent.py`.
+- [x] `task-run/evals/evals.json` contains 6 prompts.
+- [x] `task-run/evals/train.json` contains ≥ 20 entries.
+- [x] `scripts/ci-validate.sh` includes `task-run` in its eval pass.
+- [x] `specs/decisions.md` contains DEC-028.
+- [x] `specs/spec-index.md` updated with SPEC-075–SPEC-079.
+- [x] `v1.14.0` tag published and GitHub release visible.
 
 ---
 
