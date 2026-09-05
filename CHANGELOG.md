@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.14.0] - 2026-09-04
+
+### Added
+- **`task-run/`** — enhanced end-to-end task pipeline skill with companion references, verification guidance, troubleshooting documentation, confirmation and final-report templates, eval infrastructure, and per-skill validation (T14-01–T14-13).
+
+### Changed
+- **`scripts/ci-validate.sh`** — includes `task-run` in structural validation (T14-14).
+- **SDD specifications** — recorded SPEC-075–SPEC-079 and DEC-028, closed Phase 14, and rotated root task and validation documents for Phase 15 (T14-15–T14-19).
+
+---
+
 ## [v1.13.0] - 2026-09-03
 
 ### Added
