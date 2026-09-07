@@ -47,7 +47,7 @@ skill cross-references, evaluates existing agent personas for reuse, and adds ev
 | T15-05 | Apply post-merge branch cleanup fix (A2) to `task-merge/SKILL.md` | A | [x] |
 | T15-06 | Rewrite `task-merge/SKILL.md` (≤ 500 lines, v1.15.0) | A | [x] |
 | T15-07 | Create `task-merge/templates/review-report.md` | C | [x] |
-| T15-08 | Create `task-merge/templates/final-report.md` | C | [ ] |
+| T15-08 | Create `task-merge/templates/final-report.md` | C | [x] |
 | T15-09 | Evaluate existing personas for `task-merge` reuse (DEC-029) | D | [ ] |
 | T15-10 | Author `agents/task-merge-reviewer.yaml` (if DEC-029 warrants) | D | [ ] |
 | T15-11 | Create `task-merge/evals/evals.json` (6 prompts) | E | [ ] |
