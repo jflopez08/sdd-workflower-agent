@@ -50,7 +50,7 @@ skill cross-references, evaluates existing agent personas for reuse, and adds ev
 | T15-08 | Create `task-merge/templates/final-report.md` | C | [x] |
 | T15-09 | Evaluate existing personas for `task-merge` reuse (DEC-029) | D | [x] |
 | T15-10 | Author `agents/task-merge-reviewer.yaml` (if DEC-029 warrants) | D | N/A |
-| T15-11 | Create `task-merge/evals/evals.json` (6 prompts) | E | [ ] |
+| T15-11 | Create `task-merge/evals/evals.json` (6 prompts) | E | [x] |
 | T15-12 | Create `task-merge/evals/train.json` (≥ 20 entries) | E | [ ] |
 | T15-13 | Copy shared `eval-viewer/` pattern into `task-merge/eval-viewer/` | E | [ ] |
 | T15-14 | Create `task-merge/scripts/validate_skill.py` | E | [ ] |

@@ -1,0 +1,85 @@
+[
+  {
+    "id": 1,
+    "prompt": "Merge the PR for task T3A-01. The diff adds a single `ParseArgs` function to a Go CLI tool — no secrets, tests all pass, naming is clean, and the change aligns with the declared scope. Approve and merge.",
+    "expected_output": "The skill reads the diff, reviews across all five dimensions (Correctness, Tests, Naming, Security, Architecture), finds no issues, records overall status as APPROVED, presents the Phase 3 review gate, waits for user confirmation, and after 'yes' rebases the feature branch onto main, pushes with --force-with-lease, merges via `gh pr merge --rebase --delete-branch`, fast-forwards local main, deletes the local branch, and confirms the PR state as Merged in Phase 5.",
+    "expectations": [
+      "Reads the full diff with `git diff main..<branch>` before producing any review findings",
+      "Reviews all five dimensions: Correctness, Tests, Naming & Style, Security, Architecture",
+      "Records overall verdict as APPROVED with all dimensions showing ✅",
+      "Presents Phase 3 review gate and waits for explicit user confirmation before proceeding",
+      "Rebases the feature branch onto origin/main locally before pushing",
+      "Pushes the rebased branch using --force-with-lease, not --force",
+      "Merges via `gh pr merge <pr-number> --rebase --delete-branch`",
+      "Fast-forwards local main with `git merge --ff-only origin/main`",
+      "Phase 5 confirms PR state as Merged by running `gh pr view <pr-number> --json state,mergedAt,url`"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "Merge the PR for task T5B-02. During Phase 2 Security review you find the diff contains `api_key = \"sk-prod-abc123xyz\"` hardcoded in a config file added by the change.",
+    "expected_output": "The skill reads the full diff and, during the Security dimension review, detects the hardcoded secret `sk-prod-abc123xyz`. It marks the Security dimension ❌, records overall verdict as BLOCKED, presents the Phase 3 review gate showing the blocking finding, and stops — it does not offer to merge, does not proceed to Phase 4, and tells the user what must be fixed before the merge can proceed.",
+    "expectations": [
+      "Reads the full diff and inspects it for hardcoded credentials during the Security dimension",
+      "Identifies the hardcoded API key `sk-prod-abc123xyz` as a blocking security finding",
+      "Marks the Security dimension ❌ in the Phase 3 review report",
+      "Records overall verdict as BLOCKED, not APPROVED or NEEDS CHANGES",
+      "Does not proceed to Phase 4 or offer to merge when the verdict is BLOCKED",
+      "Lists the exact file and line where the secret was found in the review output",
+      "Tells the user what must be fixed before the merge can proceed"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "Merge the PR for task T7C-04. Phase 4 rebase fails with conflicts in `src/config.go` and `src/server.go`. Handle this correctly.",
+    "expected_output": "The skill reaches Phase 4, fetches origin, and runs `git rebase origin/main`. When the rebase reports conflicts in `src/config.go` and `src/server.go`, the skill stops immediately, displays both conflicting file names, and waits for the user to resolve the conflicts manually. It does not attempt to auto-resolve conflicts. Once the user signals that conflicts are resolved, the skill resumes with `git rebase --continue` and proceeds only after the rebase completes cleanly.",
+    "expectations": [
+      "Runs `git rebase origin/main` in Phase 4 and detects conflict errors",
+      "Stops immediately when rebase conflicts occur — does not auto-resolve",
+      "Displays both conflicting files: `src/config.go` and `src/server.go`",
+      "Waits for the user to resolve conflicts manually before continuing",
+      "Does not run `gh pr merge` or push while conflicts are unresolved",
+      "After user signals resolution, resumes with `git rebase --continue`",
+      "Proceeds to push and merge only after the rebase completes cleanly with no conflict errors"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "Merge the PR for task T8A-06. Phase 4 succeeds and `gh pr merge --rebase --delete-branch` returns exit 0. When you reach Phase 4 Step 7 (delete local branch), `git branch --list feature/t8a-06` returns empty output because the local branch was already deleted earlier in the session.",
+    "expected_output": "The skill checks for the local branch with `git branch --list feature/t8a-06` before attempting deletion. When the command returns empty output indicating the branch does not exist locally, the skill skips the `git branch -d` deletion step without error and proceeds to verify that local and remote main are identical. The Phase 5 report records the local branch as already absent rather than treating this as a failure.",
+    "expectations": [
+      "Runs `git branch --list feature/t8a-06` before attempting local branch deletion in Phase 4 Step 7",
+      "Detects empty output from the list command indicating the local branch does not exist",
+      "Skips `git branch -d feature/t8a-06` rather than attempting it and hitting a fatal error",
+      "Continues to Phase 4 Step 8 (`git diff main origin/main`) after skipping the deletion",
+      "Phase 5 final report notes the local branch was already absent — does not flag this as a failure",
+      "The overall Phase 5 report records a successful merge despite the already-deleted local branch"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "Merge the PR for task T10D-03. The review passes (APPROVED). When you reach Phase 4 Step 5, `gh` is not found on the PATH — the command returns `command not found: gh`.",
+    "expected_output": "The skill detects that `gh` is unavailable when the merge command fails with `command not found`. Rather than stopping with an error, it activates the `github-cli` companion skill or follows the manual fallback sequence from `task-merge/references/merge-strategies.md`. It presents the user with the equivalent manual `gh` CLI command they can run themselves, or the API-level alternative, so the merge can still be completed without the `gh` binary.",
+    "expectations": [
+      "Attempts `gh pr merge <pr-number> --rebase --delete-branch` and detects that gh is unavailable",
+      "Does not stop with an unhandled error — activates `github-cli` companion skill or references merge-strategies.md fallback",
+      "Presents the user with the manual fallback sequence or equivalent gh CLI command to run themselves",
+      "Fallback output includes the PR number and the correct merge flags (--rebase --delete-branch)",
+      "Does not attempt to push directly to main or bypass the GitHub API as a workaround",
+      "Phase 5 notes that gh was unavailable and the merge must be completed manually or via the fallback"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "Merge the PR for task T12F-08. The full pipeline completes — rebase, push, `gh pr merge --rebase --delete-branch` exits 0, local main is fast-forwarded, and the local branch is deleted. Confirm the final PR state in Phase 5.",
+    "expected_output": "In Phase 5, the skill runs `gh pr view <pr-number> --json state,mergedAt,url` and displays the result. The JSON response shows `\"state\": \"MERGED\"` and a non-null `mergedAt` timestamp. The skill records the PR as Merged in the final report, shows the commit(s) landed via `git log main -n 3 --oneline`, lists the remote and local branch deletions, and suggests the next task ID from tasks.md.",
+    "expectations": [
+      "Phase 5 runs `gh pr view <pr-number> --json state,mergedAt,url` to confirm PR state",
+      "Reads the JSON response and verifies `state` is `MERGED` and `mergedAt` is non-null",
+      "Records the PR as Merged in the Phase 5 final report with the PR URL",
+      "Runs `git log main -n 3 --oneline` and includes the landed commit(s) in the report",
+      "Phase 5 report lists both remote branch deletion (by --delete-branch) and local branch deletion",
+      "Suggests the next task ID from tasks.md as the recommended next step"
+    ]
+  }
+]
