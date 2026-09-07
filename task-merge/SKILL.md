@@ -207,9 +207,12 @@ Do **not** push to `main` manually — that bypasses the GitHub API and leaves t
 
 7. Delete the local feature branch:
    ```bash
+   # The remote branch was already removed by `--delete-branch`; the local
+   # copy may or may not exist — check first to avoid a fatal error.
+   git branch --list <branch>
+   # Only delete if the branch is present locally (non-empty output from above)
    git branch -d <branch>
    ```
-   If the local delete fails because the branch no longer exists locally, treat it as a success.
 
 8. Verify local and remote `main` are identical:
    ```bash
