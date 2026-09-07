@@ -7,7 +7,7 @@ description: >
   alignment, then merges via rebase onto main if approved.
 metadata:
   author: Product Excellence Office
-  version: "1.14.0"
+  version: "1.15.0"
   display_name: Task Merge
   short_description: Reviews a feature branch PR for quality and security, then merges it into main via rebase.
   iconName: merge
@@ -27,6 +27,24 @@ Enterprise records the PR as **Merged** (not just closed).
 
 ⚠️ **Never fast-forward merge or squash-merge without user instruction.** The default is always
 rebase (`gh pr merge --rebase`).
+
+---
+
+## Companion Skills
+
+Activate the relevant skill for the pipeline phase noted. Do not activate all at once.
+
+| Skill | When to activate |
+|---|---|
+| `git-workflows` | Phase 4 — rebase, conflict resolution, branch hygiene, `force-with-lease` patterns |
+| `github-cli` | Phase 1 (surface PR), Phase 4 (`gh pr merge`), Phase 5 (confirm state), `gh` fallback |
+| `qa-go` | Phase 2 Tests dimension — re-run `go test ./...` on a Go repository |
+| `qa-rust` | Phase 2 Tests dimension — re-run `cargo test` on a Rust repository |
+| `qa-python` | Phase 2 Tests dimension — re-run `pytest` on a Python repository |
+| `release-prepare` | Post-Phase 5 — draft release notes when this merge closes a workstream |
+| `release-publish` | Post-Phase 5 — tag, build, and publish after `release-prepare` is complete |
+
+Full usage notes and example invocation patterns: [`task-merge/references/companion-skills.md`](references/companion-skills.md).
 
 ---
 
@@ -63,45 +81,26 @@ Read the full diff:
 git diff main..<branch>
 ```
 
-Review it across **all five dimensions**. Produce a structured report — do not skip any category,
-even if it passes cleanly:
+Review across all five dimensions. Produce a structured report — do not skip any category, even if
+it passes cleanly. Full checklist, scoring guide, blocking rules, and example findings are in
+[`task-merge/references/review-checklist.md`](references/review-checklist.md).
 
-### 2a — Correctness & Code Quality
-- Logic is correct; no obvious bugs or off-by-one errors
-- No leftover debug output, commented-out code, or `TODO`/`FIXME` markers that should be resolved
-- No dead code introduced
-- No unrelated changes (scope creep from an adjacent task)
+**Dimensions:**
 
-### 2b — Tests
-- New behaviour is covered by tests
-- Existing tests were not deleted or weakened without justification
-- Tests are meaningful — not just coverage-padding assertions
-- Test suite is confirmed green (if not already confirmed by `task-verify`, re-run it):
-  ```bash
-  go test ./...   # adapt to the project toolchain
-  ```
+- **Correctness & Code Quality** — logic is correct; no debug output, dead code, or unrelated changes
+- **Tests** — new behaviour is covered; existing tests not deleted or weakened; suite is green
+- **Naming & Style** — names are clear and consistent; formatting follows project conventions
+- **Security** — no hardcoded secrets; input validated; no new attack surface; sensitive data not logged
+- **Architecture & Alignment** — respects layer boundaries; no unjustified new dependencies; aligns with scope
 
-### 2c — Naming & Style
-- Names (variables, functions, types, files) are clear, consistent, and follow project conventions
-- Formatting is clean (`gofmt` / project linter — adapt to language)
-- Comments are accurate and not misleading
-
-### 2d — Security
-- No hardcoded secrets, tokens, or credentials
-- User-supplied input is validated before use
-- No new attack surface introduced (SQL injection, path traversal, open redirects, etc.)
-- Sensitive data is not logged
-
-### 2e — Architecture & Alignment
-- Change respects the existing layer boundaries and dependency direction
-- No new third-party dependencies introduced without justification
-- Change aligns with the project's requirements and current-phase scope
+If the test suite needs to be re-run, activate the appropriate QA companion skill (`qa-go`,
+`qa-rust`, or `qa-python`) before recording the Tests verdict.
 
 ---
 
 ## Phase 3 — Review Gate
 
-Present the review findings as a concise report:
+Present the review findings:
 
 ```
 ## PR Review: <branch>
@@ -127,8 +126,7 @@ Overall: APPROVED / NEEDS CHANGES / BLOCKED
 Proceed to merge? (yes / no / fix first)
 ```
 
-**Legend:**
-- ✅ = clean  ⚠️ = minor issue (merge allowed with note)  ❌ = blocking issue
+**Legend:** ✅ = clean  ⚠️ = minor issue (merge allowed with note)  ❌ = blocking issue
 
 **Rules:**
 - Any ❌ means **BLOCKED** — do not offer to merge. Stop here and list what must be fixed.
@@ -186,17 +184,8 @@ Do **not** push to `main` manually — that bypasses the GitHub API and leaves t
    - `--delete-branch` deletes the remote branch after a successful merge.
    - This call goes through the GitHub API, so GHE records the PR as **Merged**.
 
-   **If `gh` is unavailable** (CLI not found or not authenticated):
-   - Fall back to the manual sequence below **and warn the user** that the PR will need to be
-     closed manually on GitHub:
-     ```bash
-     git checkout main
-     git merge --ff-only <branch>
-     git push origin main
-     git push origin --delete <branch>
-     ```
-   - Then tell the user: "gh CLI was unavailable — the commits are on main but the PR was not
-     closed via the API. Please close it manually on GitHub Enterprise."
+   **If `gh` is unavailable**, activate the `github-cli` companion skill or follow the manual
+   fallback sequence in [`task-merge/references/merge-strategies.md`](references/merge-strategies.md).
 
 6. Fast-forward local `main` to match `origin/main`:
    ```bash
@@ -236,3 +225,14 @@ Summarise:
 - Commit(s) landed (run `git log main -n 3 --oneline`)
 - Branch deleted: remote `origin/<branch>` (by `--delete-branch`) and local `<branch>`
 - Suggested next step: next task ID from `tasks.md` (if applicable)
+
+---
+
+## Reference Files
+
+| File | Contents |
+|---|---|
+| [`references/review-checklist.md`](references/review-checklist.md) | Full five-dimension checklist, scoring guide, blocking rules, example findings |
+| [`references/merge-strategies.md`](references/merge-strategies.md) | Rebase vs. merge vs. squash trade-offs, `force-with-lease` guidance, GHE semantics, manual fallback |
+| [`references/companion-skills.md`](references/companion-skills.md) | Detailed invocation guidance for all companion skills |
+| [`references/troubleshooting.md`](references/troubleshooting.md) | Common failure patterns with root cause and resolution |
