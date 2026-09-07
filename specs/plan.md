@@ -18,7 +18,7 @@
 | Phase 12 | `python-qa` Skill Enhancement | ✅ Complete | v1.11.0 → v1.12.0 |
 | Phase 13 | `git-workflows` Skill Enhancement | 🔒 Frozen | v1.12.0 → v1.13.0 |
 | Phase 14 | `task-run` Skill Enhancement | 🔒 Frozen | v1.13.0 → v1.14.0 |
-| Phase 15 | `task-merge` Skill Enhancement | 🔲 Planned | v1.14.0 → v1.15.0 |
+| Phase 15 | `task-merge` Skill Enhancement | 🔒 Frozen | v1.14.0 → v1.15.0 |
 | Phase 16 | `task-commit` Skill Enhancement | 🔲 Planned | v1.15.0 → v1.16.0 |
 | Phase 17 | `task-implement` Skill Enhancement | 🔲 Planned | v1.16.0 → v1.17.0 |
 | Phase 18 | `task-verify` Skill Enhancement | 🔲 Planned | v1.17.0 → v1.18.0 |
