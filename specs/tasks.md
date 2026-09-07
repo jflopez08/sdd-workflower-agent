@@ -53,7 +53,7 @@ skill cross-references, evaluates existing agent personas for reuse, and adds ev
 | T15-11 | Create `task-merge/evals/evals.json` (6 prompts) | E | [x] |
 | T15-12 | Create `task-merge/evals/train.json` (≥ 20 entries) | E | [x] |
 | T15-13 | Copy shared `eval-viewer/` pattern into `task-merge/eval-viewer/` | E | [x] |
-| T15-14 | Create `task-merge/scripts/validate_skill.py` | E | [ ] |
+| T15-14 | Create `task-merge/scripts/validate_skill.py` | E | [x] |
 | T15-15 | Update `scripts/ci-validate.sh` to include `task-merge` | E | [ ] |
 | T15-16 | Update `specs/spec-index.md` (SPEC-080 – SPEC-084) | F | [ ] |
 | T15-17 | Update `specs/tasks.md` (this file) | F | [ ] |
