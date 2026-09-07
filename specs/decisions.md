@@ -1465,3 +1465,87 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 - `task-run/SKILL.md` guidance on Phase 2 Verify SHOULD reference `agents/go-qa-runner.yaml`, `agents/rust-qa-runner.yaml`, and `agents/python-qa-runner.yaml` as the preferred parallel subagent delegates for language-specific QA suites.
 - `task-run/SKILL.md` guidance on Phase 3 Commit SHOULD reference `agents/quick-commit-agent.yaml` for the commit-and-push step, following the delegation conditions from DEC-027.
 - No new agent persona files are created as part of this decision.
+
+## DEC-029: `task-merge` persona reuse evaluation — reviewer vs. delegate strategy
+
+- **Date:** Phase 15
+- **Status:** Accepted
+- **Scope:** Architecture — agent persona evaluation for `task-merge` pipeline
+- **Related Docs:** [`plan.md §Phase 15 Workstream D`](plan.md), [`tasks.md T15-09`](tasks.md), [`tasks.md T15-10`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-028`](#dec-028-task-run-persona-reuse-evaluation--orchestrator-vs-delegate-strategy)
+
+### Context
+
+Phase 15 Workstream D requires evaluating whether existing agent personas can be reused
+in the `task-merge` pipeline (specifically in the Phase 2 review or Phase 3 merge execution
+phases), and whether a new `task-merge-reviewer` persona would add meaningful value.
+
+Candidate personas to evaluate (as specified in T15-09):
+
+- `agents/git-workflows-runner.yaml` — local Git operations (commit-lint, branch-audit, pre-merge checks)
+- `agents/gh-workflows-runner.yaml` — GitHub remote operations (PR list, CI status, issue audit, release check)
+
+The three-criterion framework from DEC-017 was applied to each candidate and to the proposed
+`task-merge-reviewer` persona:
+
+1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
+2. **Context size savings** — does offloading save meaningful context tokens?
+3. **Idempotency** — is re-running the delegated operation safe?
+
+### Evaluation
+
+#### `agents/git-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable to `task-merge` — scoped exclusively to local git checks (commit-lint, branch-audit, pre-merge lint). Explicitly forbidden from writing, committing, pushing, or merging. Cannot fulfil Phase 2 diff-review or Phase 3 rebase/merge responsibilities. |
+| Context size savings | ❌ Not applicable — Phase 2 requires five-dimension code review of the PR diff (Correctness, Tests, Naming & Style, Security, Architecture). The agent's `commit_lint_results`, `branch_hygiene`, and `pre_merge_checklist` output fields have no role in that analysis. No meaningful context savings. |
+| Idempotency | ✅ Pass — read-only operations are inherently idempotent. |
+
+**Verdict for Phase 2 / Phase 3 reuse: No-go.** `git-workflows-runner` is a pre-merge lint tool. Its read-only git-check scope (commit message validation, stale branch detection) does not overlap with any `task-merge` phase responsibility. The merge execution it explicitly forbids is exactly what Phase 3 requires.
+
+---
+
+#### `agents/gh-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable to `task-merge` — scoped exclusively to GitHub remote read queries (PR list, CI status, issue audit, release readiness). Explicitly forbidden from merging, closing PRs, writing files, pushing code, or editing anything. Cannot fulfil Phase 3 merge or cleanup responsibilities. |
+| Context size savings | ❌ Not applicable — `task-merge` Phase 2 requires a detailed code review of the PR diff, not a repository health dashboard. The agent's output schema (`open_prs`, `failing_workflows`, `issue_backlog_health`, `release_readiness`) is repository-health oriented and has no role in the per-PR review or merge workflow. |
+| Idempotency | ✅ Pass — read-only queries are inherently idempotent. |
+
+**Verdict for Phase 2 / Phase 3 reuse: No-go.** `gh-workflows-runner` is a repository health reporter. It cannot review diff content, perform rebases, execute merges, or confirm PR state post-merge in the structured way the `task-merge` pipeline requires. Its read-only constraint makes it incompatible with every write step in Phase 3.
+
+---
+
+#### Proposed `agents/task-merge-reviewer.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Fail — the `task-merge` pipeline requires an interactive **user confirmation step** between Phase 2 (review) and Phase 3 (merge) where the user must explicitly approve before any merge is executed. A headless subagent persona cannot surface this confirmation gate to the user; it must run to completion without interruption. Wrapping either phase in a reviewer persona eliminates or bypasses the user's veto point, violating the fundamental safety contract of `task-merge`. |
+| Context size savings | ❌ Fail — the reviewer would need to receive the full diff, the five-dimension evaluation rubric, and all file contents under review as inputs, then relay a full structured verdict (`review_dimensions`, `verdict`, `blocking_issues`, `next_step`) back to the parent. There is no meaningful context reduction; the parent must re-read these same inputs to present the Confirmation summary and decide whether to proceed. |
+| Idempotency | ❌ Fail — Phase 3 includes `git rebase`, `git merge`, and branch deletion operations that are not safely repeatable without coordination. A reviewer persona has no mechanism to detect whether a prior run partially succeeded (e.g., rebase applied, merge not yet pushed). |
+
+**Verdict: No-go.** A `task-merge-reviewer` persona is not warranted. The pipeline's mandatory user confirmation gate makes end-to-end delegation via a headless persona incompatible with the safety contract. The five-dimension review produces a verdict the parent context must immediately present to the user — there is no round-trip savings from subagent delegation. This is a direct parallel to the DEC-028 no-go verdict for `task-run-orchestrator`: both pipelines require interactive mid-run confirmation that a headless persona cannot support.
+
+### Decision
+
+**Reuse verdict for existing personas:**
+
+1. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and branch-audit scope does not overlap with any `task-merge` phase responsibility. Phase 2 requires diff analysis; Phase 3 requires rebase/merge execution. Neither is within this agent's scope.
+
+2. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Read-only GitHub query scope (PR list, CI status, issue audit, release check). Cannot review diff content, execute merges, or perform post-merge cleanup. Incompatible with every write step in Phase 3.
+
+**New persona verdict:** ❌ **No-go for `agents/task-merge-reviewer.yaml`.** The pipeline's mandatory user confirmation gate between Phase 2 and Phase 3 makes delegation via a headless persona incompatible with the safety contract of `task-merge`. Task T15-10 is **marked N/A**.
+
+### Alternatives Considered
+
+- **Reuse `git-workflows-runner` for pre-merge lint in Phase 2** — Rejected. Running commit-lint on the target branch tip adds overhead without meaningful value in the context of a full five-dimension code review. The review rubric already covers naming and style; a separate commit-message lint pass via this agent is redundant.
+- **Reuse `gh-workflows-runner` for post-merge PR status confirmation** — Rejected. While the agent can query `gh pr view` for PR state, this is a single inline command that does not warrant the overhead of subagent delegation. The merge step itself already returns the PR status as a side-effect of `gh pr merge`.
+- **New `task-merge-reviewer` persona** — Rejected (see full evaluation above). The user confirmation gate makes end-to-end delegation incompatible with the safety contract.
+
+### Consequences
+
+- T15-10 (`agents/task-merge-reviewer.yaml`) is **N/A** — no new reviewer persona will be created.
+- `task-merge/SKILL.md` does not need updating for persona delegation; the existing inline review and merge steps are correct.
+- No new agent persona files are created as part of this decision.
+
