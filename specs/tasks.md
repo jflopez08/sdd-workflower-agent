@@ -41,7 +41,7 @@ skill cross-references, evaluates existing agent personas for reuse, and adds ev
 | Task ID | Title | Workstream | Status |
 |---------|-------|------------|--------|
 | T15-01 | Create `task-merge/references/review-checklist.md` | B | [x] |
-| T15-02 | Create `task-merge/references/merge-strategies.md` | B | [ ] |
+| T15-02 | Create `task-merge/references/merge-strategies.md` | B | [x] |
 | T15-03 | Create `task-merge/references/companion-skills.md` | B | [ ] |
 | T15-04 | Create `task-merge/references/troubleshooting.md` | B | [ ] |
 | T15-05 | Apply post-merge branch cleanup fix (A2) to `task-merge/SKILL.md` | A | [ ] |

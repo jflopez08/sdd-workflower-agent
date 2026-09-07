@@ -1,0 +1,72 @@
+# Merge strategies
+
+Choose a merge method that preserves the history the repository needs while keeping the target branch safe and understandable. Confirm the pull request is approved and its required checks pass before applying any strategy.
+
+## Rebase, merge, and squash
+
+### Rebase
+
+Rebase replays a feature branch's commits on top of the current target branch, producing a linear history.
+
+Use it when the feature's individual commits are meaningful, the repository prefers linear history, and the author can update the branch safely before merge. Rebase rewrites commit IDs, so do not rebase a branch that other contributors are actively basing work on without coordinating first.
+
+### Merge commit
+
+A merge commit joins the feature branch without rewriting its commits and preserves the branch topology.
+
+Use it when preserving the complete development history matters, when the branch contains several useful commits, or when avoiding history rewrites is more important than a linear log. The target history gains an additional merge commit.
+
+### Squash merge
+
+A squash merge combines all feature-branch changes into one new commit on the target branch.
+
+Use it for small or noisy feature histories where one reviewed change is easier to understand, revert, and bisect. Individual feature commits are not preserved in the target branch, so the final commit message must describe the complete change and reference the pull request or task.
+
+## Safe force updates
+
+Prefer `git push --force-with-lease` when a rewritten feature branch must be published after a rebase or amended commits. It checks that the remote branch still points to the commit your local repository expects, preventing an accidental overwrite of someone else's newly pushed work.
+
+Avoid `git push --force` in normal pull-request work. It replaces the remote branch regardless of intervening changes and can discard collaborators' commits. Use `--force` only when an authorized owner has confirmed that overwriting the remote branch is intentional and no safer option is available.
+
+Before force-updating, fetch the remote state, confirm the branch is yours to rewrite, and tell affected collaborators. Never force-push a protected target branch such as `main`.
+
+## GitHub Enterprise merge semantics
+
+In GitHub Enterprise, a pull request is recorded as **merged** only when its commits are integrated into the base branch through the pull request's merge action or an equivalent GitHub-recognized merge operation. The selected merge method determines whether GitHub records a merge commit, rebased commits, or a squash commit.
+
+Closing a pull request without integrating its changes records it as **closed**, not merged. Pushing equivalent commits directly to the base branch does not automatically change a closed pull request to merged; use the repository's approved pull-request merge flow so review, checks, and audit history remain accurate.
+
+## Manual fallback when `gh` is unavailable
+
+Use this fallback when the GitHub CLI is unavailable but the repository permits command-line Git merges. Complete repository-required review and checks in the GitHub Enterprise web interface before starting.
+
+1. Fetch the latest remote state:
+   ```bash
+   git fetch origin
+   ```
+2. Check out the target branch and update it:
+   ```bash
+   git checkout main
+   git pull --ff-only origin main
+   ```
+3. Create a local safety branch before merging:
+   ```bash
+   git branch backup/main-before-merge
+   ```
+4. Merge the reviewed feature branch using the approved strategy. For a merge commit:
+   ```bash
+   git merge --no-ff origin/feature/<task-id>
+   ```
+   For a squash merge:
+   ```bash
+   git merge --squash origin/feature/<task-id>
+   git commit -m "<approved summary>"
+   ```
+5. Run the required validation commands against the merged result.
+6. Push only if validation succeeds:
+   ```bash
+   git push origin main
+   ```
+7. Open the pull request in GitHub Enterprise and confirm its recorded state is **merged**. If the server does not associate the manual integration with the pull request, retain the merge commit and validation evidence, then follow the repository's documented process to close or annotate the pull request. Do not represent a closed pull request as merged.
+
+If any command fails, stop. Restore or investigate from the safety branch rather than force-pushing the target branch.
