@@ -57,7 +57,7 @@ skill cross-references, evaluates existing agent personas for reuse, and adds ev
 | T15-15 | Update `scripts/ci-validate.sh` to include `task-merge` | E | [x] |
 | T15-16 | Update `specs/spec-index.md` (SPEC-080 – SPEC-084) | F | [x] |
 | T15-17 | Update `specs/tasks.md` (this file) | F | [x] |
-| T15-18 | Update `specs/validation.md` with Phase 15 gates | F | [ ] |
+| T15-18 | Update `specs/validation.md` with Phase 15 gates | F | [x] |
 | T15-19 | Record DEC-029 in `specs/decisions.md` | F | [x] |
 | T15-20 | Snapshot Phase 14 → `specs/phases/phase-14/` and cut v1.15.0 | F | [ ] |
 
