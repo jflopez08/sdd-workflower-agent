@@ -2735,19 +2735,19 @@ task-merge/
 
 ### Exit Criteria
 
-- [ ] `task-merge/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
-- [ ] Phase 4 Step 6 uses `git branch --list <branch>` to check existence before `git branch -d <branch>`.
-- [ ] `task-merge/references/review-checklist.md`, `merge-strategies.md`, `companion-skills.md`, and `troubleshooting.md` exist.
-- [ ] `task-merge/templates/review-report.md` and `final-report.md` exist.
-- [ ] Companion skills cross-references are present in `task-merge/SKILL.md`.
-- [ ] DEC-029 recorded in `specs/decisions.md`.
-- [ ] If a new persona was created: `agents/task-merge-reviewer.yaml` exists and passes `scripts/validate_agent.py`.
-- [ ] `task-merge/evals/evals.json` contains 6 prompts including a local-branch-already-deleted scenario.
-- [ ] `task-merge/evals/train.json` contains ≥ 20 entries.
-- [ ] `scripts/ci-validate.sh` includes `task-merge` in its eval pass.
-- [ ] `specs/decisions.md` contains DEC-029.
-- [ ] `specs/spec-index.md` updated with SPEC-080–SPEC-084.
-- [ ] `v1.15.0` tag published and GitHub release visible.
+- [x] `task-merge/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`. *(239 lines)*
+- [x] Phase 4 Step 7 uses `git branch --list <branch>` to check existence before `git branch -d <branch>`.
+- [x] `task-merge/references/review-checklist.md`, `merge-strategies.md`, `companion-skills.md`, and `troubleshooting.md` exist.
+- [x] `task-merge/templates/review-report.md` and `final-report.md` exist.
+- [x] Companion skills cross-references are present in `task-merge/SKILL.md`.
+- [x] DEC-029 recorded in `specs/decisions.md`.
+- [x] If a new persona was created: `agents/task-merge-reviewer.yaml` exists and passes `scripts/validate_agent.py`. *(N/A — DEC-029 concluded no new persona needed)*
+- [x] `task-merge/evals/evals.json` contains 6 prompts including a local-branch-already-deleted scenario.
+- [x] `task-merge/evals/train.json` contains ≥ 20 entries. *(30 entries)*
+- [x] `scripts/ci-validate.sh` includes `task-merge` in its eval pass.
+- [x] `specs/decisions.md` contains DEC-029.
+- [x] `specs/spec-index.md` updated with SPEC-080–SPEC-084.
+- [x] `v1.15.0` tag published and GitHub release visible.
 
 ---
 
