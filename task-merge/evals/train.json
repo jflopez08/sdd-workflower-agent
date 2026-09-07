@@ -1,0 +1,122 @@
+[
+  {
+    "query": "Merge the PR for task T3A-01",
+    "trigger": true
+  },
+  {
+    "query": "Review and merge the feature branch into main",
+    "trigger": true
+  },
+  {
+    "query": "task-merge — the PR is ready",
+    "trigger": true
+  },
+  {
+    "query": "merge the feature branch into main",
+    "trigger": true
+  },
+  {
+    "query": "approve and merge T15-03",
+    "trigger": true
+  },
+  {
+    "query": "Merge the pull request after reviewing the diff",
+    "trigger": true
+  },
+  {
+    "query": "task-merge T7C-04",
+    "trigger": true
+  },
+  {
+    "query": "Merge the PR — I've reviewed it and it looks good",
+    "trigger": true
+  },
+  {
+    "query": "Review and merge feature/t8a-06 into main",
+    "trigger": true
+  },
+  {
+    "query": "approve and merge T12F-08",
+    "trigger": true
+  },
+  {
+    "query": "merge the feature branch for T5B-02",
+    "trigger": true
+  },
+  {
+    "query": "task-merge — check the diff and ship it if it's clean",
+    "trigger": true
+  },
+  {
+    "query": "Review the PR diff and merge if approved",
+    "trigger": true
+  },
+  {
+    "query": "merge T10D-03 after reviewing",
+    "trigger": true
+  },
+  {
+    "query": "Run the full merge workflow for T15-07",
+    "trigger": true
+  },
+  {
+    "query": "review and merge feature/t9c-05 into main",
+    "trigger": true
+  },
+  {
+    "query": "task-merge the open PR for this sprint task",
+    "trigger": true
+  },
+  {
+    "query": "Rebase and merge T4C-09",
+    "trigger": true
+  },
+  {
+    "query": "merge and close the PR for T11D-04",
+    "trigger": true
+  },
+  {
+    "query": "do the merge review for T6A-02 then merge it into main",
+    "trigger": true
+  },
+  {
+    "query": "Implement T2A-01",
+    "trigger": false
+  },
+  {
+    "query": "task-run T3A-01 end to end",
+    "trigger": false
+  },
+  {
+    "query": "commit and push the task changes",
+    "trigger": false
+  },
+  {
+    "query": "Open a PR for feature/t9c-05",
+    "trigger": false
+  },
+  {
+    "query": "quick commit these changes",
+    "trigger": false
+  },
+  {
+    "query": "Prepare a release",
+    "trigger": false
+  },
+  {
+    "query": "verify T3A-01",
+    "trigger": false
+  },
+  {
+    "query": "run the unit tests for T5B-02",
+    "trigger": false
+  },
+  {
+    "query": "work on task T8A-06",
+    "trigger": false
+  },
+  {
+    "query": "review this PR and leave comments but don't merge yet",
+    "trigger": false
+  }
+]
