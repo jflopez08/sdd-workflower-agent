@@ -7,7 +7,7 @@ description: >
   and opens a PR against main/master.
 metadata:
   author: Product Excellence Office
-  version: "1.15.0"
+  version: "1.16.0"
   display_name: Task Commit
   short_description: Stages, commits, pushes, and opens a PR for a completed and verified task from tasks.md.
   iconName: commit
@@ -21,46 +21,44 @@ metadata:
 
 # Task Commit
 
-Follow these steps to commit and publish a completed, verified task from a `tasks.md` file.
+Follow these nine steps to commit and publish a completed, verified task from a `tasks.md` file.
 
-⚠️ **Only run this skill after `task-verify` has passed.** Never commit code that has failing tests.
+⚠️ **Only run this skill after `task-verify` has passed.** Never commit code with failing tests.
+
+---
 
 ## Step 1 — Ensure a Feature Branch Exists
-
-Check the current branch:
 
 ```bash
 git branch --show-current
 ```
 
-- If already on a branch named `feature/<task-id>` (e.g. `feature/T3A-01`): continue.
-- If on `main` or any other branch: create and checkout the feature branch now:
+- On `feature/<task-id>`: continue.
+- On `main` or another branch: create and checkout the feature branch:
 
 ```bash
-git checkout -b feature/<task-id>
+git checkout -b feature/<task-id-lowercased>
 ```
 
-Use the task ID exactly as it appears in `tasks.md` (e.g. `T3A-01`), lowercased and kebab-cased:
-`feature/t3a-01`. If the user has already been working on a differently-named branch, ask before
-creating a new one — do not silently move their work.
+If the user is already on a differently-named branch, ask before creating a new one.
 
 ## Step 2 — Confirm Verification Passed
 
 Ask: "Has `task-verify` passed for this task?"
 
-If the user says no, stop and direct them to run `task-verify` first.
-If the user says yes, continue.
+If no → stop and direct the user to run `task-verify` first.
+If yes → continue.
 
 ## Step 3 — Review the Diff
-
-Run:
 
 ```bash
 git diff --stat
 git status
 ```
 
-Use `execute_command` for both. Review what is staged vs unstaged. If there are unexpected files (unrelated changes, generated artifacts, temp files), flag them to the user before staging.
+Review staged vs unstaged. Flag any unexpected files (unrelated changes, generated artifacts, temp
+files) before staging. See [`troubleshooting.md`](./references/troubleshooting.md#unexpected-files-in-diff)
+for resolution steps.
 
 ## Step 4 — Stage Changed Files
 
@@ -70,17 +68,18 @@ Stage only the files relevant to the task:
 git add <file1> <file2> ...
 ```
 
-Do not blindly run `git add .` if there are unrelated changes in the working tree. If everything in `git status` belongs to this task, then `git add .` is fine — state that reasoning explicitly.
+If everything in `git status` belongs to this task, `git add .` is fine — state that reasoning.
 
 ## Step 5 — Write the Commit Message
 
-Read the task's **Goal** from `tasks.md` to understand intent. Then write a conventional commit message:
+Read the task's **Goal** from `tasks.md`. Write a conventional commit message following the rules in
+[`references/commit-message-guide.md`](./references/commit-message-guide.md):
 
-- **Subject**: `<type>(<scope>): <imperative summary>` — ≤72 chars, no trailing period
-- **Type**: `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `chore` — choose the one that best describes the task
-- **Body** (only if needed): explain *why*, not *what*. Reference the task ID (e.g. `Refs T3A-01`).
+- **Subject**: `<type>(<scope>): <imperative summary>` — ≤ 50 chars, no trailing period
+- **Type**: `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `chore`, `ci`, `build`
+- **Body** (only if needed): explain *why*, not *what*. Include `Refs <TASK-ID>` in the footer.
 
-Show the proposed commit message to the user before running `git commit`.
+Show the proposed message to the user before committing.
 
 ## Step 6 — Commit
 
@@ -88,7 +87,7 @@ Show the proposed commit message to the user before running `git commit`.
 git commit -m "<subject>" -m "<body>"
 ```
 
-Use separate `-m` flags for subject and body. If the body is multi-line, build it correctly.
+Use separate `-m` flags for subject and body. Build multi-line bodies correctly.
 
 ## Step 7 — Push
 
@@ -96,31 +95,45 @@ Use separate `-m` flags for subject and body. If the body is multi-line, build i
 git push origin <current-branch>
 ```
 
-The current branch is the `feature/<task-id>` branch from Step 1. If the push fails (e.g. no upstream set), run:
-
-```bash
-git push --set-upstream origin <current-branch>
-```
+If no upstream is set, run `git push --set-upstream origin <current-branch>`.
+If push fails with a non-fast-forward error: stop and do **not** force-push. See
+[`troubleshooting.md`](./references/troubleshooting.md#non-fast-forward-push-rejection).
 
 ## Step 8 — Open a Pull Request
 
-Use Bob's `create_pull_request` tool to open a PR:
+Follow [`references/pr-creation-guide.md`](./references/pr-creation-guide.md) for the full
+procedure. In summary:
 
-- **head**: current branch (from Step 6)
-- **base**: `main` (fall back to `master` if `main` does not exist — check with `git branch -r | grep -E 'main|master'`)
-- **title**: the commit subject line
-- **body**: include the task ID, goal, summary of changes, and a link to verification passing
+1. Detect the base branch: `git branch -r | grep -E 'origin/main|origin/master'`
+2. Use the `create_pull_request` tool when available (Bob Agent mode).
+3. Fall back to `gh pr create` when the tool is unavailable.
 
-If `create_pull_request` is not available (e.g. no GitHub remote configured), output the `gh` CLI command instead:
-
-```bash
-gh pr create --title "<subject>" --body "<body>" --base main
-```
+PR body must include: task ID, goal, summary of changes, and verification status.
 
 ## Step 9 — Report
 
 Confirm:
 - Commit SHA
 - Branch pushed to
-- PR URL (or the gh command to run)
+- PR URL (or the `gh` command to run)
 - Next task ID to work on (if listed in `tasks.md`)
+
+---
+
+## Companion Skills
+
+Invoke these skills when the indicated condition is met. They are never mandatory — use them when
+a pipeline step requires their specialised knowledge.
+
+> Full descriptions, example invocations, and reference file links:
+> [`references/companion-skills.md`](./references/companion-skills.md)
+
+| Skill | When to invoke |
+|---|---|
+| `git-workflows` | Branching, commit history cleanup, rebase, push troubleshooting |
+| `github-cli` | PR creation via `gh` CLI, reviewers, labels, milestones, draft PRs |
+| `qa-go` | Go project — `go test`, `go vet`, `golangci-lint` |
+| `qa-rust` | Rust project — `cargo test`, `cargo clippy`, `cargo fmt` |
+| `qa-python` | Python project — `pytest`, `ruff`, `mypy` |
+| `release-prepare` | Task completes a workstream and a version bump is needed |
+| `release-publish` | Release notes exist and the version tag is ready to cut |
