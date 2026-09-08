@@ -2885,6 +2885,7 @@ task-commit/
 - [ ] If a new persona was created: `agents/task-commit-agent.yaml` exists and passes `scripts/validate_agent.py`.
 - [ ] `task-commit/evals/evals.json` contains 6 prompts.
 - [ ] `task-commit/evals/train.json` contains ≥ 20 entries.
+- [ ] `task-commit/eval-viewer/` directory exists and mirrors the shared eval-viewer pattern.
 - [ ] `scripts/ci-validate.sh` includes `task-commit` in its eval pass.
 - [ ] `specs/decisions.md` contains DEC-030.
 - [ ] `specs/spec-index.md` updated with SPEC-085–SPEC-089.
