@@ -43,7 +43,7 @@ number of internal dependencies.
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T16-01 | Create `task-commit/references/commit-message-guide.md` | B | — | [ ] |
+| T16-01 | Create `task-commit/references/commit-message-guide.md` | B | — | [x] |
 | T16-02 | Create `task-commit/references/pr-creation-guide.md` | B | — | [ ] |
 | T16-03 | Create `task-commit/references/companion-skills.md` | B | — | [ ] |
 | T16-04 | Create `task-commit/references/troubleshooting.md` | B | — | [ ] |
