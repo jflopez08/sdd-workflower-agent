@@ -46,7 +46,7 @@ number of internal dependencies.
 | T16-01 | Create `task-commit/references/commit-message-guide.md` | B | — | [x] |
 | T16-02 | Create `task-commit/references/pr-creation-guide.md` | B | — | [x] |
 | T16-03 | Create `task-commit/references/companion-skills.md` | B | — | [x] |
-| T16-04 | Create `task-commit/references/troubleshooting.md` | B | — | [ ] |
+| T16-04 | Create `task-commit/references/troubleshooting.md` | B | — | [x] |
 | T16-05 | Create `task-commit/templates/pr-body.md` | C | — | [ ] |
 | T16-06 | Create `task-commit/evals/train.json` (≥ 20 entries) | E | — | [ ] |
 | T16-07 | Copy shared `eval-viewer/` pattern into `task-commit/eval-viewer/` | E | — | [ ] |
