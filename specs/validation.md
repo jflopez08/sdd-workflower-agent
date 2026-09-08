@@ -40,8 +40,8 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `agents/task-commit-agent.yaml` exists (only if DEC-030 warrants) | T16-16 | ⬜ Conditional | [ ] | `test -f agents/task-commit-agent.yaml && echo pass` |
-| `agents/task-commit-agent.yaml` passes validate_agent.py (only if created) | T16-16 | ⬜ Conditional | [ ] | `python3 scripts/validate_agent.py agents/task-commit-agent.yaml` |
+| `agents/task-commit-agent.yaml` exists (only if DEC-030 warrants) | T16-16 | ⬜ Conditional | N/A | DEC-030 is no-go; no `task-commit`-specific persona is required |
+| `agents/task-commit-agent.yaml` passes validate_agent.py (only if created) | T16-16 | ⬜ Conditional | N/A | DEC-030 is no-go; no `task-commit`-specific persona is required |
 
 ---
 
