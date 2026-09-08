@@ -50,7 +50,7 @@ number of internal dependencies.
 | T16-05 | Create `task-commit/templates/pr-body.md` | C | — | [x] |
 | T16-06 | Create `task-commit/evals/train.json` (≥ 20 entries) | E | — | [x] |
 | T16-07 | Copy shared `eval-viewer/` pattern into `task-commit/eval-viewer/` | E | — | [x] |
-| T16-08 | Create `task-commit/scripts/validate_skill.py` | E | — | [ ] |
+| T16-08 | Create `task-commit/scripts/validate_skill.py` | E | — | [x] |
 | T16-09 | Update `specs/tasks.md` (this file) | F | — | [ ] |
 | T16-10 | Record DEC-030 in `specs/decisions.md` | F | — | [ ] |
 | T16-11 | Create `task-commit/templates/commit-message.md` | C | T16-01 | [ ] |
