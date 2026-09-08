@@ -19,7 +19,7 @@
 | Phase 13 | `git-workflows` Skill Enhancement | 🔒 Frozen | v1.12.0 → v1.13.0 |
 | Phase 14 | `task-run` Skill Enhancement | 🔒 Frozen | v1.13.0 → v1.14.0 |
 | Phase 15 | `task-merge` Skill Enhancement | 🔒 Frozen | v1.14.0 → v1.15.0 |
-| Phase 16 | `task-commit` Skill Enhancement | 🔲 Planned | v1.15.0 → v1.16.0 |
+| Phase 16 | `task-commit` Skill Enhancement | 🔒 Frozen | v1.15.0 → v1.16.0 |
 | Phase 17 | `task-implement` Skill Enhancement | 🔲 Planned | v1.16.0 → v1.17.0 |
 | Phase 18 | `task-verify` Skill Enhancement | 🔲 Planned | v1.17.0 → v1.18.0 |
 
@@ -2586,7 +2586,7 @@ task-run/
 ## Phase 15 — `task-merge` Skill Enhancement
 
 **Target Release:** v1.15.0
-**Status:** 🔲 Planned
+**Status:** 🔒 Frozen / Complete
 **Depends On:** Phase 14 complete (v1.14.0 released)
 
 ### Objectives
@@ -2754,7 +2754,7 @@ task-merge/
 ## Phase 16 — `task-commit` Skill Enhancement
 
 **Target Release:** v1.16.0
-**Status:** 🔲 Planned
+**Status:** 🔒 Frozen / Complete
 **Depends On:** Phase 15 complete (v1.15.0 released)
 
 ### Objectives
@@ -2877,19 +2877,19 @@ task-commit/
 
 ### Exit Criteria
 
-- [ ] `task-commit/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
-- [ ] `task-commit/references/commit-message-guide.md`, `pr-creation-guide.md`, `companion-skills.md`, and `troubleshooting.md` exist.
-- [ ] `task-commit/templates/commit-message.md` and `pr-body.md` exist.
-- [ ] Companion skills cross-references are present in `task-commit/SKILL.md`.
-- [ ] DEC-030 recorded in `specs/decisions.md`.
-- [ ] If a new persona was created: `agents/task-commit-agent.yaml` exists and passes `scripts/validate_agent.py`.
-- [ ] `task-commit/evals/evals.json` contains 6 prompts.
-- [ ] `task-commit/evals/train.json` contains ≥ 20 entries.
-- [ ] `task-commit/eval-viewer/` directory exists and mirrors the shared eval-viewer pattern.
-- [ ] `scripts/ci-validate.sh` includes `task-commit` in its eval pass.
-- [ ] `specs/decisions.md` contains DEC-030.
-- [ ] `specs/spec-index.md` updated with SPEC-085–SPEC-089.
-- [ ] `v1.16.0` tag published and GitHub release visible.
+- [x] `task-commit/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [x] `task-commit/references/commit-message-guide.md`, `pr-creation-guide.md`, `companion-skills.md`, and `troubleshooting.md` exist.
+- [x] `task-commit/templates/commit-message.md` and `pr-body.md` exist.
+- [x] Companion skills cross-references are present in `task-commit/SKILL.md`.
+- [x] DEC-030 recorded in `specs/decisions.md`.
+- [x] If a new persona was created: `agents/task-commit-agent.yaml` exists and passes `scripts/validate_agent.py`. *(N/A — DEC-030 concluded no new persona needed)*
+- [x] `task-commit/evals/evals.json` contains 6 prompts.
+- [x] `task-commit/evals/train.json` contains ≥ 20 entries.
+- [x] `task-commit/eval-viewer/` directory exists and mirrors the shared eval-viewer pattern.
+- [x] `scripts/ci-validate.sh` includes `task-commit` in its eval pass.
+- [x] `specs/decisions.md` contains DEC-030.
+- [x] `specs/spec-index.md` updated with SPEC-085–SPEC-089.
+- [x] `v1.16.0` tag published and GitHub release visible.
 
 ---
 
