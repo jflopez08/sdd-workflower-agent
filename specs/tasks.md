@@ -60,7 +60,7 @@ number of internal dependencies.
 | T16-15 | Create `task-commit/evals/evals.json` (6 prompts) | E | T16-14 | [x] |
 | T16-16 | Author `agents/task-commit-agent.yaml` (if DEC-030 warrants) | D | T16-12 | N/A |
 | T16-17 | Update `scripts/ci-validate.sh` to include `task-commit` | E | T16-06, T16-08, T16-15 | [x] |
-| T16-18 | Update `specs/spec-index.md` (SPEC-085 – SPEC-089) | F | T16-01 – T16-17 | [ ] |
+| T16-18 | Update `specs/spec-index.md` (SPEC-085 – SPEC-089) | F | T16-01 – T16-17 | [x] |
 | T16-19 | Snapshot Phase 16 → `specs/phases/phase-16/` and cut v1.16.0 | F | All | [ ] |
 
 ---
