@@ -1549,3 +1549,35 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 - `task-merge/SKILL.md` does not need updating for persona delegation; the existing inline review and merge steps are correct.
 - No new agent persona files are created as part of this decision.
 
+
+---
+
+## DEC-030: `task-commit` persona reuse evaluation — commit delegate strategy
+
+- **Date:** Phase 16
+- **Status:** Proposed
+- **Scope:** Architecture — agent persona evaluation for `task-commit` pipeline
+- **Related Docs:** [`plan.md §Phase 16 Workstream D`](plan.md), [`tasks.md T16-10`](tasks.md), [`tasks.md T16-12`](tasks.md), [`tasks.md T16-16`](tasks.md), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-026`](#dec-026-persona-architecture-decision--two-focused-gitgh-personas), [`DEC-028`](#dec-028-task-run-persona-reuse-evaluation--orchestrator-vs-delegate-strategy), [`DEC-029`](#dec-029-task-merge-persona-reuse-evaluation--reviewer-vs-delegate-strategy)
+
+### Context
+
+Phase 16 Workstream D requires evaluating whether existing agent personas can be reused in
+the `task-commit` pipeline (specifically in the commit + push steps or PR creation step), or
+whether a new `task-commit`-specific persona is warranted.
+
+Candidate personas to evaluate (as specified in T16-12):
+
+- `agents/quick-commit-agent.yaml` — headless commit + push delegate
+- `agents/git-workflows-runner.yaml` — local Git hygiene
+
+The three-criterion framework from DEC-017 is applied to each candidate:
+
+1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
+2. **Context size savings** — does offloading save meaningful context tokens?
+3. **Idempotency** — is re-running the delegated operation safe?
+
+**Go/no-go verdict for T16-16:** _To be finalized in T16-12._
+
+> **Note:** This entry is a placeholder added in T16-10. Full evaluation and final verdict are
+> recorded in T16-12. T16-16 (create `task-commit`-specific persona) will be executed or
+> marked N/A based on the verdict recorded here.
