@@ -54,7 +54,7 @@ number of internal dependencies.
 | T16-09 | Update `specs/tasks.md` (this file) | F | — | [x] |
 | T16-10 | Record DEC-030 in `specs/decisions.md` | F | — | [x] |
 | T16-11 | Create `task-commit/templates/commit-message.md` | C | T16-01 | [x] |
-| T16-12 | Evaluate existing personas for `task-commit` reuse (DEC-030) | D | T16-10 | [ ] |
+| T16-12 | Evaluate existing personas for `task-commit` reuse (DEC-030) | D | T16-10 | [x] |
 | T16-13 | Update `specs/validation.md` with Phase 16 gates | F | T16-09 | [ ] |
 | T16-14 | Rewrite `task-commit/SKILL.md` (≤ 500 lines, v1.16.0) | A | T16-01, T16-02, T16-03, T16-04 | [ ] |
 | T16-15 | Create `task-commit/evals/evals.json` (6 prompts) | E | T16-14 | [ ] |

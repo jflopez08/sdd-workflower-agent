@@ -1555,7 +1555,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 ## DEC-030: `task-commit` persona reuse evaluation — commit delegate strategy
 
 - **Date:** Phase 16
-- **Status:** Proposed
+- **Status:** Accepted
 - **Scope:** Architecture — agent persona evaluation for `task-commit` pipeline
 - **Related Docs:** [`plan.md §Phase 16 Workstream D`](plan.md), [`tasks.md T16-10`](tasks.md), [`tasks.md T16-12`](tasks.md), [`tasks.md T16-16`](tasks.md), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-026`](#dec-026-persona-architecture-decision--two-focused-gitgh-personas), [`DEC-028`](#dec-028-task-run-persona-reuse-evaluation--orchestrator-vs-delegate-strategy), [`DEC-029`](#dec-029-task-merge-persona-reuse-evaluation--reviewer-vs-delegate-strategy)
 
@@ -1576,8 +1576,101 @@ The three-criterion framework from DEC-017 is applied to each candidate:
 2. **Context size savings** — does offloading save meaningful context tokens?
 3. **Idempotency** — is re-running the delegated operation safe?
 
-**Go/no-go verdict for T16-16:** _To be finalized in T16-12._
+### Pipeline structure relevant to evaluation
 
-> **Note:** This entry is a placeholder added in T16-10. Full evaluation and final verdict are
-> recorded in T16-12. T16-16 (create `task-commit`-specific persona) will be executed or
-> marked N/A based on the verdict recorded here.
+`task-commit` is a **nine-step linear pipeline** ending in an interactive confirmation (Step 5:
+show commit message before committing) followed by writes (Steps 6–9: commit, push, PR, report).
+Unlike `task-run` and `task-merge`, there is no hard multi-phase confirmation gate blocking
+execution mid-stream. The Step 5 message-preview is a single-shot check that can be completed
+before any subagent is spawned. This makes partial delegation of Steps 6–7 (commit + push) to a
+headless persona structurally compatible with the pipeline, provided the commit message has
+already been approved and staging is complete.
+
+### Evaluation
+
+#### `agents/quick-commit-agent.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — accepts `branch`, `staged_files`, and `change_summary`; performs commit + push as a self-contained operation; returns `commit_sha`, `pushed_branch`, `push_outcome`, and `error`. The `task-commit` skill needs only the structured result to proceed to Step 8 (PR creation). Commit side-effects are isolated from the parent context: all git command output, SHA capture, and error handling remain inside the subagent. |
+| Context size savings | ✅ Pass — offloading the commit-and-push sub-steps keeps the parent skill context free from intermediate `git commit` and `git push` output. This is particularly valuable when `task-commit/SKILL.md`, `tasks.md`, and modified project files are all loaded in the same context window. The `quick-commit-agent` already encapsulates the `validate_commit.py` subject validation loop, eliminating that complexity from the parent. |
+| Idempotency | ✅ Pass — the agent performs an atomic git commit; if push fails with non-fast-forward the agent surfaces the error without partial state, and the parent can abort cleanly. The protected-branch guard (`confirmed_main_push`) respects the Phase 0 feature-branch invariant that `task-commit` establishes. Re-running after a push failure is safe: the commit exists locally and push can be retried. |
+
+**Verdict: Go.** `quick-commit-agent` is directly reusable for Steps 6–7 of `task-commit`
+(commit + push). The skill SHOULD delegate these two steps to `agents/quick-commit-agent.yaml`
+via `spawn_subagent` when: (a) the commit message has been approved in Step 5, (b) staging is
+complete from Step 4, and (c) the push target is a feature branch (non-protected). Step 5
+(message preview) must remain inline. Step 8 (PR creation via `create_pull_request`) must remain
+inline because PR creation is outside the agent's scope.
+
+---
+
+#### `agents/git-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable to `task-commit` — scoped exclusively to local git checks (commit-lint, branch-audit, pre-merge lint). Explicitly forbidden from writing, committing, pushing, or creating PRs. Cannot fulfil Steps 6, 7, or 8 of the `task-commit` pipeline. |
+| Context size savings | ❌ Not applicable — adding a pre-commit lint pass via this agent before Step 6 would add a round-trip subagent invocation for functionality already covered inline: `quick-commit-agent` validates the commit subject via `validate_commit.py`, making a separate `commit-lint` scope pass redundant. No meaningful context savings. |
+| Idempotency | ✅ Pass — read-only operations are inherently idempotent. |
+
+**Verdict: No-go.** `git-workflows-runner` cannot commit, push, or create PRs. Its read-only
+git-check scope does not overlap with any step in the `task-commit` pipeline. Using it as a
+pre-commit lint delegate adds overhead without value given that `quick-commit-agent` already
+validates the commit subject. This is the same conclusion reached in DEC-028 and DEC-029 for the
+same agent.
+
+---
+
+#### Proposed `agents/task-commit-agent.yaml`
+
+A new persona would need to accept a task ID and branch name as inputs and execute the full
+nine-step workflow including staging, committing, pushing, and PR creation.
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Fail — the nine-step pipeline includes Step 2 (confirm `task-verify` passed), Step 5 (show commit message and await approval), and Step 8 (PR creation), all of which require either user input or tool calls that must return to the parent context. Wrapping the full workflow in a headless persona eliminates these user-facing touch points, violating the interactive safety contract of the skill. |
+| Context size savings | ❌ Fail — the persona would need to receive the full task definition, the staged file list, the diff summary, and the approved commit message as inputs, then relay all results (`commit_sha`, `pushed_branch`, `pr_url`, `pr_number`) back. There is no meaningful context reduction over running Steps 6–7 inline (or delegating only those steps to `quick-commit-agent`). |
+| Idempotency | ❌ Fail — the pipeline includes `git commit`, `git push`, and PR creation, none of which is safely repeatable end-to-end without coordination. A full-pipeline persona has no mechanism to detect partial success (e.g., commit applied but push failed; push succeeded but PR already exists). |
+
+**Verdict: No-go.** A `task-commit`-specific full-pipeline persona is not warranted. Partial
+delegation of Steps 6–7 to the existing `quick-commit-agent` achieves all available context
+savings without sacrificing the interactive touch points (Step 5 message preview, Step 8 PR
+creation) that must remain inline. Task T16-16 is **marked N/A**.
+
+### Decision
+
+**Reuse verdict for existing personas:**
+
+1. **`agents/quick-commit-agent.yaml`** — ✅ **Reuse in Steps 6–7 (commit + push).** The
+   `task-commit` skill SHOULD delegate the commit-and-push sub-steps to this agent via
+   `spawn_subagent` when the commit message is approved (Step 5), staging is complete (Step 4),
+   and the push target is a feature branch (following DEC-027 delegation conditions). Step 5
+   (message preview) and Step 8 (PR creation) must remain inline.
+
+2. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and
+   branch-audit scope does not overlap with any `task-commit` step. Adding a pre-commit lint
+   pass is redundant given `quick-commit-agent`'s built-in `validate_commit.py` validation.
+
+**New persona verdict:** ❌ **No-go for `agents/task-commit-agent.yaml`.** A full-pipeline
+persona cannot support the interactive Step 5 message preview or Step 8 PR creation that must
+remain in the parent context. Task T16-16 is **marked N/A**.
+
+### Alternatives Considered
+
+- **Reuse `git-workflows-runner` for pre-commit lint in Step 5** — Rejected. `quick-commit-agent`
+  already validates the commit subject via `validate_commit.py`; a separate lint pass via
+  `git-workflows-runner` is redundant and adds a subagent round-trip with no context savings.
+- **Reuse `gh-workflows-runner` for Step 8 PR creation** — Not evaluated; `gh-workflows-runner`
+  is explicitly read-only (forbidden from creating PRs). Using the inline `create_pull_request`
+  tool or `gh pr create` is the correct approach per the existing `task-commit` SKILL.md.
+- **New `task-commit-agent` persona covering the full nine-step pipeline** — Rejected (see full
+  evaluation above). Interactive touch points (Step 5, Step 8) are incompatible with a headless
+  delegate.
+
+### Consequences
+
+- T16-16 (`agents/task-commit-agent.yaml`) is **N/A** — no new `task-commit`-specific persona
+  will be created.
+- `task-commit/SKILL.md` guidance on Steps 6–7 MAY reference `agents/quick-commit-agent.yaml`
+  as an optional subagent delegate for commit + push, following DEC-027 delegation conditions.
+- No new agent persona files are created as part of this decision.
