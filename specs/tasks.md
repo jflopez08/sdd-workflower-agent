@@ -47,7 +47,7 @@ number of internal dependencies.
 | T17-02 | Create `task-implement/references/dependency-checking.md` | B | — | [x] |
 | T17-03 | Create `task-implement/references/companion-skills.md` | B | — | [x] |
 | T17-04 | Create `task-implement/references/troubleshooting.md` | B | — | [x] |
-| T17-05 | Create `task-implement/templates/todo-list.md` | C | — | [ ] |
+| T17-05 | Create `task-implement/templates/todo-list.md` | C | — | [x] |
 | T17-06 | Create `task-implement/evals/train.json` (≥ 20 entries) | E | — | [ ] |
 | T17-07 | Copy shared `eval-viewer/` pattern into `task-implement/eval-viewer/` | E | — | [ ] |
 | T17-08 | Create `task-implement/scripts/validate_skill.py` | E | — | [ ] |
