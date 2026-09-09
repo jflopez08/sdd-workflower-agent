@@ -5,7 +5,7 @@
 | Phase | Title | Status | Version Range |
 |-------|-------|--------|---------------|
 | Phase 1 | Skill Metadata Audit & Version Automation | ✅ Complete | v1.0.0 → v1.1.0 |
-| Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | 🔵 Active | v1.1.0 → v1.2.0 |
+| Phase 2 | CI/CD Integration, Install Scripts & Skill Distribution | ✅ Complete | v1.1.0 → v1.2.0 |
 
 ### Phase Dependencies
 
@@ -276,74 +276,11 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 ---
 
-## Phase 1 — Skill Metadata Audit & Version Automation
-
-### Objectives
-
-1. Audit all SKILL.md files in the repository against the required metadata schema.
-2. Patch any missing or malformed metadata fields to bring every skill into compliance.
-3. Write and validate `scripts/sync-skill-versions.sh` — the version-sync script.
-4. Integrate the sync script call into the `release-publish` skill workflow.
-5. Set the initial `metadata.version` for all skills to the current repository VERSION.
-
-### Deliverables
-
-#### Workstream A — Metadata Audit & Patch
-
-- Read each SKILL.md and compare against required schema from `persona-creator`.
-- Produce a findings table (see `tasks.md` T1-01).
-- Apply targeted `apply_diff` patches for each missing field (T1-02 through T1-12, one per skill).
-- Commit: `feat(skills): complete metadata audit and fill missing frontmatter fields`.
-
-#### Workstream B — Version Sync Script
-
-- Write `scripts/sync-skill-versions.sh` with `--dry-run` support (T1-13).
-- Run the script in dry-run mode; verify output lists all skills (T1-14).
-- Run the script live; verify all `metadata.version` fields updated (T1-15).
-- Add YAML validity check post-patch (T1-16).
-- Commit: `feat(scripts): add sync-skill-versions.sh for tag-triggered version sync`.
-
-#### Workstream C — Release Integration
-
-- Update `release-publish/SKILL.md` to call `sync-skill-versions.sh` after VERSION is written
-  and before the git tag is pushed (T1-17).
-- Update `release-run/SKILL.md` to reflect the sync step in its pipeline description (T1-18).
-- Commit: `feat(release): integrate skill version sync into release-publish workflow`.
-
-#### Workstream D — SDD Docs
-
-- Write the full SDD spec suite in `specs/` (this document and its siblings) (T1-19).
-- Commit: `docs(specs): initialize Phase 1 SDD documentation`.
-
-### Non-Goals for Phase 1
-
-- CI/CD wiring (GitHub Actions workflow) — deferred to Phase 2.
-- Per-skill independent versioning — all skills share the repository version.
-- Automated content generation for SKILL.md bodies — only frontmatter metadata is patched.
-- Skill eval infrastructure — deferred to Phase 2.
-
-### Dependencies
-
-- `persona-creator/SKILL.md` at `~/.bob/skills/persona-creator/SKILL.md` — source of truth
-  for required metadata schema.
-- `VERSION` file at repository root — source of truth for the current version.
-- `release-publish/SKILL.md` — must be updated to call the sync script.
-
-### Exit Criteria
-
-1. ✅ All SKILL.md files pass metadata completeness audit (zero missing required fields).
-2. ✅ `scripts/sync-skill-versions.sh --dry-run` lists all skill files without error.
-3. ✅ `scripts/sync-skill-versions.sh` (live) updates all `metadata.version` fields to the
-   current VERSION value.
-4. ✅ All modified SKILL.md files parse as valid YAML frontmatter.
-5. ✅ `release-publish/SKILL.md` references the sync script in its pipeline steps.
-6. ✅ `specs/` documents are committed and complete.
-7. ✅ Git tag `v1.1.0` created and pushed; all SKILL.md files carry `metadata.version: "1.1.0"`;
-   GitHub release `v1.1.0` published.
-
----
-
 ## Phase 2 — CI/CD Integration, Install Scripts & Skill Distribution
+
+**Target Release:** v1.2.0
+**Status:** ✅ Complete 
+**Depends On:** Phase 1 complete (v1.1.0 released)
 
 ### Objectives
 
@@ -495,31 +432,6 @@ REPO         Repository path (default: <org>/sdd-workflow)
 | Network unavailable | Prints error with curl/git exit code; exits 1 |
 | `git` not found | Prints dependency error; exits 1 |
 
-#### CI Lint Failures
-
-| Condition | Behavior |
-|-----------|----------|
-| Missing required field | Prints `FAIL: <file> — missing: <fields>`; continues checking all files; exits 1 |
-| Invalid YAML frontmatter | Prints `FAIL: <file> — YAML parse error`; exits 1 |
-| No SKILL.md files found | Prints warning; exits 0 (no skills = no failures) |
-
-### Exit Criteria
-
-1. `scripts/ci-lint.sh` exits 0 on the current repository (all skills pass).
-2. PR to `main` with a SKILL.md missing a required metadata field fails the `skill-lint` CI check.
-3. `install.sh` installs all skills to `~/.bob/skills/` and any agents to `~/.bob/agents/` correctly.
-4. `install.ps1` installs all skills to `$HOME\.bob\skills\` and agents to `$HOME\.bob\agents\` on Windows.
-5. `scripts/ci-release.sh` dry-run completes without error.
-6. Release workflow (`release.yml`) is present and syntactically valid.
-7. `docs/INSTALL.md` is committed and covers quick-start through uninstall.
-8. Git tag `v1.2.0` created and published; all SKILL.md files carry `metadata.version: "1.2.0"`.
-
----
-
----
-
-## Phase 2 — Implementation Notes
-
 ### Install Script: What Gets Installed
 
 The install scripts copy the following directories from the repository into `~/.bob/skills/`:
@@ -574,51 +486,23 @@ Both workflow files use `ubuntu-latest` and require the following permissions:
 
 No secrets beyond `GITHUB_TOKEN` (auto-provided by Actions) are required.
 
----
+#### CI Lint Failures
 
-## Phase 1 Implementation Notes (retained for reference)
+| Condition | Behavior |
+|-----------|----------|
+| Missing required field | Prints `FAIL: <file> — missing: <fields>`; continues checking all files; exits 1 |
+| Invalid YAML frontmatter | Prints `FAIL: <file> — YAML parse error`; exits 1 |
+| No SKILL.md files found | Prints warning; exits 0 (no skills = no failures) |
 
-### Script Cross-Platform Portability
+### Exit Criteria
 
-The `sync-skill-versions.sh` script must run on both macOS (`sed -i ''`) and GNU Linux
-(`sed -i`). The recommended approach is to use `python3` for the in-place substitution, which
-is portable and avoids `sed` flag differences:
-
-```python
-import re, sys
-
-def patch_version(filepath, new_version):
-    with open(filepath) as f:
-        content = f.read()
-    # Only patch inside first ---...--- block
-    parts = content.split('---', 2)
-    if len(parts) < 3:
-        return False
-    frontmatter = re.sub(
-        r'(version:\s*)["\']?[\d.]+["\']?',
-        f'\\1"{new_version}"',
-        parts[1]
-    )
-    patched = '---' + frontmatter + '---' + parts[2]
-    with open(filepath, 'w') as f:
-        f.write(patched)
-    return True
-```
-
-### SKILL.md Frontmatter Parsing
-
-The frontmatter is the content between the first `---` and the second `---` (lines 1 and N).
-The body follows after the second `---`. Scripts must split on `---` as a standalone line
-(regex: `^---$` in multiline mode) rather than any occurrence of `---`.
-
-### Version Format Decision
-
-See `specs/decisions.md` DEC-001 for the decision on version format (`"1.0"` vs `"1.0.0"`).
-The outcome of Phase 1 determines the canonical format going forward.
+- [x] `scripts/ci-lint.sh` exits 0 on the current repository (all skills pass).
+- [x] PR to `main` with a SKILL.md missing a required metadata field fails the `skill-lint` CI check.
+- [x] `install.sh` installs all skills to `~/.bob/skills/` and any agents to `~/.bob/agents/` correctly.
+- [x] `install.ps1` installs all skills to `$HOME\.bob\skills\` and agents to `$HOME\.bob\agents\` on Windows.
+- [x] `scripts/ci-release.sh` dry-run completes without error.
+- [x] Release workflow (`release.yml`) is present and syntactically valid.
+- [x] `docs/INSTALL.md` is committed and covers quick-start through uninstall.
+- [x] Git tag `v1.2.0` created and published; all SKILL.md files carry `metadata.version: "1.2.0"`.
 
 ---
-
-## Version History
-
-- **Phase 1 baseline** (initial): Roadmap drafted covering metadata audit, version sync script,
-  release integration, and SDD docs creation.

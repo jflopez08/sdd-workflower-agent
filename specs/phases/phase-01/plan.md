@@ -4,13 +4,11 @@
 
 | Phase | Title | Status | Version Range |
 |-------|-------|--------|---------------|
-| Phase 1 | Skill Metadata Audit & Version Automation | 🔧 Active | v1.0.0 → v1.1.0 |
-| Phase 2 | CI/CD Integration & Skill Eval Infrastructure | 🔵 Planned | v1.2.0+ |
+| Phase 1 | Skill Metadata Audit & Version Automation | ✅ Complete | v1.0.0 → v1.1.0 |
 
 ### Phase Dependencies
 
-- Phase 2 depends on Phase 1: the version-sync script must be proven correct locally before
-  being wired into GitHub Actions.
+N/A
 
 ---
 
@@ -23,8 +21,20 @@ sdd-workflow/
 ├── SKILL.md files          # One per skill directory; frontmatter = metadata contract
 ├── VERSION                 # Single source of version truth ("1.0.0", no v prefix)
 ├── CHANGELOG.md            # Keep a Changelog format; updated per release
+├── agents/                 # Agent persona YAML files for subagent-enhanced skills
+│                           # (use persona-creator skill before authoring — see §7.6)
 ├── scripts/
-│   └── sync-skill-versions.sh   # [Phase 1] Updates metadata.version in all SKILL.md files
+│   ├── sync-skill-versions.sh   # [Phase 1] Updates metadata.version in all SKILL.md files
+│   ├── ci-lint.sh               # [Phase 2] Metadata completeness + YAML validity lint gate
+│   └── ci-release.sh            # [Phase 2] Full release pipeline (tag → sync → push → GH release)
+├── install.sh              # [Phase 2] macOS/Linux skill + agent installer
+├── install.ps1             # [Phase 2] Windows skill + agent installer
+├── docs/
+│   └── INSTALL.md          # [Phase 2] Installation guide
+├── .github/
+│   └── workflows/
+│       ├── skill-lint.yml  # [Phase 2] PR gate: metadata lint on every PR
+│       └── release.yml     # [Phase 2] Release gate: version sync + GH release on tag push
 └── specs/                  # SDD specification documents (this folder)
 ```
 
@@ -35,9 +45,14 @@ sdd-workflow/
 | `SKILL.md` frontmatter | Declares skill identity, metadata, and trigger patterns |
 | `VERSION` file | Single version source of truth for the repository |
 | `sync-skill-versions.sh` | Reads VERSION, patches `metadata.version` in every SKILL.md |
+| `ci-lint.sh` | Validates metadata completeness + YAML validity; called from CI and locally |
+| `ci-release.sh` | Full release pipeline: preflight → sync → tag → push → GitHub release |
+| `install.sh` | Installs all skills into `~/.bob/skills/` and agents into `~/.bob/agents/` |
+| `install.ps1` | Windows equivalent of `install.sh` |
 | `release-prepare` skill | Analyzes git log, proposes version bump, writes RELEASE_NOTES.md |
 | `release-publish` skill | Tags the repo, runs build/release scripts |
 | `release-run` skill | Orchestrates prepare → review → publish end-to-end |
+| `agents/` directory | Holds persona YAML files for skills that use subagents; governed by DEC-008 |
 
 ### Data Flow
 
@@ -45,7 +60,7 @@ sdd-workflow/
 git tag vX.Y.Z
      │
      ▼
-release-publish runs sync-skill-versions.sh
+release-publish / ci-release.sh runs sync-skill-versions.sh
      │
      ▼
 VERSION file read  →  version string extracted
@@ -55,6 +70,26 @@ Each SKILL.md  →  metadata.version: "X.Y.Z"  (patch-in-place)
      │
      ▼
 git commit "chore: sync skill versions to vX.Y.Z"
+     │
+     ▼
+GitHub Actions release.yml uploads GitHub Release (tag-triggered)
+
+━━━━ Install flow ━━━━
+
+User: curl -fsSL .../install.sh | bash
+     │
+     ▼
+Script fetches latest GitHub release tag (or uses $VERSION env var)
+     │
+     ▼
+Clones repository at that tag (or downloads source tarball)
+     │
+     ▼
+Copies skill dirs  →  ~/.bob/skills/<skill-name>/
+Copies agents/     →  ~/.bob/agents/
+     │
+     ▼
+Prints confirmation + list of installed skills
 ```
 
 ---
@@ -121,7 +156,6 @@ Plain text, single line, no `v` prefix. Example: `1.0.0`
 2   At least one SKILL.md produced invalid YAML after patching
 
 # Dry-run output format
-[DRY RUN] Would update: gh-workflows/SKILL.md  1.0 -> 1.1.0
 [DRY RUN] Would update: git-workflows/SKILL.md  1.0 -> 1.1.0
 ```
 
@@ -190,7 +224,6 @@ writes nothing. This allows safe preview before a release commit.
 
 ```
 Syncing skill versions to 1.1.0...
-  Updated: gh-workflows/SKILL.md
   Updated: git-workflows/SKILL.md
   Skipped (already 1.1.0): sdd-docs/SKILL.md
 Done. 11 updated, 1 skipped.
@@ -243,6 +276,10 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 ## Phase 1 — Skill Metadata Audit & Version Automation
 
+**Target Release:** v1.1.0
+**Status:** ✅ Complete 
+**Depends On:** —
+
 ### Objectives
 
 1. Audit all SKILL.md files in the repository against the required metadata schema.
@@ -294,55 +331,6 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 - `VERSION` file at repository root — source of truth for the current version.
 - `release-publish/SKILL.md` — must be updated to call the sync script.
 
-### Exit Criteria
-
-1. ✅ All SKILL.md files pass metadata completeness audit (zero missing required fields).
-2. ✅ `scripts/sync-skill-versions.sh --dry-run` lists all skill files without error.
-3. ✅ `scripts/sync-skill-versions.sh` (live) updates all `metadata.version` fields to the
-   current VERSION value.
-4. ✅ All modified SKILL.md files parse as valid YAML frontmatter.
-5. ✅ `release-publish/SKILL.md` references the sync script in its pipeline steps.
-6. ✅ `specs/` documents are committed and complete.
-7. ✅ Git tag `v1.1.0` created and pushed; all SKILL.md files carry `metadata.version: "1.1.0"`;
-   GitHub release `v1.1.0` published.
-
----
-
-## Phase 2 — CI/CD Integration & Skill Eval Infrastructure
-
-### Objectives
-
-1. Wire the metadata lint check and version-sync script into a GitHub Actions CI workflow.
-2. Establish a basic eval harness for selected skills (initially `sdd-docs` and `task-run`).
-3. Enforce metadata completeness as a required CI gate on every PR.
-
-### Deliverables (planned)
-
-- `.github/workflows/skill-lint.yml` — runs metadata lint on every PR.
-- `.github/workflows/release.yml` — calls `sync-skill-versions.sh` as part of the release job.
-- `evals/` directory with eval sets for at least two skills.
-- `scripts/lint-skill-metadata.sh` — standalone lint script callable from CI.
-
-### Non-Goals for Phase 2
-
-- Full eval runner UI (no eval-viewer in this repository).
-- Publishing skills to a registry.
-
-### Dependencies
-
-- Phase 1 complete: sync script and release integration must be proven locally first.
-- GitHub Actions runner access for the repository.
-
-### Exit Criteria
-
-1. PR to `main` with a SKILL.md missing a required metadata field fails CI.
-2. Release workflow triggers version sync automatically; no manual step required.
-3. At least two skills have eval sets with ≥ 3 test cases each.
-
----
-
-## Implementation Notes
-
 ### Script Cross-Platform Portability
 
 The `sync-skill-versions.sh` script must run on both macOS (`sed -i ''`) and GNU Linux
@@ -381,9 +369,16 @@ The body follows after the second `---`. Scripts must split on `---` as a standa
 See `specs/decisions.md` DEC-001 for the decision on version format (`"1.0"` vs `"1.0.0"`).
 The outcome of Phase 1 determines the canonical format going forward.
 
+### Exit Criteria
+
+- [x] All SKILL.md files pass metadata completeness audit (zero missing required fields).
+- [x] `scripts/sync-skill-versions.sh --dry-run` lists all skill files without error.
+- [x] `scripts/sync-skill-versions.sh` (live) updates all `metadata.version` fields to the
+      current VERSION value.
+- [x] All modified SKILL.md files parse as valid YAML frontmatter.
+- [x] `release-publish/SKILL.md` references the sync script in its pipeline steps.
+- [x] `specs/` documents are committed and complete.
+- [x] Git tag `v1.1.0` created and pushed; all SKILL.md files carry `metadata.version: "1.1.0"`;
+      GitHub release `v1.1.0` published.
+
 ---
-
-## Version History
-
-- **Phase 1 baseline** (initial): Roadmap drafted covering metadata audit, version sync script,
-  release integration, and SDD docs creation.

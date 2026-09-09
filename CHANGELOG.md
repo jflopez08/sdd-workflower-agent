@@ -7,9 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-
-
-
 ## [v1.16.0] - 2026-09-08
 
 ### Added
@@ -29,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`scripts/ci-validate.sh`** — `task-commit` added to the skill eval validation loop so it participates in the CI eval gate (T16-17).
 - **`specs/spec-index.md`** — SPEC-085 through SPEC-089 registered and marked Implemented covering Phase 16 deliverables (T16-18).
 - **`specs/decisions.md`** — DEC-030 (`task-commit` persona reuse evaluation) recorded (T16-12).
+
+---
 
 ## [v1.15.0] - 2026-09-07
 
@@ -59,6 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - **`scripts/__pycache__/`** — stale Python bytecode artefact removed from repository; `__pycache__/` added to `.gitignore` to prevent recurrence.
 
+---
+
 ## [v1.14.0] - 2026-09-04
 
 ### Added
@@ -80,6 +81,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`specs/decisions.md`** — DEC-028 (`task-run` persona reuse evaluation: T14-09 marked not applicable; existing agent personas provide sufficient focused delegation) recorded (T14-16).
 - **`specs/validation.md`** — Phase 14 validation gates documented (T14-17).
 - **`specs/tasks.md`** and **`specs/validation.md`** — rotated to Phase 15 stubs; Phase 14 tasks archived to `specs/phases/phase-14/` (T14-19).
+
+---
 
 ## [v1.13.0] - 2026-09-03
 

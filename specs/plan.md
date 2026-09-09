@@ -16,10 +16,10 @@
 | Phase 10 | `go-qa` Skill Enhancement | ✅ Complete | v1.9.0 → v1.10.0 |
 | Phase 11 | `rust-qa` Skill Enhancement | ✅ Complete | v1.10.0 → v1.11.0 |
 | Phase 12 | `python-qa` Skill Enhancement | ✅ Complete | v1.11.0 → v1.12.0 |
-| Phase 13 | `git-workflows` Skill Enhancement | 🔒 Frozen | v1.12.0 → v1.13.0 |
-| Phase 14 | `task-run` Skill Enhancement | 🔒 Frozen | v1.13.0 → v1.14.0 |
-| Phase 15 | `task-merge` Skill Enhancement | 🔒 Frozen | v1.14.0 → v1.15.0 |
-| Phase 16 | `task-commit` Skill Enhancement | 🔒 Frozen | v1.15.0 → v1.16.0 |
+| Phase 13 | `git-workflows` Skill Enhancement | ✅ Complete | v1.12.0 → v1.13.0 |
+| Phase 14 | `task-run` Skill Enhancement | ✅ Complete | v1.13.0 → v1.14.0 |
+| Phase 15 | `task-merge` Skill Enhancement | ✅ Complete | v1.14.0 → v1.15.0 |
+| Phase 16 | `task-commit` Skill Enhancement | ✅ Complete | v1.15.0 → v1.16.0 |
 | Phase 17 | `task-implement` Skill Enhancement | 🔲 Planned | v1.16.0 → v1.17.0 |
 | Phase 18 | `task-verify` Skill Enhancement | 🔲 Planned | v1.17.0 → v1.18.0 |
 
@@ -32,6 +32,7 @@
 - Phase 4 depends on Phase 3: skill SKILL.md enhancements must be complete before eval sets
   can be written against the stabilized content.
 - Phase 5 depends on Phase 4: new skills must pass the eval infrastructure before shipping.
+- Phase 6 depends on Phase 5: new skills, agent personas and workflows must pass the eval infrastructure before enhancing the release skills.
 - Phase 7 depends on Phase 6: release skill `references/` subdirectories must be complete
   before eval sets can be written and CI validation added.
 - Phase 8 depends on Phase 7: Phase 7 eval results are the primary evidence for go/no-go
@@ -324,7 +325,7 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 ## Phase 1 — Skill Metadata Audit & Version Automation
 
 **Target Release:** v1.1.0
-**Status:** ✅ Complete — 2026-08-24 — Snapshot: `specs/phases/phase-01/`
+**Status:** ✅ Complete 
 **Depends On:** —
 
 ### Objectives
@@ -378,6 +379,44 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 - `VERSION` file at repository root — source of truth for the current version.
 - `release-publish/SKILL.md` — must be updated to call the sync script.
 
+### Script Cross-Platform Portability
+
+The `sync-skill-versions.sh` script must run on both macOS (`sed -i ''`) and GNU Linux
+(`sed -i`). The recommended approach is to use `python3` for the in-place substitution, which
+is portable and avoids `sed` flag differences:
+
+```python
+import re, sys
+
+def patch_version(filepath, new_version):
+    with open(filepath) as f:
+        content = f.read()
+    # Only patch inside first ---...--- block
+    parts = content.split('---', 2)
+    if len(parts) < 3:
+        return False
+    frontmatter = re.sub(
+        r'(version:\s*)["\']?[\d.]+["\']?',
+        f'\\1"{new_version}"',
+        parts[1]
+    )
+    patched = '---' + frontmatter + '---' + parts[2]
+    with open(filepath, 'w') as f:
+        f.write(patched)
+    return True
+```
+
+### SKILL.md Frontmatter Parsing
+
+The frontmatter is the content between the first `---` and the second `---` (lines 1 and N).
+The body follows after the second `---`. Scripts must split on `---` as a standalone line
+(regex: `^---$` in multiline mode) rather than any occurrence of `---`.
+
+### Version Format Decision
+
+See `specs/decisions.md` DEC-001 for the decision on version format (`"1.0"` vs `"1.0.0"`).
+The outcome of Phase 1 determines the canonical format going forward.
+
 ### Exit Criteria
 
 - [x] All SKILL.md files pass metadata completeness audit (zero missing required fields).
@@ -390,14 +429,12 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 - [x] Git tag `v1.1.0` created and pushed; all SKILL.md files carry `metadata.version: "1.1.0"`;
       GitHub release `v1.1.0` published.
 
-**Status:** ✅ Complete — 2026-08-24
-
 ---
 
 ## Phase 2 — CI/CD Integration, Install Scripts & Skill Distribution
 
 **Target Release:** v1.2.0
-**Status:** ✅ Complete — 2026-08-25 — Snapshot: `specs/phases/phase-02/`
+**Status:** ✅ Complete 
 **Depends On:** Phase 1 complete (v1.1.0 released)
 
 ### Objectives
@@ -550,33 +587,6 @@ REPO         Repository path (default: <org>/sdd-workflow)
 | Network unavailable | Prints error with curl/git exit code; exits 1 |
 | `git` not found | Prints dependency error; exits 1 |
 
-#### CI Lint Failures
-
-| Condition | Behavior |
-|-----------|----------|
-| Missing required field | Prints `FAIL: <file> — missing: <fields>`; continues checking all files; exits 1 |
-| Invalid YAML frontmatter | Prints `FAIL: <file> — YAML parse error`; exits 1 |
-| No SKILL.md files found | Prints warning; exits 0 (no skills = no failures) |
-
-### Exit Criteria
-
-- [x] `scripts/ci-lint.sh` exits 0 on the current repository (all skills pass).
-- [x] PR to `main` with a SKILL.md missing a required metadata field fails the `skill-lint` CI check.
-- [x] `install.sh` installs all skills to `~/.bob/skills/` and any agents to `~/.bob/agents/` correctly.
-- [x] `install.ps1` installs all skills to `$HOME\.bob\skills\` and agents to `$HOME\.bob\agents\` on Windows.
-- [x] `scripts/ci-release.sh` dry-run completes without error.
-- [x] Release workflow (`release.yml`) is present and syntactically valid.
-- [x] `docs/INSTALL.md` is committed and covers quick-start through uninstall.
-- [x] Git tag `v1.2.0` created and published; all SKILL.md files carry `metadata.version: "1.2.0"`.
-
-**Status:** ✅ Complete — 2026-08-25
-
----
-
----
-
-## Phase 2 — Implementation Notes
-
 ### Install Script: What Gets Installed
 
 The install scripts copy the following directories from the repository into `~/.bob/skills/`:
@@ -631,77 +641,31 @@ Both workflow files use `ubuntu-latest` and require the following permissions:
 
 No secrets beyond `GITHUB_TOKEN` (auto-provided by Actions) are required.
 
----
+#### CI Lint Failures
 
-## Phase 1 Implementation Notes (retained for reference)
+| Condition | Behavior |
+|-----------|----------|
+| Missing required field | Prints `FAIL: <file> — missing: <fields>`; continues checking all files; exits 1 |
+| Invalid YAML frontmatter | Prints `FAIL: <file> — YAML parse error`; exits 1 |
+| No SKILL.md files found | Prints warning; exits 0 (no skills = no failures) |
 
-### Script Cross-Platform Portability
+### Exit Criteria
 
-The `sync-skill-versions.sh` script must run on both macOS (`sed -i ''`) and GNU Linux
-(`sed -i`). The recommended approach is to use `python3` for the in-place substitution, which
-is portable and avoids `sed` flag differences:
-
-```python
-import re, sys
-
-def patch_version(filepath, new_version):
-    with open(filepath) as f:
-        content = f.read()
-    # Only patch inside first ---...--- block
-    parts = content.split('---', 2)
-    if len(parts) < 3:
-        return False
-    frontmatter = re.sub(
-        r'(version:\s*)["\']?[\d.]+["\']?',
-        f'\\1"{new_version}"',
-        parts[1]
-    )
-    patched = '---' + frontmatter + '---' + parts[2]
-    with open(filepath, 'w') as f:
-        f.write(patched)
-    return True
-```
-
-### SKILL.md Frontmatter Parsing
-
-The frontmatter is the content between the first `---` and the second `---` (lines 1 and N).
-The body follows after the second `---`. Scripts must split on `---` as a standalone line
-(regex: `^---$` in multiline mode) rather than any occurrence of `---`.
-
-### Version Format Decision
-
-See `specs/decisions.md` DEC-001 for the decision on version format (`"1.0"` vs `"1.0.0"`).
-The outcome of Phase 1 determines the canonical format going forward.
-
----
-
-## Version History
-
-- **Phase 1 baseline** (initial): Roadmap drafted covering metadata audit, version sync script,
-  release integration, and SDD docs creation.
-- **Phase 2 baseline**: Added Phase 2 section — CI/CD, install scripts, release pipeline.
-  Updated Roadmap Overview table; added Phase 2 Interfaces, Failure Modes, and Implementation Notes.
-- **Phase 3 baseline**: Marked Phase 2 Complete. Added Phases 3, 4, and 5 sections. Updated
-  Phase Dependencies. Added DEC-012 (script decomposition), DEC-013 (500-line limit),
-  DEC-014 (eval-first ordering).
-- **Phase 4 baseline**: Marked Phase 3 Complete. Checked off Phase 4 Exit Criteria 1–8
-  (eval sets, grading script, validate-skill.sh, CI workflow, eval-loop reference docs,
-  per-skill validate_skill.py, shared eval-viewer). Remaining open: new-skill-candidates.md
-  (T4-23) and v1.4.0 release tag (T4-22).
-- **Phase 5 close**: Marked Phase 5 Complete (v1.5.0 released 2025-07-07). Updated Roadmap
-  Overview table; promoted Phase 5 status from Active → Complete. Added Phase 6 row (Active,
-  TBD). Snapshot archived in `specs/phases/phase-05/`. Root `tasks.md` and `validation.md`
-  rotated for Phase 6.
-- **Phase 12 close**: Marked Phase 12 Complete (v1.12.0 released 2026-09-03) and started
-  Phase 13. Snapshot archived in `specs/phases/phase-12/`; root `tasks.md` and
-  `validation.md` are prepared as Phase 13 stubs.
+- [x] `scripts/ci-lint.sh` exits 0 on the current repository (all skills pass).
+- [x] PR to `main` with a SKILL.md missing a required metadata field fails the `skill-lint` CI check.
+- [x] `install.sh` installs all skills to `~/.bob/skills/` and any agents to `~/.bob/agents/` correctly.
+- [x] `install.ps1` installs all skills to `$HOME\.bob\skills\` and agents to `$HOME\.bob\agents\` on Windows.
+- [x] `scripts/ci-release.sh` dry-run completes without error.
+- [x] Release workflow (`release.yml`) is present and syntactically valid.
+- [x] `docs/INSTALL.md` is committed and covers quick-start through uninstall.
+- [x] Git tag `v1.2.0` created and published; all SKILL.md files carry `metadata.version: "1.2.0"`.
 
 ---
 
 ## Phase 3 — Script Modernization & Skill Enhancement
 
 **Target Release:** v1.3.0
-**Status:** ✅ Complete — 2026-08-26 — Snapshot: `specs/phases/phase-03/`
+**Status:** ✅ Complete 
 **Depends On:** Phase 2 complete (v1.2.0 released)
 
 ### Objectives
@@ -818,14 +782,12 @@ Exit codes:
 - [x] `specs/spec-index.md` updated with Phase 3 entries.
 - [x] Git tag `v1.3.0` created and pushed; GitHub release published.
 
-**Status:** ✅ Complete — 2026-08-26
-
 ---
 
 ## Phase 4 — Eval Infrastructure & Skill Quality Validation
 
 **Target Release:** v1.4.0
-**Status:** ✅ Complete — 2026-08-27 — Snapshot: `specs/phases/phase-04/`
+**Status:** ✅ Complete 
 **Depends On:** Phase 3 complete (v1.3.0 released)
 
 ### Objectives
@@ -931,14 +893,12 @@ recommendation document for new skills that would enhance the SDD workflow.
 - [x] `specs/new-skill-candidates.md` exists with ≥ 2 new candidates beyond the Phase 5 pre-approved pair, each with a name, description, trigger phrases, and go/no-go rationale.
 - [x] Git tag `v1.4.0` created and pushed; GitHub release published.
 
-**Status:** ✅ Complete — 2026-08-27
-
 ---
 
 ## Phase 5 — New Skills, Subagent Personas & Workflow Completion
 
 **Target Release:** v1.5.0
-**Status:** ✅ Complete — 2025-07-07 — Snapshot: `specs/phases/phase-05/`
+**Status:** ✅ Complete 
 **Depends On:** Phase 4 complete (v1.4.0 released)
 
 ### Objectives
@@ -990,14 +950,12 @@ recommendation document for new skills that would enhance the SDD workflow.
 - [x] Install scripts updated with all 19 skill names.
 - [x] Git tag `v1.5.0` published.
 
-**Status:** ✅ Complete — 2025-07-07
-
 ---
 
 ## Phase 6 — Release Skill Enhancement & Script Templates
 
 **Target Release:** v1.6.0
-**Status:** ✅ Complete — 2026-08-28 — Snapshot: `specs/phases/phase-06/`
+**Status:** ✅ Complete 
 **Depends On:** Phase 5 complete (v1.5.0 released)
 
 ### Objectives
@@ -1088,14 +1046,12 @@ recommendation document for new skills that would enhance the SDD workflow.
 - [x] All three updated SKILL.md files remain ≤ 500 lines and pass `scripts/ci-validate.sh`.
 - [x] Git tag `v1.6.0` created and pushed; GitHub release published.
 
-**Status:** ✅ Complete — 2026-08-28
-
 ---
 
 ## Phase 7 — CHANGELOG Format Enforcement & Release Skill Eval Infrastructure
 
 **Target Release:** v1.7.0
-**Status:** ✅ Complete — 2025-07-14 — Snapshot: `specs/phases/phase-07/`
+**Status:** ✅ Complete 
 **Depends On:** Phase 6 complete (v1.6.0 released)
 
 ### Objectives
@@ -1247,14 +1203,12 @@ recommendation document for new skills that would enhance the SDD workflow.
       scenario dimensions.
 - [x] `v1.7.0` tag published and GitHub release visible.
 
-**Status:** ✅ Complete — 2025-07-14
-
 ---
 
 ## Phase 8 — Subagent Personas for Release Skills & Deferred Skill Candidates
 
 **Target Release:** v1.8.0
-**Status:** ✅ Complete — 2026-08-31 — Snapshot: `specs/phases/phase-08/`
+**Status:** ✅ Complete 
 **Depends On:** Phase 7 complete (v1.7.0 released)
 
 ### Objectives
@@ -2081,10 +2035,12 @@ bash python-qa/scripts/run_checks.sh [--project-dir <path>] [--scope unit|lint|t
 - [x] `specs/spec-index.md` updated with SPEC-063–SPEC-067.
 - [x] `v1.12.0` tag published and GitHub release visible.
 
+---
+
 ## Phase 13 — `git-workflows` Skill Enhancement
 
 **Target Release:** v1.13.0
-**Status:** 🔧 In Progress
+**Status:** ✅ Complete 
 **Depends On:** Phase 12 complete (v1.12.0 released)
 
 ### Objectives
@@ -2426,10 +2382,12 @@ bash git-workflows/scripts/clean_branches.sh [--base <branch>] [--stale-days <n>
 - [x] `specs/spec-index.md` updated with SPEC-068–SPEC-074.
 - [x] `v1.13.0` tag published and GitHub release visible.
 
+---
+
 ## Phase 14 — `task-run` Skill Enhancement
 
 **Target Release:** v1.14.0
-**Status:** 🔒 Frozen / Complete
+**Status:** ✅ Complete 
 **Depends On:** Phase 13 complete (v1.13.0 released)
 
 ### Objectives
@@ -2586,7 +2544,7 @@ task-run/
 ## Phase 15 — `task-merge` Skill Enhancement
 
 **Target Release:** v1.15.0
-**Status:** 🔒 Frozen / Complete
+**Status:** ✅ Complete 
 **Depends On:** Phase 14 complete (v1.14.0 released)
 
 ### Objectives
@@ -2754,7 +2712,7 @@ task-merge/
 ## Phase 16 — `task-commit` Skill Enhancement
 
 **Target Release:** v1.16.0
-**Status:** 🔒 Frozen / Complete
+**Status:** ✅ Complete 
 **Depends On:** Phase 15 complete (v1.15.0 released)
 
 ### Objectives

@@ -56,10 +56,10 @@ At the close of each phase:
 | Phase 10 | `go-qa` Skill Enhancement | ✅ Complete | v1.9.0 → v1.10.0 | `specs/phases/phase-10/` |
 | Phase 11 | `rust-qa` Skill Enhancement | ✅ Complete | v1.10.0 → v1.11.0 | `specs/phases/phase-11/` |
 | Phase 12 | `python-qa` Skill Enhancement | ✅ Complete | v1.11.0 → v1.12.0 | `specs/phases/phase-12/` |
-| Phase 13 | `git-workflows` Skill Enhancement | 🔒 Frozen | v1.12.0 → v1.13.0 | `specs/phases/phase-13/` |
-| Phase 14 | `task-run` Skill Enhancement | 🔒 Frozen | v1.13.0 → v1.14.0 | `specs/phases/phase-14/` |
-| Phase 15 | `task-merge` Skill Enhancement | 🔒 Frozen | v1.14.0 → v1.15.0 | `specs/phases/phase-15/` |
-| Phase 16 | `task-commit` Skill Enhancement | 🔒 Frozen | v1.15.0 → v1.16.0 | `specs/phases/phase-16/` |
+| Phase 13 | `git-workflows` Skill Enhancement | ✅ Complete | v1.12.0 → v1.13.0 | `specs/phases/phase-13/` |
+| Phase 14 | `task-run` Skill Enhancement | ✅ Complete | v1.13.0 → v1.14.0 | `specs/phases/phase-14/` |
+| Phase 15 | `task-merge` Skill Enhancement | ✅ Complete | v1.14.0 → v1.15.0 | `specs/phases/phase-15/` |
+| Phase 16 | `task-commit` Skill Enhancement | ✅ Complete | v1.15.0 → v1.16.0 | `specs/phases/phase-16/` |
 
 ---
 
