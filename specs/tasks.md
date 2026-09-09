@@ -43,7 +43,7 @@ number of internal dependencies.
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T17-01 | Create `task-implement/references/implementation-guide.md` | B | — | [ ] |
+| T17-01 | Create `task-implement/references/implementation-guide.md` | B | — | [x] |
 | T17-02 | Create `task-implement/references/dependency-checking.md` | B | — | [ ] |
 | T17-03 | Create `task-implement/references/companion-skills.md` | B | — | [ ] |
 | T17-04 | Create `task-implement/references/troubleshooting.md` | B | — | [ ] |
