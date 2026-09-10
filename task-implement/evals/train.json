@@ -1,0 +1,122 @@
+[
+  {
+    "query": "Implement task T3A-01",
+    "trigger": true
+  },
+  {
+    "query": "Work on this task from tasks.md",
+    "trigger": true
+  },
+  {
+    "query": "Start the next task in the project",
+    "trigger": true
+  },
+  {
+    "query": "Do task T-05",
+    "trigger": true
+  },
+  {
+    "query": "Implement T-02 from tasks.md",
+    "trigger": true
+  },
+  {
+    "query": "implement T17-06",
+    "trigger": true
+  },
+  {
+    "query": "work on this task",
+    "trigger": true
+  },
+  {
+    "query": "start the next task",
+    "trigger": true
+  },
+  {
+    "query": "do task X from tasks.md",
+    "trigger": true
+  },
+  {
+    "query": "implement the task",
+    "trigger": true
+  },
+  {
+    "query": "Pick up T9C-03 and implement it",
+    "trigger": true
+  },
+  {
+    "query": "Execute the steps for T12-07",
+    "trigger": true
+  },
+  {
+    "query": "Work on T16-04 — implement all steps",
+    "trigger": true
+  },
+  {
+    "query": "Go ahead and do T7B-02",
+    "trigger": true
+  },
+  {
+    "query": "Start working on task T14-11 from the spec",
+    "trigger": true
+  },
+  {
+    "query": "Implement the next incomplete task in docs/tasks.md",
+    "trigger": true
+  },
+  {
+    "query": "Carry out all steps for T5B-01",
+    "trigger": true
+  },
+  {
+    "query": "Begin implementing T11D-04",
+    "trigger": true
+  },
+  {
+    "query": "Complete the implementation for task T8-03",
+    "trigger": true
+  },
+  {
+    "query": "Tackle T17-08 — implement everything",
+    "trigger": true
+  },
+  {
+    "query": "Run task T3A-01 end to end",
+    "trigger": false
+  },
+  {
+    "query": "Commit the task I just finished",
+    "trigger": false
+  },
+  {
+    "query": "Verify T3A-01",
+    "trigger": false
+  },
+  {
+    "query": "Push and open a PR for T-05",
+    "trigger": false
+  },
+  {
+    "query": "Merge the PR for T9C-05",
+    "trigger": false
+  },
+  {
+    "query": "Prepare a release",
+    "trigger": false
+  },
+  {
+    "query": "Run the full test suite",
+    "trigger": false
+  },
+  {
+    "query": "task-run T5B-03",
+    "trigger": false
+  },
+  {
+    "query": "task-verify T14-11",
+    "trigger": false
+  },
+  {
+    "query": "Quick commit these changes",
+    "trigger": false
+  }
+]
