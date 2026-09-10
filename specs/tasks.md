@@ -49,7 +49,7 @@ number of internal dependencies.
 | T17-04 | Create `task-implement/references/troubleshooting.md` | B | — | [x] |
 | T17-05 | Create `task-implement/templates/todo-list.md` | C | — | [x] |
 | T17-06 | Create `task-implement/evals/train.json` (≥ 20 entries) | E | — | [x] |
-| T17-07 | Copy shared `eval-viewer/` pattern into `task-implement/eval-viewer/` | E | — | [ ] |
+| T17-07 | Copy shared `eval-viewer/` pattern into `task-implement/eval-viewer/` | E | — | [x] |
 | T17-08 | Create `task-implement/scripts/validate_skill.py` | E | — | [ ] |
 | T17-09 | Update `specs/tasks.md` (this file) | F | — | [ ] |
 | T17-10 | Record DEC-031 in `specs/decisions.md` | F | — | [ ] |
