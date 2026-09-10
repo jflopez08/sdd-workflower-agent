@@ -1770,3 +1770,49 @@ A proposed implementation assistant persona would accept a task ID and `tasks.md
 - Task T17-16 (`agents/task-implement-assistant.yaml`) is **N/A** — no new `task-implement`-specific persona will be created.
 - `task-implement/SKILL.md` retains inline task lookup, dependency checking, and execution steps without requiring persona delegation.
 - No new agent persona files are created as part of this decision.
+
+## DEC-032: `task-verify` persona reuse evaluation — verification coordinator strategy
+
+- **Date:** Phase 18
+- **Status:** TBD
+- **Scope:** Architecture — agent persona evaluation for `task-verify` pipeline
+- **Related Docs:** [`plan.md §Phase 18 Workstream D`](plan.md), [`tasks.md T18-10`](tasks.md), [`tasks.md T18-11`](tasks.md), [`tasks.md T18-15`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-028`](#dec-028-task-run-persona-reuse-evaluation--orchestrator-vs-delegate-strategy), [`DEC-031`](#dec-031-task-implement-persona-reuse-evaluation--implementation-assistant-strategy)
+
+### Context
+
+Phase 18 Workstream D requires evaluating whether existing agent personas can be reused in the
+`task-verify` pipeline, or whether a new `task-verify-coordinator` persona is warranted.
+
+Candidate personas to evaluate (as specified in T18-11):
+
+- `agents/go-qa-runner.yaml` — can it be directly delegated to from `task-verify` Phase 4 (Broader Test Suite) for Go projects?
+- `agents/rust-qa-runner.yaml` — same assessment for Rust projects
+- `agents/python-qa-runner.yaml` — same assessment for Python projects
+- `agents/git-workflows-runner.yaml` — can it handle pre-verify branch hygiene checks?
+
+The three-criterion framework from DEC-017 is applied to each candidate:
+
+1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
+2. **Context size savings** — does offloading save meaningful context tokens?
+3. **Idempotency** — is re-running the delegated operation safe?
+
+The verdict determines whether T18-15 (author `agents/task-verify-coordinator.yaml`) is executed
+or marked N/A.
+
+### Evaluation
+
+_To be completed during T18-11 execution._
+
+### Decision
+
+**Verdict:** TBD — to be filled in during T18-11 execution.
+
+**Verdict for T18-15:** TBD.
+
+### Alternatives Considered
+
+_To be completed during T18-11 execution._
+
+### Consequences
+
+_To be completed during T18-11 execution._
