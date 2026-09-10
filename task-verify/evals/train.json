@@ -1,0 +1,122 @@
+[
+  {
+    "query": "Verify task T3A-01",
+    "trigger": true
+  },
+  {
+    "query": "Run tests for this task",
+    "trigger": true
+  },
+  {
+    "query": "Validate my implementation of T-05",
+    "trigger": true
+  },
+  {
+    "query": "Check if task T-03 is working correctly",
+    "trigger": true
+  },
+  {
+    "query": "task-verify — make sure nothing is broken",
+    "trigger": true
+  },
+  {
+    "query": "verify T18-06",
+    "trigger": true
+  },
+  {
+    "query": "run tests for this task",
+    "trigger": true
+  },
+  {
+    "query": "validate the task",
+    "trigger": true
+  },
+  {
+    "query": "check my implementation",
+    "trigger": true
+  },
+  {
+    "query": "verify task T14-11",
+    "trigger": true
+  },
+  {
+    "query": "task verification for T7B-02",
+    "trigger": true
+  },
+  {
+    "query": "Check my implementation of T9C-03",
+    "trigger": true
+  },
+  {
+    "query": "Run the verification block for T12-07",
+    "trigger": true
+  },
+  {
+    "query": "Validate that T16-04 is working",
+    "trigger": true
+  },
+  {
+    "query": "Make sure task T5B-01 passes all checks",
+    "trigger": true
+  },
+  {
+    "query": "Verify that I implemented T8-03 correctly",
+    "trigger": true
+  },
+  {
+    "query": "Run tests and make sure task T11D-04 passes",
+    "trigger": true
+  },
+  {
+    "query": "Check that nothing regressed after T17-08",
+    "trigger": true
+  },
+  {
+    "query": "task-verify T18-xx",
+    "trigger": true
+  },
+  {
+    "query": "Validate the task implementation",
+    "trigger": true
+  },
+  {
+    "query": "Run task T3A-01 end to end",
+    "trigger": false
+  },
+  {
+    "query": "Implement task T3A-01",
+    "trigger": false
+  },
+  {
+    "query": "Commit the task I just finished",
+    "trigger": false
+  },
+  {
+    "query": "Push and open a PR for T-05",
+    "trigger": false
+  },
+  {
+    "query": "Merge the PR for T9C-05",
+    "trigger": false
+  },
+  {
+    "query": "Prepare a release",
+    "trigger": false
+  },
+  {
+    "query": "task-run T5B-03",
+    "trigger": false
+  },
+  {
+    "query": "task-commit T14-11",
+    "trigger": false
+  },
+  {
+    "query": "Quick commit these changes",
+    "trigger": false
+  },
+  {
+    "query": "work on this task",
+    "trigger": false
+  }
+]
