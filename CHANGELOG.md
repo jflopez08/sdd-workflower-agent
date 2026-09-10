@@ -7,7 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-
 ## [v1.17.0] - 2026-09-10
 
 ### Added
@@ -28,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`scripts/ci-validate.sh`** — `task-implement` added to the skill eval validation loop so it participates in the CI eval gate (T17-17).
 - **`specs/spec-index.md`** — SPEC-090 through SPEC-094 registered and marked Implemented covering Phase 17 deliverables (T17-18).
 - **`specs/decisions.md`** — DEC-031 (`task-implement` persona reuse evaluation) recorded; T17-16 marked N/A (T17-12).
+
+---
 
 ## [v1.16.0] - 2026-09-08
 
