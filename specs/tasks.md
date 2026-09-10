@@ -43,7 +43,7 @@ number of internal dependencies.
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T18-01 | Create `task-verify/references/toolchain-detection.md` | B | — | [ ] |
+| T18-01 | Create `task-verify/references/toolchain-detection.md` | B | — | [x] |
 | T18-02 | Create `task-verify/references/parallel-verification.md` | B | — | [ ] |
 | T18-03 | Create `task-verify/references/companion-skills.md` | B | — | [ ] |
 | T18-04 | Create `task-verify/references/troubleshooting.md` | B | — | [ ] |
