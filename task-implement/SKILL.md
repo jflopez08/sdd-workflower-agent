@@ -7,7 +7,7 @@ description: >
   steps methodically with update_todo_list tracking.
 metadata:
   author: Product Excellence Office
-  version: "1.16.0"
+  version: "1.17.0"
   display_name: Task Implement
   short_description: Implements a task from tasks.md by reading its definition, checking dependencies, and executing steps methodically.
   iconName: tools
@@ -30,14 +30,22 @@ Follow these steps every time a task from a `tasks.md` file must be implemented.
 2. Read the full task block using `read_file` — capture: **Goal**, **Steps**, **Verification**, **Dependencies**, and any linked docs or specs.
 3. If the task references external spec files or plan docs (e.g. `specs/phases/phase-03/plan.md`), read the relevant sections before proceeding.
 
+For detailed tool-selection heuristics and file-reading strategies, see
+[`task-implement/references/implementation-guide.md`](references/implementation-guide.md).
+
 ## Step 2 — Check Dependencies
 
 1. Scan the **Dependencies** field. If any predecessor task is listed as incomplete, stop and tell the user which task must be done first.
 2. Check whether any files the task modifies already exist. Read them before writing — never overwrite without understanding the current state.
 
+For the full dependency-checking decision tree and examples, see
+[`task-implement/references/dependency-checking.md`](references/dependency-checking.md).
+
 ## Step 3 — Build a Todo List
 
 Use `update_todo_list` to create a checklist that mirrors the task's **Steps** exactly. Add one extra item at the end: `[ ] Run verification`. This list is updated as each step completes.
+
+See the standard template at [`task-implement/templates/todo-list.md`](templates/todo-list.md).
 
 ## Step 4 — Implement Step by Step
 
@@ -56,6 +64,9 @@ For each step in the task:
 3. If any command fails, fix the issue before continuing — do not skip failures.
 4. Once all verification commands pass, mark verification `[x]`.
 
+For troubleshooting failed verification commands, see
+[`task-implement/references/troubleshooting.md`](references/troubleshooting.md).
+
 ## Step 6 — Report Completion
 
 Summarise what was done:
@@ -64,4 +75,25 @@ Summarise what was done:
 - Any deviations from the task spec and why
 - Suggested next step (e.g. "run task-verify, then task-commit")
 
+Use the template at [`task-implement/templates/completion-report.md`](templates/completion-report.md).
+
 Do not run `task-verify` or `task-commit` automatically — leave that to the user.
+
+---
+
+## Companion Skills
+
+Activate these skills when the situation calls for them. Do not activate them speculatively.
+
+| Skill | When to use |
+|---|---|
+| `git-workflows` | Branch management, stash/rebase, merge-conflict resolution (Phase 0 / Phase 3) |
+| `github-cli` | PR creation and GitHub operations via `gh` CLI (Phase 3) |
+| `qa-go` | Go project test suite, vet, and lint (Phase 2) |
+| `qa-rust` | Rust project test suite, clippy, and fmt check (Phase 2) |
+| `qa-python` | Python project test suite, type-check, and lint (Phase 2) |
+| `release-prepare` | Changelog and version bump after the final task in a release milestone |
+| `release-publish` | Tagging, publishing, and distributing a release |
+
+Full invocation patterns and decision tree:
+[`task-implement/references/companion-skills.md`](references/companion-skills.md).
