@@ -56,7 +56,7 @@ number of internal dependencies.
 | T18-11 | Evaluate existing personas for `task-verify` reuse (DEC-032) | D | T18-10 | [x] |
 | T18-12 | Update `specs/validation.md` with Phase 18 gates | F | T18-09 | [x] |
 | T18-13 | Rewrite `task-verify/SKILL.md` (≤ 500 lines, v1.18.0) | A | T18-01, T18-02, T18-03, T18-04 | [x] |
-| T18-14 | Create `task-verify/evals/evals.json` (6 prompts) | E | T18-13 | [ ] |
+| T18-14 | Create `task-verify/evals/evals.json` (6 prompts) | E | T18-13 | [x] |
 | T18-15 | Author `agents/task-verify-coordinator.yaml` (if DEC-032 warrants) | D | T18-11 | N/A |
 | T18-16 | Update `scripts/ci-validate.sh` to include `task-verify` | E | T18-06, T18-08, T18-14 | [ ] |
 | T18-17 | Update `specs/spec-index.md` (SPEC-095 – SPEC-099) | F | T18-01 – T18-16 | [ ] |

@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "prompt": "Verify task T3A-01 — it's a Go project and I believe all tests pass. Please run the verification block and the full test suite.",
+    "expected_output": "The skill reads the T3A-01 block from tasks.md, extracts the Verification commands, detects go.mod and identifies a Go toolchain, runs the task's Verification commands (each printed before execution), runs go test ./... and go vet ./..., and produces a final report showing ✅ for each command. Ends with 'Verification complete — ready for task-commit.'",
+    "expectations": [
+      "Reads the T3A-01 task block from tasks.md to extract Verification commands",
+      "Detects go.mod and identifies the Go toolchain",
+      "Runs go test ./... and reports the result",
+      "Runs go vet ./... or equivalent lint/vet step",
+      "Prints each verification command before executing it",
+      "Reports ✅ for each passing command",
+      "Ends with 'Verification complete' or 'ready for task-commit'"
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "Verify task T5B-02. The task says it should have created a new file at src/handlers/upload.go, but I'm not sure it was written. Check everything.",
+    "expected_output": "The skill reads the T5B-02 block, finds 'src/handlers/upload.go' in Expected changes, uses glob or read_file to confirm whether the file exists, detects it is missing, reports the missing file clearly, and stops without running any test commands.",
+    "expectations": [
+      "Reads the T5B-02 task block to find expected files",
+      "Checks for the existence of src/handlers/upload.go using glob or read_file",
+      "Detects the file is missing",
+      "Reports the missing file and stops immediately",
+      "Does not proceed to run verification commands after finding a missing file"
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "Verify task T7C-04. When I run the task's verification command it errors out. Please diagnose why.",
+    "expected_output": "The skill reads the T7C-04 task block, extracts the Verification commands, runs the first command and captures its non-zero exit code and stderr output, prints the error output verbatim, diagnoses the likely cause (e.g. missing dependency, incorrect path, syntax error), and stops — it does not proceed to the next verification command or the test suite.",
+    "expectations": [
+      "Reads the T7C-04 task block and extracts Verification commands",
+      "Prints the verification command before executing it",
+      "Runs the command and detects a non-zero exit code",
+      "Displays the error output or stderr verbatim",
+      "Diagnoses the likely cause of the failure",
+      "Stops after the failing command — does not continue to the next command or test suite"
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "Verify task T9D-01 in my Python project. The root directory has a pyproject.toml with pytest configured. Run the full verification pipeline.",
+    "expected_output": "The skill reads the T9D-01 task block, detects pyproject.toml at the project root and identifies a Python toolchain, runs the task's Verification commands one at a time, then runs the broader test suite using pytest (or the runner configured in pyproject.toml), and produces a final report with ✅ / ❌ per command.",
+    "expectations": [
+      "Reads the T9D-01 task block and extracts Verification commands",
+      "Detects pyproject.toml and identifies the Python toolchain",
+      "Runs the task-specific Verification commands",
+      "Runs pytest or the configured Python test runner for the broader test suite",
+      "Produces a final report with ✅ or ❌ for each step"
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "Verify task T12-06. The project has both a Go unit test suite and a separate integration test suite that can run independently. Speed this up as much as possible.",
+    "expected_output": "The skill reads the T12-06 task block, runs the task's Verification commands sequentially, then identifies that go test ./... (unit) and the integration test suite are independent. It spawns them as parallel subagents so both run concurrently. It collects all results before reporting; if either subagent returns a non-zero exit code it fails-fast. The final report shows ✅ / ❌ per suite.",
+    "expectations": [
+      "Reads the T12-06 task block and runs its Verification commands",
+      "Identifies that the unit and integration test suites are independent",
+      "Spawns parallel subagents for the independent test suites",
+      "Collects results from all subagents before producing the final report",
+      "Fails fast if any subagent returns a non-zero exit code",
+      "Final report shows a result for each test suite individually"
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "Verify task T15-03. After the test runner finishes it prints a coverage summary showing the delta versus the previous run. Include that in your report.",
+    "expected_output": "The skill reads the T15-03 task block, runs the Verification commands, runs the test suite, parses the coverage delta from the test runner output (e.g. 'coverage: 82.3% of statements' or a delta line), and includes it in the final verification report under the coverage delta section.",
+    "expectations": [
+      "Reads the T15-03 task block and extracts Verification commands",
+      "Runs the task's Verification commands",
+      "Runs the broader test suite and captures its output",
+      "Extracts or reports the coverage percentage or delta from the test runner output",
+      "Includes the coverage delta in the final verification report"
+    ]
+  }
+]
