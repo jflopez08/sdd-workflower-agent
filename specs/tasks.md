@@ -46,7 +46,7 @@ number of internal dependencies.
 | T18-01 | Create `task-verify/references/toolchain-detection.md` | B | — | [x] |
 | T18-02 | Create `task-verify/references/parallel-verification.md` | B | — | [x] |
 | T18-03 | Create `task-verify/references/companion-skills.md` | B | — | [x] |
-| T18-04 | Create `task-verify/references/troubleshooting.md` | B | — | [ ] |
+| T18-04 | Create `task-verify/references/troubleshooting.md` | B | — | [x] |
 | T18-05 | Create `task-verify/templates/verification-report.md` | C | — | [ ] |
 | T18-06 | Create `task-verify/evals/train.json` (≥ 20 entries) | E | — | [ ] |
 | T18-07 | Copy shared `eval-viewer/` pattern into `task-verify/eval-viewer/` | E | — | [ ] |
