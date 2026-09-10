@@ -11,4 +11,4 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
-task-merge/scripts/__pycache__/
+**/__pycache__/
