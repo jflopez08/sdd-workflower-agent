@@ -7,7 +7,7 @@ description: >
   ensure nothing regressed.
 metadata:
   author: Product Excellence Office
-  version: "1.17.0"
+  version: "1.18.0"
   display_name: Task Verify
   short_description: Validates a completed task by running its Verification block and the broader test suite to catch regressions.
   iconName: checkmark
@@ -22,6 +22,13 @@ metadata:
 # Task Verify
 
 Follow these steps to validate a completed task from a `tasks.md` file.
+
+> **Reference docs:** For toolchain detection heuristics see
+> [`references/toolchain-detection.md`](references/toolchain-detection.md). For parallel
+> verification patterns see [`references/parallel-verification.md`](references/parallel-verification.md).
+> For troubleshooting common failures see [`references/troubleshooting.md`](references/troubleshooting.md).
+
+---
 
 ## Step 1 — Locate the Task's Verification Block
 
@@ -41,30 +48,30 @@ For each file or path listed under **Expected changes** (or inferred from the ta
 Run each command from the task's **Verification** block using `execute_command`, one at a time:
 
 1. Print the command before running it.
-2. On failure: show the error output, diagnose the likely cause, and stop. Do not continue to the next command.
+2. On failure: show the error output, diagnose the likely cause, and stop. Do not continue to the
+   next command.
 3. On success: note the result and continue.
 
 All task verification commands must pass before moving to Step 4.
 
 ## Step 4 — Run the Broader Test Suite
 
-After task verification passes, run the project's standard test suite to check for regressions:
+After task verification passes, run the project's standard test suite to check for regressions.
+Detect the toolchain from project root files — see
+[`references/toolchain-detection.md`](references/toolchain-detection.md) for the full heuristics.
 
-```bash
-go test ./...
-```
+**Parallel execution:** If the project has independent test targets (e.g., separate unit, lint, and
+integration suites), spawn them as parallel subagents so they run concurrently. Collect all results
+before continuing; fail-fast if any subagent reports a non-zero exit code. See
+[`references/parallel-verification.md`](references/parallel-verification.md) for patterns.
 
-If the project has a lint step, also run:
-
-```bash
-go vet ./...
-```
-
-Adapt these commands to the project's actual toolchain (check for a `Makefile`, `package.json`, `pyproject.toml`, etc. if the project is not Go).
+**Companion skill delegation:** For language-specific QA details, activate the relevant companion
+skill before running (see **Companion Skills** below).
 
 ## Step 5 — Report Results
 
-Summarise verification outcome:
+Summarise verification outcome using the template in
+[`templates/verification-report.md`](templates/verification-report.md):
 
 - ✅ / ❌ for each task verification command (with output snippet on failure)
 - ✅ / ❌ for the full test suite
@@ -74,3 +81,21 @@ Summarise verification outcome:
 
 If everything passes, tell the user: **"Verification complete — ready for task-commit."**
 If anything fails, do not suggest committing — fix the failures first.
+
+---
+
+## Companion Skills
+
+`task-verify` delegates to these companion skills rather than duplicating their logic inline.
+Activate the relevant skill(s) at Step 4 (test suite) or post-Step 5 (commit / release).
+See [`references/companion-skills.md`](references/companion-skills.md) for full invocation patterns.
+
+| Companion | Domain | When to activate |
+|-----------|--------|-----------------|
+| `qa-go` | Go test runners, `go vet`, and lint | Step 4 — project has `go.mod` |
+| `qa-rust` | Rust test runners and Clippy | Step 4 — project has `Cargo.toml` |
+| `qa-python` | Python test runners and linting | Step 4 — project has `pyproject.toml` / `setup.py` |
+| `git-workflows` | Branch hygiene before committing | Post Step 5 — pre-commit hygiene needed |
+| `github-cli` | PR creation and CI status | Post Step 5 — `create_pull_request` unavailable |
+| `release-prepare` | Next-version decision and release notes | Post Step 5 — last task in a release milestone |
+| `release-publish` | Tag creation and GitHub release publication | Post Step 5 — after `release-prepare` approved |
