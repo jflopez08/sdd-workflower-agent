@@ -52,7 +52,7 @@ number of internal dependencies.
 | T17-07 | Copy shared `eval-viewer/` pattern into `task-implement/eval-viewer/` | E | — | [x] |
 | T17-08 | Create `task-implement/scripts/validate_skill.py` | E | — | [x] |
 | T17-09 | Update `specs/tasks.md` (this file) | F | — | [x] |
-| T17-10 | Record DEC-031 in `specs/decisions.md` | F | — | [ ] |
+| T17-10 | Record DEC-031 in `specs/decisions.md` | F | — | [x] |
 | T17-11 | Create `task-implement/templates/completion-report.md` | C | T17-05 | [ ] |
 | T17-12 | Evaluate existing personas for `task-implement` reuse (DEC-031) | D | T17-10 | [ ] |
 | T17-13 | Update `specs/validation.md` with Phase 17 gates | F | T17-09 | [ ] |

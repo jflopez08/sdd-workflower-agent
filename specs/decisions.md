@@ -1674,3 +1674,46 @@ remain in the parent context. Task T16-16 is **marked N/A**.
 - `task-commit/SKILL.md` guidance on Steps 6–7 MAY reference `agents/quick-commit-agent.yaml`
   as an optional subagent delegate for commit + push, following DEC-027 delegation conditions.
 - No new agent persona files are created as part of this decision.
+
+## DEC-031: `task-implement` persona reuse evaluation — implementation assistant strategy
+
+- **Date:** Phase 17
+- **Status:** Pending — to be finalized by T17-12
+- **Scope:** Architecture — agent persona evaluation for `task-implement` pipeline
+- **Related Docs:** [`plan.md §Phase 17 Workstream D`](plan.md), [`tasks.md T17-10`](tasks.md), [`tasks.md T17-12`](tasks.md), [`tasks.md T17-16`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills)
+
+### Context
+
+Phase 17 Workstream D requires evaluating whether existing agent personas can be reused in the
+`task-implement` pipeline, or whether a new `task-implement-assistant` persona is warranted.
+
+Candidate personas to evaluate (as specified in T17-12):
+
+- `agents/sdd-snapshot-agent.yaml` — can it read task state or dependency status?
+- `agents/sdd-status-analyzer.yaml` — can it determine whether predecessor tasks are complete?
+
+The three-criterion framework from DEC-017 will be applied to each candidate:
+
+1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
+2. **Context size savings** — does offloading save meaningful context tokens?
+3. **Idempotency** — is re-running the delegated operation safe?
+
+The proposed `task-implement-assistant` persona (if warranted) would:
+
+- Accept a task ID and `tasks.md` path as inputs
+- Read the specified task block and return a structured implementation plan (file list, ordered
+  steps, expected verification commands)
+- Never edit files directly — its output is a plan consumed by the main agent
+- Refuse to produce a plan if any dependency task is not `[x]` complete
+
+### Verdict for T17-16
+
+**⏳ Pending — verdict to be determined by T17-12.**
+
+T17-12 will assess the two candidate personas and produce a clear go/no-go for
+`agents/task-implement-assistant.yaml`. Until T17-12 is complete, T17-16 remains blocked.
+
+- **Go verdict:** T17-16 proceeds — `agents/task-implement-assistant.yaml` is authored.
+- **No-go verdict:** T17-16 is marked N/A — no new `task-implement`-specific persona is created.
+
+This entry will be updated with the full evaluation and final verdict when T17-12 executes.
