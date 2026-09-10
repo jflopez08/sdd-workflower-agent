@@ -34,7 +34,7 @@ infrastructure so `task-implement` participates in the CI eval gate.
 - **C**: Templates — 2 tasks
 - **D**: Agent Personas — 2 tasks
 - **E**: Eval Infrastructure — 5 tasks
-- **F**: SDD Docs Phase 17 — 5 tasks
+- **F**: SDD Docs Phase 17 — 6 tasks
 
 ### Task Index
 
@@ -55,12 +55,13 @@ number of internal dependencies.
 | T17-10 | Record DEC-031 in `specs/decisions.md` | F | — | [x] |
 | T17-11 | Create `task-implement/templates/completion-report.md` | C | T17-05 | [x] |
 | T17-12 | Evaluate existing personas for `task-implement` reuse (DEC-031) | D | T17-10 | [x] |
-| T17-13 | Update `specs/validation.md` with Phase 17 gates | F | T17-09 | [ ] |
+| T17-13 | Update `specs/validation.md` with Phase 17 gates | F | T17-09 | [x] |
 | T17-14 | Rewrite `task-implement/SKILL.md` (≤ 500 lines, v1.17.0) | A | T17-01, T17-02, T17-03, T17-04 | [ ] |
 | T17-15 | Create `task-implement/evals/evals.json` (6 prompts) | E | T17-14 | [ ] |
 | T17-16 | Author `agents/task-implement-assistant.yaml` (if DEC-031 warrants) | D | T17-12 | N/A |
 | T17-17 | Update `scripts/ci-validate.sh` to include `task-implement` | E | T17-06, T17-08, T17-15 | [ ] |
 | T17-18 | Update `specs/spec-index.md` (SPEC-090 – SPEC-094) | F | T17-01 – T17-17 | [ ] |
+| T17-19 | Snapshot Phase 17 → `specs/phases/phase-17/` and cut `v1.17.0` release | F | T17-01 – T17-18 | [ ] |
 
 ---
 
@@ -466,3 +467,18 @@ delivered spec.
 - `grep "SPEC-09[0-4]" specs/spec-index.md` returns 5 rows
 - All five rows show `Implemented`
 
+
+### T17-19 — Snapshot Phase 17 → `specs/phases/phase-17/` and cut `v1.17.0` release
+
+**Workstream:** F
+**Depends on:** T17-01 through T17-18
+
+**Description:**
+Activate `rotate-phase-sdd`. Copy `plan.md`, `tasks.md`, `validation.md`, and `notes.md` into
+`specs/phases/phase-17/`. Rotate the root spec files to Phase 18 stubs. Update `CHANGELOG.md`
+with Phase 17 entries. Tag `v1.17.0` and publish the GitHub release.
+
+**Acceptance criteria:**
+- `specs/phases/phase-17/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md`
+- `git tag | grep -q "^v1.17.0$"` exits 0
+- `gh release view v1.17.0 --json tagName -q .tagName` returns `v1.17.0`
