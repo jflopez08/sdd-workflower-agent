@@ -57,7 +57,7 @@ number of internal dependencies.
 | T17-12 | Evaluate existing personas for `task-implement` reuse (DEC-031) | D | T17-10 | [x] |
 | T17-13 | Update `specs/validation.md` with Phase 17 gates | F | T17-09 | [x] |
 | T17-14 | Rewrite `task-implement/SKILL.md` (≤ 500 lines, v1.17.0) | A | T17-01, T17-02, T17-03, T17-04 | [x] |
-| T17-15 | Create `task-implement/evals/evals.json` (6 prompts) | E | T17-14 | [ ] |
+| T17-15 | Create `task-implement/evals/evals.json` (6 prompts) | E | T17-14 | [x] |
 | T17-16 | Author `agents/task-implement-assistant.yaml` (if DEC-031 warrants) | D | T17-12 | N/A |
 | T17-17 | Update `scripts/ci-validate.sh` to include `task-implement` | E | T17-06, T17-08, T17-15 | [ ] |
 | T17-18 | Update `specs/spec-index.md` (SPEC-090 – SPEC-094) | F | T17-01 – T17-17 | [ ] |
