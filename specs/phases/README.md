@@ -60,10 +60,26 @@ At the close of each phase:
 | Phase 14 | `task-run` Skill Enhancement | ✅ Complete | v1.13.0 → v1.14.0 | `specs/phases/phase-14/` |
 | Phase 15 | `task-merge` Skill Enhancement | ✅ Complete | v1.14.0 → v1.15.0 | `specs/phases/phase-15/` |
 | Phase 16 | `task-commit` Skill Enhancement | ✅ Complete | v1.15.0 → v1.16.0 | `specs/phases/phase-16/` |
+| Phase 17 | `task-implement` Skill Enhancement | ✅ Complete | v1.16.0 → v1.17.0 | `specs/phases/phase-17/` |
+| Phase 18 | `task-verify` Skill Enhancement | ✅ Complete | v1.17.0 → v1.18.0 | `specs/phases/phase-18/` |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 18 — `task-verify` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-18/`
+- **Closed:** 2026-09-12
+- **Version:** v1.18.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
+
+### Phase 17 — `task-implement` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-17/`
+- **Closed:** 2026-09-10
+- **Version:** v1.17.0
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 16 — `task-commit` Skill Enhancement
 
