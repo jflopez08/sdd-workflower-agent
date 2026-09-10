@@ -49,7 +49,7 @@ number of internal dependencies.
 | T18-04 | Create `task-verify/references/troubleshooting.md` | B | — | [x] |
 | T18-05 | Create `task-verify/templates/verification-report.md` | C | — | [x] |
 | T18-06 | Create `task-verify/evals/train.json` (≥ 20 entries) | E | — | [x] |
-| T18-07 | Copy shared `eval-viewer/` pattern into `task-verify/eval-viewer/` | E | — | [ ] |
+| T18-07 | Copy shared `eval-viewer/` pattern into `task-verify/eval-viewer/` | E | — | [x] |
 | T18-08 | Create `task-verify/scripts/validate_skill.py` | E | — | [ ] |
 | T18-09 | Update `specs/tasks.md` (this file) | F | — | [ ] |
 | T18-10 | Record DEC-032 in `specs/decisions.md` | F | — | [ ] |
