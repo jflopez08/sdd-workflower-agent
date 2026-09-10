@@ -51,7 +51,7 @@ number of internal dependencies.
 | T18-06 | Create `task-verify/evals/train.json` (≥ 20 entries) | E | — | [x] |
 | T18-07 | Copy shared `eval-viewer/` pattern into `task-verify/eval-viewer/` | E | — | [x] |
 | T18-08 | Create `task-verify/scripts/validate_skill.py` | E | — | [x] |
-| T18-09 | Update `specs/tasks.md` (this file) | F | — | [ ] |
+| T18-09 | Update `specs/tasks.md` (this file) | F | — | [x] |
 | T18-10 | Record DEC-032 in `specs/decisions.md` | F | — | [ ] |
 | T18-11 | Evaluate existing personas for `task-verify` reuse (DEC-032) | D | T18-10 | [ ] |
 | T18-12 | Update `specs/validation.md` with Phase 18 gates | F | T18-09 | [ ] |
