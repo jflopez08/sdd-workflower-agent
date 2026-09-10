@@ -60,7 +60,7 @@ number of internal dependencies.
 | T17-15 | Create `task-implement/evals/evals.json` (6 prompts) | E | T17-14 | [x] |
 | T17-16 | Author `agents/task-implement-assistant.yaml` (if DEC-031 warrants) | D | T17-12 | N/A |
 | T17-17 | Update `scripts/ci-validate.sh` to include `task-implement` | E | T17-06, T17-08, T17-15 | [x] |
-| T17-18 | Update `specs/spec-index.md` (SPEC-090 – SPEC-094) | F | T17-01 – T17-17 | [ ] |
+| T17-18 | Update `specs/spec-index.md` (SPEC-090 – SPEC-094) | F | T17-01 – T17-17 | [x] |
 | T17-19 | Snapshot Phase 17 → `specs/phases/phase-17/` and cut `v1.17.0` release | F | T17-01 – T17-18 | [ ] |
 
 ---
