@@ -1678,9 +1678,9 @@ remain in the parent context. Task T16-16 is **marked N/A**.
 ## DEC-031: `task-implement` persona reuse evaluation — implementation assistant strategy
 
 - **Date:** Phase 17
-- **Status:** Pending — to be finalized by T17-12
+- **Status:** Accepted
 - **Scope:** Architecture — agent persona evaluation for `task-implement` pipeline
-- **Related Docs:** [`plan.md §Phase 17 Workstream D`](plan.md), [`tasks.md T17-10`](tasks.md), [`tasks.md T17-12`](tasks.md), [`tasks.md T17-16`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills)
+- **Related Docs:** [`plan.md §Phase 17 Workstream D`](plan.md), [`tasks.md T17-10`](tasks.md), [`tasks.md T17-12`](tasks.md), [`tasks.md T17-16`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-028`](#dec-028-task-run-persona-reuse-evaluation--orchestrator-vs-delegate-strategy), [`DEC-029`](#dec-029-task-merge-persona-reuse-evaluation--reviewer-vs-delegate-strategy), [`DEC-030`](#dec-030-task-commit-persona-reuse-evaluation--commit-delegate-strategy)
 
 ### Context
 
@@ -1692,28 +1692,81 @@ Candidate personas to evaluate (as specified in T17-12):
 - `agents/sdd-snapshot-agent.yaml` — can it read task state or dependency status?
 - `agents/sdd-status-analyzer.yaml` — can it determine whether predecessor tasks are complete?
 
-The three-criterion framework from DEC-017 will be applied to each candidate:
+The three-criterion framework from DEC-017 is applied to each candidate:
 
 1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
 2. **Context size savings** — does offloading save meaningful context tokens?
 3. **Idempotency** — is re-running the delegated operation safe?
 
-The proposed `task-implement-assistant` persona (if warranted) would:
+### Pipeline structure relevant to evaluation
 
-- Accept a task ID and `tasks.md` path as inputs
-- Read the specified task block and return a structured implementation plan (file list, ordered
-  steps, expected verification commands)
-- Never edit files directly — its output is a plan consumed by the main agent
-- Refuse to produce a plan if any dependency task is not `[x]` complete
+`task-implement` is an interactive **six-step implementation workflow**:
+1. Locate and read the task definition from `specs/tasks.md` (or specified tasks file).
+2. Check dependencies — verify predecessor tasks are `[x]` complete.
+3. Read target files before editing to understand context and existing patterns.
+4. Set up an implementation plan and maintain progress via `update_todo_list`.
+5. Apply surgical edits (`apply_diff`, `search_and_replace`, `write_file`) and run verification commands.
+6. Present completion report and mark the task `[x]` complete in `specs/tasks.md`.
 
-### Verdict for T17-16
+Step 5 requires full access to workspace editing tools and interactive problem solving, while Steps 1–2 require fast, direct lookups in `specs/tasks.md`.
 
-**⏳ Pending — verdict to be determined by T17-12.**
+### Evaluation
 
-T17-12 will assess the two candidate personas and produce a clear go/no-go for
-`agents/task-implement-assistant.yaml`. Until T17-12 is complete, T17-16 remains blocked.
+#### `agents/sdd-snapshot-agent.yaml`
 
-- **Go verdict:** T17-16 proceeds — `agents/task-implement-assistant.yaml` is authored.
-- **No-go verdict:** T17-16 is marked N/A — no new `task-implement`-specific persona is created.
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable to `task-implement` — `sdd-snapshot-agent` is a write-only snapshot specialist designed exclusively for freezing SDD artifacts into `specs/phases/phase-XX/`. It does not parse task blocks, extract task goals/steps/verification commands, or check dependency chains. |
+| Context size savings | ❌ Not applicable — using a snapshot agent to inspect task state is an architectural mismatch. It provides no context savings for task reading or dependency validation. |
+| Idempotency | ❌ Not applicable — snapshot writes have side-effects (`specs/phases/phase-XX/` directory writes) and cannot be used as a read query. |
 
-This entry will be updated with the full evaluation and final verdict when T17-12 executes.
+**Verdict for `task-implement` reuse: No-go.** `sdd-snapshot-agent` is strictly a phase snapshot creator. It has no capability to read task status, evaluate dependencies, or assist implementation.
+
+---
+
+#### `agents/sdd-status-analyzer.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Fail — while `sdd-status-analyzer` is read-only and parses `tasks.md`, its canonical output schema produces aggregate status counts and a task status list (`id`, `title`, `status`, `workstream`). It does NOT parse dependency fields (`Depends on: ...`), extract task Steps, parse file targets, or extract Verification commands. Finding a specific task block and checking whether its named dependencies are `[x]` complete is done faster and with zero subagent overhead using direct `grep` and `read_file` in the parent context. |
+| Context size savings | ❌ Fail — spawning a subagent just to read `tasks.md` and return an entire JSON array of all tasks adds extra round-trip latency and token overhead compared to a single targeted `grep` / `read_file` call for the specific task block. |
+| Idempotency | ✅ Pass — read-only inspection is inherently idempotent. |
+
+**Verdict for `task-implement` reuse: No-go.** `sdd-status-analyzer` provides whole-file aggregate status summaries, not per-task dependency resolution or step extraction. Spawning it during `task-implement` Step 1 or Step 2 adds latency without providing dependency graph analysis. Step 1 and Step 2 are best performed directly inline using `grep` and `read_file`.
+
+---
+
+#### Proposed `agents/task-implement-assistant.yaml`
+
+A proposed implementation assistant persona would accept a task ID and `tasks.md` path, parse the task block, verify predecessor task checkboxes, and return a structured JSON implementation plan (file list, ordered steps, expected verification commands).
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Fail — the parent `task-implement` agent must perform the actual code edits, maintain the active `update_todo_list`, handle compilation or test errors dynamically, and edit files across the workspace. A subagent that only extracts a plan creates an artificial boundary without isolating side-effects: the parent still needs to read the target source files, understand the context, and execute the edits. Extracting task details is a trivial single `read_file` call for the parent agent. |
+| Context size savings | ❌ Fail — the task block in `tasks.md` is typically 15–40 lines. Spawning a subagent to read those 15–40 lines and return a JSON structured plan consumes more tokens in subagent prompt overhead and schema round-trip than simply reading the lines directly into the parent context. |
+| Idempotency | ✅ Pass — read-only extraction and plan generation is idempotent. |
+
+**Verdict: No-go.** A `task-implement-assistant` persona is not warranted. In accordance with DEC-017 ("subagents are an optimisation, not the default; when in doubt, execute inline"), extracting task information and checking dependencies is a lightweight read operation that is optimal inline. Furthermore, the core editing work in Step 5 cannot be offloaded to a headless read-only assistant.
+
+### Decision
+
+**Reuse verdict for existing personas:**
+
+1. **`agents/sdd-snapshot-agent.yaml`** — ❌ **No reuse.** Scoped exclusively to phase snapshot directory creation; cannot read task state or evaluate dependencies.
+2. **`agents/sdd-status-analyzer.yaml`** — ❌ **No reuse.** Produces whole-file aggregate summaries and does not parse `Depends on` dependency fields or task execution blocks.
+
+**New persona verdict:** ❌ **No-go for `agents/task-implement-assistant.yaml`.** A task extraction persona adds latency and subagent overhead without meaningful context savings or isolation benefit. Inline execution of Steps 1–6 via `task-implement` is the optimal, robust architecture.
+
+**Verdict for T17-16:** **No-go.** Task T17-16 is **marked N/A**.
+
+### Alternatives Considered
+
+- **Use `sdd-status-analyzer` to verify all predecessor tasks before starting** — Rejected. `sdd-status-analyzer` returns a flat list of statuses but does not inspect task dependency expressions (`Depends on: T17-10`). Inline parsing via `read_file` is simpler, faster, and more accurate.
+- **Create `task-implement-assistant` as a read-only task planner** — Rejected (see full evaluation above). The subagent invocation overhead exceeds the cost of reading the task block directly.
+- **Create an implementation executor subagent that performs code edits** — Rejected. Code implementation requires full context of the repository, interactive feedback loops, and error recovery, which belongs in the main agent thread with user visibility.
+
+### Consequences
+
+- Task T17-16 (`agents/task-implement-assistant.yaml`) is **N/A** — no new `task-implement`-specific persona will be created.
+- `task-implement/SKILL.md` retains inline task lookup, dependency checking, and execution steps without requiring persona delegation.
+- No new agent persona files are created as part of this decision.
