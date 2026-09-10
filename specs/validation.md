@@ -30,8 +30,8 @@
 | DEC-032 contains a go/no-go verdict for T18-15 | T18-11 | ✅ Yes | [ ] | `grep -E "go\|no-go" specs/decisions.md \| grep -q "DEC-032" && echo pass` |
 | `task-verify/evals/evals.json` contains exactly 6 prompts | T18-14 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('task-verify/evals/evals.json')); sys.exit(0 if len(d)==6 else 1)"` |
 | `scripts/ci-validate.sh` references `task-verify` | T18-16 | ✅ Yes | [ ] | `grep -q "task-verify" scripts/ci-validate.sh && echo pass` |
-| `specs/spec-index.md` contains SPEC-095 through SPEC-099 | T18-17 | ✅ Yes | [ ] | `grep "SPEC-09[5-9]" specs/spec-index.md \| wc -l \| awk '{print ($1==5)}'` |
-| All SPEC-095–SPEC-099 rows show `Implemented` | T18-17 | ✅ Yes | [ ] | `grep "SPEC-09[5-9]" specs/spec-index.md \| grep -c "Implemented" \| awk '{print ($1==5)}'` |
+| `specs/spec-index.md` contains SPEC-095 through SPEC-099 | T18-17 | ✅ Yes | [x] | `grep "SPEC-09[5-9]" specs/spec-index.md \| wc -l \| awk '{print ($1==5)}'` |
+| All SPEC-095–SPEC-099 rows show `Implemented` | T18-17 | ✅ Yes | [x] | `grep "SPEC-09[5-9]" specs/spec-index.md \| grep -c "Implemented" \| awk '{print ($1==5)}'` |
 | `specs/phases/phase-18/` snapshot exists | T18-18 | ✅ Yes | [ ] | `test -d specs/phases/phase-18 && echo pass` |
 | Phase 18 snapshot contains all four required files | T18-18 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-18/$f" \|\| exit 1; done && echo pass` |
 | `v1.18.0` tag exists | T18-18 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.18.0$" && echo pass` |

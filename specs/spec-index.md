@@ -129,11 +129,11 @@ Use this file to quickly answer:
 | SPEC-092 | `task-implement` templates (`todo-list.md`, `completion-report.md`) | Implemented | Phase 17 (v1.17.0) | [`plan.md §Phase 17 Workstream C`](plan.md), [`task-implement/templates/`](../task-implement/templates/) |
 | SPEC-093 | `task-implement` agent persona evaluation and optional `task-implement-assistant` persona (DEC-031) | Implemented | Phase 17 (v1.17.0) | [`plan.md §Phase 17 Workstream D`](plan.md), [`decisions.md DEC-031`](decisions.md) |
 | SPEC-094 | `task-implement` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Implemented | Phase 17 (v1.17.0) | [`plan.md §Phase 17 Workstream E`](plan.md), [`task-implement/evals/`](../task-implement/evals/) |
-| SPEC-095 | `task-verify/SKILL.md` rewrite (≤ 500 lines, version 1.18.0, companion skills section) | Planned | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream A`](plan.md), [`task-verify/SKILL.md`](../task-verify/SKILL.md) |
-| SPEC-096 | `task-verify` reference files (`toolchain-detection.md`, `parallel-verification.md`, `companion-skills.md`, `troubleshooting.md`) | Planned | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream B`](plan.md), [`task-verify/references/`](../task-verify/references/) |
-| SPEC-097 | `task-verify` templates (`verification-report.md`) | Planned | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream C`](plan.md), [`task-verify/templates/`](../task-verify/templates/) |
-| SPEC-098 | `task-verify` agent persona evaluation and optional `task-verify-coordinator` persona (DEC-032) | Planned | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream D`](plan.md), [`decisions.md DEC-032`](decisions.md) |
-| SPEC-099 | `task-verify` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Planned | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream E`](plan.md), [`task-verify/evals/`](../task-verify/evals/) |
+| SPEC-095 | `task-verify/SKILL.md` rewrite (≤ 500 lines, version 1.18.0, companion skills section) | Implemented | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream A`](plan.md), [`task-verify/SKILL.md`](../task-verify/SKILL.md) |
+| SPEC-096 | `task-verify` reference files (`toolchain-detection.md`, `parallel-verification.md`, `companion-skills.md`, `troubleshooting.md`) | Implemented | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream B`](plan.md), [`task-verify/references/`](../task-verify/references/) |
+| SPEC-097 | `task-verify` templates (`verification-report.md`) | Implemented | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream C`](plan.md), [`task-verify/templates/`](../task-verify/templates/) |
+| SPEC-098 | `task-verify` agent persona evaluation and optional `task-verify-coordinator` persona (DEC-032) | Implemented | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream D`](plan.md), [`decisions.md DEC-032`](decisions.md) |
+| SPEC-099 | `task-verify` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Implemented | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream E`](plan.md), [`task-verify/evals/`](../task-verify/evals/) |
 | SPEC-100 | `sdd-docs/SKILL.md` update (companion skills section, task ordering rule, version 1.18.1) | Planned | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream A`](plan.md), [`sdd-docs/SKILL.md`](../sdd-docs/SKILL.md) |
 | SPEC-101 | `sdd-docs` reference files (`task-ordering-guide.md`, `companion-skills.md`, `troubleshooting.md`) | Planned | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream B`](plan.md), [`sdd-docs/references/`](../sdd-docs/references/) |
 | SPEC-102 | `sdd-docs` templates (`tasks-ordered.md`, `phase-notes.md`) | Planned | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream C`](plan.md), [`sdd-docs/templates/`](../sdd-docs/templates/) |
@@ -390,3 +390,15 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   SPEC-076 (reference files), SPEC-077 (templates), SPEC-078 (persona evaluation, DEC-028,
   T14-09 N/A), and SPEC-079 (eval infrastructure) as Implemented Phase 14 items.
   DEC-028 (`task-run` persona reuse evaluation) recorded in `decisions.md`.
+- **v3.0** (Phase 15 close): Marked SPEC-080 (`task-merge/SKILL.md` rewrite), SPEC-081
+  (reference files), SPEC-082 (templates), SPEC-083 (persona evaluation, DEC-029), and
+  SPEC-084 (eval infrastructure) as Implemented Phase 15 items.
+- **v3.1** (Phase 16 close): Marked SPEC-085 (`task-commit/SKILL.md` rewrite), SPEC-086
+  (reference files), SPEC-087 (templates), SPEC-088 (persona evaluation, DEC-030), and
+  SPEC-089 (eval infrastructure) as Implemented Phase 16 items.
+- **v3.2** (Phase 17 close): Marked SPEC-090 (`task-implement/SKILL.md` rewrite), SPEC-091
+  (reference files), SPEC-092 (templates), SPEC-093 (persona evaluation, DEC-031), and
+  SPEC-094 (eval infrastructure) as Implemented Phase 17 items.
+- **v3.3** (Phase 18 close, T18-17): Marked five `task-verify` specs (SKILL.md rewrite,
+  reference files, templates, persona evaluation DEC-032, and eval infrastructure) as
+  Implemented Phase 18 items. T18-15 recorded as N/A.

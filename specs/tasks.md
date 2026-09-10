@@ -59,7 +59,7 @@ number of internal dependencies.
 | T18-14 | Create `task-verify/evals/evals.json` (6 prompts) | E | T18-13 | [x] |
 | T18-15 | Author `agents/task-verify-coordinator.yaml` (if DEC-032 warrants) | D | T18-11 | N/A |
 | T18-16 | Update `scripts/ci-validate.sh` to include `task-verify` | E | T18-06, T18-08, T18-14 | [x] |
-| T18-17 | Update `specs/spec-index.md` (SPEC-095 – SPEC-099) | F | T18-01 – T18-16 | [ ] |
+| T18-17 | Update `specs/spec-index.md` (SPEC-095 – SPEC-099) | F | T18-01 – T18-16 | [x] |
 | T18-18 | Snapshot Phase 18 → `specs/phases/phase-18/` and cut `v1.18.0` release | F | T18-01 – T18-17 | [ ] |
 
 ---
