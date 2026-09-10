@@ -1774,7 +1774,7 @@ A proposed implementation assistant persona would accept a task ID and `tasks.md
 ## DEC-032: `task-verify` persona reuse evaluation — verification coordinator strategy
 
 - **Date:** Phase 18
-- **Status:** TBD
+- **Status:** Accepted
 - **Scope:** Architecture — agent persona evaluation for `task-verify` pipeline
 - **Related Docs:** [`plan.md §Phase 18 Workstream D`](plan.md), [`tasks.md T18-10`](tasks.md), [`tasks.md T18-11`](tasks.md), [`tasks.md T18-15`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-028`](#dec-028-task-run-persona-reuse-evaluation--orchestrator-vs-delegate-strategy), [`DEC-031`](#dec-031-task-implement-persona-reuse-evaluation--implementation-assistant-strategy)
 
@@ -1801,18 +1801,88 @@ or marked N/A.
 
 ### Evaluation
 
-_To be completed during T18-11 execution._
+#### `agents/go-qa-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — runs `run_checks.sh` in an isolated subagent execution context. Never modifies source files, `go.mod`, or `go.sum`. Test failures and verbose compiler/linter output are contained within the subagent. |
+| Context size savings | ✅ Pass — parses verbose `go test`, `go vet`, and `golangci-lint` output and collapses hundreds of lines of test/linter logs into a compact 5-field JSON schema (`test_results`, `lint_findings`, `coverage`, `recommendations`, `blocking_issues`). Saves significant context in the parent coordinator. |
+| Idempotency | ✅ Pass — read-only QA execution against a Go module root is fully idempotent. |
+
+**Verdict for `task-verify` Step 4 reuse: Go.** Directly delegatable from `task-verify` Step 4 (Broader Test Suite) when `go.mod` is detected. Supports parallel execution alongside other language runners in polyglot repositories.
+
+---
+
+#### `agents/rust-qa-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — executes `cargo test`, `cargo clippy`, and `cargo fmt` via `run_checks.sh` in subagent isolation without mutating source files or workspace configuration. |
+| Context size savings | ✅ Pass — condenses extensive Cargo and Clippy build/test output into a 6-field structured JSON summary (`test_results`, `clippy_findings`, `format_issues`, `coverage`, `unsafe_usage`, `blocking_issues`). |
+| Idempotency | ✅ Pass — read-only verification checks against a Rust workspace are fully idempotent. |
+
+**Verdict for `task-verify` Step 4 reuse: Go.** Directly delegatable from `task-verify` Step 4 (Broader Test Suite) when `Cargo.toml` is detected. Supports parallel execution in polyglot projects.
+
+---
+
+#### `agents/python-qa-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — executes `pytest`, `ruff check`, `mypy`, and `ruff format` via `run_checks.sh` in subagent isolation. Forbidden from altering virtual environments, package installations, or source code. |
+| Context size savings | ✅ Pass — condenses multi-tool test, lint, and type-check logs into a 6-field JSON summary (`test_results`, `ruff_findings`, `type_errors`, `format_issues`, `coverage`, `blocking_issues`). |
+| Idempotency | ✅ Pass — read-only execution of test suites and linters is fully idempotent. |
+
+**Verdict for `task-verify` Step 4 reuse: Go.** Directly delegatable from `task-verify` Step 4 (Broader Test Suite) when Python project indicators (`pyproject.toml`, `setup.py`, `requirements.txt`) are detected. Supports parallel execution.
+
+---
+
+#### `agents/git-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Fail — `git-workflows-runner` is scoped specifically to commit message linting (`validate_commit.sh`) and branch cleanup audits (`clean_branches.sh`). In `task-verify`, the focus is verifying task changes, expected files, and test suites *before* committing. Pre-commit branch hygiene checks are post-verification concerns that belong to post-verify / commit workflows (`git-workflows` / `task-commit`), not the verification pipeline itself. |
+| Context size savings | ❌ Fail — verifying working tree status or expected file presence in `task-verify` (Steps 1 & 2) is accomplished with direct `read_file` / `execute_command` checks in 1–2 calls. Invoking `git-workflows-runner` for pre-verify branch hygiene adds subagent latency and overhead with no relevant context reduction. |
+| Idempotency | ✅ Pass — read-only git checks are idempotent. |
+
+**Verdict for `task-verify` reuse: No-go.** `git-workflows-runner` is not suitable for reuse within `task-verify`. Its domain (commit message validation and branch cleanup audits) belongs in post-verification or commit phases (`git-workflows`, `task-commit`), not test and file verification.
+
+---
+
+#### Proposed `agents/task-verify-coordinator.yaml`
+
+A proposed language-agnostic verification coordinator persona would detect the workspace toolchain and dispatch to the appropriate QA runner subagents, then aggregate the results into a consolidated report.
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Fail — nested subagent delegation (coordinator subagent spawning runner subagents) is unsupported and architecturally redundant. The primary orchestrating agent executing `task-verify` already holds toolchain detection heuristics (`task-verify/references/toolchain-detection.md`) and direct parallel subagent dispatch capability (`task-verify/references/parallel-verification.md`). Introducing an intermediate coordinator persona adds an extra layer of subagent indirection without additional isolation benefits. |
+| Context size savings | ❌ Fail — toolchain detection requires simple, fast checks (`test -f go.mod`, `test -f Cargo.toml`, etc.) that cost negligible tokens inline. Offloading detection and orchestration to a coordinator persona adds round-trip token overhead, increases latency, and complicates failure reporting and interactive diagnosis. |
+| Idempotency | ✅ Pass — coordination and dispatching read-only runners is idempotent. |
+
+**Verdict: No-go.** A `task-verify-coordinator` persona is not warranted. The `task-verify` skill itself serves as the coordinator in the main agent context: it detects the active toolchains using `task-verify/references/toolchain-detection.md`, spawns the language-specific QA runner personas (`go-qa-runner`, `rust-qa-runner`, `python-qa-runner`) directly in parallel per `task-verify/references/parallel-verification.md`, and compiles the final report using `task-verify/templates/verification-report.md`. Direct delegation to focused runner personas avoids unnecessary nesting and aligns with DEC-017.
 
 ### Decision
 
-**Verdict:** TBD — to be filled in during T18-11 execution.
+**Reuse verdict for existing personas:**
 
-**Verdict for T18-15:** TBD.
+1. **`agents/go-qa-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `task-verify` Step 4 for Go projects; returns structured test, lint, and coverage results.
+2. **`agents/rust-qa-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `task-verify` Step 4 for Rust projects; returns structured test, clippy, formatting, and coverage results.
+3. **`agents/python-qa-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `task-verify` Step 4 for Python projects; returns structured test, ruff, mypy, and formatting results.
+4. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse (No-go).** Scoped to commit message validation and branch cleanup audits; out of scope for test and artifact verification. Post-verify branch hygiene is deferred to companion skills.
+
+**New persona verdict:** ❌ **No-go for `agents/task-verify-coordinator.yaml`.** The `task-verify` skill directly orchestrates toolchain detection and parallel dispatch to existing QA runners without requiring an intermediate coordinator subagent.
+
+**Verdict for T18-15:** **No-go.** Task T18-15 is **marked N/A**.
 
 ### Alternatives Considered
 
-_To be completed during T18-11 execution._
+- **Author `task-verify-coordinator` as an all-in-one verification wrapper** — Rejected. Nested subagent dispatch is complex, slower, and provides no advantage over direct dispatch from the `task-verify` skill.
+- **Reuse `git-workflows-runner` for pre-verify git state checks** — Rejected. Direct git status inspection in Step 1/2 is trivial and faster inline; `git-workflows-runner` checks commit messages which is irrelevant before verification is complete.
+- **Run all language tests inline without QA runner agents** — Rejected. Spawning `go-qa-runner`, `rust-qa-runner`, and `python-qa-runner` in parallel isolates large test output and saves tokens when running broader test suites.
 
 ### Consequences
 
-_To be completed during T18-11 execution._
+- Task T18-15 (`agents/task-verify-coordinator.yaml`) is **N/A** — no new verification coordinator persona will be created.
+- `task-verify/references/parallel-verification.md` and `task-verify/references/companion-skills.md` document direct delegation to `go-qa-runner`, `rust-qa-runner`, and `python-qa-runner`.
+- `task-verify/SKILL.md` retains direct toolchain detection and runner dispatch without an intermediate coordinator persona.
+- No new agent persona files are created as part of this decision.
