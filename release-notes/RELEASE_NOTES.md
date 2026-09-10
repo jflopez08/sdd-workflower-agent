@@ -1,4 +1,4 @@
-## [v1.17.0] - 2026-09-08
+## [v1.17.0] - 2026-09-10
 
 ### Added
 - **`task-implement/SKILL.md`** — rewritten to ≤500 lines; heavy reference content extracted to companion files; frontmatter `version` bumped to `"1.17.0"` (T17-14).
