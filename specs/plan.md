@@ -20,7 +20,7 @@
 | Phase 14 | `task-run` Skill Enhancement | ✅ Complete | v1.13.0 → v1.14.0 |
 | Phase 15 | `task-merge` Skill Enhancement | ✅ Complete | v1.14.0 → v1.15.0 |
 | Phase 16 | `task-commit` Skill Enhancement | ✅ Complete | v1.15.0 → v1.16.0 |
-| Phase 17 | `task-implement` Skill Enhancement | 🔲 Planned | v1.16.0 → v1.17.0 |
+| Phase 17 | `task-implement` Skill Enhancement | ✅ Complete | v1.16.0 → v1.17.0 |
 | Phase 18 | `task-verify` Skill Enhancement | 🔲 Planned | v1.17.0 → v1.18.0 |
 
 ### Phase Dependencies
@@ -2854,7 +2854,7 @@ task-commit/
 ## Phase 17 — `task-implement` Skill Enhancement
 
 **Target Release:** v1.17.0
-**Status:** 🔲 Planned
+**Status:** ✅ Complete
 **Depends On:** Phase 16 complete (v1.16.0 released)
 
 ### Objectives
@@ -2976,18 +2976,18 @@ task-implement/
 
 ### Exit Criteria
 
-- [ ] `task-implement/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
-- [ ] `task-implement/references/implementation-guide.md`, `dependency-checking.md`, `companion-skills.md`, and `troubleshooting.md` exist.
-- [ ] `task-implement/templates/todo-list.md` and `completion-report.md` exist.
-- [ ] Companion skills cross-references are present in `task-implement/SKILL.md`.
-- [ ] DEC-031 recorded in `specs/decisions.md`.
-- [ ] If a new persona was created: `agents/task-implement-assistant.yaml` exists and passes `scripts/validate_agent.py`.
-- [ ] `task-implement/evals/evals.json` contains 6 prompts.
-- [ ] `task-implement/evals/train.json` contains ≥ 20 entries.
-- [ ] `scripts/ci-validate.sh` includes `task-implement` in its eval pass.
-- [ ] `specs/decisions.md` contains DEC-031.
-- [ ] `specs/spec-index.md` updated with SPEC-090–SPEC-094.
-- [ ] `v1.17.0` tag published and GitHub release visible.
+- [x] `task-implement/SKILL.md` is ≤ 500 lines and passes `./scripts/ci-validate.sh`.
+- [x] `task-implement/references/implementation-guide.md`, `dependency-checking.md`, `companion-skills.md`, and `troubleshooting.md` exist.
+- [x] `task-implement/templates/todo-list.md` and `completion-report.md` exist.
+- [x] Companion skills cross-references are present in `task-implement/SKILL.md`.
+- [x] DEC-031 recorded in `specs/decisions.md`.
+- [x] If a new persona was created: `agents/task-implement-assistant.yaml` exists and passes `scripts/validate_agent.py`. *(N/A — DEC-031 concluded no new persona needed)*
+- [x] `task-implement/evals/evals.json` contains 6 prompts.
+- [x] `task-implement/evals/train.json` contains ≥ 20 entries.
+- [x] `scripts/ci-validate.sh` includes `task-implement` in its eval pass.
+- [x] `specs/decisions.md` contains DEC-031.
+- [x] `specs/spec-index.md` updated with SPEC-090–SPEC-094.
+- [x] `v1.17.0` tag published and GitHub release visible.
 
 ---
 
