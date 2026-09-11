@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`specs/spec-index.md`** — SPEC-095 through SPEC-099 registered and marked Implemented covering Phase 18 deliverables (T18-17).
 - **`specs/decisions.md`** — DEC-032 (`task-verify` persona reuse evaluation) recorded; T18-15 marked N/A (T18-10, T18-11).
 
+---
+
 ## [v1.17.0] - 2026-09-10
 
 ### Added

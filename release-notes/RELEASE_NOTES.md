@@ -1,19 +1,19 @@
-## [v1.18.0] - 2026-09-12
+## [v1.18.1] - 2026-09-11
 
 ### Added
-- **`task-verify/SKILL.md`** — rewritten to ≤500 lines; heavy reference content extracted to companion files; frontmatter `version` bumped to `"1.18.0"` (T18-13).
-- **`task-verify/references/toolchain-detection.md`** — heuristics for identifying project test toolchains (Go, Rust, Python, JS/TS, Makefile, scripts) with fallback and ambiguity rules (T18-01).
-- **`task-verify/references/parallel-verification.md`** — strategy and dispatch patterns for parallel subagent verification and fail-fast result aggregation (T18-02).
-- **`task-verify/references/companion-skills.md`** — catalogue of seven companion skills and four runner personas with invocation triggers (T18-03).
-- **`task-verify/references/troubleshooting.md`** — failure-recovery guidance covering six common verification failure patterns (T18-04).
-- **`task-verify/templates/verification-report.md`** — standard markdown report template for summarizing task verification outcomes (T18-05).
-- **`task-verify/evals/evals.json`** — 6 execution-quality eval prompts covering the full `task-verify` pipeline (T18-14).
-- **`task-verify/evals/train.json`** — trigger-training eval set (≥ 20 entries) (T18-06).
-- **`task-verify/eval-viewer/`** — local eval result viewer copied for `task-verify` (T18-07).
-- **`task-verify/scripts/validate_skill.py`** — per-skill validation wrapper; validates `evals.json` and `train.json` for `task-verify` (T18-08).
-- **`specs/phases/phase-18/`** — Phase 18 snapshot: `plan.md`, `tasks.md`, `validation.md`, `notes.md` (T18-18).
+- **`sdd-docs/SKILL.md`** — rewritten to ≤500 lines; simplified and restructured to align with companion-skill pattern; frontmatter `version` updated to `"1.18.1"` (T19-13).
+- **`sdd-docs/references/task-ordering-guide.md`** — reference guide for leveled-BFS dependency sort when sequencing task lists (T19-01).
+- **`sdd-docs/references/companion-skills.md`** — catalogue of companion skills across the SDD skill suite with invocation triggers (T19-02).
+- **`sdd-docs/references/troubleshooting.md`** — troubleshooting reference covering 5 common SDD failure modes (T19-03).
+- **`sdd-docs/templates/tasks-ordered.md`** — dependency-ordered task template using leveled-BFS ordering (T19-04).
+- **`sdd-docs/templates/phase-notes.md`** — end-of-phase retrospective template for capturing what went well, blockers, and carryover items (T19-05).
+- **`sdd-docs/evals/train.json`** — trigger-training eval set (≥ 20 entries) (T19-06).
+- **`sdd-docs/eval-viewer/`** — local eval result viewer added for `sdd-docs` (T19-07).
+- **`sdd-docs/scripts/validate_skill.py`** — per-skill validation wrapper; validates `evals.json` and `train.json` for `sdd-docs` (T19-08).
+- **`sdd-docs/evals/evals.json`** — 6 execution-quality eval prompts covering the full `sdd-docs` pipeline (T19-14).
+- **`specs/phases/phase-19/`** — Phase 19 snapshot: `plan.md`, `tasks.md`, `validation.md`, `notes.md` (T19-18).
 
 ### Changed
-- **`scripts/ci-validate.sh`** — `task-verify` added to the skill eval validation loop so it participates in the CI eval gate (T18-16).
-- **`specs/spec-index.md`** — SPEC-095 through SPEC-099 registered and marked Implemented covering Phase 18 deliverables (T18-17).
-- **`specs/decisions.md`** — DEC-032 (`task-verify` persona reuse evaluation) recorded; T18-15 marked N/A (T18-10, T18-11).
+- **`scripts/ci-validate.sh`** — `sdd-docs` added to the skill eval validation loop so it participates in the CI eval gate (T19-16).
+- **`specs/spec-index.md`** — SPEC-100 through SPEC-104 registered and marked Implemented covering Phase 19 deliverables (T19-17).
+- **`specs/decisions.md`** — DEC-033 (`sdd-docs` persona reuse evaluation) recorded; T19-15 marked N/A per No-go verdict (T19-10, T19-11).
