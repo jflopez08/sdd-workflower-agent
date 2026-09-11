@@ -1886,3 +1886,121 @@ A proposed language-agnostic verification coordinator persona would detect the w
 - `task-verify/references/parallel-verification.md` and `task-verify/references/companion-skills.md` document direct delegation to `go-qa-runner`, `rust-qa-runner`, and `python-qa-runner`.
 - `task-verify/SKILL.md` retains direct toolchain detection and runner dispatch without an intermediate coordinator persona.
 - No new agent persona files are created as part of this decision.
+
+---
+
+## DEC-033: `sdd-docs` persona reuse evaluation — orchestrator strategy for SDD documentation skill
+
+- **Date:** Phase 19
+- **Status:** Accepted
+- **Scope:** Architecture — agent persona evaluation for `sdd-docs` pipeline
+- **Related Docs:** [`plan.md §Phase 19 Workstream D`](plan.md), [`tasks.md T19-10`](tasks.md), [`tasks.md T19-11`](tasks.md), [`tasks.md T19-15`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-032`](#dec-032-task-verify-persona-reuse-evaluation--verification-coordinator-strategy)
+
+### Context
+
+Phase 19 Workstream D requires evaluating whether existing agent personas can be reused in the
+`sdd-docs` pipeline, or whether a new `sdd-docs-coordinator` persona is warranted.
+
+Candidate personas to evaluate (as specified in T19-11):
+
+- `agents/sdd-snapshot-agent.yaml` — can it be directly delegated to from `sdd-docs` phase-close workflows for snapshot creation?
+- `agents/sdd-status-analyzer.yaml` — can it be directly delegated to from `sdd-docs` for progress reporting and status analysis?
+- `agents/git-workflows-runner.yaml` — can it handle phase-close commit delegation from `sdd-docs` workflows?
+- `agents/gh-workflows-runner.yaml` — can it handle PR creation and remote workflow checks as part of `sdd-docs` phase-close delegation?
+
+The three-criterion framework from DEC-017 is applied to each candidate:
+
+1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
+2. **Context size savings** — does offloading save meaningful context tokens?
+3. **Idempotency** — is re-running the delegated operation safe?
+
+The verdict determines whether T19-15 (author `agents/sdd-docs-coordinator.yaml`) is executed
+or marked N/A.
+
+### Evaluation
+
+#### `agents/sdd-snapshot-agent.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — writes exclusively to `specs/phases/phase-<NN>/` with hard-coded path restrictions. Snapshot file writes are isolated from root `specs/` files, which the agent is forbidden from modifying. Delegating this to a subagent prevents accidental root spec mutation during phase-close. |
+| Context size savings | ✅ Pass — in Mode A, the caller passes source content inline and the agent returns a compact 3-field JSON schema (`files_written`, `notes_summary`, `warnings`). This offloads four file-write operations and replaces them with a single structured summary, saving tokens when the parent context already holds the snapshot content. |
+| Idempotency | ✅ Pass — if the snapshot directory already exists, the agent writes warnings but proceeds without aborting. Re-running produces the same output files and is safe. |
+
+**Verdict for `sdd-docs` phase-close reuse: Go.** Directly delegatable from the `sdd-docs` skill phase-snapshot step. Passes all three criteria. The `rotate-phase-sdd` and `sdd-docs` skills should invoke `sdd-snapshot-agent` via `spawn_subagent` with content passed inline (Mode A) during phase-close operations.
+
+---
+
+#### `agents/sdd-status-analyzer.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — strictly read-only; never writes, modifies, or deletes any file. Delegating progress analysis to a subagent keeps large `tasks.md` parse output out of the parent context. |
+| Context size savings | ✅ Pass — condenses an arbitrarily large `tasks.md` (which can contain hundreds of lines of task blocks, dependency tables, and prose) into a compact JSON array plus a 3-line plain-text summary. Avoids loading and parsing the full file in the primary agent context. |
+| Idempotency | ✅ Pass — read-only file analysis is fully idempotent. |
+
+**Verdict for `sdd-docs` status reporting reuse: Go.** Directly delegatable from `sdd-docs` or `status-sdd` skill workflows for progress analysis. Passes all three criteria. The `sdd-docs` skill should invoke `sdd-status-analyzer` via `spawn_subagent` whenever a structured status summary is needed.
+
+---
+
+#### `agents/git-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — executes `validate_commit.sh` and `clean_branches.sh --dry-run` in subagent isolation. Read-only checks; never writes source files or commits code. |
+| Context size savings | ✅ Pass — condenses verbose `git log`, branch listing, and commit-message lint output into a 5-field JSON schema (`commit_lint_results`, `branch_hygiene`, `pre_merge_checklist`, `blocking_issues`, `recommendations`). For phase-close operations, this offloads commit message validation and branch hygiene checks from the parent `sdd-docs` context. |
+| Idempotency | ✅ Pass — commit-lint and branch-audit (`--dry-run`) are fully read-only and idempotent. |
+
+**Verdict for `sdd-docs` phase-close reuse: Go.** Directly delegatable from `sdd-docs` phase-close steps for commit message linting (`scope: commit-lint`) and branch hygiene audits (`scope: branch-audit`). The `sdd-docs` skill should invoke `git-workflows-runner` via `spawn_subagent` as a pre-commit gate during phase-close.
+
+---
+
+#### `agents/gh-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — strictly read-only GitHub remote queries via the `gh` CLI. Never writes source files, creates commits, pushes code, or modifies PRs. Delegating release checks and PR status queries to a subagent isolates remote network operations from the parent context. |
+| Context size savings | ✅ Pass — condenses `gh pr list`, `gh run list`, `gh issue list`, and `gh release list` output into a 6-field JSON schema (`open_prs`, `failing_workflows`, `issue_backlog_health`, `release_readiness`, `blocking_issues`, `recommendations`). For `sdd-docs` phase-close, this offloads PR status and release readiness checks from the parent context. |
+| Idempotency | ✅ Pass — all queries are read-only remote state checks and fully idempotent. |
+
+**Verdict for `sdd-docs` phase-close reuse: Go.** Directly delegatable from `sdd-docs` phase-close steps for PR status verification (`scope: pr-status`) and release readiness checks (`scope: release-check`). The `sdd-docs` skill should invoke `gh-workflows-runner` via `spawn_subagent` when checking remote CI and release state after a phase snapshot.
+
+---
+
+#### Proposed `agents/sdd-docs-coordinator.yaml`
+
+A proposed `sdd-docs-coordinator` persona would orchestrate the full `sdd-docs` phase-close pipeline: snapshot, commit-lint, git hygiene, PR creation, and remote status checks.
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Fail — nested subagent delegation (coordinator subagent spawning `sdd-snapshot-agent`, `git-workflows-runner`, and `gh-workflows-runner` subagents) is unsupported and architecturally redundant. The primary orchestrating agent executing `sdd-docs` already holds all phase-close sequencing logic and can spawn the focused runner personas directly. Introducing an intermediate coordinator persona adds an extra layer of subagent indirection without additional isolation benefits. |
+| Context size savings | ❌ Fail — the `sdd-docs` skill's phase-close orchestration is inherently sequential (snapshot → commit-lint → commit → PR → release-check) and requires interactive decisions at each step (e.g., confirming the commit message, verifying snapshot completeness). An intermediate coordinator persona would need to relay these interactive decision points back to the user, adding round-trip token overhead and complicating error recovery. |
+| Idempotency | ✅ Pass — coordinating idempotent read/write operations is itself idempotent. |
+
+**Verdict: No-go.** An `sdd-docs-coordinator` persona is not warranted. The `sdd-docs` skill itself serves as the coordinator in the main agent context: it invokes `sdd-snapshot-agent` for phase snapshots, `sdd-status-analyzer` for progress reporting, `git-workflows-runner` for pre-commit linting and branch hygiene, and `gh-workflows-runner` for post-push remote state checks — all as direct `spawn_subagent` calls without an intermediate coordinator. This aligns with DEC-017's principle of avoiding unnecessary nesting.
+
+### Decision
+
+**Reuse verdict for existing personas:**
+
+1. **`agents/sdd-snapshot-agent.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for snapshot creation; returns `files_written`, `notes_summary`, and `warnings`.
+2. **`agents/sdd-status-analyzer.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` / `status-sdd` for progress analysis; returns a JSON task array and plain-text summary.
+3. **`agents/git-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for commit message linting and branch hygiene; returns a 5-field structured JSON report.
+4. **`agents/gh-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for PR status and release readiness checks; returns a 6-field structured JSON report.
+
+**New persona verdict:** ❌ **No-go for `agents/sdd-docs-coordinator.yaml`.** The `sdd-docs` skill directly orchestrates all phase-close delegation to the four existing personas without requiring an intermediate coordinator subagent.
+
+**Verdict for T19-15:** **No-go.** Task T19-15 is **marked N/A**.
+
+### Alternatives Considered
+
+- **Author `sdd-docs-coordinator` as an all-in-one phase-close wrapper** — Rejected. Nested subagent dispatch is unsupported, adds latency, and complicates interactive decision points (commit message confirmation, snapshot completeness verification) that must remain in the parent context.
+- **Reuse only `sdd-snapshot-agent` and skip the runner personas** — Rejected. All four candidates pass the DEC-017 three-criterion framework independently; there is no architectural reason to exclude the runner personas from `sdd-docs` phase-close delegation.
+- **Run all phase-close steps inline without subagent delegation** — Rejected. `sdd-snapshot-agent` and `sdd-status-analyzer` provide meaningful context savings for large phase archives; `git-workflows-runner` and `gh-workflows-runner` isolate verbose CLI output effectively.
+
+### Consequences
+
+- Task T19-15 (`agents/sdd-docs-coordinator.yaml`) is **N/A** — no new coordinator persona will be created.
+- `sdd-docs/SKILL.md` (T19-13) must document direct `spawn_subagent` delegation to all four personas: `sdd-snapshot-agent`, `sdd-status-analyzer`, `git-workflows-runner`, and `gh-workflows-runner`.
+- `sdd-docs/references/companion-skills.md` (T19-02) must list all four personas with their delegation scopes.
+- No new agent persona files are created as part of this decision.
