@@ -44,7 +44,7 @@ number of internal dependencies.
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
 | T20-01 | Create `sdd-plan-next-phase/references/companion-skills.md` | B | — | [x] |
-| T20-02 | Create `sdd-plan-next-phase/references/phase-structure-guide.md` | B | — | [ ] |
+| T20-02 | Create `sdd-plan-next-phase/references/phase-structure-guide.md` | B | — | [x] |
 | T20-03 | Create `sdd-plan-next-phase/references/troubleshooting.md` | B | — | [ ] |
 | T20-04 | Create `sdd-plan-next-phase/templates/phase-section.md` | C | — | [ ] |
 | T20-05 | Create `sdd-plan-next-phase/templates/exit-criteria-checklist.md` | C | — | [ ] |
