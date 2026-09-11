@@ -51,7 +51,7 @@ number of internal dependencies.
 | T19-06 | Create `sdd-docs/evals/train.json` (≥ 20 entries) | E | — | [x] |
 | T19-07 | Copy shared `eval-viewer/` pattern into `sdd-docs/eval-viewer/` | E | — | [x] |
 | T19-08 | Create `sdd-docs/scripts/validate_skill.py` | E | — | [x] |
-| T19-09 | Update `specs/tasks.md` (this file) | F | — | [ ] |
+| T19-09 | Update `specs/tasks.md` (this file) | F | — | [x] |
 | T19-10 | Record DEC-033 in `specs/decisions.md` | F | — | [ ] |
 | T19-11 | Evaluate existing personas for `sdd-docs` reuse (DEC-033) | D | T19-10 | [ ] |
 | T19-12 | Update `specs/validation.md` with Phase 19 gates | F | T19-09 | [ ] |
