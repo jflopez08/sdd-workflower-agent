@@ -7,7 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-
 ## [v1.18.1] - 2026-09-11
 
 ### Added
@@ -27,7 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`scripts/ci-validate.sh`** — `sdd-docs` added to the skill eval validation loop so it participates in the CI eval gate (T19-16).
 - **`specs/spec-index.md`** — SPEC-100 through SPEC-104 registered and marked Implemented covering Phase 19 deliverables (T19-17).
 - **`specs/decisions.md`** — DEC-033 (`sdd-docs` persona reuse evaluation) recorded; T19-15 marked N/A per No-go verdict (T19-10, T19-11).
-## [v1.18.0] - 2026-09-12
+
+---
+
+## [v1.18.0] - 2026-09-10
 
 ### Added
 - **`task-verify/SKILL.md`** — rewritten to ≤500 lines; heavy reference content extracted to companion files; frontmatter `version` bumped to `"1.18.0"` (T18-13).
