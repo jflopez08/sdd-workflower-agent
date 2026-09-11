@@ -48,7 +48,7 @@ number of internal dependencies.
 | T20-03 | Create `sdd-plan-next-phase/references/troubleshooting.md` | B | — | [x] |
 | T20-04 | Create `sdd-plan-next-phase/templates/phase-section.md` | C | — | [x] |
 | T20-05 | Create `sdd-plan-next-phase/templates/exit-criteria-checklist.md` | C | — | [x] |
-| T20-06 | Create `sdd-plan-next-phase/evals/train.json` (≥ 20 entries) | E | — | [ ] |
+| T20-06 | Create `sdd-plan-next-phase/evals/train.json` (≥ 20 entries) | E | — | [x] |
 | T20-07 | Copy shared `eval-viewer/` pattern into `sdd-plan-next-phase/eval-viewer/` | E | — | [ ] |
 | T20-08 | Create `sdd-plan-next-phase/scripts/validate_skill.py` | E | — | [ ] |
 | T20-09 | Update `specs/tasks.md` (this file) | F | — | [ ] |
