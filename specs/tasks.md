@@ -53,11 +53,11 @@ number of internal dependencies.
 | T19-08 | Create `sdd-docs/scripts/validate_skill.py` | E | — | [x] |
 | T19-09 | Update `specs/tasks.md` (this file) | F | — | [x] |
 | T19-10 | Record DEC-033 in `specs/decisions.md` | F | — | [x] |
-| T19-11 | Evaluate existing personas for `sdd-docs` reuse (DEC-033) | D | T19-10 | [ ] |
+| T19-11 | Evaluate existing personas for `sdd-docs` reuse (DEC-033) | D | T19-10 | [x] |
 | T19-12 | Update `specs/validation.md` with Phase 19 gates | F | T19-09 | [ ] |
 | T19-13 | Rewrite `sdd-docs/SKILL.md` (v1.18.1) | A | T19-01, T19-02, T19-03 | [ ] |
 | T19-14 | Create `sdd-docs/evals/evals.json` (6 prompts) | E | T19-13 | [ ] |
-| T19-15 | Author `agents/sdd-docs-coordinator.yaml` (if DEC-033 warrants) | D | T19-11 | [ ] |
+| T19-15 | Author `agents/sdd-docs-coordinator.yaml` (if DEC-033 warrants) | D | T19-11 | N/A |
 | T19-16 | Update `scripts/ci-validate.sh` to include `sdd-docs` | E | T19-06, T19-08, T19-14 | [ ] |
 | T19-17 | Update `specs/spec-index.md` (SPEC-100 – SPEC-104) | F | T19-01 – T19-16 | [ ] |
 | T19-18 | Snapshot Phase 19 → `specs/phases/phase-19/` and cut `v1.18.1` release | F | T19-01 – T19-17 | [ ] |
