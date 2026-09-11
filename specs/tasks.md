@@ -1,32 +1,32 @@
 # Current Tasks — SDD Workflow Skills
 
-**Phase:** 19 — `sdd-docs` Skill Enhancement
+**Phase:** 20 — `sdd-plan-next-phase` Skill Enhancement
 
-**Version:** v1.18.0 → v1.18.1
+**Version:** v1.18.1 → v1.18.2
 
-**Target Release:** `v1.18.1`
+**Target Release:** `v1.18.2`
 
-**Status:** ✅ Complete
+**Status:** 🔲 Planned
 
 ---
 
 > **Lifecycle notice**
 >
-> At Phase 19 close, this file will be snapshotted to
-> `specs/phases/phase-19/tasks.md` before root rotation.
+> At Phase 20 close, this file will be snapshotted to
+> `specs/phases/phase-20/tasks.md` before root rotation.
 >
-> **Phase 18 tasks** are archived in [`specs/phases/phase-18/tasks.md`](phases/phase-18/tasks.md).
+> **Phase 19 tasks** are archived in [`specs/phases/phase-19/tasks.md`](phases/phase-19/tasks.md).
 
 ---
 
-## Phase 19 — `sdd-docs` Skill Enhancement
+## Phase 20 — `sdd-plan-next-phase` Skill Enhancement
 
 ### Overview
 
-Phase 19 enriches `sdd-docs/SKILL.md` with supporting files and directories following the
+Phase 20 enriches `sdd-plan-next-phase/SKILL.md` with supporting files and directories following the
 `external-references/persona-creator/` pattern, adds companion skills cross-references (`git-workflows`,
-`github-cli`, `git-workflows-runner`, `gh-workflows-runner`), enforces the dependency-order rule
-for task generation, and adds eval infrastructure so `sdd-docs` participates in the CI eval gate.
+`github-cli`, `git-workflows-runner`, `gh-workflows-runner`), and adds eval infrastructure so
+`sdd-plan-next-phase` participates in the CI eval gate.
 
 **Workstreams:**
 - **A**: SKILL.md Rewrite — 1 task
@@ -34,7 +34,7 @@ for task generation, and adds eval infrastructure so `sdd-docs` participates in 
 - **C**: Templates — 2 tasks
 - **D**: Agent Personas — 2 tasks
 - **E**: Eval Infrastructure — 5 tasks
-- **F**: SDD Docs Phase 19 — 6 tasks
+- **F**: SDD Docs Phase 20 — 6 tasks
 
 ### Task Index
 
@@ -43,24 +43,24 @@ number of internal dependencies.
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T19-01 | Create `sdd-docs/references/task-ordering-guide.md` | B | — | [x] |
-| T19-02 | Create `sdd-docs/references/companion-skills.md` | B | — | [x] |
-| T19-03 | Create `sdd-docs/references/troubleshooting.md` | B | — | [x] |
-| T19-04 | Create `sdd-docs/templates/tasks-ordered.md` | C | — | [x] |
-| T19-05 | Create `sdd-docs/templates/phase-notes.md` | C | — | [x] |
-| T19-06 | Create `sdd-docs/evals/train.json` (≥ 20 entries) | E | — | [x] |
-| T19-07 | Copy shared `eval-viewer/` pattern into `sdd-docs/eval-viewer/` | E | — | [x] |
-| T19-08 | Create `sdd-docs/scripts/validate_skill.py` | E | — | [x] |
-| T19-09 | Update `specs/tasks.md` (this file) | F | — | [x] |
-| T19-10 | Record DEC-033 in `specs/decisions.md` | F | — | [x] |
-| T19-11 | Evaluate existing personas for `sdd-docs` reuse (DEC-033) | D | T19-10 | [x] |
-| T19-12 | Update `specs/validation.md` with Phase 19 gates | F | T19-09 | [x] |
-| T19-13 | Rewrite `sdd-docs/SKILL.md` (v1.18.1) | A | T19-01, T19-02, T19-03 | [x] |
-| T19-14 | Create `sdd-docs/evals/evals.json` (6 prompts) | E | T19-13 | [x] |
-| T19-15 | Author `agents/sdd-docs-coordinator.yaml` (if DEC-033 warrants) | D | T19-11 | N/A |
-| T19-16 | Update `scripts/ci-validate.sh` to include `sdd-docs` | E | T19-06, T19-08, T19-14 | [x] |
-| T19-17 | Update `specs/spec-index.md` (SPEC-100 – SPEC-104) | F | T19-01 – T19-16 | [x] |
-| T19-18 | Snapshot Phase 19 → `specs/phases/phase-19/` and cut `v1.18.1` release | F | T19-01 – T19-17 | [x] |
+| T20-01 | Create `sdd-plan-next-phase/references/companion-skills.md` | B | — | [ ] |
+| T20-02 | Create `sdd-plan-next-phase/references/phase-structure-guide.md` | B | — | [ ] |
+| T20-03 | Create `sdd-plan-next-phase/references/troubleshooting.md` | B | — | [ ] |
+| T20-04 | Create `sdd-plan-next-phase/templates/phase-section.md` | C | — | [ ] |
+| T20-05 | Create `sdd-plan-next-phase/templates/exit-criteria-checklist.md` | C | — | [ ] |
+| T20-06 | Create `sdd-plan-next-phase/evals/train.json` (≥ 20 entries) | E | — | [ ] |
+| T20-07 | Copy shared `eval-viewer/` pattern into `sdd-plan-next-phase/eval-viewer/` | E | — | [ ] |
+| T20-08 | Create `sdd-plan-next-phase/scripts/validate_skill.py` | E | — | [ ] |
+| T20-09 | Update `specs/tasks.md` (this file) | F | — | [ ] |
+| T20-10 | Record DEC-034 in `specs/decisions.md` | F | — | [ ] |
+| T20-11 | Evaluate existing personas for `sdd-plan-next-phase` reuse (DEC-034) | D | T20-10 | [ ] |
+| T20-12 | Update `specs/validation.md` with Phase 20 gates | F | T20-09 | [ ] |
+| T20-13 | Rewrite `sdd-plan-next-phase/SKILL.md` (v1.18.2) | A | T20-01, T20-02, T20-03 | [ ] |
+| T20-14 | Create `sdd-plan-next-phase/evals/evals.json` (6 prompts) | E | T20-13 | [ ] |
+| T20-15 | Author `agents/sdd-plan-next-phase-drafter.yaml` (if DEC-034 warrants) | D | T20-11 | [ ] |
+| T20-16 | Update `scripts/ci-validate.sh` to include `sdd-plan-next-phase` | E | T20-06, T20-08, T20-14 | [ ] |
+| T20-17 | Update `specs/spec-index.md` (SPEC-105 – SPEC-109) | F | T20-01 – T20-16 | [ ] |
+| T20-18 | Snapshot Phase 20 → `specs/phases/phase-20/` and cut `v1.18.2` release | F | T20-01 – T20-17 | [ ] |
 
 ---
 
@@ -70,59 +70,66 @@ number of internal dependencies.
 
 ---
 
-#### T19-01 — Create `sdd-docs/references/task-ordering-guide.md`
+#### T20-01 — Create `sdd-plan-next-phase/references/companion-skills.md`
 
-- **Task ID:** `T19-01`
+- **Task ID:** `T20-01`
 - **Workstream:** B (Reference Files)
 - **Dependencies:** None
-- **Files:** `sdd-docs/references/task-ordering-guide.md`
-- **Goal:** Provide the authoritative explanation of the dependency-order rule for task generation inside `tasks.md`.
+- **Files:** `sdd-plan-next-phase/references/companion-skills.md`
+- **Goal:** Provide a concise catalogue of companion skills and personas relevant to plan-next-phase workflows.
 
 **Context & requirements:**
-- Define what "dependency" means in a `tasks.md` context (explicit `Deps` column references).
-- Describe the topological ordering algorithm (leveled BFS): assign each task to the lowest tier whose all prerequisites are in lower tiers; tasks within the same tier may be ordered alphabetically or by convention.
-- Provide a worked before/after reordering example demonstrating a task list that is out of order being corrected.
-- Document edge cases: cycles detected → emit error and halt; no dependencies → alphabetical within Tier 0.
+- Document four entries: `git-workflows` (branching and commit conventions for `plan.md` changes),
+  `github-cli` (PR creation for `plan.md` phase additions and CI status checks), `git-workflows-runner`
+  (local Git delegate subagent for committing updated `plan.md`), and `gh-workflows-runner`
+  (GitHub remote ops delegate subagent for pushing and opening PRs).
+- For each entry include: when it is relevant to plan-next-phase workflows and at least one example
+  invocation pattern.
 
 **Verification:**
-- File exists at `sdd-docs/references/task-ordering-guide.md`.
-- Content includes a section on the leveled BFS algorithm, a before/after example, and cycle-detection error handling.
+- File exists at `sdd-plan-next-phase/references/companion-skills.md`.
+- Lists all four entries (`git-workflows`, `github-cli`, `git-workflows-runner`, `gh-workflows-runner`)
+  with usage triggers and invocation examples.
 
 ---
 
-#### T19-02 — Create `sdd-docs/references/companion-skills.md`
+#### T20-02 — Create `sdd-plan-next-phase/references/phase-structure-guide.md`
 
-- **Task ID:** `T19-02`
+- **Task ID:** `T20-02`
 - **Workstream:** B (Reference Files)
 - **Dependencies:** None
-- **Files:** `sdd-docs/references/companion-skills.md`
-- **Goal:** Provide a concise catalogue of companion skills and personas relevant to SDD docs workflows.
+- **Files:** `sdd-plan-next-phase/references/phase-structure-guide.md`
+- **Goal:** Provide the authoritative guide to the required phase section structure inside `plan.md`.
 
 **Context & requirements:**
-- Document four entries: `git-workflows` (branching, commit conventions, pre-merge hygiene for phase commits), `github-cli` (PR creation and CI status checks for phase-close releases), `git-workflows-runner` (local Git delegate subagent), and `gh-workflows-runner` (GitHub remote ops delegate subagent).
-- For each entry include: when it is relevant to SDD docs workflows and at least one example invocation pattern.
+- Document all mandatory headings: Objectives, Deliverables, Non-Goals, Dependencies, and Exit Criteria.
+- Describe what belongs in each heading: what to include, common omissions, and quality checklist.
+- Provide a quality checklist that can be checked before finalising a new phase section.
+- Include at least one example of a well-formed phase section excerpt illustrating correct usage.
 
 **Verification:**
-- File exists at `sdd-docs/references/companion-skills.md`.
-- Lists all four entries (`git-workflows`, `github-cli`, `git-workflows-runner`, `gh-workflows-runner`) with usage triggers and invocation examples.
+- File exists at `sdd-plan-next-phase/references/phase-structure-guide.md`.
+- Content covers all five mandatory headings with guidance and a quality checklist.
 
 ---
 
-#### T19-03 — Create `sdd-docs/references/troubleshooting.md`
+#### T20-03 — Create `sdd-plan-next-phase/references/troubleshooting.md`
 
-- **Task ID:** `T19-03`
+- **Task ID:** `T20-03`
 - **Workstream:** B (Reference Files)
 - **Dependencies:** None
-- **Files:** `sdd-docs/references/troubleshooting.md`
-- **Goal:** Document common SDD docs failure modes, diagnostic steps, and remediation paths.
+- **Files:** `sdd-plan-next-phase/references/troubleshooting.md`
+- **Goal:** Document common `sdd-plan-next-phase` failure modes, diagnostic steps, and remediation paths.
 
 **Context & requirements:**
-- Address the following failure modes: missing `specs/` folder, `constitution.md` not found, circular task dependency detected, `plan.md` phase section incomplete, rotation attempted before snapshot.
+- Address the following failure modes: `plan.md` not found, current phase exit criteria incomplete,
+  deferred tasks missing from next phase, conflicting version numbers between `plan.md` and `VERSION`
+  file.
 - Provide clear diagnostic steps and remediation actions for each failure mode.
 
 **Verification:**
-- File exists at `sdd-docs/references/troubleshooting.md`.
-- Contains diagnostic steps for all 5 failure modes.
+- File exists at `sdd-plan-next-phase/references/troubleshooting.md`.
+- Contains diagnostic steps for all 4 failure modes.
 
 ---
 
@@ -130,40 +137,45 @@ number of internal dependencies.
 
 ---
 
-#### T19-04 — Create `sdd-docs/templates/tasks-ordered.md`
+#### T20-04 — Create `sdd-plan-next-phase/templates/phase-section.md`
 
-- **Task ID:** `T19-04`
+- **Task ID:** `T20-04`
 - **Workstream:** C (Templates)
 - **Dependencies:** None
-- **Files:** `sdd-docs/templates/tasks-ordered.md`
-- **Goal:** Provide an annotated template showing a correctly dependency-ordered `tasks.md` block.
+- **Files:** `sdd-plan-next-phase/templates/phase-section.md`
+- **Goal:** Provide an annotated template for a complete `plan.md` phase section with all required
+  headings and inline guidance.
 
 **Context & requirements:**
-- Show tasks sorted tier-by-tier: Tier 0 (no deps), Tier 1 (deps on Tier 0 only), Tier 2 (deps on Tier 1 tasks), etc.
-- Include inline comments explaining the ordering rule for each tier boundary.
-- Demonstrate both the Task Index table and at least two Detailed Task Specification entries reflecting correct ordering.
+- Include all five required headings (Objectives, Deliverables, Non-Goals, Dependencies, Exit Criteria)
+  with inline comments explaining what each field should contain.
+- Use placeholder text to demonstrate the expected level of detail per field.
+- Inline notes should distinguish "do / don't" guidance for common authoring mistakes.
 
 **Verification:**
-- File exists at `sdd-docs/templates/tasks-ordered.md`.
-- Template includes tier-annotated Task Index and at least two specimen Detailed Task Specifications.
+- File exists at `sdd-plan-next-phase/templates/phase-section.md`.
+- Template includes all five required headings with inline guidance comments.
 
 ---
 
-#### T19-05 — Create `sdd-docs/templates/phase-notes.md`
+#### T20-05 — Create `sdd-plan-next-phase/templates/exit-criteria-checklist.md`
 
-- **Task ID:** `T19-05`
+- **Task ID:** `T20-05`
 - **Workstream:** C (Templates)
 - **Dependencies:** None
-- **Files:** `sdd-docs/templates/phase-notes.md`
-- **Goal:** Provide a standard template for `phases/phase-xx/notes.md` capturing end-of-phase retrospective data.
+- **Files:** `sdd-plan-next-phase/templates/exit-criteria-checklist.md`
+- **Goal:** Provide a standard template for the Exit Criteria block in a `plan.md` phase section.
 
 **Context & requirements:**
-- Include structured sections: Deviations from Plan, Lessons Learned, Risks Discovered, and Follow-ups for Next Phase.
-- Each section should contain brief guidance text and placeholder prompts.
+- Use checkbox format (`- [ ]` items) for each criterion.
+- Demonstrate traceability back to deliverables and spec IDs (e.g., reference `SPEC-xxx` and
+  workstream deliverable labels like `A1`, `B2`).
+- Include merge-readiness gates (CI passing, docs updated, no secrets in logs).
+- Include placeholder prompts guiding what evidence commands to provide for each criterion.
 
 **Verification:**
-- File exists at `sdd-docs/templates/phase-notes.md`.
-- Includes all four required sections (Deviations, Lessons Learned, Risks Discovered, Follow-ups).
+- File exists at `sdd-plan-next-phase/templates/exit-criteria-checklist.md`.
+- Includes checkbox format, traceability examples, and merge-readiness gates.
 
 ---
 
@@ -171,100 +183,106 @@ number of internal dependencies.
 
 ---
 
-#### T19-06 — Create `sdd-docs/evals/train.json` (≥ 20 entries)
+#### T20-06 — Create `sdd-plan-next-phase/evals/train.json` (≥ 20 entries)
 
-- **Task ID:** `T19-06`
+- **Task ID:** `T20-06`
 - **Workstream:** E (Eval Infrastructure)
 - **Dependencies:** None
-- **Files:** `sdd-docs/evals/train.json`
-- **Goal:** Build a trigger-training evaluation dataset for `sdd-docs` with at least 20 diverse prompt examples covering SDD docs vocabulary.
+- **Files:** `sdd-plan-next-phase/evals/train.json`
+- **Goal:** Build a trigger-training evaluation dataset for `sdd-plan-next-phase` with at least 20
+  diverse prompt examples covering plan-next-phase vocabulary.
 
 **Verification:**
-- File exists at `sdd-docs/evals/train.json`.
-- `python3 -c "import json; data=json.load(open('sdd-docs/evals/train.json')); assert len(data) >= 20"` passes.
+- File exists at `sdd-plan-next-phase/evals/train.json`.
+- `python3 -c "import json; data=json.load(open('sdd-plan-next-phase/evals/train.json')); assert len(data) >= 20"` passes.
 
 ---
 
-#### T19-07 — Copy shared `eval-viewer/` pattern into `sdd-docs/eval-viewer/`
+#### T20-07 — Copy shared `eval-viewer/` pattern into `sdd-plan-next-phase/eval-viewer/`
 
-- **Task ID:** `T19-07`
+- **Task ID:** `T20-07`
 - **Workstream:** E (Eval Infrastructure)
 - **Dependencies:** None
-- **Files:** `sdd-docs/eval-viewer/index.html`, `sdd-docs/eval-viewer/viewer.js`, etc.
-- **Goal:** Stand up the local web-based eval result viewer for `sdd-docs`.
+- **Files:** `sdd-plan-next-phase/eval-viewer/index.html`, `sdd-plan-next-phase/eval-viewer/viewer.js`, etc.
+- **Goal:** Stand up the local web-based eval result viewer for `sdd-plan-next-phase`.
 
 **Verification:**
-- Directory `sdd-docs/eval-viewer` exists and contains viewer files mirroring the shared pattern.
+- Directory `sdd-plan-next-phase/eval-viewer` exists and contains viewer files mirroring the shared pattern.
 
 ---
 
-#### T19-08 — Create `sdd-docs/scripts/validate_skill.py`
+#### T20-08 — Create `sdd-plan-next-phase/scripts/validate_skill.py`
 
-- **Task ID:** `T19-08`
+- **Task ID:** `T20-08`
 - **Workstream:** E (Eval Infrastructure)
 - **Dependencies:** None
-- **Files:** `sdd-docs/scripts/validate_skill.py`
-- **Goal:** Create a self-contained skill validator for `sdd-docs` verifying frontmatter, line count (≤ 500 lines), reference links, and eval file syntax.
+- **Files:** `sdd-plan-next-phase/scripts/validate_skill.py`
+- **Goal:** Create a self-contained skill validator for `sdd-plan-next-phase` verifying frontmatter,
+  line count (≤ 500 lines), reference links, and eval file syntax.
 
 **Verification:**
-- File exists at `sdd-docs/scripts/validate_skill.py`.
-- `python3 sdd-docs/scripts/validate_skill.py` executes and passes.
+- File exists at `sdd-plan-next-phase/scripts/validate_skill.py`.
+- `python3 sdd-plan-next-phase/scripts/validate_skill.py` executes and passes.
 
 ---
 
-### Workstream F — SDD Docs Phase 19
+### Workstream F — SDD Docs Phase 20
 
 ---
 
-#### T19-09 — Update `specs/tasks.md` (this file)
+#### T20-09 — Update `specs/tasks.md` (this file)
 
-- **Task ID:** `T19-09`
-- **Workstream:** F (SDD Docs Phase 19)
+- **Task ID:** `T20-09`
+- **Workstream:** F (SDD Docs Phase 20)
 - **Dependencies:** None
 - **Files:** `specs/tasks.md`
-- **Goal:** Initialize `specs/tasks.md` with complete Phase 19 task table and detailed specifications.
+- **Goal:** Initialize `specs/tasks.md` with complete Phase 20 task table and detailed specifications.
 
 **Verification:**
-- `specs/tasks.md` contains T19-01 through T19-18.
+- `specs/tasks.md` contains T20-01 through T20-18.
 
 ---
 
-#### T19-10 — Record DEC-033 in `specs/decisions.md`
+#### T20-10 — Record DEC-034 in `specs/decisions.md`
 
-- **Task ID:** `T19-10`
-- **Workstream:** F (SDD Docs Phase 19)
+- **Task ID:** `T20-10`
+- **Workstream:** F (SDD Docs Phase 20)
 - **Dependencies:** None
 - **Files:** `specs/decisions.md`
-- **Goal:** Record architecture decision DEC-033 evaluating agent persona reuse and determining the necessity of a dedicated `sdd-docs` orchestrator persona.
+- **Goal:** Record architecture decision DEC-034 evaluating agent persona reuse and determining the
+  necessity of a dedicated `sdd-plan-next-phase` drafter persona.
 
 **Verification:**
-- `specs/decisions.md` contains DEC-033 heading and content.
+- `specs/decisions.md` contains DEC-034 heading and content.
 
 ---
 
-#### T19-11 — Evaluate existing personas for `sdd-docs` reuse (DEC-033)
+#### T20-11 — Evaluate existing personas for `sdd-plan-next-phase` reuse (DEC-034)
 
-- **Task ID:** `T19-11`
+- **Task ID:** `T20-11`
 - **Workstream:** D (Agent Personas)
-- **Dependencies:** T19-10
+- **Dependencies:** T20-10
 - **Files:** `specs/decisions.md`
-- **Goal:** Review `agents/sdd-snapshot-agent.yaml`, `agents/sdd-status-analyzer.yaml` (if present), `agents/git-workflows-runner.yaml`, and `agents/gh-workflows-runner.yaml` under the DEC-017 three-criterion framework and record a go/no-go verdict for T19-15.
+- **Goal:** Review `agents/git-workflows-runner.yaml` and `agents/gh-workflows-runner.yaml` (and any
+  other relevant personas) under the DEC-017 three-criterion framework and record a go/no-go verdict
+  for T20-15.
 
 **Verification:**
-- `specs/decisions.md` DEC-033 section details the evaluation for all candidate personas and issues a verdict on the `sdd-docs-coordinator` need.
+- `specs/decisions.md` DEC-034 section details the evaluation for all candidate personas and issues
+  a verdict on the `sdd-plan-next-phase-drafter` need.
 
 ---
 
-#### T19-12 — Update `specs/validation.md` with Phase 19 gates
+#### T20-12 — Update `specs/validation.md` with Phase 20 gates
 
-- **Task ID:** `T19-12`
-- **Workstream:** F (SDD Docs Phase 19)
-- **Dependencies:** T19-09
+- **Task ID:** `T20-12`
+- **Workstream:** F (SDD Docs Phase 20)
+- **Dependencies:** T20-09
 - **Files:** `specs/validation.md`
-- **Goal:** Configure validation gates table for Phase 19 deliverables.
+- **Goal:** Configure validation gates table for Phase 20 deliverables.
 
 **Verification:**
-- `specs/validation.md` contains Phase 19 validation gates and evidence commands.
+- `specs/validation.md` contains Phase 20 validation gates and evidence commands.
 
 ---
 
@@ -272,25 +290,30 @@ number of internal dependencies.
 
 ---
 
-#### T19-13 — Rewrite `sdd-docs/SKILL.md` (v1.18.1)
+#### T20-13 — Rewrite `sdd-plan-next-phase/SKILL.md` (v1.18.2)
 
-- **Task ID:** `T19-13`
+- **Task ID:** `T20-13`
 - **Workstream:** A (SKILL.md Rewrite)
-- **Dependencies:** T19-01, T19-02, T19-03
-- **Files:** `sdd-docs/SKILL.md`
-- **Goal:** Rewrite `sdd-docs/SKILL.md` to be concise (≤ 500 lines), referencing companion files, containing Companion Skills and Task Ordering Rule sections, with version set to `"1.18.1"`.
+- **Dependencies:** T20-01, T20-02, T20-03
+- **Files:** `sdd-plan-next-phase/SKILL.md`
+- **Goal:** Rewrite `sdd-plan-next-phase/SKILL.md` to be concise (≤ 500 lines), referencing companion
+  files, containing a Companion Skills section, with version set to `"1.18.2"`.
 
 **Context & requirements:**
 - Activate `skill-creator` before any edits (per DEC-007 and §7.5).
-- Add a **Companion Skills** section listing `git-workflows`, `github-cli`, `git-workflows-runner`, and `gh-workflows-runner` with descriptions of when each is relevant.
-- Add a **Task Ordering Rule** section stating that tasks generated for `tasks.md` must be ordered from fewest dependencies to most dependencies (topological/leveled BFS order), cross-referencing `sdd-docs/references/task-ordering-guide.md`.
-- Cross-reference `sdd-docs/references/companion-skills.md` and `sdd-docs/references/troubleshooting.md`.
-- Bump frontmatter `version` to `"1.18.1"`.
+- Add a **Companion Skills** section listing:
+  - `git-workflows` — branching and commit conventions for `plan.md` changes.
+  - `github-cli` — PR creation for `plan.md` phase additions and CI status checks.
+  - `git-workflows-runner` — local Git delegate subagent for committing updated `plan.md`.
+  - `gh-workflows-runner` — GitHub remote ops delegate subagent for pushing and opening PRs.
+- Cross-reference `sdd-plan-next-phase/references/companion-skills.md`,
+  `sdd-plan-next-phase/references/phase-structure-guide.md`, and
+  `sdd-plan-next-phase/references/troubleshooting.md`.
+- Bump frontmatter `version` to `"1.18.2"`.
 
 **Verification:**
-- `wc -l sdd-docs/SKILL.md` ≤ 500.
-- `grep -q "Companion Skills" sdd-docs/SKILL.md` passes.
-- `grep -q "Task Ordering Rule" sdd-docs/SKILL.md` passes.
+- `wc -l sdd-plan-next-phase/SKILL.md` ≤ 500.
+- `grep -q "Companion Skills" sdd-plan-next-phase/SKILL.md` passes.
 - `./scripts/ci-validate.sh` passes.
 
 ---
@@ -299,93 +322,100 @@ number of internal dependencies.
 
 ---
 
-#### T19-14 — Create `sdd-docs/evals/evals.json` (6 prompts)
+#### T20-14 — Create `sdd-plan-next-phase/evals/evals.json` (6 prompts)
 
-- **Task ID:** `T19-14`
+- **Task ID:** `T20-14`
 - **Workstream:** E (Eval Infrastructure)
-- **Dependencies:** T19-13
-- **Files:** `sdd-docs/evals/evals.json`
-- **Goal:** Author 6 execution-quality evaluation test cases for `sdd-docs` covering the core skill scenarios.
+- **Dependencies:** T20-13
+- **Files:** `sdd-plan-next-phase/evals/evals.json`
+- **Goal:** Author 6 execution-quality evaluation test cases for `sdd-plan-next-phase` covering the
+  core skill scenarios.
 
 **Context & requirements:**
 - Prompts must cover all six scenarios from the plan:
-  1. Initialize a full `specs/` folder for a new project.
-  2. Generate a `tasks.md` with tasks correctly ordered by dependency (least to most).
-  3. Detect a circular dependency in a proposed task list and report an error.
-  4. Perform a phase snapshot and rotate root files correctly.
-  5. Invoke `git-workflows-runner` to commit the SDD snapshot.
-  6. Refuse to rotate before the snapshot is complete.
+  1. Draft a complete phase section for Phase N+1 given a completed Phase N.
+  2. Carry forward all open deferred tasks from the previous phase.
+  3. Refuse to draft when Phase N exit criteria are still incomplete.
+  4. Produce a phase section with all required headings present.
+  5. Delegate the `plan.md` commit to `git-workflows-runner`.
+  6. Increment the version number correctly in the new phase header.
 
 **Verification:**
-- `sdd-docs/evals/evals.json` exists and contains exactly 6 prompt entries.
+- `sdd-plan-next-phase/evals/evals.json` exists and contains exactly 6 prompt entries.
 
 ---
 
-#### T19-15 — Author `agents/sdd-docs-coordinator.yaml` (if DEC-033 warrants)
+#### T20-15 — Author `agents/sdd-plan-next-phase-drafter.yaml` (if DEC-034 warrants)
 
-- **Task ID:** `T19-15`
+- **Task ID:** `T20-15`
 - **Workstream:** D (Agent Personas)
-- **Dependencies:** T19-11
-- **Files:** `agents/sdd-docs-coordinator.yaml` (conditional)
-- **Goal:** If DEC-033 concludes a dedicated `sdd-docs` orchestrator persona adds meaningful value, activate `persona-creator` and author the YAML with strict canonical output schema and hard boundaries; otherwise mark N/A.
+- **Dependencies:** T20-11
+- **Files:** `agents/sdd-plan-next-phase-drafter.yaml` (conditional)
+- **Goal:** If DEC-034 concludes a dedicated plan-phase-drafter persona adds meaningful value,
+  activate `persona-creator` and author the YAML with strict canonical output schema and hard
+  boundaries; otherwise mark N/A.
 
 **Verification:**
-- If warranted: `agents/sdd-docs-coordinator.yaml` exists and passes `persona-creator` schema checks.
-- If not warranted: Task marked N/A with rationale recorded in DEC-033.
-
-**Status: N/A.** DEC-033 (Phase 19, [`specs/decisions.md §DEC-033`](decisions.md)) issued a No-go verdict. All four candidate personas (`sdd-snapshot-agent`, `sdd-status-analyzer`, `git-workflows-runner`, `gh-workflows-runner`) pass the DEC-017 three-criterion framework for direct reuse; a dedicated `sdd-docs-coordinator` intermediate persona is not warranted. No file created.
+- If warranted: `agents/sdd-plan-next-phase-drafter.yaml` exists and passes `persona-creator`
+  schema checks.
+- If not warranted: Task marked N/A with rationale recorded in DEC-034.
 
 ---
 
-#### T19-16 — Update `scripts/ci-validate.sh` to include `sdd-docs`
+#### T20-16 — Update `scripts/ci-validate.sh` to include `sdd-plan-next-phase`
 
-- **Task ID:** `T19-16`
+- **Task ID:** `T20-16`
 - **Workstream:** E (Eval Infrastructure)
-- **Dependencies:** T19-06, T19-08, T19-14
+- **Dependencies:** T20-06, T20-08, T20-14
 - **Files:** `scripts/ci-validate.sh`
-- **Goal:** Include `sdd-docs` in the list of validated skills in `ci-validate.sh`.
+- **Goal:** Include `sdd-plan-next-phase` in the list of validated skills in `ci-validate.sh`.
 
 **Verification:**
-- `grep -q "sdd-docs" scripts/ci-validate.sh` passes.
+- `grep -q "sdd-plan-next-phase" scripts/ci-validate.sh` passes.
 - `./scripts/ci-validate.sh` passes.
 
 ---
 
-#### T19-17 — Update `specs/spec-index.md` (SPEC-100 – SPEC-104)
+#### T20-17 — Update `specs/spec-index.md` (SPEC-105 – SPEC-109)
 
-- **Task ID:** `T19-17`
-- **Workstream:** F (SDD Docs Phase 19)
-- **Dependencies:** T19-01 – T19-16
+- **Task ID:** `T20-17`
+- **Workstream:** F (SDD Docs Phase 20)
+- **Dependencies:** T20-01 – T20-16
 - **Files:** `specs/spec-index.md`
-- **Goal:** Register specifications SPEC-100 through SPEC-104 covering Phase 19 deliverables and mark them Implemented.
+- **Goal:** Register specifications SPEC-105 through SPEC-109 covering Phase 20 deliverables and
+  mark them Implemented.
 
 **Verification:**
-- `grep -c "SPEC-10[0-4]" specs/spec-index.md` equals 5.
+- `grep -c "SPEC-10[5-9]" specs/spec-index.md` equals 5.
 - All five rows show `Implemented`.
 
 ---
 
-### T19-18 — Snapshot Phase 19 → `specs/phases/phase-19/` and cut `v1.18.1` release
+### T20-18 — Snapshot Phase 20 → `specs/phases/phase-20/` and cut `v1.18.2` release
 
-- **Task ID:** `T19-18`
-- **Workstream:** F (SDD Docs Phase 19)
-- **Dependencies:** T19-01 through T19-17
-- **Pre-condition:** `specs/phases/phase-18/` already exists ✅ (confirmed — no blocking action required).
+- **Task ID:** `T20-18`
+- **Workstream:** F (SDD Docs Phase 20)
+- **Dependencies:** T20-01 through T20-17
+- **Pre-condition:** `specs/phases/phase-19/` already exists ✅ (confirmed — no blocking action required).
 
 **Steps:**
-1. Activate `rotate-phase-sdd`. Copy `plan.md`, `tasks.md`, `validation.md`, and `notes.md` into `specs/phases/phase-19/`. Rotate root spec files to Phase 20 stubs.
-2. Activate and execute the **`release-run`** skill workflow. This skill drives: version bump, `CHANGELOG.md` update, `release-notes/RELEASE_NOTES.md` generation, git tag, and GitHub release publish. Do **not** manually edit `CHANGELOG.md` or create `release-notes/RELEASE_NOTES.md` before `release-run` has been executed — those files are outputs of the skill, not manual prerequisites.
+1. Activate `rotate-phase-sdd`. Copy `plan.md`, `tasks.md`, `validation.md`, and `notes.md` into
+   `specs/phases/phase-20/`. Rotate root spec files to Phase 21 stubs.
+2. Activate and execute the **`release-run`** skill workflow. This skill drives: version bump,
+   `CHANGELOG.md` update, `release-notes/RELEASE_NOTES.md` generation, git tag, and GitHub release
+   publish. Do **not** manually edit `CHANGELOG.md` or create `release-notes/RELEASE_NOTES.md`
+   before `release-run` has been executed — those files are outputs of the skill, not manual prerequisites.
 3. Confirm the release is visible on GitHub.
 
 **Acceptance criteria:**
-- `specs/phases/phase-19/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md`.
+- `specs/phases/phase-20/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md`.
 - `release-run` skill completed without errors.
-- `git tag | grep -q "^v1.18.1$"` exits 0.
-- `gh release view v1.18.1 --json tagName -q .tagName` returns `v1.18.1`.
+- `git tag | grep -q "^v1.18.2$"` exits 0.
+- `gh release view v1.18.2 --json tagName -q .tagName` returns `v1.18.2`.
 
 ---
 
-> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 19**
+> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 20**
 >
 > These rules are codified in [`constitution.md §7.5`](constitution.md) and
 > [`§7.6`](constitution.md) and enforced at PR review time (§6.2 checklist):
