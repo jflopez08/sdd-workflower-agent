@@ -47,7 +47,7 @@ number of internal dependencies.
 | T19-02 | Create `sdd-docs/references/companion-skills.md` | B | — | [x] |
 | T19-03 | Create `sdd-docs/references/troubleshooting.md` | B | — | [x] |
 | T19-04 | Create `sdd-docs/templates/tasks-ordered.md` | C | — | [x] |
-| T19-05 | Create `sdd-docs/templates/phase-notes.md` | C | — | [ ] |
+| T19-05 | Create `sdd-docs/templates/phase-notes.md` | C | — | [x] |
 | T19-06 | Create `sdd-docs/evals/train.json` (≥ 20 entries) | E | — | [ ] |
 | T19-07 | Copy shared `eval-viewer/` pattern into `sdd-docs/eval-viewer/` | E | — | [ ] |
 | T19-08 | Create `sdd-docs/scripts/validate_skill.py` | E | — | [ ] |
