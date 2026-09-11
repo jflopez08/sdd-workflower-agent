@@ -134,11 +134,11 @@ Use this file to quickly answer:
 | SPEC-097 | `task-verify` templates (`verification-report.md`) | Implemented | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream C`](plan.md), [`task-verify/templates/`](../task-verify/templates/) |
 | SPEC-098 | `task-verify` agent persona evaluation and optional `task-verify-coordinator` persona (DEC-032) | Implemented | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream D`](plan.md), [`decisions.md DEC-032`](decisions.md) |
 | SPEC-099 | `task-verify` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Implemented | Phase 18 (v1.18.0) | [`plan.md §Phase 18 Workstream E`](plan.md), [`task-verify/evals/`](../task-verify/evals/) |
-| SPEC-100 | `sdd-docs/SKILL.md` update (companion skills section, task ordering rule, version 1.18.1) | Planned | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream A`](plan.md), [`sdd-docs/SKILL.md`](../sdd-docs/SKILL.md) |
-| SPEC-101 | `sdd-docs` reference files (`task-ordering-guide.md`, `companion-skills.md`, `troubleshooting.md`) | Planned | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream B`](plan.md), [`sdd-docs/references/`](../sdd-docs/references/) |
-| SPEC-102 | `sdd-docs` templates (`tasks-ordered.md`, `phase-notes.md`) | Planned | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream C`](plan.md), [`sdd-docs/templates/`](../sdd-docs/templates/) |
-| SPEC-103 | `sdd-docs` agent persona evaluation and optional new persona (DEC-033) | Planned | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream D`](plan.md), [`decisions.md DEC-033`](decisions.md) |
-| SPEC-104 | `sdd-docs` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Planned | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream E`](plan.md), [`sdd-docs/evals/`](../sdd-docs/evals/) |
+| SPEC-100 | `sdd-docs/SKILL.md` update (companion skills section, task ordering rule, version 1.18.1) | Implemented | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream A`](plan.md), [`sdd-docs/SKILL.md`](../sdd-docs/SKILL.md) |
+| SPEC-101 | `sdd-docs` reference files (`task-ordering-guide.md`, `companion-skills.md`, `troubleshooting.md`) | Implemented | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream B`](plan.md), [`sdd-docs/references/`](../sdd-docs/references/) |
+| SPEC-102 | `sdd-docs` templates (`tasks-ordered.md`, `phase-notes.md`) | Implemented | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream C`](plan.md), [`sdd-docs/templates/`](../sdd-docs/templates/) |
+| SPEC-103 | `sdd-docs` agent persona evaluation and optional new persona (DEC-033) | Implemented | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream D`](plan.md), [`decisions.md DEC-033`](decisions.md) |
+| SPEC-104 | `sdd-docs` eval infrastructure (`evals.json`, `train.json`, `eval-viewer/`, `validate_skill.py`) | Implemented | Phase 19 (v1.18.1) | [`plan.md §Phase 19 Workstream E`](plan.md), [`sdd-docs/evals/`](../sdd-docs/evals/) |
 | SPEC-105 | `sdd-plan-next-phase/SKILL.md` update (companion skills section, version 1.18.2) | Planned | Phase 20 (v1.18.2) | [`plan.md §Phase 20 Workstream A`](plan.md), [`sdd-plan-next-phase/SKILL.md`](../sdd-plan-next-phase/SKILL.md) |
 | SPEC-106 | `sdd-plan-next-phase` reference files (`companion-skills.md`, `phase-structure-guide.md`, `troubleshooting.md`) | Planned | Phase 20 (v1.18.2) | [`plan.md §Phase 20 Workstream B`](plan.md), [`sdd-plan-next-phase/references/`](../sdd-plan-next-phase/references/) |
 | SPEC-107 | `sdd-plan-next-phase` templates (`phase-section.md`, `exit-criteria-checklist.md`) | Planned | Phase 20 (v1.18.2) | [`plan.md §Phase 20 Workstream C`](plan.md), [`sdd-plan-next-phase/templates/`](../sdd-plan-next-phase/templates/) |
@@ -402,3 +402,6 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 - **v3.3** (Phase 18 close, T18-17): Marked five `task-verify` specs (SKILL.md rewrite,
   reference files, templates, persona evaluation DEC-032, and eval infrastructure) as
   Implemented Phase 18 items. T18-15 recorded as N/A.
+- **v3.4** (Phase 19 close, T19-17): Marked SPEC-100 (`sdd-docs/SKILL.md` rewrite),
+  SPEC-101 (reference files), SPEC-102 (templates), SPEC-103 (persona evaluation, DEC-033),
+  and SPEC-104 (eval infrastructure) as Implemented Phase 19 items.
