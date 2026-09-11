@@ -50,7 +50,7 @@ number of internal dependencies.
 | T20-05 | Create `sdd-plan-next-phase/templates/exit-criteria-checklist.md` | C | — | [x] |
 | T20-06 | Create `sdd-plan-next-phase/evals/train.json` (≥ 20 entries) | E | — | [x] |
 | T20-07 | Copy shared `eval-viewer/` pattern into `sdd-plan-next-phase/eval-viewer/` | E | — | [x] |
-| T20-08 | Create `sdd-plan-next-phase/scripts/validate_skill.py` | E | — | [ ] |
+| T20-08 | Create `sdd-plan-next-phase/scripts/validate_skill.py` | E | — | [x] |
 | T20-09 | Update `specs/tasks.md` (this file) | F | — | [ ] |
 | T20-10 | Record DEC-034 in `specs/decisions.md` | F | — | [ ] |
 | T20-11 | Evaluate existing personas for `sdd-plan-next-phase` reuse (DEC-034) | D | T20-10 | [ ] |
