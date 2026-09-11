@@ -333,6 +333,8 @@ number of internal dependencies.
 - If warranted: `agents/sdd-docs-coordinator.yaml` exists and passes `persona-creator` schema checks.
 - If not warranted: Task marked N/A with rationale recorded in DEC-033.
 
+**Status: N/A.** DEC-033 (Phase 19, [`specs/decisions.md §DEC-033`](decisions.md)) issued a No-go verdict. All four candidate personas (`sdd-snapshot-agent`, `sdd-status-analyzer`, `git-workflows-runner`, `gh-workflows-runner`) pass the DEC-017 three-criterion framework for direct reuse; a dedicated `sdd-docs-coordinator` intermediate persona is not warranted. No file created.
+
 ---
 
 #### T19-16 — Update `scripts/ci-validate.sh` to include `sdd-docs`

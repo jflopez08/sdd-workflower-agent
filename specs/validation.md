@@ -42,7 +42,7 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `agents/sdd-docs-coordinator.yaml` exists (only if DEC-033 warrants) | T19-15 | ⬜ Conditional | [ ] | `test -f agents/sdd-docs-coordinator.yaml && echo pass` |
+| `agents/sdd-docs-coordinator.yaml` exists (only if DEC-033 warrants) | T19-15 | ⬜ Conditional | N/A | DEC-033 No-go — no coordinator persona created; direct reuse of existing personas confirmed. |
 
 ---
 
