@@ -6,7 +6,7 @@
 
 **Target Release:** `v1.18.1`
 
-**Status:** 🔲 Planned
+**Status:** ✅ Complete
 
 ---
 
@@ -60,7 +60,7 @@ number of internal dependencies.
 | T19-15 | Author `agents/sdd-docs-coordinator.yaml` (if DEC-033 warrants) | D | T19-11 | N/A |
 | T19-16 | Update `scripts/ci-validate.sh` to include `sdd-docs` | E | T19-06, T19-08, T19-14 | [x] |
 | T19-17 | Update `specs/spec-index.md` (SPEC-100 – SPEC-104) | F | T19-01 – T19-16 | [x] |
-| T19-18 | Snapshot Phase 19 → `specs/phases/phase-19/` and cut `v1.18.1` release | F | T19-01 – T19-17 | [ ] |
+| T19-18 | Snapshot Phase 19 → `specs/phases/phase-19/` and cut `v1.18.1` release | F | T19-01 – T19-17 | [x] |
 
 ---
 

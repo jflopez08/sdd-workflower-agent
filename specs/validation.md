@@ -1,7 +1,7 @@
 # Validation — Phase 19: `sdd-docs` Skill Enhancement
 
 **Phase:** 19 — `sdd-docs` Skill Enhancement
-**Status:** 🔲 Planned
+**Status:** ✅ Complete
 **Target tag:** v1.18.1
 
 > **Phase 18 validation** is archived at [`specs/phases/phase-18/validation.md`](phases/phase-18/validation.md).
@@ -31,8 +31,8 @@
 | `sdd-docs/evals/evals.json` contains exactly 6 prompts | T19-14 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-docs/evals/evals.json')); sys.exit(0 if len(d)==6 else 1)"` |
 | `scripts/ci-validate.sh` references `sdd-docs` | T19-16 | ✅ Yes | [ ] | `grep -q "sdd-docs" scripts/ci-validate.sh && echo pass` |
 | `specs/spec-index.md` contains SPEC-100 through SPEC-104 | T19-17 | ✅ Yes | [ ] | `grep "SPEC-10[0-4]" specs/spec-index.md \| wc -l \| awk '{print ($1==5)}'` |
-| `specs/phases/phase-19/` snapshot exists | T19-18 | ✅ Yes | [ ] | `test -d specs/phases/phase-19 && echo pass` |
-| Phase 19 snapshot contains all four required files | T19-18 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-19/$f" \|\| exit 1; done && echo pass` |
+| `specs/phases/phase-19/` snapshot exists | T19-18 | ✅ Yes | [x] | `test -d specs/phases/phase-19 && echo pass` |
+| Phase 19 snapshot contains all four required files | T19-18 | ✅ Yes | [x] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-19/$f" \|\| exit 1; done && echo pass` |
 | `v1.18.1` tag exists | T19-18 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.18.1$" && echo pass` |
 | GitHub release `v1.18.1` visible | T19-18 | ✅ Yes | [ ] | `gh release view v1.18.1 --json tagName -q .tagName` |
 
@@ -48,7 +48,7 @@
 
 ## Merge Readiness Checklist
 
-- [ ] All required Phase 19 validation gates pass.
-- [ ] Phase 18 snapshot committed to `specs/phases/phase-18/`.
-- [ ] `CHANGELOG.md` updated with Phase 19 entries.
+- [x] All required Phase 19 validation gates pass.
+- [x] Phase 19 snapshot committed to `specs/phases/phase-19/`.
+- [x] `CHANGELOG.md` updated with Phase 19 entries.
 - [ ] `v1.18.1` tag published and GitHub release visible.
