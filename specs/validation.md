@@ -20,7 +20,10 @@
 | `sdd-docs/evals/train.json` contains ≥ 20 entries | T19-06 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-docs/evals/train.json')); sys.exit(0 if len(d)>=20 else 1)"` |
 | `sdd-docs/eval-viewer/` directory exists | T19-07 | ✅ Yes | [ ] | `test -d sdd-docs/eval-viewer && echo pass` |
 | `sdd-docs/scripts/validate_skill.py` exists | T19-08 | ✅ Yes | [x] | `test -f sdd-docs/scripts/validate_skill.py && echo pass` |
-| DEC-033 recorded in `specs/decisions.md` | T19-10 | ✅ Yes | [ ] | `grep -q "DEC-033" specs/decisions.md && echo pass` |
+| `specs/tasks.md` contains T19-01 through T19-18 | T19-09 | ✅ Yes | [x] | `grep -q "T19-18" specs/tasks.md && echo pass` |
+| DEC-033 recorded in `specs/decisions.md` | T19-10 | ✅ Yes | [x] | `grep -q "DEC-033" specs/decisions.md && echo pass` |
+| DEC-033 section contains persona evaluation verdict | T19-11 | ✅ Yes | [x] | `grep -q "Verdict for T19-15" specs/decisions.md && echo pass` |
+| `specs/validation.md` contains Phase 19 gates | T19-12 | ✅ Yes | [ ] | `grep -q "T19-12" specs/validation.md && echo pass` |
 | `sdd-docs/SKILL.md` passes `ci-validate.sh` | T19-13 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh sdd-docs && echo pass` |
 | Companion skills section present in `sdd-docs/SKILL.md` | T19-13 | ✅ Yes | [ ] | `grep -q "Companion Skills" sdd-docs/SKILL.md && echo pass` |
 | Task ordering rule present in `sdd-docs/SKILL.md` | T19-13 | ✅ Yes | [ ] | `grep -q "Task Ordering Rule" sdd-docs/SKILL.md && echo pass` |
