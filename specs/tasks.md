@@ -44,7 +44,7 @@ number of internal dependencies.
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
 | T19-01 | Create `sdd-docs/references/task-ordering-guide.md` | B | — | [x] |
-| T19-02 | Create `sdd-docs/references/companion-skills.md` | B | — | [ ] |
+| T19-02 | Create `sdd-docs/references/companion-skills.md` | B | — | [x] |
 | T19-03 | Create `sdd-docs/references/troubleshooting.md` | B | — | [ ] |
 | T19-04 | Create `sdd-docs/templates/tasks-ordered.md` | C | — | [ ] |
 | T19-05 | Create `sdd-docs/templates/phase-notes.md` | C | — | [ ] |
