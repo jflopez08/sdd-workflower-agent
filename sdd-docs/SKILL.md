@@ -11,7 +11,7 @@ description: >-
   or "create spec-index".
 metadata:
   author: Product Excellence Office
-  version: "1.17.0"
+  version: "1.18.1"
   display_name: SDD Docs
   short_description: Creates and maintains spec-driven development documents — requirements, plan, tasks, validation, constitution — with specs/ layout and phase snapshots.
   iconName: notebook
@@ -29,7 +29,10 @@ Produce and maintain a streamlined SDD workflow with a canonical folder layout, 
 documents, optional governance documents, and a phase snapshot/rotation scheme.
 
 For detailed file conventions, see [`references/doc-conventions.md`](references/doc-conventions.md).
-For a companion skills map, see [`references/cross-skill-map.md`](references/cross-skill-map.md).
+For a cross-skill map, see [`references/cross-skill-map.md`](references/cross-skill-map.md).
+For companion skills and agent personas, see [`references/companion-skills.md`](references/companion-skills.md).
+For task ordering guidelines, see [`references/task-ordering-guide.md`](references/task-ordering-guide.md).
+For troubleshooting common issues, see [`references/troubleshooting.md`](references/troubleshooting.md).
 
 ---
 
@@ -146,6 +149,19 @@ Testing rules · PR/review gates · Agent rules
 
 ---
 
+## Task Ordering Rule
+
+When generating, updating, or auditing `specs/tasks.md`, tasks **must always be ordered from least dependencies to most dependencies** (topological ordering via leveled BFS):
+
+1. **Tier 0 (No dependencies):** Tasks with no prerequisites (`Deps: —`) appear first. Sort alphabetically by task ID within this tier.
+2. **Tier N (Derived dependencies):** Each subsequent task is assigned a tier equal to `1 + max(tier of its dependencies)`. Tasks with higher tiers appear after tasks with lower tiers.
+3. **No prerequisite before definition:** No task may appear before any of its prerequisites in the task table.
+4. **Cycle detection:** If a circular dependency exists (e.g. `T-01` → `T-02` → `T-01`), report an error and halt immediately — never produce an invalid or partial ordering.
+
+For detailed algorithms, before/after examples, and edge cases, see [`references/task-ordering-guide.md`](references/task-ordering-guide.md).
+
+---
+
 ## Optional Documents
 
 ### `specs/decisions.md` — Decision Register
@@ -220,31 +236,34 @@ Use [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) to run this procedure end
 
 ## Templates
 
-Starter templates for all eight SDD documents are in the `templates/` folder:
+Starter templates for SDD documents are in the `templates/` folder:
 
 | Template | Purpose |
 |----------|---------|
 | [`requirements.md.template`](templates/requirements.md.template) | Full annotated requirements stub |
 | [`plan.md.template`](templates/plan.md.template) | Multi-phase roadmap starter |
 | [`tasks.md.template`](templates/tasks.md.template) | Task breakdown with sample task |
+| [`tasks-ordered.md`](templates/tasks-ordered.md) | Annotated dependency-ordered task breakdown template |
 | [`validation.md.template`](templates/validation.md.template) | Gate-based validation starter |
 | [`constitution.md.template`](templates/constitution.md.template) | Governance with all required sections |
 | [`decisions.md.template`](templates/decisions.md.template) | Decision register with sample entry |
 | [`risk-register.md.template`](templates/risk-register.md.template) | Risk tracking with sample row |
 | [`spec-index.md.template`](templates/spec-index.md.template) | Capability map with sample entry |
-
-Copy the relevant template and fill in the placeholders. Comments (`<!-- -->`) in each file explain what to put where.
+| [`phase-notes.md`](templates/phase-notes.md) | Template for phase execution notes |
 
 ---
 
 ## Companion Skills
 
-Use these skills alongside `sdd-docs` as the workflow progresses. For a full cross-reference table,
-see [`references/cross-skill-map.md`](references/cross-skill-map.md).
+Use these skills and agent personas alongside `sdd-docs` throughout the SDD lifecycle. For comprehensive details, see [`references/companion-skills.md`](references/companion-skills.md) and [`references/cross-skill-map.md`](references/cross-skill-map.md).
+
+### Companion Skills
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) | Snapshot + rotate at phase close; delegates snapshot file creation to `sdd-snapshot-agent` |
+| [`git-workflows`](../git-workflows/SKILL.md) | Branching strategy decisions, conventional commit hygiene, and pre-merge checks at phase boundaries |
+| [`github-cli`](../github-cli/SKILL.md) | Opening PRs after task/phase commits, polling CI status, and managing GitHub releases |
+| [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) | Snapshot + rotate at phase close; archives completed phase artifacts |
 | [`status-sdd`](../status-sdd/SKILL.md) | Commit in-progress state mid-phase without full task completion |
 | [`task-implement`](../task-implement/SKILL.md) | Implement a single task from `tasks.md` step-by-step |
 | [`task-run`](../task-run/SKILL.md) | Full pipeline for a task — implement → verify → commit → PR |
@@ -255,24 +274,28 @@ see [`references/cross-skill-map.md`](references/cross-skill-map.md).
 | [`release-prepare`](../release-prepare/SKILL.md) | Draft `release-notes/RELEASE_NOTES.md` before cutting a version |
 | [`release-publish`](../release-publish/SKILL.md) | Tag and publish a version; invoked at phase-close when the phase carries a release |
 | [`release-run`](../release-run/SKILL.md) | Full release pipeline end-to-end (prepare → publish → cleanup) |
-| [`git-workflows`](../git-workflows/SKILL.md) | Branch strategy decisions at phase boundaries or during active development |
-| [`github-cli`](../github-cli/SKILL.md) | Open PRs after a phase commit, tag pushes, or when creating GitHub releases |
 | [`release-notes`](../release-notes/SKILL.md) | Draft human-readable changelogs at phase close or before a version tag |
+
+### Delegatable Agent Personas
+
+The following four agent personas can be spawned via `spawn_subagent` to offload work and conserve main context (per DEC-033):
+
+| Persona | Purpose & Delegation Scope |
+|---------|---------------------------|
+| `sdd-snapshot-agent` | Delegates writing frozen artifact files (`plan.md`, `tasks.md`, `validation.md`, `notes.md`) inside `specs/phases/phase-xx/` during phase snapshots |
+| `sdd-status-analyzer` | Analyzes large `tasks.md` files (>30 tasks) to calculate completion counts and surface blockers for status reports |
+| `git-workflows-runner` | Executes local Git commands (branching, staging, committing, tagging) during phase-close and task runs |
+| `gh-workflows-runner` | Executes remote GitHub operations (PR creation, CI polling, GitHub release publishing) |
 
 ---
 
-## Subagent Usage
+## Subagent Usage Patterns
 
-Spawning subagents is most useful in SDD workflows when:
+Spawning subagents in SDD workflows isolates verbose tool execution and keeps the parent agent focused on orchestration:
 
-1. **Phase snapshot creation** — `rotate-phase-sdd` can delegate the writing of multiple frozen
-   artifact files to `sdd-snapshot-agent`, which runs in parallel and only writes inside
-   `specs/phases/phase-xx/`. This keeps the main context free for higher-level rotation steps.
+1. **Phase snapshot creation:** `rotate-phase-sdd` delegates frozen artifact generation to `sdd-snapshot-agent`.
+2. **Large task-list analysis:** For complex roadmaps, `sdd-status-analyzer` digests task status without consuming parent context.
+3. **Local git automation:** Offload Git staging, commit, and branch management to `git-workflows-runner`.
+4. **Remote operations & CI checks:** Delegate PR creation and CI polling to `gh-workflows-runner`.
 
-2. **Large task-list analysis** — when `tasks.md` has more than ~30 tasks, spawn
-   `sdd-status-analyzer` to count completions, surface blocked items, and return a structured
-   summary. The parent agent merges the summary into the status commit message without reading
-   every task line itself.
-
-For detailed patterns, call sequences, and output schemas, see
-[`references/subagent-guide.md`](references/subagent-guide.md).
+For detailed subagent schemas and invocation examples, see [`references/subagent-guide.md`](references/subagent-guide.md) and [`references/companion-skills.md`](references/companion-skills.md).

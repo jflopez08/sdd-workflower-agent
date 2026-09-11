@@ -23,11 +23,11 @@
 | `specs/tasks.md` contains T19-01 through T19-18 | T19-09 | ✅ Yes | [x] | `grep -q "T19-18" specs/tasks.md && echo pass` |
 | DEC-033 recorded in `specs/decisions.md` | T19-10 | ✅ Yes | [x] | `grep -q "DEC-033" specs/decisions.md && echo pass` |
 | DEC-033 section contains persona evaluation verdict | T19-11 | ✅ Yes | [x] | `grep -q "Verdict for T19-15" specs/decisions.md && echo pass` |
-| `specs/validation.md` contains Phase 19 gates | T19-12 | ✅ Yes | [ ] | `grep -q "T19-12" specs/validation.md && echo pass` |
-| `sdd-docs/SKILL.md` passes `ci-validate.sh` | T19-13 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh sdd-docs && echo pass` |
-| Companion skills section present in `sdd-docs/SKILL.md` | T19-13 | ✅ Yes | [ ] | `grep -q "Companion Skills" sdd-docs/SKILL.md && echo pass` |
-| Task ordering rule present in `sdd-docs/SKILL.md` | T19-13 | ✅ Yes | [ ] | `grep -q "Task Ordering Rule" sdd-docs/SKILL.md && echo pass` |
-| `sdd-docs/SKILL.md` version is `"1.18.1"` | T19-13 | ✅ Yes | [ ] | `grep -q '"1.18.1"' sdd-docs/SKILL.md && echo pass` |
+| `specs/validation.md` contains Phase 19 gates | T19-12 | ✅ Yes | [x] | `grep -q "T19-12" specs/validation.md && echo pass` |
+| `sdd-docs/SKILL.md` passes `ci-validate.sh` | T19-13 | ✅ Yes | [x] | `bash scripts/ci-validate.sh sdd-docs && echo pass` |
+| Companion skills section present in `sdd-docs/SKILL.md` | T19-13 | ✅ Yes | [x] | `grep -q "Companion Skills" sdd-docs/SKILL.md && echo pass` |
+| Task ordering rule present in `sdd-docs/SKILL.md` | T19-13 | ✅ Yes | [x] | `grep -q "Task Ordering Rule" sdd-docs/SKILL.md && echo pass` |
+| `sdd-docs/SKILL.md` version is `"1.18.1"` | T19-13 | ✅ Yes | [x] | `grep -q '"1.18.1"' sdd-docs/SKILL.md && echo pass` |
 | `sdd-docs/evals/evals.json` contains exactly 6 prompts | T19-14 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-docs/evals/evals.json')); sys.exit(0 if len(d)==6 else 1)"` |
 | `scripts/ci-validate.sh` references `sdd-docs` | T19-16 | ✅ Yes | [ ] | `grep -q "sdd-docs" scripts/ci-validate.sh && echo pass` |
 | `specs/spec-index.md` contains SPEC-100 through SPEC-104 | T19-17 | ✅ Yes | [ ] | `grep "SPEC-10[0-4]" specs/spec-index.md \| wc -l \| awk '{print ($1==5)}'` |
