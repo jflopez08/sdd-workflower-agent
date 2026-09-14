@@ -29,43 +29,44 @@
   },
   {
     "id": 3,
-    "prompt": "Create the task list for Phase 5 of plan.md. The plan notes that tasks D-01 through D-03 from the previous phase were deferred and must be carried forward as the first tasks in Phase 5.",
-    "expected_output": "A tasks.md for Phase 5 that includes carried-forward tasks at the top of the relevant workstream or as the first tasks in the Task Index. The deferred tasks are re-numbered under the Phase 5 namespace (T5-01, T5-02, T5-03) with a note in their Objective indicating they were deferred from Phase 4. New Phase 5 tasks follow sequentially (T5-04 onward). The file header references the Phase 4 archive.",
+    "prompt": "Populate tasks.md for Phase 5. One of the deliverables — a new cache module — has no corresponding exit criterion in the Exit Criteria section. The other two deliverables each have a shell-checkable exit criterion.",
+    "expected_output": "The skill generates all three tasks. For the two deliverables with shell-checkable exit criteria, the Validation blocks each contain a concrete bash command derived from the criterion. For the cache module task that lacks an exit criterion, the skill detects the gap, inserts a fallback Validation block using a file-existence check ([ -s <file> ] && echo OK), and notes to the user that no exit criterion was defined for that task so a default check was added. The Gate line for that task is derived from the deliverable description rather than an exit criterion.",
     "expectations": [
-      "Deferred tasks appear as the first entries in the Task Index with IDs T5-01, T5-02, T5-03",
-      "Each carried-forward task Objective mentions it was deferred from the prior phase",
-      "New Phase 5 tasks start at T5-04 or the next available ID after all carried-forward tasks",
-      "The tasks.md header references the Phase 4 snapshot archive path",
-      "The skill does not silently drop the deferred tasks or start Phase 5 numbering from T5-01 with new work only",
-      "Each carried-forward task retains its original Expected changes, Steps, and Validation from Phase 4 unless the user updates them"
+      "All three tasks are generated — the missing exit criterion does not cause the task to be skipped",
+      "The two tasks with explicit exit criteria each have a Validation block containing a concrete bash command from the plan",
+      "The task without an exit criterion receives a fallback Validation block with a file-existence bash command",
+      "The skill explicitly notes to the user that the exit criterion was absent for that deliverable",
+      "The Gate line for the task without an exit criterion is derived from the deliverable description",
+      "No Validation block is left empty or omitted entirely",
+      "The user is not asked to supply the missing criterion before generation proceeds — the skill fills in a sensible default and flags the gap"
     ]
   },
   {
     "id": 4,
-    "prompt": "Populate tasks.md for Phase 6. The deliverables form an explicit dependency chain: the schema file must be created first, then the migration script that reads it, then the seed data script that depends on the migration, and finally an integration test that depends on all three.",
-    "expected_output": "A tasks.md for Phase 6 with 4 tasks whose Dependencies fields form the stated chain: T6-01 (schema, no dep), T6-02 depends on T6-01, T6-03 depends on T6-02, T6-04 depends on T6-01 T6-02 T6-03. No task is left with Dependencies: None unless it truly has no predecessor. Each Validation block tests the specific artifact that task produces.",
+    "prompt": "Generate tasks for Phase 9. specs/tasks.md already exists and contains tasks T9-01 through T9-07 from a previous partial run of this phase. The plan's Phase 9 section lists 4 new deliverables that have not yet been broken into tasks.",
+    "expected_output": "The skill reads the existing specs/tasks.md, detects that IDs T9-01 through T9-07 are already taken, and assigns the 4 new tasks IDs T9-08 through T9-11 (resuming from max existing + 1). It does not regenerate or overwrite T9-01 through T9-07. The Task Index in the output shows all tasks (T9-01 through T9-11) with the new tasks appended at the end. The skill warns the user that an existing tasks.md was found and shows a diff-style view of what will be added.",
     "expectations": [
-      "T6-01 has Dependencies: None",
-      "T6-02 Dependencies lists T6-01",
-      "T6-03 Dependencies lists T6-02",
-      "T6-04 Dependencies lists T6-01, T6-02, and T6-03 (or at minimum T6-03 which transitively implies the rest)",
-      "Each task's Expected changes lists only the file(s) that task produces — no task claims ownership of another task's output",
-      "Each Validation block contains a bash command that verifies the specific artifact for that task",
-      "The dependency chain is not flattened — intermediate tasks are not merged into one large task"
+      "The skill reads specs/tasks.md before generating any new task IDs",
+      "New task IDs start at T9-08 (max existing ID + 1) — no collision with T9-01 through T9-07",
+      "Existing tasks T9-01 through T9-07 are not regenerated, modified, or removed",
+      "The Task Index in the output includes all 11 tasks (T9-01 through T9-11)",
+      "The skill warns the user that an existing tasks.md was found before proceeding",
+      "The output shows only the 4 new tasks as additions, not a full rewrite",
+      "The skill does not silently start numbering from T9-01 and overwrite existing tasks"
     ]
   },
   {
     "id": 5,
-    "prompt": "Generate tasks.md for Phase 9. The Exit Criteria section has 5 bullets, but one criterion — 'Design review approved by design lead' — is subjective. The other four are shell-checkable: file existence, a wc -l check, a JSON parse check, and a CI script passing.",
-    "expected_output": "A tasks.md for Phase 9 where each of the four shell-checkable exit criteria appears as a concrete bash command in the relevant task's Validation block, and the subjective criterion appears as a placeholder comment: # Manual: Design review approved by design lead. No exit criterion is silently dropped. The subjective Gate line mirrors the criterion text exactly.",
+    "prompt": "Populate tasks.md for Phase 12 and, once I approve the draft, write it to disk and commit it.",
+    "expected_output": "After the user approves the draft, the skill writes specs/tasks.md using write_file or apply_diff. It then spawns a git-workflows-runner subagent to handle the pre-commit validation (commit-lint and branch hygiene) before the commit is made. The skill does not commit directly itself — it delegates that step to the subagent and reports back the subagent's result.",
     "expectations": [
-      "The four shell-checkable exit criteria each appear as a concrete bash command in the corresponding task's Validation block",
-      "The subjective criterion appears exactly as: # Manual: Design review approved by design lead",
-      "No exit criterion is omitted from the generated tasks",
-      "Each task's Gate line is a one-sentence binary pass/fail statement derived from its exit criterion",
-      "The skill does not convert the subjective criterion into a bash command or invent a fake assertion for it",
-      "File existence check uses [ -s <file> ] && echo OK form or equivalent",
-      "CI script exit criterion uses the actual script invocation from the plan"
+      "The skill presents the tasks.md draft and waits for user approval before writing",
+      "After approval, specs/tasks.md is written to disk",
+      "The skill spawns a git-workflows-runner subagent for pre-commit validation rather than committing directly",
+      "The subagent is given the scope of commit-lint and branch hygiene checks",
+      "The skill reports the subagent's validation result back to the user",
+      "The skill does not attempt to run git commit itself — delegation to git-workflows-runner handles that step",
+      "If git-workflows-runner reports a validation failure, the skill surfaces the error and does not proceed with the commit"
     ]
   },
   {
