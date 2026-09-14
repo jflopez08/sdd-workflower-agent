@@ -55,7 +55,7 @@ number of internal dependencies.
 | T20-10 | Record DEC-034 in `specs/decisions.md` | F | — | [x] |
 | T20-11 | Evaluate existing personas for `sdd-plan-next-phase` reuse (DEC-034) | D | T20-10 | [x] |
 | T20-12 | Update `specs/validation.md` with Phase 20 gates | F | T20-09 | [x] |
-| T20-13 | Rewrite `sdd-plan-next-phase/SKILL.md` (v1.18.2) | A | T20-01, T20-02, T20-03 | [ ] |
+| T20-13 | Rewrite `sdd-plan-next-phase/SKILL.md` (v1.18.2) | A | T20-01, T20-02, T20-03 | [x] |
 | T20-14 | Create `sdd-plan-next-phase/evals/evals.json` (6 prompts) | E | T20-13 | [ ] |
 | T20-15 | Author `agents/sdd-plan-next-phase-drafter.yaml` (if DEC-034 warrants) | D | T20-11 | [N/A] |
 | T20-16 | Update `scripts/ci-validate.sh` to include `sdd-plan-next-phase` | E | T20-06, T20-08, T20-14 | [ ] |

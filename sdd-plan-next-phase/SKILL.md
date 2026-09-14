@@ -13,7 +13,7 @@ description: >-
   or any request to define Phase N+1 content for a SDD project.
 metadata:
   author: Product Excellence Office
-  version: "1.18.1"
+  version: "1.18.2"
   display_name: SDD Plan Next Phase
   short_description: Guides you through drafting the next phase section in specs/plan.md by reading current exit status and open requirements.
   iconName: plan
@@ -32,8 +32,11 @@ current phase's exit status from `specs/tasks.md` and `specs/validation.md`, the
 scaffolds objectives, deliverables, non-goals, dependencies, and exit criteria for the
 following phase.
 
-For the planning checklist and section templates, see
-[`references/quick-reference.md`](references/quick-reference.md).
+**Reference files:**
+
+- [`references/companion-skills.md`](references/companion-skills.md) — Git and GitHub companion skills and subagent personas.
+- [`references/phase-structure-guide.md`](references/phase-structure-guide.md) — required phase section structure and quality checklist.
+- [`references/troubleshooting.md`](references/troubleshooting.md) — common failure modes and remediation steps.
 
 ---
 
@@ -125,7 +128,9 @@ note that and proceed.
 ### Step 5 — Draft the Phase N+1 section
 
 Using the carry-forwards from Step 4 and the open requirements from Step 3, draft the
-`## Phase N+1` section in the following canonical format:
+`## Phase N+1` section in the following canonical format (see
+[`references/phase-structure-guide.md`](references/phase-structure-guide.md) for the
+full quality checklist):
 
 ```markdown
 ## Phase N+1 — <Short Title>
@@ -204,6 +209,12 @@ Report:
    Next step: run sdd-validate to confirm plan.md structure, then populate specs/tasks.md
 ```
 
+After writing, delegate local Git operations (branch creation, commit) to
+[`git-workflows-runner`](references/companion-skills.md#git-workflows-runner) and remote
+push / PR opening to [`gh-workflows-runner`](references/companion-skills.md#gh-workflows-runner)
+or invoke [`git-workflows`](references/companion-skills.md#git-workflows) and
+[`github-cli`](references/companion-skills.md#github-cli) directly.
+
 ---
 
 ## Output Format
@@ -232,6 +243,22 @@ When incomplete tasks or requirements are carried into Phase N+1:
   `- Phase N: <task-id> must be resolved or formally deferred before this phase starts`
 - If a gate failed, include it as a Phase N+1 exit criterion:
   `- [ ] Gate <V<N>-XX> equivalents pass for Phase N+1 deliverables`
+
+---
+
+## Companion Skills
+
+Use the following skills and subagents for Git and GitHub operations that arise during or
+after drafting a new phase section. See
+[`references/companion-skills.md`](references/companion-skills.md) for full usage details
+and example invocation patterns.
+
+| Companion | Type | When to use |
+|-----------|------|-------------|
+| `git-workflows` | Skill | Branching, conventional commit messages, rebasing, and merge-conflict resolution for `plan.md` changes. |
+| `github-cli` | Skill | Opening PRs, checking CI status, and listing open PRs for `plan.md` phase addition branches. |
+| `git-workflows-runner` | Subagent persona | Headless local Git delegate — commit-lint, branch-audit, pre-merge checks without manual intervention. |
+| `gh-workflows-runner` | Subagent persona | Headless GitHub remote delegate — PR CI status, release readiness checks, remote health audits. |
 
 ---
 
