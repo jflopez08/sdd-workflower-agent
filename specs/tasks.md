@@ -59,7 +59,7 @@ number of internal dependencies.
 | T20-14 | Create `sdd-plan-next-phase/evals/evals.json` (6 prompts) | E | T20-13 | [x] |
 | T20-15 | Author `agents/sdd-plan-next-phase-drafter.yaml` (if DEC-034 warrants) | D | T20-11 | [N/A] |
 | T20-16 | Update `scripts/ci-validate.sh` to include `sdd-plan-next-phase` | E | T20-06, T20-08, T20-14 | [x] |
-| T20-17 | Update `specs/spec-index.md` (SPEC-105 – SPEC-109) | F | T20-01 – T20-16 | [ ] |
+| T20-17 | Update `specs/spec-index.md` (SPEC-105 – SPEC-109) | F | T20-01 – T20-16 | [x] |
 | T20-18 | Snapshot Phase 20 → `specs/phases/phase-20/` and cut `v1.18.2` release | F | T20-01 – T20-17 | [ ] |
 
 ---
