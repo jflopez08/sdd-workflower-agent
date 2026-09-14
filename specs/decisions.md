@@ -2142,3 +2142,63 @@ drafter subagent.
 - `sdd-plan-next-phase/references/companion-skills.md` (T20-05) must list both runner personas
   with their delegation scopes and example invocation patterns.
 - No new agent persona files are created as part of this decision.
+
+## DEC-035: `sdd-populate-tasks` persona reuse evaluation — Git and GitHub delegate strategy
+
+### Context
+
+The `sdd-populate-tasks` skill translates a `plan.md` phase section into a fully populated `tasks.md` file. It enforces task ordering rules (such as dependency-order tiering) and handles file writing.
+This decision evaluates whether a dedicated agent persona (e.g. `agents/sdd-populate-tasks-populator.yaml`) is required to perform the population workflow, or if we can reuse the existing local Git workflows runner (`agents/git-workflows-runner.yaml`) and remote GitHub workflows runner (`agents/gh-workflows-runner.yaml`).
+Specifically, we assess:
+1. Whether a dedicated populator persona adds value under the DEC-017 three-criterion framework (distinct role, distinct toolset, distinct output schema).
+2. Whether the existing runners can be reused to handle git and GitHub checks for commit, push, and PR processes during task population.
+
+### Evaluation
+
+We apply the DEC-017 three-criterion framework to assess potential candidate personas for the `sdd-populate-tasks` workflow:
+
+#### Existing Persona: `agents/git-workflows-runner.yaml`
+- **Distinct Role:** Local Git checks and linting (commit message verification, branch audits). It is designed to validate repository state headless. It does not write files, create commits, or modify source code.
+- **Distinct Toolset:** local Git operations checks via CLI tools (`git`, custom shell scripts).
+- **Distinct Output Schema:** Returns a five-field JSON report.
+- **Applicability to `sdd-populate-tasks`:** This runner is read-only and explicitly barred from editing or committing source files. It cannot be used to write the populated `tasks.md`. However, it can be reused for local pre-commit checks (e.g. linting the commit message) to ensure branch hygiene.
+
+#### Existing Persona: `agents/gh-workflows-runner.yaml`
+- **Distinct Role:** Remote GitHub operations runner (PR status, remote workflow health, issue audits).
+- **Distinct Toolset:** GitHub CLI (`gh`).
+- **Distinct Output Schema:** Returns a six-field JSON report.
+- **Applicability to `sdd-populate-tasks`:** This runner is also read-only and cannot write or commit files. It cannot perform the task population itself. However, it can be reused to perform post-push CI and PR health checks once the tasks are pushed.
+
+#### Proposed Persona: `agents/sdd-populate-tasks-populator.yaml`
+- **Distinct Role:** Translating a `plan.md` phase section into a formatted `tasks.md` list and writing it to disk.
+- **Distinct Toolset:** File operations, text formatting.
+- **Distinct Output Schema:** A populated `tasks.md` markdown file or list of tasks.
+- **Evaluation under DEC-017:**
+  1. *Distinct Role:* The role of translating plan sections and writing markdown tasks is extremely similar to other core drafting tasks, and matches the parent agent's (Bob's) capabilities perfectly.
+  2. *Distinct Toolset:* Only basic file operations are needed, which are standard and do not warrant an isolated toolset.
+  3. *Distinct Output Schema:* The output is a standard `tasks.md` format rather than a specialized structured JSON schema requiring isolated parsing.
+- **Verdict: No-go.** Creating a dedicated populator persona adds unnecessary delegation latency and token overhead. The parent agent can perform the population directly in the main context, ensuring high-fidelity instruction-following and permitting immediate user review before files are written.
+
+### Decision
+
+**Reuse verdict for existing personas:**
+
+1. **`agents/git-workflows-runner.yaml`** — ✅ **Reuse.** Direct delegation from `sdd-populate-tasks` pre-commit gate for commit message validation and branch health.
+2. **`agents/gh-workflows-runner.yaml`** — ✅ **Reuse.** Direct delegation from `sdd-populate-tasks` post-push stage for CI workflow health and PR status checking.
+
+**New persona verdict:** ❌ **No-go for `agents/sdd-populate-tasks-populator.yaml`.** The `sdd-populate-tasks` skill will execute task parsing and formatting directly within the parent context, and delegate local and remote Git/GitHub check operations to the existing runners.
+
+**Verdict for T21-15:** **No-go.** Task T21-15 is **marked N/A** and no dedicated persona file will be created.
+
+### Alternatives Considered
+
+- **Author a dedicated `sdd-populate-tasks-populator` persona to isolate LLM reasoning** — Rejected. Isolating the translation logic into a subagent would make error handling harder to coordinate and add significant latency, with no meaningful gain in safety or reliability.
+- **Enable `git-workflows-runner` to write and commit `tasks.md`** — Rejected. Modifying the local Git runner to perform file writes and commits would violate its read-only check-only design principle, significantly expanding its security footprint and risk of unintended side-effects.
+- **Run all `sdd-populate-tasks` stages (including git/GitHub audits) inline in the parent context** — Rejected. Reusing the runners is highly beneficial because it isolates verbose shell command output, enforces strict validation schemas, and maintains consistency with the architecture of companion skills (such as `sdd-plan-next-phase` and `task-run`).
+
+### Consequences
+
+- Task T21-15 (`agents/sdd-populate-tasks-populator.yaml`) is **N/A** — no new populator persona will be created.
+- `sdd-populate-tasks/SKILL.md` (T21-13) will document `spawn_subagent` delegation to `git-workflows-runner` (pre-commit gate) and `gh-workflows-runner` (post-push check).
+- `sdd-populate-tasks/references/companion-skills.md` (T21-02) will document both runner personas, their delegation scopes, and example patterns.
+- No new agent persona files are created as part of this decision.
