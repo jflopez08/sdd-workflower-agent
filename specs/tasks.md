@@ -45,7 +45,7 @@ number of internal dependencies.
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T22-01 | Create `sdd-validate/references/companion-skills.md` | B | — | [ ] |
+| T22-01 | Create `sdd-validate/references/companion-skills.md` | B | — | [x] |
 | T22-02 | Create `sdd-validate/references/validation-rules.md` | B | — | [ ] |
 | T22-03 | Create `sdd-validate/references/troubleshooting.md` | B | — | [ ] |
 | T22-04 | Create `sdd-validate/templates/validation-report.md` | C | — | [ ] |
