@@ -6,7 +6,7 @@
 
 **Target Release:** `v1.5.0`
 
-**Status:** 🔵 Active — Phase 4 complete (v1.4.0 released); Phase 5 execution in progress
+**Status:** ✅ Complete
 
 ---
 

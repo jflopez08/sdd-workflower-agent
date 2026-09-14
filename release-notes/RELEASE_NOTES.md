@@ -1,4 +1,4 @@
-## [v1.18.3] - 2025-07-22
+## [v1.18.3] - 2026-09-14
 
 ### Added
 - **`sdd-populate-tasks/SKILL.md`** — rewritten to v1.18.3; **Companion Skills** section added listing `git-workflows`, `github-cli`, `git-workflows-runner`, and `gh-workflows-runner`; **Task Ordering Rule** section added enforcing dependency-order (leveled-BFS) for all generated task lists; frontmatter `version` updated to `"1.18.3"` (T21-13).

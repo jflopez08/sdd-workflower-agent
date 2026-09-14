@@ -6,7 +6,7 @@
 
 **Target Release:** `v1.7.0`
 
-**Status:** 🔵 Active
+**Status:** ✅ Complete
 
 ---
 

@@ -6,8 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
-
-## [v1.18.3] - 2025-07-22
+## [v1.18.3] - 2025-09-14
 
 ### Added
 - **`sdd-populate-tasks/SKILL.md`** — rewritten to v1.18.3; **Companion Skills** section added listing `git-workflows`, `github-cli`, `git-workflows-runner`, and `gh-workflows-runner`; **Task Ordering Rule** section added enforcing dependency-order (leveled-BFS) for all generated task lists; frontmatter `version` updated to `"1.18.3"` (T21-13).
@@ -29,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [v1.18.2] - 2025-07-15
+## [v1.18.2] - 2025-07-14
 
 ### Added
 - **`sdd-plan-next-phase/SKILL.md`** — rewritten to align with companion-skill pattern; **Companion Skills** section added listing `git-workflows`, `github-cli`, `git-workflows-runner`, and `gh-workflows-runner`; frontmatter `version` updated to `"1.18.2"` (T20-13).

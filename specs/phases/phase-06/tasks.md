@@ -6,7 +6,7 @@
 
 **Target Release:** `v1.6.0`
 
-**Status:** ✅ Complete — v1.6.0 released (2026-08-28)
+**Status:** ✅ Complete
 
 ---
 

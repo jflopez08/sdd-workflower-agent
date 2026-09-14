@@ -428,7 +428,7 @@ Directory: `sdd-validate/references/` (already partially populated; extend as ne
 - Update `specs/tasks.md` with Phase 22 tasks.
 - Update `specs/validation.md` with Phase 22 validation gates.
 - Update `specs/decisions.md` with DEC-036 (persona evaluation for `sdd-validate`).
-- Snapshot Phase 21 → `specs/phases/phase-21/` and rotate root files.
+- ~~Snapshot Phase 21 → `specs/phases/phase-21/` and rotate root files.~~ ✅ Pre-condition satisfied — `specs/phases/phase-21/` already exists.
 - Cut `v1.18.4` release.
 
 ### Target Directory Structure
