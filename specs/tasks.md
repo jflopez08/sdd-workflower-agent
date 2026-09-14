@@ -49,7 +49,7 @@ number of internal dependencies.
 | T21-03 | Create `sdd-populate-tasks/references/troubleshooting.md` | B | — | [x] |
 | T21-04 | Create `sdd-populate-tasks/templates/task-block.md` | C | — | [x] |
 | T21-05 | Create `sdd-populate-tasks/templates/tasks-populated.md` | C | — | [x] |
-| T21-06 | Create `sdd-populate-tasks/evals/train.json` (≥ 20 entries) | E | — | [ ] |
+| T21-06 | Create `sdd-populate-tasks/evals/train.json` (≥ 20 entries) | E | — | [x] |
 | T21-07 | Copy shared `eval-viewer/` pattern into `sdd-populate-tasks/eval-viewer/` | E | — | [ ] |
 | T21-08 | Create `sdd-populate-tasks/scripts/validate_skill.py` | E | — | [ ] |
 | T21-09 | Update `specs/tasks.md` (this file) | F | — | [x] <!-- self-completing: authoring this file is the task --> |
