@@ -425,6 +425,7 @@ Directory: `sdd-populate-tasks/references/` (already partially populated; extend
   (4) assign task IDs without collision from the existing `tasks.md`,
   (5) delegate the tasks.md commit to `git-workflows-runner`,
   (6) refuse to generate tasks when the plan.md phase section is incomplete.
+  *Depends on A1 — prompts must reflect the rewritten skill's scope.*
 - **E2** — `sdd-populate-tasks/evals/train.json` — trigger-training eval set (≥ 20 entries).
 - **E3** — `sdd-populate-tasks/eval-viewer/` — copy shared eval-viewer pattern.
 - **E4** — `sdd-populate-tasks/scripts/validate_skill.py` — per-skill validation wrapper.
@@ -436,7 +437,7 @@ Directory: `sdd-populate-tasks/references/` (already partially populated; extend
 - Update `specs/tasks.md` with Phase 21 tasks.
 - Update `specs/validation.md` with Phase 21 validation gates.
 - Update `specs/decisions.md` with DEC-035 (persona evaluation for `sdd-populate-tasks`).
-- Snapshot Phase 20 → `specs/phases/phase-20/` and rotate root files.
+- Snapshot Phase 21 → `specs/phases/phase-21/` and rotate root files.
 - Cut `v1.18.3` release.
 
 ### Target Directory Structure
