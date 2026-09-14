@@ -52,7 +52,7 @@ number of internal dependencies.
 | T20-07 | Copy shared `eval-viewer/` pattern into `sdd-plan-next-phase/eval-viewer/` | E | — | [x] |
 | T20-08 | Create `sdd-plan-next-phase/scripts/validate_skill.py` | E | — | [x] |
 | T20-09 | Update `specs/tasks.md` (this file) | F | — | [x] |
-| T20-10 | Record DEC-034 in `specs/decisions.md` | F | — | [ ] |
+| T20-10 | Record DEC-034 in `specs/decisions.md` | F | — | [x] |
 | T20-11 | Evaluate existing personas for `sdd-plan-next-phase` reuse (DEC-034) | D | T20-10 | [ ] |
 | T20-12 | Update `specs/validation.md` with Phase 20 gates | F | T20-09 | [ ] |
 | T20-13 | Rewrite `sdd-plan-next-phase/SKILL.md` (v1.18.2) | A | T20-01, T20-02, T20-03 | [ ] |

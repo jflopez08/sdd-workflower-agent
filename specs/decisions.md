@@ -2004,3 +2004,141 @@ A proposed `sdd-docs-coordinator` persona would orchestrate the full `sdd-docs` 
 - `sdd-docs/SKILL.md` (T19-13) must document direct `spawn_subagent` delegation to all four personas: `sdd-snapshot-agent`, `sdd-status-analyzer`, `git-workflows-runner`, and `gh-workflows-runner`.
 - `sdd-docs/references/companion-skills.md` (T19-02) must list all four personas with their delegation scopes.
 - No new agent persona files are created as part of this decision.
+
+## DEC-034: `sdd-plan-next-phase` persona reuse evaluation — Git and GitHub delegate strategy
+
+- **Date:** Phase 20
+- **Status:** Accepted
+- **Scope:** Architecture — agent persona evaluation for `sdd-plan-next-phase` pipeline
+- **Related Docs:** [`plan.md §Phase 20 Workstream D`](plan.md), [`tasks.md T20-10`](tasks.md), [`tasks.md T20-11`](tasks.md), [`tasks.md T20-15`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-026`](#dec-026-persona-architecture-decision--two-focused-gitgh-personas), [`DEC-033`](#dec-033-sdd-docs-persona-reuse-evaluation--orchestrator-strategy-for-sdd-documentation-skill)
+
+### Context
+
+Phase 20 Workstream D requires evaluating whether existing agent personas can be reused in the
+`sdd-plan-next-phase` workflow, or whether a new `sdd-plan-next-phase-drafter` persona is warranted.
+
+The plan-next-phase skill produces a new phase section inside `plan.md` and, optionally, commits and
+pushes it to the repository. The workflow therefore involves two distinct delegation candidates:
+
+- `agents/git-workflows-runner.yaml` — can it be delegated to for local Git checks (commit-lint,
+  branch hygiene) before committing the updated `plan.md`?
+- `agents/gh-workflows-runner.yaml` — can it be delegated to for post-push remote checks (PR status,
+  workflow run health) after committing the updated `plan.md`?
+
+A secondary question is whether a new dedicated `sdd-plan-next-phase-drafter` persona would add
+meaningful value as an orchestrator for the plan-drafting workflow itself.
+
+The three-criterion framework from DEC-017 is applied to each candidate:
+
+1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
+2. **Context size savings** — does offloading save meaningful context tokens?
+3. **Idempotency** — is re-running the delegated operation safe?
+
+The verdict determines whether T20-15 (author `agents/sdd-plan-next-phase-drafter.yaml`) is
+executed or marked N/A.
+
+### Evaluation
+
+#### `agents/git-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — executes `validate_commit.sh` and `clean_branches.sh --dry-run` in subagent isolation. Pre-commit lint and branch hygiene checks are strictly read-only; they do not write source files or stage commits. Delegating this gate to a subagent prevents verbose lint output from polluting the parent `sdd-plan-next-phase` context during plan.md commit preparation. |
+| Context size savings | ✅ Pass — condenses `git log`, branch listing, and commit-message lint output into a compact 5-field JSON schema (`commit_lint_results`, `branch_hygiene`, `pre_merge_checklist`, `blocking_issues`, `recommendations`). For the plan-next-phase commit step, this offloads commit-message validation and branch hygiene output from the parent context. |
+| Idempotency | ✅ Pass — commit-lint (`validate_commit.sh`) and branch-audit (`--dry-run`) are fully read-only and safe to re-run any number of times without side-effects. |
+
+**Verdict for `sdd-plan-next-phase` pre-commit delegation: Go.** Directly delegatable from the
+`sdd-plan-next-phase` skill for the pre-commit gate when the skill stages a `plan.md` update.
+Passes all three criteria. The skill should invoke `git-workflows-runner` via `spawn_subagent`
+with `scope: pre-merge` before committing the updated plan section.
+
+---
+
+#### `agents/gh-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Pass — executes `gh pr list`, `gh run list`, and `gh release list` in subagent isolation. All operations are remote-read-only; the agent never writes files, commits code, merges PRs, or deletes branches. Post-push remote health checks are cleanly delegatable without risk of side-effects in the parent context. |
+| Context size savings | ✅ Pass — condenses verbose `gh` CLI output (PR lists, workflow run tables, release listings) into a compact 6-field JSON schema (`open_prs`, `failing_workflows`, `issue_backlog_health`, `release_readiness`, `blocking_issues`, `recommendations`). For the post-push step, this offloads remote PR and workflow status output from the parent `sdd-plan-next-phase` context. |
+| Idempotency | ✅ Pass — all GitHub remote read operations (`gh pr list`, `gh run list`, `gh release list`) are fully idempotent and safe to re-run. |
+
+**Verdict for `sdd-plan-next-phase` post-push delegation: Go.** Directly delegatable from the
+`sdd-plan-next-phase` skill for post-push remote checks after the updated `plan.md` is pushed.
+Passes all three criteria. The skill should invoke `gh-workflows-runner` via `spawn_subagent`
+with `scope: pr-status` (or `scope: all`) to verify the push landed cleanly and no CI workflows
+are failing.
+
+---
+
+#### New `sdd-plan-next-phase-drafter` persona — necessity evaluation
+
+The question is whether an intermediate `sdd-plan-next-phase-drafter` persona would provide
+coordination value that the `sdd-plan-next-phase` skill itself cannot provide directly.
+
+**Assessment:**
+
+The `sdd-plan-next-phase` skill's primary action — generating the next phase section in `plan.md`
+— is a single, sequential LLM drafting step. It reads the current phase state, generates prose,
+and writes it to disk. This is inherently a main-context operation: it requires interactive
+decision points (does the user want to review and edit before committing?), depends on the
+parent context's understanding of the current phase's exit criteria, and produces a deliverable
+that the user may want to inspect before any commit is staged.
+
+Wrapping this drafting step in a subagent persona would:
+
+1. **Break interactive review** — the user would lose the ability to inspect and edit the draft
+   before commit, since subagent output is returned as a summary rather than an in-context
+   document for interactive editing.
+2. **Add unnecessary nesting** — the `sdd-plan-next-phase` skill already delegates the
+   pre-commit gate to `git-workflows-runner` and the post-push check to `gh-workflows-runner`.
+   Adding a drafter persona above these would nest subagent calls two levels deep, violating
+   DEC-017's principle of avoiding unnecessary nesting.
+3. **Provide no context savings** — the drafting output (the new phase section) must be visible
+   in the parent context for the user to review and approve. Summarising it via a subagent
+   would defeat the purpose.
+
+**Verdict: No-go.** A dedicated `sdd-plan-next-phase-drafter` persona is not warranted. The
+`sdd-plan-next-phase` skill handles phase section drafting directly in the main context,
+delegates the pre-commit gate to `git-workflows-runner`, and delegates post-push checks to
+`gh-workflows-runner` — all without requiring an intermediate drafter persona.
+
+### Decision
+
+**Reuse verdict for existing personas:**
+
+1. **`agents/git-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from
+   `sdd-plan-next-phase` pre-commit gate for commit message linting and branch hygiene;
+   returns a 5-field structured JSON report.
+2. **`agents/gh-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from
+   `sdd-plan-next-phase` post-push step for PR status and CI workflow health checks;
+   returns a 6-field structured JSON report.
+
+**New persona verdict:** ❌ **No-go for `agents/sdd-plan-next-phase-drafter.yaml`.** The
+`sdd-plan-next-phase` skill drafts the plan section directly in the main context and delegates
+Git/GitHub operations to the two existing runner personas, without requiring an intermediate
+drafter subagent.
+
+**Verdict for T20-15:** **No-go.** Task T20-15 is **marked N/A**.
+
+### Alternatives Considered
+
+- **Author `sdd-plan-next-phase-drafter` as a drafting orchestrator** — Rejected. Phase section
+  drafting is inherently interactive and must remain in the parent context to support user review
+  before commit. Subagent wrapping would break the review step and add latency without benefit.
+- **Reuse only `git-workflows-runner` and skip `gh-workflows-runner`** — Rejected. Both runner
+  personas pass the DEC-017 three-criterion framework independently. Post-push CI and PR health
+  checks are meaningful quality gates for a skill that modifies a project's primary planning
+  document.
+- **Run all plan-next-phase steps inline without subagent delegation** — Rejected. `git-workflows-runner`
+  and `gh-workflows-runner` isolate verbose CLI output effectively, keeping the parent context
+  focused on the plan-drafting content rather than git and GitHub operational noise.
+
+### Consequences
+
+- Task T20-15 (`agents/sdd-plan-next-phase-drafter.yaml`) is **N/A** — no new drafter persona
+  will be created.
+- `sdd-plan-next-phase/SKILL.md` (T20-01) must document `spawn_subagent` delegation to
+  `git-workflows-runner` (pre-commit gate) and `gh-workflows-runner` (post-push check).
+- `sdd-plan-next-phase/references/companion-skills.md` (T20-05) must list both runner personas
+  with their delegation scopes and example invocation patterns.
+- No new agent persona files are created as part of this decision.
