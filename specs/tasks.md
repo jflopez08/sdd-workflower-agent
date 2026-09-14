@@ -54,7 +54,7 @@ number of internal dependencies.
 | T21-08 | Create `sdd-populate-tasks/scripts/validate_skill.py` | E | — | [x] |
 | T21-09 | Update `specs/tasks.md` (this file) | F | — | [x] <!-- self-completing: authoring this file is the task --> |
 | T21-10 | Record DEC-035 in `specs/decisions.md` | F | — | [x] |
-| T21-11 | Evaluate existing personas for `sdd-populate-tasks` reuse (DEC-035) | D | T21-10 | [ ] |
+| T21-11 | Evaluate existing personas for `sdd-populate-tasks` reuse (DEC-035) | D | T21-10 | [x] |
 | T21-12 | Update `specs/validation.md` with Phase 21 gates | F | T21-09 | [ ] |
 | T21-13 | Rewrite `sdd-populate-tasks/SKILL.md` (v1.18.3) | A | T21-01, T21-02, T21-03 | [ ] |
 | T21-14 | Create `sdd-populate-tasks/evals/evals.json` (6 prompts) | E | T21-13 | [ ] |
