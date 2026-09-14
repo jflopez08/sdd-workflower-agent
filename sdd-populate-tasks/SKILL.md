@@ -10,7 +10,7 @@ description: >-
   "translate plan deliverables to tasks", "fill in tasks.md", or "create tasks for phase N".
 metadata:
   author: Product Excellence Office
-  version: "1.18.2"
+  version: "1.18.3"
   display_name: SDD Populate Tasks
   short_description: Reads a plan.md phase section and generates a fully populated specs/tasks.md with task IDs, steps, verification blocks, and dependency chains.
   iconName: task-add
@@ -27,7 +27,11 @@ metadata:
 Read a `## Phase N` section from `specs/plan.md` and produce a fully populated `specs/tasks.md`
 that maps each deliverable to one or more verifiable tasks.
 
-For output format rules, see [`references/quick-reference.md`](references/quick-reference.md).
+For output format rules and templates, see [`references/quick-reference.md`](references/quick-reference.md),
+[`templates/task-block.md`](templates/task-block.md), and [`templates/tasks-populated.md`](templates/tasks-populated.md).
+For detailed ordering rules, see [`references/task-ordering-guide.md`](references/task-ordering-guide.md).
+For companion skills and agent runners, see [`references/companion-skills.md`](references/companion-skills.md).
+For troubleshooting common issues, see [`references/troubleshooting.md`](references/troubleshooting.md).
 
 ---
 
@@ -40,6 +44,19 @@ For output format rules, see [`references/quick-reference.md`](references/quick-
   `sdd-docs/templates/tasks.md.template` file.
 - This skill generates a **draft** — always present it to the user for review before writing
   the file, unless the user has explicitly asked you to write it directly.
+
+---
+
+## Task Ordering Rule
+
+When generating or updating `specs/tasks.md`, tasks **must always be ordered from least dependencies to most dependencies** (topological ordering via leveled BFS):
+
+1. **Tier 0 (No dependencies):** Tasks with no prerequisites (`Deps: —` or `Dependencies: None`) appear first in the task index and body. Sort alphabetically by task ID within this tier.
+2. **Tier N (Derived dependencies):** Each subsequent task is assigned a tier equal to `1 + max(tier of its dependencies)`. Tasks with higher tiers appear after tasks with lower tiers.
+3. **No prerequisite before definition:** No task may appear before any of its prerequisites in the task table or task definitions.
+4. **Cycle detection:** If circular dependencies exist (e.g. `T-01` → `T-02` → `T-01`), report an error and halt immediately — never produce an invalid or partial ordering.
+
+For detailed algorithms, before/after examples, and edge cases, see [`references/task-ordering-guide.md`](references/task-ordering-guide.md).
 
 ---
 
@@ -98,6 +115,7 @@ completable in one focused coding session (roughly 30–90 minutes of work).
 ### 2.3 Task ID Assignment
 
 - Start at `T<phase>-01` and increment sequentially across all workstreams.
+- Check existing `specs/tasks.md` for existing task IDs to prevent collisions.
 - Cross-workstream IDs are not reset per workstream — the entire phase shares one
   sequential namespace (e.g. T9-01, T9-02, T9-03 across workstreams A and B).
 
@@ -114,19 +132,18 @@ For each exit-criterion bullet that maps to a specific deliverable:
 
 ### 2.5 Dependency Chain Inference
 
-- A task that produces a file used as input by a later task → the later task lists
-  the first task as a dependency.
-- Deliverables in the same workstream that share a natural ordering (e.g. B1 → B2 →
-  B3) should chain: T<N>-02 depends on T<N>-01, etc.
-- Cross-workstream dependencies are allowed when explicitly stated in the plan's
-  `### Dependencies` block.
-- If a deliverable has no stated dependency and no inferred one, set `Dependencies: None`.
+Dependencies originate strictly from three valid sources:
+- **Explicit plan dependency:** Stated in the plan's `### Dependencies` block.
+- **Inferred file dependency:** A task consumes a file produced by a prior task.
+- **Same-workstream ordering:** Deliverables in the same workstream building sequentially (e.g. B1 → B2 → B3).
+
+If a deliverable has no prerequisites from these sources, set `Dependencies: None`.
 
 ---
 
 ## Step 3 — Draft Each Task Block
 
-For every task, produce a complete block following this exact template:
+For every task, produce a complete block following the template in [`templates/task-block.md`](templates/task-block.md):
 
 ```markdown
 ### T<N>-XX — <Task Title>
@@ -154,23 +171,19 @@ For every task, produce a complete block following this exact template:
 ```
 
 Rules for filling each field:
-
 - **Objective**: one sentence, starts with a verb, describes the artifact and its purpose.
-- **Expected changes**: list every file the task creates or modifies; use `(new file)` or
-  `(modified)` annotations.
+- **Expected changes**: list every file the task creates or modifies; use `(new file)` or `(modified)` annotations.
 - **Dependencies**: task IDs only; include a short parenthetical reason if not obvious.
-- **Implementation Steps**: concrete, imperative, ordered. Reference skill activations
-  where the constitution requires them (e.g. `use_skill("skill-creator")` for SKILL.md
-  authoring). Minimum 2 steps; maximum ~8 steps per task.
-- **Validation**: at least one runnable `bash` command. Use `[ -s <file> ] && echo OK` for
-  file-existence checks, `wc -l` for line limits, and project CI scripts where they exist.
+- **Implementation Steps**: concrete, imperative, ordered. Reference skill activations where the constitution requires them (e.g. `use_skill("skill-creator")` for SKILL.md authoring). Minimum 2 steps; maximum ~8 steps per task.
+- **Validation**: at least one runnable `bash` command. Use `test -f <file>` or `[ -s <file> ] && echo OK` for file existence, `wc -l` for line limits, and project CI scripts where they exist.
 - **Gate**: mirrors the corresponding Exit Criterion from the plan; one sentence.
 
 ---
 
 ## Step 4 — Assemble the Full tasks.md
 
-Compose the complete file in this order:
+Apply the **Task Ordering Rule** to order tasks by dependency tier (Tier 0 first, then Tier 1, etc.).
+Compose the complete file following [`templates/tasks-populated.md`](templates/tasks-populated.md):
 
 ```markdown
 # Current Tasks — <Project Name>
@@ -208,45 +221,27 @@ Objectives section.>
 
 ### Task Index
 
-| Task ID | Title | Workstream | Status |
-|---------|-------|------------|--------|
-| T<N>-01 | <title> | A | [ ] |
-...
-
----
-
-## Workstream A — <Name>
-
-### T<N>-01 — ...
-...
-
----
-
-## Workstream B — <Name>
-
-### T<N>-0X — ...
+| Task ID | Title | Workstream | Dependencies | Status |
+|---------|-------|------------|--------------|--------|
+| T<N>-01 | <title> | B | — | [ ] |
+| T<N>-02 | <title> | B | — | [ ] |
+| T<N>-03 | <title> | A | T<N>-01, T<N>-02 | [ ] |
 ...
 ```
 
-Fill in project name, version, and prior-phase archive link from the existing `specs/tasks.md`
-header (if it exists) or ask the user to supply them.
-
 ---
 
-## Step 5 — Review and Output
+## Step 5 — Review, Output, and Delegation
 
-1. Count the lines in the draft. If it would exceed 500 lines, consolidate: merge tasks that
-   touch the same file, shorten step descriptions, or move verbose background context to a
-   comment rather than a step.
-2. Present the full draft to the user in a code block (or offer to write it directly if the
-   user asked for that).
+1. Count the lines in the draft. If it would exceed 500 lines, consolidate tasks or move verbose context to reference docs.
+2. Present the full draft to the user in a code block (or offer to write it directly if requested).
 3. Ask the user:
-   > "Does this task list look right? Should I write it to `specs/tasks.md`, or do you want
-   > to adjust anything first?"
-4. If the user approves, write the file with `write_file` (new phase) or `apply_diff`
-   (updating an existing file at the user's request).
-5. Do **not** archive or rotate the previous `specs/tasks.md` — that is the responsibility
-   of the [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) skill.
+   > "Does this task list look right? Should I write it to `specs/tasks.md`, or do you want to adjust anything first?"
+4. If approved, write the file using `write_file` or `apply_diff`.
+5. **Subagent Delegation (DEC-035):**
+   - **Pre-commit validation:** Spawn `git-workflows-runner` to run `commit-lint` and check branch hygiene before committing `specs/tasks.md`.
+   - **Remote PR & CI checks:** After pushing, spawn `gh-workflows-runner` with scope `pr-status` or `all` to monitor PR creation and CI health.
+6. Do **not** archive or rotate the previous `specs/tasks.md` — that is the responsibility of [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md).
 
 ---
 
@@ -256,8 +251,9 @@ header (if it exists) or ask the user to supply them.
 |-----------|---------|
 | Phase section missing from plan.md | Stop with a clear error; do not hallucinate tasks |
 | Deliverable list is empty | Warn the user; offer to generate a skeleton from Objectives alone |
-| Exit Criteria absent | Generate validation blocks from the deliverable descriptions; note the gap |
-| Phase already has a tasks.md | Warn the user before overwriting; default to showing a diff |
+| Exit Criteria absent | Generate validation blocks from deliverable descriptions; note the gap |
+| Phase already has a tasks.md | Warn before overwriting; default to showing a diff |
+| Task ID collision detected | Resume numbering from `max(existing ID) + 1` (see [`troubleshooting.md`](references/troubleshooting.md)) |
 | Deliverable text is ambiguous | Ask a single clarifying question before generating that task |
 | Skill activation required (constitution §7.5) | Include `use_skill("<skill-name>")` as an explicit step |
 
@@ -265,9 +261,24 @@ header (if it exists) or ask the user to supply them.
 
 ## Companion Skills
 
-| Skill | When to use |
-|-------|-------------|
-| [`sdd-docs`](../sdd-docs/SKILL.md) | Initial SDD workspace setup; tasks.md format rules |
+Use these skills and agent personas alongside `sdd-populate-tasks`. For complete guidance, see [`references/companion-skills.md`](references/companion-skills.md).
+
+### Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`sdd-docs`](../sdd-docs/SKILL.md) | Initial SDD workspace setup and tasks.md format rules |
 | [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) | Snapshot and rotate at phase close |
+| [`git-workflows`](../git-workflows/SKILL.md) | Branching strategy and conventional commit hygiene for `tasks.md` changes |
+| [`github-cli`](../github-cli/SKILL.md) | Opening PRs, checking CI, and managing GitHub reviews for task specifications |
 | [`task-implement`](../task-implement/SKILL.md) | Implement a single task from the generated list |
-| [`task-run`](../task-run/SKILL.md) | Full implement → verify → commit pipeline for a task |
+| [`task-run`](../task-run/SKILL.md) | Full pipeline for a task — implement → verify → commit → PR |
+
+### Delegatable Agent Personas
+
+Spawn these headless runners via `spawn_subagent` to offload work and conserve main context (per DEC-035):
+
+| Persona | Purpose & Delegation Scope |
+|---------|---------------------------|
+| `git-workflows-runner` | Headless local Git delegate for pre-commit linting (`commit-lint`), branch audit, and pre-merge hygiene |
+| `gh-workflows-runner` | Headless GitHub delegate for post-push remote operations, PR creation, and CI status polling (`pr-status`) |

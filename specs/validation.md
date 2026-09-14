@@ -24,8 +24,8 @@
 | DEC-035 recorded in `specs/decisions.md` | T21-10 | ✅ Yes | [x] | `grep -q "DEC-035" specs/decisions.md && echo pass` |
 | DEC-035 contains the T21-15 persona verdict | T21-11 | ✅ Yes | [x] | `grep -q "Verdict for T21-15" specs/decisions.md && echo pass` |
 | `specs/validation.md` contains Phase 21 gates | T21-12 | ✅ Yes | [x] | `grep -q "T21-12" specs/validation.md && echo pass` |
-| `sdd-populate-tasks/SKILL.md` passes CI validation and has required sections | T21-13 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh && grep -q "Companion Skills" sdd-populate-tasks/SKILL.md && grep -q "Task Ordering Rule" sdd-populate-tasks/SKILL.md` |
-| `sdd-populate-tasks/SKILL.md` version is `"1.18.3"` | T21-13 | ✅ Yes | [ ] | `grep -q '"1.18.3"' sdd-populate-tasks/SKILL.md && echo pass` |
+| `sdd-populate-tasks/SKILL.md` passes CI validation and has required sections | T21-13 | ✅ Yes | [x] | `bash scripts/ci-validate.sh && grep -q "Companion Skills" sdd-populate-tasks/SKILL.md && grep -q "Task Ordering Rule" sdd-populate-tasks/SKILL.md` |
+| `sdd-populate-tasks/SKILL.md` version is `"1.18.3"` | T21-13 | ✅ Yes | [x] | `grep -q '"1.18.3"' sdd-populate-tasks/SKILL.md && echo pass` |
 | `sdd-populate-tasks/evals/evals.json` contains exactly 6 prompts | T21-14 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-populate-tasks/evals/evals.json')); sys.exit(0 if len(d)==6 else 1)"` |
 | `scripts/ci-validate.sh` references `sdd-populate-tasks` | T21-16 | ✅ Yes | [ ] | `grep -q "sdd-populate-tasks" scripts/ci-validate.sh && echo pass` |
 | `specs/spec-index.md` contains SPEC-110 through SPEC-114 | T21-17 | ✅ Yes | [ ] | `grep "SPEC-11[0-4]" specs/spec-index.md \| wc -l \| awk '{print ($1==5)}'` |
