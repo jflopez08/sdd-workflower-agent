@@ -30,8 +30,8 @@
 | `sdd-plan-next-phase/evals/evals.json` contains exactly 6 prompts | T20-14 | ✅ Yes | [x] | `python3 -c "import json,sys; d=json.load(open('sdd-plan-next-phase/evals/evals.json')); sys.exit(0 if len(d)==6 else 1)"` |
 | `scripts/ci-validate.sh` references `sdd-plan-next-phase` | T20-16 | ✅ Yes | [x] | `grep -q "sdd-plan-next-phase" scripts/ci-validate.sh && echo pass` |
 | `specs/spec-index.md` contains SPEC-105 through SPEC-109 | T20-17 | ✅ Yes | [x] | `grep "SPEC-10[5-9]" specs/spec-index.md \| wc -l \| awk '{print ($1==5)}'` |
-| `specs/phases/phase-20/` snapshot exists | T20-18 | ✅ Yes | [ ] | `test -d specs/phases/phase-20 && echo pass` |
-| Phase 20 snapshot contains all four required files | T20-18 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-20/$f" \|\| exit 1; done && echo pass` |
+| `specs/phases/phase-20/` snapshot exists | T20-18 | ✅ Yes | [x] | `test -d specs/phases/phase-20 && echo pass` |
+| Phase 20 snapshot contains all four required files | T20-18 | ✅ Yes | [x] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-20/$f" \|\| exit 1; done && echo pass` |
 | `v1.18.2` tag exists | T20-18 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.18.2$" && echo pass` |
 | GitHub release `v1.18.2` visible | T20-18 | ✅ Yes | [ ] | `gh release view v1.18.2 --json tagName -q .tagName` |
 
@@ -48,6 +48,6 @@
 ## Merge Readiness Checklist
 
 - [ ] All required Phase 20 validation gates pass.
-- [ ] Phase 20 snapshot committed to `specs/phases/phase-20/`.
+- [x] Phase 20 snapshot committed to `specs/phases/phase-20/`.
 - [ ] `CHANGELOG.md` updated with Phase 20 entries.
 - [ ] `v1.18.2` tag published and GitHub release visible.
