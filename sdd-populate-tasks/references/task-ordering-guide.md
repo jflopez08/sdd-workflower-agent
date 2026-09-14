@@ -38,7 +38,7 @@ deliverable-to-task graph you construct while running `sdd-populate-tasks`.
 ### Step-by-step
 
 1. **Build the graph.** After mapping all deliverables to tasks (Step 2 of the skill), collect
-   every dependency edge you have inferred or read from the plan.  Each edge is a directed pair
+   every dependency edge you have inferred or read from the plan. Each edge is a directed pair
    `(prerequisite task, dependent task)`.
 
 2. **Assign Tier 0.** Every task with no prerequisites is placed in **Tier 0**. These are
