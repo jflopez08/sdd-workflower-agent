@@ -46,7 +46,7 @@ number of internal dependencies.
 |---------|-------|------------|------|--------|
 | T21-01 | Create `sdd-populate-tasks/references/task-ordering-guide.md` | B | — | [x] |
 | T21-02 | Create `sdd-populate-tasks/references/companion-skills.md` | B | — | [x] |
-| T21-03 | Create `sdd-populate-tasks/references/troubleshooting.md` | B | — | [ ] |
+| T21-03 | Create `sdd-populate-tasks/references/troubleshooting.md` | B | — | [x] |
 | T21-04 | Create `sdd-populate-tasks/templates/task-block.md` | C | — | [ ] |
 | T21-05 | Create `sdd-populate-tasks/templates/tasks-populated.md` | C | — | [ ] |
 | T21-06 | Create `sdd-populate-tasks/evals/train.json` (≥ 20 entries) | E | — | [ ] |
