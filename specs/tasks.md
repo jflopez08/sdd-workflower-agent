@@ -61,7 +61,7 @@ number of internal dependencies.
 | T21-15 | Author `agents/sdd-populate-tasks-populator.yaml` (if DEC-035 warrants) | D | T21-11 | [x] <!-- N/A: DEC-035 No-go — no populator persona created --> |
 | T21-16 | Update `scripts/ci-validate.sh` to include `sdd-populate-tasks` | E | T21-06, T21-08, T21-14 | [x] |
 | T21-17 | Update `specs/spec-index.md` (SPEC-110 – SPEC-114) | F | T21-01 – T21-16 | [x] |
-| T21-18 | Snapshot Phase 21 → `specs/phases/phase-21/` and cut `v1.18.3` release | F | T21-01 – T21-17 | [ ] |
+| T21-18 | Snapshot Phase 21 → `specs/phases/phase-21/` and cut `v1.18.3` release | F | T21-01 – T21-17 | [x] |
 
 ---
 
