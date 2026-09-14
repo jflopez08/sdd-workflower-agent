@@ -51,7 +51,7 @@ number of internal dependencies.
 | T21-05 | Create `sdd-populate-tasks/templates/tasks-populated.md` | C | — | [x] |
 | T21-06 | Create `sdd-populate-tasks/evals/train.json` (≥ 20 entries) | E | — | [x] |
 | T21-07 | Copy shared `eval-viewer/` pattern into `sdd-populate-tasks/eval-viewer/` | E | — | [x] |
-| T21-08 | Create `sdd-populate-tasks/scripts/validate_skill.py` | E | — | [ ] |
+| T21-08 | Create `sdd-populate-tasks/scripts/validate_skill.py` | E | — | [x] |
 | T21-09 | Update `specs/tasks.md` (this file) | F | — | [x] <!-- self-completing: authoring this file is the task --> |
 | T21-10 | Record DEC-035 in `specs/decisions.md` | F | — | [ ] |
 | T21-11 | Evaluate existing personas for `sdd-populate-tasks` reuse (DEC-035) | D | T21-10 | [ ] |
