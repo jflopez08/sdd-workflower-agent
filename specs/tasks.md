@@ -59,7 +59,7 @@ number of internal dependencies.
 | T22-12 | Update `specs/validation.md` with Phase 22 gates | F | T22-09 | [x] |
 | T22-13 | Rewrite `sdd-validate/SKILL.md` (v1.18.4) | A | T22-01, T22-02, T22-03 | [x] |
 | T22-14 | Create `sdd-validate/evals/evals.json` (6 prompts) | E | T22-13 | [x] |
-| T22-15 | Author new validation-reporter persona (if DEC-036 warrants) | D | T22-11 | [ ] |
+| T22-15 | Author new validation-reporter persona (if DEC-036 warrants) | D | T22-11 | [N/A] |
 | T22-16 | Update `scripts/ci-validate.sh` to include `sdd-validate` | E | T22-06, T22-08, T22-14 | [ ] |
 | T22-17 | Update `specs/spec-index.md` (SPEC-115 – SPEC-119) | F | T22-01 – T22-16 | [ ] |
 | T22-18 | Snapshot Phase 22 → `specs/phases/phase-22/` and cut `v1.18.4` release | F | T22-01 – T22-17 | [ ] |
@@ -372,10 +372,14 @@ number of internal dependencies.
   activate `persona-creator` and author the YAML with strict canonical output schema and hard
   boundaries; otherwise mark N/A.
 
+**Status: N/A** — DEC-036 concluded no-go on a dedicated validation-reporter persona (fails all
+three DEC-017 criteria). Rationale recorded in `specs/decisions.md` § DEC-036.
+
 **Verification:**
 - If warranted: `agents/sdd-validate-reporter.yaml` exists and passes `persona-creator`
   schema checks.
-- If not warranted: Task marked N/A with rationale recorded in DEC-036.
+- If not warranted: Task marked N/A with rationale recorded in DEC-036. ✅ **Done — N/A verdict
+  confirmed by DEC-036.**
 
 ---
 

@@ -39,7 +39,7 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `agents/sdd-validate-reporter.yaml` exists (only if DEC-036 warrants) | T22-15 | ⬜ Conditional | N/A | — |
+| `agents/sdd-validate-reporter.yaml` exists (only if DEC-036 warrants) | T22-15 | ⬜ Conditional | ✅ N/A — DEC-036 no-go | `grep -q "Verdict for T22-15" specs/decisions.md && echo pass` |
 
 ---
 
