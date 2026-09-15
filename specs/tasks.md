@@ -54,7 +54,7 @@ number of internal dependencies.
 | T22-07 | Copy shared `eval-viewer/` pattern into `sdd-validate/eval-viewer/` | E | — | [x] |
 | T22-08 | Create `sdd-validate/scripts/validate_skill.py` | E | — | [x] |
 | T22-09 | Update `specs/tasks.md` (this file) | F | — | [x] <!-- self-completing: authoring this file is the task --> |
-| T22-10 | Record DEC-036 in `specs/decisions.md` | F | — | [ ] |
+| T22-10 | Record DEC-036 in `specs/decisions.md` | F | — | [x] |
 | T22-11 | Evaluate existing personas for `sdd-validate` reuse (DEC-036) | D | T22-10 | [ ] |
 | T22-12 | Update `specs/validation.md` with Phase 22 gates | F | T22-09 | [ ] |
 | T22-13 | Rewrite `sdd-validate/SKILL.md` (v1.18.4) | A | T22-01, T22-02, T22-03 | [ ] |

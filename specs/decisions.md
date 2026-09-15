@@ -2202,3 +2202,125 @@ We apply the DEC-017 three-criterion framework to assess potential candidate per
 - `sdd-populate-tasks/SKILL.md` (T21-13) will document `spawn_subagent` delegation to `git-workflows-runner` (pre-commit gate) and `gh-workflows-runner` (post-push check).
 - `sdd-populate-tasks/references/companion-skills.md` (T21-02) will document both runner personas, their delegation scopes, and example patterns.
 - No new agent persona files are created as part of this decision.
+
+---
+
+## DEC-036: `sdd-validate` persona reuse evaluation — validation-reporter delegate strategy
+
+- **Date:** Phase 22
+- **Status:** Accepted
+- **Scope:** Architecture — agent persona design
+- **Related Docs:** [`plan.md §Phase 22 Workstream D`](plan.md), [`tasks.md T22-10, T22-11, T22-15`](tasks.md)
+
+### Context
+
+The `sdd-validate` skill reads `specs/` documents, runs structural checks against `specs/constitution.md`,
+and reports gaps and policy violations in a structured checklist. As Phase 22 enriches the skill with
+supporting files, eval infrastructure, and a potential fix-commit step, the question arises whether a
+dedicated agent persona (`agents/sdd-validate-reporter.yaml`) is needed to report validation findings
+or to commit doc fixes after a validation run — or whether the existing `agents/git-workflows-runner.yaml`
+and `agents/gh-workflows-runner.yaml` personas already cover the delegation need.
+
+Specifically, this decision assesses:
+
+1. Whether `agents/git-workflows-runner.yaml` could commit doc fixes after a `sdd-validate` run
+   without a dedicated validation-reporter persona.
+2. Whether any other existing persona can cover the reporting or commit-after-validation step.
+3. Whether a new `agents/sdd-validate-reporter.yaml` persona adds meaningful value under the
+   DEC-017 three-criterion framework (distinct role, distinct toolset, distinct output schema).
+
+### Evaluation
+
+We apply the DEC-017 three-criterion framework to each candidate persona:
+
+#### Existing Persona: `agents/git-workflows-runner.yaml`
+
+- **Distinct Role:** Local Git hygiene checks — commit message validation (`validate_commit.sh`),
+  stale branch cleanup audits (`clean_branches.sh`), and pre-merge state inspection. Explicitly
+  scoped to read-only checks; it does not write files or apply content fixes.
+- **Distinct Toolset:** Local Git CLI operations via custom shell scripts.
+- **Distinct Output Schema:** Returns a five-field structured JSON report.
+- **Applicability to `sdd-validate`:**
+  - **As a doc-fix committer:** `git-workflows-runner` is a read-only check-only agent. It cannot
+    write corrected spec files, stage content changes, or author commits that include file edits.
+    Extending it to commit doc fixes would violate its read-only design principle and expand its
+    security footprint — the same rejection applied in DEC-035 for `sdd-populate-tasks`.
+  - **As a pre-commit gate:** `git-workflows-runner` could be reused from `sdd-validate` as a
+    pre-commit lint gate if the user triggers a manual fix-and-commit step after validation. However,
+    `sdd-validate` is a report-only skill by design (DEC-018) — it does not drive a commit workflow.
+    A pre-commit delegation would only be relevant if the skill scope were widened, which DEC-018
+    explicitly rejected.
+- **Verdict: No-go for doc-fix committing.** `git-workflows-runner` cannot write or commit file
+  content. It cannot serve as a validation-reporter delegate.
+
+#### Existing Persona: `agents/gh-workflows-runner.yaml`
+
+- **Distinct Role:** Remote GitHub operations — PR status, CI workflow health, issue audits.
+- **Distinct Toolset:** GitHub CLI (`gh`).
+- **Distinct Output Schema:** Returns a six-field structured JSON report.
+- **Applicability to `sdd-validate`:** This runner handles post-push remote checks. `sdd-validate`
+  is a local validation skill that does not push any changes. There is no post-push CI gate to
+  monitor during a validation-only run.
+- **Verdict: No-go.** Entirely out of scope for a report-only validation skill.
+
+#### Proposed Persona: `agents/sdd-validate-reporter.yaml`
+
+A dedicated validation-reporter persona would be responsible for presenting the structured
+validation findings to the user (or writing them to disk), potentially triggering downstream
+fix workflows.
+
+Evaluation under DEC-017:
+
+1. *Distinct Role:* The role of reading validation results and formatting a structured checklist
+   report is identical to what the parent agent (Bob) already performs during `sdd-validate`
+   execution. The parent reads files, applies rules, and emits a checklist — no subprocess isolation
+   is gained by extracting this into a subagent. There is no meaningful boundary to enforce.
+2. *Distinct Toolset:* Only `read_file` and basic text operations are needed — the same set
+   already available inline. No specialized tool group justifies subagent isolation.
+3. *Distinct Output Schema:* The validation report is a Markdown checklist, not a specialized
+   structured JSON payload that a downstream agent parses. The format is human-facing by design;
+   it does not benefit from a fixed machine-readable schema enforced by a separate persona.
+
+**Verdict: No-go.** A dedicated `sdd-validate-reporter` persona fails all three DEC-017 criteria.
+The reporting step is not self-contained enough to isolate, does not require a distinct toolset,
+and does not produce a schema distinct from the parent's natural output. Creating this persona
+would add unnecessary subagent round-trip latency and token overhead with zero architectural benefit.
+
+### Decision
+
+**Reuse verdict for existing personas:**
+
+1. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and branch-audit
+   scope does not apply to a report-only validation skill. Cannot write or commit doc fixes.
+2. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Remote GitHub operations are out of
+   scope for a local-only, report-only validation workflow.
+
+**New persona verdict:** ❌ **No-go for `agents/sdd-validate-reporter.yaml`.** The `sdd-validate`
+skill will execute validation checks and report findings directly in the parent context. No
+subagent delegation is warranted for the reporting step.
+
+**Verdict for T22-15:** **No-go.** Task T22-15 is **marked N/A** and no dedicated
+validation-reporter persona file will be created.
+
+### Alternatives Considered
+
+- **Reuse `git-workflows-runner` as a post-validation commit delegate** — Rejected. `git-workflows-runner`
+  is explicitly read-only; extending it to commit doc fixes would violate its design scope established
+  in DEC-026 and expanded in DEC-033 through DEC-035.
+- **Author `sdd-validate-reporter` to isolate LLM reasoning about validation findings** — Rejected.
+  Validation logic is procedural and deterministic; it does not benefit from the reasoning isolation
+  that motivated personas like `sdd-snapshot-agent` or `sdd-status-analyzer`. The findings are
+  emitted directly as the primary skill output.
+- **Extend `sdd-validate` scope to include a fix-and-commit step, then delegate to existing runners** — Rejected.
+  DEC-018 explicitly bounded `sdd-validate` to report-only operation to avoid overwriting intentional
+  deviations. Adding a fix-commit phase would contradict that decision.
+
+### Consequences
+
+- Task T22-15 (`agents/sdd-validate-reporter.yaml`) is **N/A** — no new validation-reporter persona
+  will be created.
+- `sdd-validate/SKILL.md` (T22-13) documents that all validation and reporting runs inline in the
+  parent context with no subagent delegation.
+- `sdd-validate/references/companion-skills.md` (T22-01) notes that `git-workflows-runner` and
+  `gh-workflows-runner` are not delegation targets for this skill.
+- No new agent persona files are created as part of this decision.
