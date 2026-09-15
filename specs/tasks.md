@@ -51,7 +51,7 @@ number of internal dependencies.
 | T22-04 | Create `sdd-validate/templates/validation-report.md` | C | — | [x] |
 | T22-05 | Create `sdd-validate/templates/fix-checklist.md` | C | — | [x] |
 | T22-06 | Create `sdd-validate/evals/train.json` (≥ 20 entries) | E | — | [x] |
-| T22-07 | Copy shared `eval-viewer/` pattern into `sdd-validate/eval-viewer/` | E | — | [ ] |
+| T22-07 | Copy shared `eval-viewer/` pattern into `sdd-validate/eval-viewer/` | E | — | [x] |
 | T22-08 | Create `sdd-validate/scripts/validate_skill.py` | E | — | [ ] |
 | T22-09 | Update `specs/tasks.md` (this file) | F | — | [x] <!-- self-completing: authoring this file is the task --> |
 | T22-10 | Record DEC-036 in `specs/decisions.md` | F | — | [ ] |
