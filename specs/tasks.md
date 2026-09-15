@@ -62,7 +62,7 @@ number of internal dependencies.
 | T22-15 | Author new validation-reporter persona (if DEC-036 warrants) | D | T22-11 | [N/A] |
 | T22-16 | Update `scripts/ci-validate.sh` to include `sdd-validate` | E | T22-06, T22-08, T22-14 | [x] |
 | T22-17 | Update `specs/spec-index.md` (SPEC-115 – SPEC-119) | F | T22-01 – T22-16 | [x] |
-| T22-18 | Snapshot Phase 22 → `specs/phases/phase-22/` and cut `v1.18.4` release | F | T22-01 – T22-17 | [ ] |
+| T22-18 | Snapshot Phase 22 → `specs/phases/phase-22/` and cut `v1.18.4` release | F | T22-01 – T22-17 | [x] |
 
 ---
 
