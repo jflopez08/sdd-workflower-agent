@@ -1,10 +1,10 @@
 # Current Tasks — SDD Workflow Skills
 
-**Phase:** 22 — `sdd-validate` Skill Enhancement
+**Phase:** 23 — `status-sdd` → `sdd-status` Rename & Enhancement
 
-**Version:** v1.18.3 → v1.18.4
+**Version:** v1.18.4 → v1.18.5
 
-**Target Release:** `v1.18.4`
+**Target Release:** `v1.18.5`
 
 **Status:** 🔲 Planned
 
@@ -12,31 +12,31 @@
 
 > **Lifecycle notice**
 >
-> At Phase 22 close, this file will be snapshotted to
-> `specs/phases/phase-22/tasks.md` before root rotation.
+> At Phase 23 close, this file will be snapshotted to
+> `specs/phases/phase-23/tasks.md` before root rotation.
 >
-> **Phase 21 tasks** are archived in [`specs/phases/phase-21/tasks.md`](phases/phase-21/tasks.md).
+> **Phase 22 tasks** are archived in [`specs/phases/phase-22/tasks.md`](phases/phase-22/tasks.md).
 
 ---
 
-## Phase 22 — `sdd-validate` Skill Enhancement
+## Phase 23 — `status-sdd` → `sdd-status` Rename & Enhancement
 
 ### Overview
 
-Phase 22 enriches `sdd-validate/SKILL.md` with supporting files and directories following the
-`external-references/persona-creator/` pattern, adds a **Companion Skills** section
-(`git-workflows`, `github-cli`, `git-workflows-runner`, `gh-workflows-runner`), adds normative
-reference files (companion-skills, validation-rules, troubleshooting), structured templates
-(validation-report, fix-checklist), and eval infrastructure so `sdd-validate` participates in
-the CI eval gate.
+Phase 23 renames `status-sdd/` to `sdd-status/`, updates all repository cross-references, and
+enriches the renamed skill using the `external-references/persona-creator/` pattern. It adds a
+**Companion Skills** section, normative reference files, structured templates, persona reuse
+evaluation, and eval infrastructure so `sdd-status` participates in the CI eval gate. The phase
+preserves the existing status workflow behavior.
 
 **Workstreams:**
-- **A**: SKILL.md Rewrite — 1 task
-- **B**: Reference Files — 3 tasks
-- **C**: Templates — 2 tasks
-- **D**: Agent Personas — 2 tasks
-- **E**: Eval Infrastructure — 5 tasks
-- **F**: SDD Docs Phase 22 — 6 tasks
+- **A**: Rename — 2 tasks
+- **B**: SKILL.md Rewrite — 1 task
+- **C**: Reference Files — 3 tasks
+- **D**: Templates — 2 tasks
+- **E**: Agent Personas — 2 tasks
+- **F**: Eval Infrastructure — 5 tasks
+- **G**: SDD Docs Phase 23 — 4 tasks
 
 ### Task Index
 
@@ -45,398 +45,441 @@ number of internal dependencies.
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T22-01 | Create `sdd-validate/references/companion-skills.md` | B | — | [x] |
-| T22-02 | Create `sdd-validate/references/validation-rules.md` | B | — | [x] |
-| T22-03 | Create `sdd-validate/references/troubleshooting.md` | B | — | [x] |
-| T22-04 | Create `sdd-validate/templates/validation-report.md` | C | — | [x] |
-| T22-05 | Create `sdd-validate/templates/fix-checklist.md` | C | — | [x] |
-| T22-06 | Create `sdd-validate/evals/train.json` (≥ 20 entries) | E | — | [x] |
-| T22-07 | Copy shared `eval-viewer/` pattern into `sdd-validate/eval-viewer/` | E | — | [x] |
-| T22-08 | Create `sdd-validate/scripts/validate_skill.py` | E | — | [x] |
-| T22-09 | Update `specs/tasks.md` (this file) | F | — | [x] <!-- self-completing: authoring this file is the task --> |
-| T22-10 | Record DEC-036 in `specs/decisions.md` | F | — | [x] |
-| T22-11 | Evaluate existing personas for `sdd-validate` reuse (DEC-036) | D | T22-10 | [x] |
-| T22-12 | Update `specs/validation.md` with Phase 22 gates | F | T22-09 | [x] |
-| T22-13 | Rewrite `sdd-validate/SKILL.md` (v1.18.4) | A | T22-01, T22-02, T22-03 | [x] |
-| T22-14 | Create `sdd-validate/evals/evals.json` (6 prompts) | E | T22-13 | [x] |
-| T22-15 | Author new validation-reporter persona (if DEC-036 warrants) | D | T22-11 | [N/A] |
-| T22-16 | Update `scripts/ci-validate.sh` to include `sdd-validate` | E | T22-06, T22-08, T22-14 | [x] |
-| T22-17 | Update `specs/spec-index.md` (SPEC-115 – SPEC-119) | F | T22-01 – T22-16 | [x] |
-| T22-18 | Snapshot Phase 22 → `specs/phases/phase-22/` and cut `v1.18.4` release | F | T22-01 – T22-17 | [x] |
+| T23-01 | Update `specs/tasks.md` (this file) | G | — | [x] <!-- self-completing: authoring this file is the task --> |
+| T23-02 | Record DEC-037 rename decision | A | — | [ ] |
+| T23-03 | Evaluate personas and record DEC-038 | E | — | [ ] |
+| T23-04 | Update `specs/validation.md` with Phase 23 gates | G | T23-01 | [ ] |
+| T23-05 | Rename `status-sdd/` to `sdd-status/` and update cross-references | A | T23-02 | [ ] |
+| T23-06 | Create `sdd-status/references/companion-skills.md` | C | T23-05 | [ ] |
+| T23-07 | Create `sdd-status/references/status-commit-guide.md` | C | T23-05 | [ ] |
+| T23-08 | Create `sdd-status/references/troubleshooting.md` | C | T23-05 | [ ] |
+| T23-09 | Create `sdd-status/templates/status-commit-message.md` | D | T23-05 | [ ] |
+| T23-10 | Create `sdd-status/templates/status-report.md` | D | T23-05 | [ ] |
+| T23-11 | Create `sdd-status/evals/train.json` (≥ 20 entries) | F | T23-05 | [ ] |
+| T23-12 | Copy shared eval viewer into `sdd-status/eval-viewer/` | F | T23-05 | [ ] |
+| T23-13 | Create or migrate `sdd-status/scripts/validate_skill.py` | F | T23-05 | [ ] |
+| T23-14 | Rewrite `sdd-status/SKILL.md` (v1.18.5) | B | T23-05 – T23-08 | [ ] |
+| T23-15 | Create `sdd-status/evals/evals.json` (6 prompts) | F | T23-14 | [ ] |
+| T23-16 | Author a status-commit persona if DEC-038 warrants | E | T23-03, T23-05 | [ ] |
+| T23-17 | Update `scripts/ci-validate.sh` for `sdd-status` | F | T23-11, T23-13, T23-15 | [ ] |
+| T23-18 | Update `specs/spec-index.md` (SPEC-120–SPEC-124 and SPEC-003) | G | T23-05 – T23-17 | [ ] |
+| T23-19 | Snapshot Phase 23 and cut `v1.18.5` release | G | T23-01 – T23-18 | [ ] |
 
 ---
 
 ## Detailed Task Specifications
 
-### Workstream B — Reference Files
+### Workstream G — SDD Docs Phase 23
 
 ---
 
-#### T22-01 — Create `sdd-validate/references/companion-skills.md`
+#### T23-01 — Update `specs/tasks.md` (this file)
 
-- **Task ID:** `T22-01`
-- **Workstream:** B (Reference Files)
-- **Dependencies:** None
-- **Files:** `sdd-validate/references/companion-skills.md`
-- **Goal:** Provide a concise catalogue of companion skills and personas relevant to
-  sdd-validate workflows.
-
-**Context & requirements:**
-- Document four entries: `git-workflows` (commit conventions for doc-fix commits following a
-  validation failure), `github-cli` (checking CI status as part of merge-readiness validation),
-  `git-workflows-runner` (local Git delegate subagent for committing doc fixes after a validation
-  run), and `gh-workflows-runner` (GitHub remote ops delegate subagent for pushing and opening PRs).
-- For each entry include: when it is relevant to sdd-validate workflows and at least one example
-  invocation pattern.
-
-**Verification:**
-- File exists at `sdd-validate/references/companion-skills.md`.
-- Lists all four entries (`git-workflows`, `github-cli`, `git-workflows-runner`,
-  `gh-workflows-runner`) with usage triggers and invocation examples.
-
----
-
-#### T22-02 — Create `sdd-validate/references/validation-rules.md`
-
-- **Task ID:** `T22-02`
-- **Workstream:** B (Reference Files)
-- **Dependencies:** None
-- **Files:** `sdd-validate/references/validation-rules.md`
-- **Goal:** Provide the normative listing of all structural validation rules applied to each SDD
-  document, mapped to the corresponding `constitution.md` rule.
-
-**Context & requirements:**
-- Cover all five SDD documents: `requirements.md`, `plan.md`, `tasks.md`, `validation.md`,
-  `constitution.md`.
-- For each document, list rules covering: required sections, required field presence, rotation
-  policy checks, and exit-criteria completeness checks.
-- Each rule entry must include: rule ID, document, check description, and the corresponding
-  `constitution.md` section.
-- Use a consistent rule-ID scheme (e.g., `VR-REQ-01`, `VR-PLAN-01`, `VR-TASKS-01`, etc.).
-
-**Verification:**
-- File exists at `sdd-validate/references/validation-rules.md`.
-- Contains rule entries for all five SDD documents with rule IDs and `constitution.md` mappings.
-
----
-
-#### T22-03 — Create `sdd-validate/references/troubleshooting.md`
-
-- **Task ID:** `T22-03`
-- **Workstream:** B (Reference Files)
-- **Dependencies:** None
-- **Files:** `sdd-validate/references/troubleshooting.md`
-- **Goal:** Document common `sdd-validate` failure modes, diagnostic steps, and remediation paths.
-
-**Context & requirements:**
-- Address the following failure modes: `constitution.md` not found, unknown document type,
-  rule-match false positive, partial `specs/` folder (missing documents), validation run on a
-  snapshot folder instead of root.
-- Provide clear diagnostic steps and remediation actions for each failure mode.
-
-**Verification:**
-- File exists at `sdd-validate/references/troubleshooting.md`.
-- Contains diagnostic steps for all 5 failure modes.
-
----
-
-### Workstream C — Templates
-
----
-
-#### T22-04 — Create `sdd-validate/templates/validation-report.md`
-
-- **Task ID:** `T22-04`
-- **Workstream:** C (Templates)
-- **Dependencies:** None
-- **Files:** `sdd-validate/templates/validation-report.md`
-- **Goal:** Provide a structured template for the validation output with per-document results,
-  rule IDs, statuses, finding descriptions, and recommended fixes.
-
-**Context & requirements:**
-- Include columns: document, rule ID, status (✅ / ⚠️ / ❌), finding description, and
-  recommended fix.
-- Add a summary section at the top: total findings, count by status, and overall pass/fail verdict.
-- Use placeholder text and inline comments to guide correct authoring.
-- The template must be compatible with the structured report format referenced in `sdd-validate/SKILL.md`.
-
-**Verification:**
-- File exists at `sdd-validate/templates/validation-report.md`.
-- Template includes all required columns (document, rule ID, status, finding, fix) and a summary
-  section.
-
----
-
-#### T22-05 — Create `sdd-validate/templates/fix-checklist.md`
-
-- **Task ID:** `T22-05`
-- **Workstream:** C (Templates)
-- **Dependencies:** None
-- **Files:** `sdd-validate/templates/fix-checklist.md`
-- **Goal:** Provide a template for tracking validation findings to resolution with one row per
-  ❌ or ⚠️ finding.
-
-**Context & requirements:**
-- Include columns: finding ID, document, rule, fix applied, and verification.
-- Designed to be filled in after a validation run to track remediation progress until all
-  findings are resolved.
-- Use placeholder rows and inline guidance comments.
-
-**Verification:**
-- File exists at `sdd-validate/templates/fix-checklist.md`.
-- Template includes all five columns (finding ID, document, rule, fix applied, verification)
-  with placeholder rows.
-
----
-
-### Workstream E — Eval Infrastructure
-
----
-
-#### T22-06 — Create `sdd-validate/evals/train.json` (≥ 20 entries)
-
-- **Task ID:** `T22-06`
-- **Workstream:** E (Eval Infrastructure)
-- **Dependencies:** None
-- **Files:** `sdd-validate/evals/train.json`
-- **Goal:** Build a trigger-training evaluation dataset for `sdd-validate` with at least
-  20 diverse prompt examples covering sdd-validate vocabulary.
-
-**Verification:**
-- File exists at `sdd-validate/evals/train.json`.
-- `python3 -c "import json; data=json.load(open('sdd-validate/evals/train.json')); assert len(data) >= 20"` passes.
-
----
-
-#### T22-07 — Copy shared `eval-viewer/` pattern into `sdd-validate/eval-viewer/`
-
-- **Task ID:** `T22-07`
-- **Workstream:** E (Eval Infrastructure)
-- **Dependencies:** None
-- **Files:** `sdd-validate/eval-viewer/index.html`, `sdd-validate/eval-viewer/viewer.js`, etc.
-- **Goal:** Stand up the local web-based eval result viewer for `sdd-validate`.
-
-**Verification:**
-- Directory `sdd-validate/eval-viewer` exists and contains viewer files mirroring the
-  shared pattern.
-
----
-
-#### T22-08 — Create `sdd-validate/scripts/validate_skill.py`
-
-- **Task ID:** `T22-08`
-- **Workstream:** E (Eval Infrastructure)
-- **Dependencies:** None
-- **Files:** `sdd-validate/scripts/validate_skill.py`
-- **Goal:** Create a self-contained skill validator for `sdd-validate` verifying frontmatter,
-  line count (≤ 500 lines), reference links, and eval file syntax.
-
-**Verification:**
-- File exists at `sdd-validate/scripts/validate_skill.py`.
-- `python3 sdd-validate/scripts/validate_skill.py` executes and passes.
-
----
-
-### Workstream F — SDD Docs Phase 22
-
----
-
-#### T22-09 — Update `specs/tasks.md` (this file)
-
-- **Task ID:** `T22-09`
-- **Workstream:** F (SDD Docs Phase 22)
+- **Task ID:** `T23-01`
+- **Workstream:** G (SDD Docs Phase 23)
 - **Dependencies:** None
 - **Files:** `specs/tasks.md`
-- **Goal:** Initialize `specs/tasks.md` with complete Phase 22 task table and detailed specifications.
+- **Goal:** Initialize `specs/tasks.md` with the complete Phase 23 task index and detailed task
+  specifications.
 
 **Verification:**
-- `specs/tasks.md` contains T22-01 through T22-18.
+- `specs/tasks.md` contains T23-01 through T23-19.
+- The phase, version transition, target release, workstreams, and dependencies match Phase 23 in
+  `specs/plan.md`.
 
 ---
 
-#### T22-10 — Record DEC-036 in `specs/decisions.md`
+### Workstream A — Rename
 
-- **Task ID:** `T22-10`
-- **Workstream:** F (SDD Docs Phase 22)
+---
+
+#### T23-02 — Record DEC-037 rename decision
+
+- **Task ID:** `T23-02`
+- **Workstream:** A (Rename)
 - **Dependencies:** None
 - **Files:** `specs/decisions.md`
-- **Goal:** Record architecture decision DEC-036 evaluating agent persona reuse and determining
-  the necessity of a dedicated validation-reporter persona for the `sdd-validate` workflow.
-
-**Verification:**
-- `specs/decisions.md` contains DEC-036 heading and content.
-
----
-
-#### T22-11 — Evaluate existing personas for `sdd-validate` reuse (DEC-036)
-
-- **Task ID:** `T22-11`
-- **Workstream:** D (Agent Personas)
-- **Dependencies:** T22-10
-- **Files:** `specs/decisions.md`
-- **Goal:** Review `agents/git-workflows-runner.yaml` and other relevant personas under the
-  DEC-017 three-criterion framework and record a go/no-go verdict for T22-15.
+- **Goal:** Record the decision to rename the skill from `status-sdd` to `sdd-status` before the
+  directory rename is executed.
 
 **Context & requirements:**
-- Specifically assess whether `agents/git-workflows-runner.yaml` could commit doc fixes after
-  a validation run without a dedicated validation-reporter persona.
-- Apply the DEC-017 three-criterion framework: distinct role, distinct tool set, distinct
-  output schema.
-- Record the evaluation and verdict in the DEC-036 section of `specs/decisions.md`.
+- Record the motivation, scope, compatibility impact, rejected alternatives, and required
+  repository-wide cross-reference updates.
+- Identify the rename as cosmetic: the status workflow behavior and pipeline steps do not change.
 
 **Verification:**
-- `specs/decisions.md` DEC-036 section details the evaluation for all candidate personas and
-  issues a verdict on the `sdd-validate` validation-reporter persona need.
+- `specs/decisions.md` contains a `DEC-037` heading and an accepted rename decision.
+- DEC-037 explicitly maps `status-sdd` to `sdd-status` and documents the no-behavior-change scope.
 
 ---
 
-#### T22-12 — Update `specs/validation.md` with Phase 22 gates
+#### T23-05 — Rename `status-sdd/` to `sdd-status/` and update cross-references
 
-- **Task ID:** `T22-12`
-- **Workstream:** F (SDD Docs Phase 22)
-- **Dependencies:** T22-09
-- **Files:** `specs/validation.md`
-- **Goal:** Configure validation gates table for Phase 22 deliverables.
-
-**Verification:**
-- `specs/validation.md` contains Phase 22 validation gates and evidence commands.
-
----
-
-### Workstream A — SKILL.md Rewrite
-
----
-
-#### T22-13 — Rewrite `sdd-validate/SKILL.md` (v1.18.4)
-
-- **Task ID:** `T22-13`
-- **Workstream:** A (SKILL.md Rewrite)
-- **Dependencies:** T22-01, T22-02, T22-03
-- **Files:** `sdd-validate/SKILL.md`
-- **Goal:** Rewrite `sdd-validate/SKILL.md` to be concise (≤ 500 lines), referencing companion
-  files, containing a **Companion Skills** section, with version set to `"1.18.4"`.
-
-**Context & requirements:**
-- Activate `skill-creator` before any edits (per DEC-007 and §7.5).
-- Add a **Companion Skills** section listing:
-  - `git-workflows` — commit conventions for doc-fix commits following a validation failure.
-  - `github-cli` — checking CI status as part of merge-readiness validation.
-  - `git-workflows-runner` — local Git delegate subagent for committing doc fixes.
-  - `gh-workflows-runner` — GitHub remote ops delegate subagent for pushing and opening PRs.
-- Cross-reference `sdd-validate/references/companion-skills.md`,
-  `sdd-validate/references/validation-rules.md`, and
-  `sdd-validate/references/troubleshooting.md`.
-- Bump frontmatter `version` to `"1.18.4"`.
-
-**Verification:**
-- `wc -l sdd-validate/SKILL.md` ≤ 500.
-- `grep -q "Companion Skills" sdd-validate/SKILL.md` passes.
-- `./scripts/ci-validate.sh` passes.
-
----
-
-### Workstream E (continued) & D (continued)
-
----
-
-#### T22-14 — Create `sdd-validate/evals/evals.json` (6 prompts)
-
-- **Task ID:** `T22-14`
-- **Workstream:** E (Eval Infrastructure)
-- **Dependencies:** T22-13
-- **Files:** `sdd-validate/evals/evals.json`
-- **Goal:** Author 6 execution-quality evaluation test cases for `sdd-validate` covering the
-  core skill scenarios.
-
-**Context & requirements:**
-- Prompts must cover all six scenarios from the plan:
-  1. Validate a fully correct `specs/` folder and report no findings.
-  2. Detect a missing required section in `requirements.md` and report with rule ID.
-  3. Detect a `tasks.md` that has not been rotated when the phase is marked complete.
-  4. Detect a `constitution.md` violation and recommend the correct fix.
-  5. Produce a structured validation report in the template format.
-  6. Refuse to validate when `constitution.md` is missing.
-
-**Verification:**
-- `sdd-validate/evals/evals.json` exists and contains exactly 6 prompt entries.
-
----
-
-#### T22-15 — Author new validation-reporter persona (if DEC-036 warrants)
-
-- **Task ID:** `T22-15`
-- **Workstream:** D (Agent Personas)
-- **Dependencies:** T22-11
-- **Files:** `agents/sdd-validate-reporter.yaml` (conditional)
-- **Goal:** If DEC-036 concludes a dedicated validation-reporter persona adds meaningful value,
-  activate `persona-creator` and author the YAML with strict canonical output schema and hard
-  boundaries; otherwise mark N/A.
-
-**Status: N/A** — DEC-036 concluded no-go on a dedicated validation-reporter persona (fails all
-three DEC-017 criteria). Rationale recorded in `specs/decisions.md` § DEC-036.
-
-**Verification:**
-- If warranted: `agents/sdd-validate-reporter.yaml` exists and passes `persona-creator`
-  schema checks.
-- If not warranted: Task marked N/A with rationale recorded in DEC-036. ✅ **Done — N/A verdict
-  confirmed by DEC-036.**
-
----
-
-#### T22-16 — Update `scripts/ci-validate.sh` to include `sdd-validate`
-
-- **Task ID:** `T22-16`
-- **Workstream:** E (Eval Infrastructure)
-- **Dependencies:** T22-06, T22-08, T22-14
-- **Files:** `scripts/ci-validate.sh`
-- **Goal:** Include `sdd-validate` in the list of validated skills in `ci-validate.sh`.
-
-**Verification:**
-- `grep -q "sdd-validate" scripts/ci-validate.sh` passes.
-- `./scripts/ci-validate.sh` passes.
-
----
-
-#### T22-17 — Update `specs/spec-index.md` (SPEC-115 – SPEC-119)
-
-- **Task ID:** `T22-17`
-- **Workstream:** F (SDD Docs Phase 22)
-- **Dependencies:** T22-01 – T22-16
-- **Files:** `specs/spec-index.md`
-- **Goal:** Mark specifications SPEC-115 through SPEC-119 as Implemented now that Phase 22
-  deliverables are complete.
-
-**Verification:**
-- `grep -c "SPEC-11[5-9]" specs/spec-index.md` equals 5.
-- All five rows show `Implemented`.
-
----
-
-### T22-18 — Snapshot Phase 22 → `specs/phases/phase-22/` and cut `v1.18.4` release
-
-- **Task ID:** `T22-18`
-- **Workstream:** F (SDD Docs Phase 22)
-- **Dependencies:** T22-01 through T22-17
-- **Pre-condition:** `specs/phases/phase-21/` already exists ✅ (confirmed — no blocking action required).
+- **Task ID:** `T23-05`
+- **Workstream:** A (Rename)
+- **Dependencies:** T23-02
+- **Files:** `status-sdd/`, `sdd-status/`, `specs/spec-index.md`, `specs/plan.md`,
+  `specs/decisions.md`, `specs/constitution.md`, `install.sh`, `install.ps1`, `README.md`,
+  `CONTRIBUTING.md`, and any other file containing `status-sdd`
+- **Goal:** Rename the skill directory and identifiers while preserving all existing content and
+  workflow behavior.
 
 **Steps:**
-1. Activate `rotate-phase-sdd`. Copy `plan.md`, `tasks.md`, `validation.md`, and `notes.md` into
-   `specs/phases/phase-22/`. Rotate root spec files to Phase 23 stubs.
-2. Activate and execute the **`release-run`** skill workflow. This skill drives: version bump,
-   `CHANGELOG.md` update, `release-notes/RELEASE_NOTES.md` generation, git tag, and GitHub release
-   publish. Do **not** manually edit `CHANGELOG.md` or create `release-notes/RELEASE_NOTES.md`
-   before `release-run` has been executed — those files are outputs of the skill, not manual prerequisites.
-3. Confirm the release is visible on GitHub.
+1. Move `status-sdd/` to `sdd-status/` without dropping existing files.
+2. Change the `SKILL.md` frontmatter `name` from `status-sdd` to `sdd-status` and replace the
+   `/status-sdd` trigger phrase with `/sdd-status`.
+3. Search the full repository for `status-sdd` and update active cross-references to `sdd-status`,
+   including install scripts and SDD documents.
+4. Preserve frozen historical snapshots where changing a reference would rewrite executed phase
+   history; document any intentional historical occurrences.
 
-**Acceptance criteria:**
-- `specs/phases/phase-22/` contains `plan.md`, `tasks.md`, `validation.md`, `notes.md`.
-- `release-run` skill completed without errors.
-- `git tag | grep -q "^v1.18.4$"` exits 0.
-- `gh release view v1.18.4 --json tagName -q .tagName` returns `v1.18.4`.
+**Verification:**
+- `test -d sdd-status && test ! -d status-sdd` passes.
+- `grep -q '^name: sdd-status$' sdd-status/SKILL.md` passes.
+- `grep -q '/sdd-status' sdd-status/SKILL.md` passes.
+- A repository search finds no stale active references to `status-sdd`; any remaining matches are
+  confined to frozen history or the Phase 23 rename record.
+- Existing files from `status-sdd/` are present under `sdd-status/`.
 
 ---
 
-> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 22**
+### Workstream E — Agent Personas
+
+---
+
+#### T23-03 — Evaluate personas and record DEC-038
+
+- **Task ID:** `T23-03`
+- **Workstream:** E (Agent Personas)
+- **Dependencies:** None
+- **Files:** `agents/`, `specs/decisions.md`
+- **Goal:** Determine whether existing personas can handle local commit and remote push steps in the
+  `sdd-status` workflow and whether a dedicated status-commit persona adds value.
+
+**Context & requirements:**
+- Review `agents/git-workflows-runner.yaml`, `agents/gh-workflows-runner.yaml`, and any other
+  relevant personas.
+- Assess direct delegation for status commits and pushes using the DEC-017 criteria: distinct role,
+  distinct tool set, and distinct output schema.
+- Record the assessment and go/no-go verdict for T23-16 as DEC-038.
+
+**Verification:**
+- `specs/decisions.md` contains a `DEC-038` heading.
+- DEC-038 assesses both named personas and gives an explicit verdict on a new persona.
+
+---
+
+#### T23-16 — Author a status-commit persona if DEC-038 warrants
+
+- **Task ID:** `T23-16`
+- **Workstream:** E (Agent Personas)
+- **Dependencies:** T23-03, T23-05
+- **Files:** `agents/` (conditional)
+- **Goal:** Create a dedicated status-commit persona only when DEC-038 demonstrates a distinct role,
+  tool set, and output schema; otherwise mark this task N/A.
+
+**Context & requirements:**
+- If warranted, activate `persona-creator` before authoring the YAML.
+- Define strict responsibilities, tool boundaries, canonical output, and refusal behavior.
+- If not warranted, do not create a redundant persona; record the N/A rationale against DEC-038.
+
+**Verification:**
+- If warranted, the new `agents/*.yaml` file passes the persona schema and repository validation.
+- If not warranted, the task is marked N/A and DEC-038 contains the rationale.
+
+---
+
+### Workstream C — Reference Files
+
+---
+
+#### T23-06 — Create `sdd-status/references/companion-skills.md`
+
+- **Task ID:** `T23-06`
+- **Workstream:** C (Reference Files)
+- **Dependencies:** T23-05
+- **Files:** `sdd-status/references/companion-skills.md`
+- **Goal:** Catalogue the companion skills and delegatable personas used by status workflows.
+
+**Context & requirements:**
+- Cover `git-workflows`, `github-cli`, `git-workflows-runner`, and `gh-workflows-runner`.
+- For each entry, explain when it is relevant, whether it is activated or delegated, and provide an
+  example invocation pattern.
+
+**Verification:**
+- The file exists and contains all four companion entries with usage guidance.
+
+---
+
+#### T23-07 — Create `sdd-status/references/status-commit-guide.md`
+
+- **Task ID:** `T23-07`
+- **Workstream:** C (Reference Files)
+- **Dependencies:** T23-05
+- **Files:** `sdd-status/references/status-commit-guide.md`
+- **Goal:** Define the normative content and Git behavior of an SDD status commit.
+
+**Context & requirements:**
+- Specify which changed SDD files to stage and how to avoid unrelated changes.
+- Define the conventional commit format, body content, and task/phase trailers.
+- Explain when to push immediately versus defer, how upstream branches are handled, when
+  `CHANGELOG.md` must be updated, and when a status commit triggers a release.
+
+**Verification:**
+- The guide covers staging, commit format, push/defer rules, CHANGELOG rules, and release triggers.
+- Guidance remains consistent with the existing status workflow and repository constitution.
+
+---
+
+#### T23-08 — Create `sdd-status/references/troubleshooting.md`
+
+- **Task ID:** `T23-08`
+- **Workstream:** C (Reference Files)
+- **Dependencies:** T23-05
+- **Files:** `sdd-status/references/troubleshooting.md`
+- **Goal:** Document diagnostics and remediation for common `sdd-status` failures.
+
+**Context & requirements:**
+- Cover: nothing to commit, `tasks.md` not updated before the status run, `CHANGELOG.md` conflict,
+  and push rejection caused by a missing upstream branch.
+- Include observable symptoms, likely cause, safe remediation, and a verification check for each.
+
+**Verification:**
+- The file exists and covers all four required failure modes.
+
+---
+
+### Workstream D — Templates
+
+---
+
+#### T23-09 — Create `sdd-status/templates/status-commit-message.md`
+
+- **Task ID:** `T23-09`
+- **Workstream:** D (Templates)
+- **Dependencies:** T23-05
+- **Files:** `sdd-status/templates/status-commit-message.md`
+- **Goal:** Provide an annotated conventional commit template for SDD status updates.
+
+**Context & requirements:**
+- Include a conventional commit subject, a body describing updated state, and trailer placeholders
+  for task IDs and the phase reference.
+- Use comments or placeholders that clearly distinguish guidance from committed text.
+
+**Verification:**
+- The template contains subject, body, task ID trailer, and phase trailer sections.
+
+---
+
+#### T23-10 — Create `sdd-status/templates/status-report.md`
+
+- **Task ID:** `T23-10`
+- **Workstream:** D (Templates)
+- **Dependencies:** T23-05
+- **Files:** `sdd-status/templates/status-report.md`
+- **Goal:** Provide the structured in-chat summary shown before a status commit.
+
+**Context & requirements:**
+- Include sections for files changed, task states updated, CHANGELOG entry status, validation
+  results, and the proposed commit/push action.
+- Make the pending user-visible action and any blockers explicit.
+
+**Verification:**
+- The template contains all required summary sections and clear placeholders.
+
+---
+
+### Workstream F — Eval Infrastructure
+
+---
+
+#### T23-11 — Create `sdd-status/evals/train.json` (≥ 20 entries)
+
+- **Task ID:** `T23-11`
+- **Workstream:** F (Eval Infrastructure)
+- **Dependencies:** T23-05
+- **Files:** `sdd-status/evals/train.json`
+- **Goal:** Build a trigger-training dataset with at least 20 diverse prompts for `sdd-status`.
+
+**Verification:**
+- `python3 -c "import json; data=json.load(open('sdd-status/evals/train.json')); assert len(data) >= 20"`
+  passes.
+- Prompts include direct, indirect, and negative trigger examples using current `sdd-status` terms.
+
+---
+
+#### T23-12 — Copy shared eval viewer into `sdd-status/eval-viewer/`
+
+- **Task ID:** `T23-12`
+- **Workstream:** F (Eval Infrastructure)
+- **Dependencies:** T23-05
+- **Files:** `sdd-status/eval-viewer/`
+- **Goal:** Provide the shared local web viewer for inspecting `sdd-status` eval results.
+
+**Context & requirements:**
+- Migrate any usable existing viewer content from the renamed skill and fill missing files from the
+  repository's shared eval-viewer pattern.
+- Do not introduce skill-specific behavior beyond configuration required for `sdd-status`.
+
+**Verification:**
+- `sdd-status/eval-viewer/` exists and contains the same required viewer files as the shared pattern.
+
+---
+
+#### T23-13 — Create or migrate `sdd-status/scripts/validate_skill.py`
+
+- **Task ID:** `T23-13`
+- **Workstream:** F (Eval Infrastructure)
+- **Dependencies:** T23-05
+- **Files:** `sdd-status/scripts/validate_skill.py`
+- **Goal:** Provide a per-skill validation wrapper for frontmatter, size, links, and eval syntax.
+
+**Context & requirements:**
+- Migrate the existing validator if present; otherwise use the established per-skill validator
+  pattern.
+- Validate the renamed skill identifier and paths rather than `status-sdd`.
+
+**Verification:**
+- `python3 sdd-status/scripts/validate_skill.py` executes successfully.
+- The validator rejects the old skill name and broken local references.
+
+---
+
+### Workstream B — SKILL.md Rewrite
+
+---
+
+#### T23-14 — Rewrite `sdd-status/SKILL.md` (v1.18.5)
+
+- **Task ID:** `T23-14`
+- **Workstream:** B (SKILL.md Rewrite)
+- **Dependencies:** T23-05, T23-06, T23-07, T23-08
+- **Files:** `sdd-status/SKILL.md`
+- **Goal:** Enrich the renamed skill with companion guidance and supporting references without
+  changing status workflow behavior.
+
+**Context & requirements:**
+- Activate `skill-creator` before making any `SKILL.md` modification (DEC-007 and §7.5).
+- Set frontmatter `name` to `sdd-status`, update trigger phrases, and set version to `"1.18.5"`.
+- Add a **Companion Skills** section covering `git-workflows`, `github-cli`,
+  `git-workflows-runner`, and `gh-workflows-runner`.
+- Cross-reference all three files under `sdd-status/references/`.
+- Preserve existing pipeline steps and functional behavior.
+
+**Verification:**
+- `grep -q '^name: sdd-status$' sdd-status/SKILL.md` passes.
+- `grep -q 'version: "1.18.5"' sdd-status/SKILL.md` passes.
+- `grep -q 'Companion Skills' sdd-status/SKILL.md` passes.
+- `python3 sdd-status/scripts/validate_skill.py` passes.
+
+---
+
+### Workstream F — Eval Infrastructure (continued)
+
+---
+
+#### T23-15 — Create `sdd-status/evals/evals.json` (6 prompts)
+
+- **Task ID:** `T23-15`
+- **Workstream:** F (Eval Infrastructure)
+- **Dependencies:** T23-14
+- **Files:** `sdd-status/evals/evals.json`
+- **Goal:** Add six execution-quality eval cases covering the core `sdd-status` workflow.
+
+**Context & requirements:**
+- Cover exactly these scenarios:
+  1. Commit an in-progress status update with the correct commit message format.
+  2. Update `tasks.md` task states before committing.
+  3. Add a `CHANGELOG.md` entry as part of the status commit.
+  4. Delegate the commit to `git-workflows-runner`.
+  5. Refuse to commit when there are no staged changes.
+  6. Handle a push rejection by retrying with `--set-upstream`.
+
+**Verification:**
+- `sdd-status/evals/evals.json` is valid JSON and contains exactly 6 prompt entries.
+- Each required scenario is represented once with objective expected behavior.
+
+---
+
+#### T23-17 — Update `scripts/ci-validate.sh` for `sdd-status`
+
+- **Task ID:** `T23-17`
+- **Workstream:** F (Eval Infrastructure)
+- **Dependencies:** T23-11, T23-13, T23-15
+- **Files:** `scripts/ci-validate.sh`
+- **Goal:** Replace the old skill path in CI validation and include all `sdd-status` eval assets in
+  the repository gate.
+
+**Verification:**
+- `grep -q 'sdd-status' scripts/ci-validate.sh` passes.
+- `grep -q 'status-sdd' scripts/ci-validate.sh` fails.
+- `./scripts/ci-validate.sh` passes without new warnings.
+
+---
+
+### Workstream G — SDD Docs Phase 23 (continued)
+
+---
+
+#### T23-04 — Update `specs/validation.md` with Phase 23 gates
+
+- **Task ID:** `T23-04`
+- **Workstream:** G (SDD Docs Phase 23)
+- **Dependencies:** T23-01
+- **Files:** `specs/validation.md`
+- **Goal:** Define objective Phase 23 acceptance, edge-case, and merge-readiness checks.
+
+**Verification:**
+- `specs/validation.md` maps Phase 23 objectives and exit criteria to evidence commands.
+- Gates cover rename completeness, references, templates, personas, evals, CI, and release checks.
+
+---
+
+#### T23-18 — Update `specs/spec-index.md` (SPEC-120–SPEC-124 and SPEC-003)
+
+- **Task ID:** `T23-18`
+- **Workstream:** G (SDD Docs Phase 23)
+- **Dependencies:** T23-05 through T23-17
+- **Files:** `specs/spec-index.md`
+- **Goal:** Register the Phase 23 deliverables and correct the original status skill path.
+
+**Context & requirements:**
+- Add SPEC-120 through SPEC-124 for the Phase 23 rename/enrichment deliverables.
+- Update SPEC-003 to reference `sdd-status` and its renamed path.
+- Set implementation statuses based on actual completion evidence.
+
+**Verification:**
+- `grep -c 'SPEC-12[0-4]' specs/spec-index.md` returns 5.
+- SPEC-003 references `sdd-status/` and no longer references the old active path.
+- SPEC-120 through SPEC-124 have statuses consistent with delivered files.
+
+---
+
+#### T23-19 — Snapshot Phase 23 and cut `v1.18.5` release
+
+- **Task ID:** `T23-19`
+- **Workstream:** G (SDD Docs Phase 23)
+- **Dependencies:** T23-01 through T23-18
+- **Pre-condition:** All Phase 23 exit criteria pass and Phase 22 is already archived under
+  `specs/phases/phase-22/`.
+
+**Steps:**
+1. Activate `rotate-phase-sdd`; snapshot the executed Phase 23 `plan.md`, `tasks.md`,
+   `validation.md`, and `notes.md` into `specs/phases/phase-23/`, then rotate root phase-scoped
+   files.
+2. Activate and execute `release-run` for `v1.18.5`. Let that workflow generate release outputs,
+   update version metadata, tag, and publish; do not pre-emptively duplicate its work.
+3. Confirm the tag and GitHub release are visible.
+
+**Acceptance criteria:**
+- `specs/phases/phase-23/` contains `plan.md`, `tasks.md`, `validation.md`, and `notes.md`.
+- `release-run` completes without errors.
+- `git tag | grep -q '^v1.18.5$'` exits 0.
+- `gh release view v1.18.5 --json tagName -q .tagName` returns `v1.18.5`.
+
+---
+
+> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 23**
 >
 > These rules are codified in [`constitution.md §7.5`](constitution.md) and
 > [`§7.6`](constitution.md) and enforced at PR review time (§6.2 checklist):

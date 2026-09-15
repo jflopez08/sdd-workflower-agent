@@ -443,7 +443,6 @@ Directory: `sdd-status/references/` (migrated from `status-sdd/references/`; ext
 - Update `specs/tasks.md` with Phase 23 tasks.
 - Update `specs/validation.md` with Phase 23 validation gates.
 - Update `specs/decisions.md` with DEC-037 (rename decision) and DEC-038 (persona evaluation).
-- Snapshot Phase 22 → `specs/phases/phase-22/` and rotate root files.
 - Cut `v1.18.5` release.
 
 ### Target Directory Structure
