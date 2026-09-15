@@ -57,7 +57,7 @@ number of internal dependencies.
 | T22-10 | Record DEC-036 in `specs/decisions.md` | F | — | [x] |
 | T22-11 | Evaluate existing personas for `sdd-validate` reuse (DEC-036) | D | T22-10 | [x] |
 | T22-12 | Update `specs/validation.md` with Phase 22 gates | F | T22-09 | [x] |
-| T22-13 | Rewrite `sdd-validate/SKILL.md` (v1.18.4) | A | T22-01, T22-02, T22-03 | [ ] |
+| T22-13 | Rewrite `sdd-validate/SKILL.md` (v1.18.4) | A | T22-01, T22-02, T22-03 | [x] |
 | T22-14 | Create `sdd-validate/evals/evals.json` (6 prompts) | E | T22-13 | [ ] |
 | T22-15 | Author new validation-reporter persona (if DEC-036 warrants) | D | T22-11 | [ ] |
 | T22-16 | Update `scripts/ci-validate.sh` to include `sdd-validate` | E | T22-06, T22-08, T22-14 | [ ] |
