@@ -8,7 +8,7 @@ description: >-
   tests", "run go vet", "add benchmarks", "configure pre-commit hooks for Go", or "Go coverage".
 metadata:
   author: Product Excellence Office
-  version: "1.18.2"
+  version: "1.18.4"
   display_name: Go QA
   short_description: Comprehensive Go QA — go test, golangci-lint, gofmt, table-driven tests, benchmarks, and CI/CD integration.
   iconName: checkmark
