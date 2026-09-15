@@ -46,7 +46,7 @@ number of internal dependencies.
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
 | T23-01 | Update `specs/tasks.md` (this file) | G | — | [x] <!-- self-completing: authoring this file is the task --> |
-| T23-02 | Record DEC-037 rename decision | A | — | [ ] |
+| T23-02 | Record DEC-037 rename decision | A | — | [x] |
 | T23-03 | Evaluate personas and record DEC-038 | E | — | [ ] |
 | T23-04 | Update `specs/validation.md` with Phase 23 gates | G | T23-01 | [ ] |
 | T23-05 | Rename `status-sdd/` to `sdd-status/` and update cross-references | A | T23-02 | [ ] |

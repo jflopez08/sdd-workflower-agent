@@ -2324,3 +2324,75 @@ validation-reporter persona file will be created.
 - `sdd-validate/references/companion-skills.md` (T22-01) notes that `git-workflows-runner` and
   `gh-workflows-runner` are not delegation targets for this skill.
 - No new agent persona files are created as part of this decision.
+
+---
+
+## DEC-037: Rename skill `status-sdd` → `sdd-status`
+
+- **Date:** Phase 23 (Workstream A)
+- **Status:** Accepted
+- **Scope:** Cosmetic / naming
+- **Related Docs:** [`tasks.md`](tasks.md) (T23-02, T23-05), [`plan.md`](plan.md), [`spec-index.md`](spec-index.md)
+
+### Context
+
+The skill directory and all associated identifiers (frontmatter `name`, trigger phrase `/status-sdd`,
+cross-references in install scripts, README, constitution, and SDD documents) currently use the name
+`status-sdd`. This name is inconsistent with the naming convention used by its sibling skills:
+
+| Skill | Convention |
+|---|---|
+| `sdd-docs` | `sdd-<action>` |
+| `rotate-phase-sdd` | `<action>-phase-sdd` |
+| `sdd-validate` | `sdd-<action>` |
+| `status-sdd` | `<action>-sdd` ← inverted |
+
+The inverted prefix (`status-sdd` instead of `sdd-status`) makes the skill harder to discover via
+name-prefix autocomplete and breaks the alphabetical grouping of `sdd-*` skills in listings and the
+spec index. The inconsistency was noted during the Phase 23 planning review.
+
+### Decision
+
+**Rename `status-sdd` to `sdd-status` across the entire repository.**
+
+The rename covers:
+
+1. **Directory:** `status-sdd/` → `sdd-status/`
+2. **Frontmatter:** `name: status-sdd` → `name: sdd-status` in `sdd-status/SKILL.md`
+3. **Trigger phrase:** `/status-sdd` → `/sdd-status` in `sdd-status/SKILL.md`
+4. **All active cross-references** — install scripts (`install.sh`, `install.ps1`), `README.md`,
+   `CONTRIBUTING.md`, `specs/spec-index.md`, `specs/plan.md`, `specs/constitution.md`, and any
+   other file that contains an active reference to `status-sdd`.
+5. **Frozen historical snapshots** — references inside completed phase snapshots (e.g.,
+   `specs/phase-snapshots/`) that record executed history **must not** be rewritten; any such
+   occurrences are intentionally left unchanged and must be documented inline.
+
+### Scope and Behavior Impact
+
+This rename is **purely cosmetic**. The skill's workflow behavior, pipeline steps, document
+structure, and integration contracts are unchanged:
+
+- All `update_project_status` logic, commit helpers, and SDD status-update procedures remain
+  identical.
+- The trigger phrase is updated but no underlying capability is added or removed.
+- No version bump is required beyond the standard cross-reference update pass.
+
+### Alternatives Considered
+
+1. **Keep `status-sdd`** — Rejected. The inverted prefix actively harms discoverability and breaks
+   the alphabetical `sdd-*` grouping. The cost of correcting it grows with each new cross-reference
+   added, so earlier is better.
+2. **Rename to `sdd-update-status`** — Rejected. The word `update` adds no disambiguation value
+   since all SDD status operations go through this skill. `sdd-status` is concise and consistent
+   with sibling skills like `sdd-docs` and `sdd-validate`.
+3. **Alias only (keep both names)** — Rejected. Dual-naming creates maintenance overhead and
+   ambiguity in the spec index. A clean cut is preferable for a cosmetic rename with no behavior
+   change.
+
+### Consequences
+
+- Task T23-05 implements the directory move and all cross-reference updates.
+- Frozen phase snapshots that reference `status-sdd` are intentionally preserved; any such
+  occurrences are noted in T23-05's execution log.
+- After T23-05 merges, `status-sdd` has no active references and the rename is complete.
+- `specs/spec-index.md` is updated in T23-05 to reflect the new skill name.
