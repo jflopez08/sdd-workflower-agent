@@ -237,12 +237,12 @@ done
 
 Before merging Phase 1 work into `main`:
 
-- [ ] All gates above are `✅ PASS`.
-- [ ] `git log --oneline` shows three commits for Phase 1:
+- [x] All gates above are `✅ PASS`.
+- [x] `git log --oneline` shows three commits for Phase 1:
   - `feat(skills): complete metadata audit — fill missing frontmatter fields`
   - `feat(scripts): add sync-skill-versions.sh; sync all skills to vX.Y.Z`
   - `feat(release): integrate skill version sync into release-publish workflow`
   - `docs(specs): initialize Phase 1 SDD documentation`
-- [ ] No secrets or tokens appear in any committed file (`git diff origin/main | grep -i 'token\|secret\|password\|api_key'` is empty).
-- [ ] Phase 1 snapshot committed to `specs/phases/phase-01/`.
-- [ ] `CHANGELOG.md` updated with Phase 1 changes.
+- [x] No secrets or tokens appear in any committed file (`git diff origin/main | grep -i 'token\|secret\|password\|api_key'` is empty).
+- [x] Phase 1 snapshot committed to `specs/phases/phase-01/`.
+- [x] `CHANGELOG.md` updated with Phase 1 changes.

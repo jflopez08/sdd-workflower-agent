@@ -109,10 +109,10 @@
 
 Before merging Phase 11 work into `main`:
 
-- [ ] All gates above are `✅ PASS` (V11-56/V11-57 confirmed after tag push).
-- [ ] Phase 10 snapshot committed to `specs/phases/phase-10/`.
-- [ ] No secrets or tokens in any committed file.
-- [ ] `CHANGELOG.md` updated with Phase 11 entries.
-- [ ] `specs/spec-index.md` updated with SPEC-058–SPEC-062 and Phase 11 version history entry.
-- [ ] `specs/decisions.md` contains DEC-023.
-- [ ] `specs/risk-register.md` contains R-13 and R-14.
+- [x] All gates above are `✅ PASS` (V11-56/V11-57 confirmed after tag push).
+- [x] Phase 11 snapshot committed to `specs/phases/phase-11/`.
+- [x] No secrets or tokens in any committed file.
+- [x] `CHANGELOG.md` updated with Phase 11 entries.
+- [x] `specs/spec-index.md` updated with SPEC-058–SPEC-062 and Phase 11 version history entry.
+- [x] `specs/decisions.md` contains DEC-023.
+- [x] `specs/risk-register.md` contains R-13 and R-14.

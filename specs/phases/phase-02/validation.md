@@ -332,14 +332,14 @@ rm -rf "$VENV_DIR"
 
 Before merging Phase 2 work into `main`:
 
-- [ ] All gates above are `✅ PASS`.
-- [ ] `git log --oneline` shows Phase 2 commits following Phase 1 commits:
+- [x] All gates above are `✅ PASS`.
+- [x] `git log --oneline` shows Phase 2 commits following Phase 1 commits:
   - `feat(scripts): add ci-lint.sh and ci-release.sh`
   - `feat(ci): add skill-lint.yml and release.yml workflows`
   - `feat: add install.sh and install.ps1`
   - `docs: add docs/INSTALL.md`
   - `docs(specs): update SDD documents for Phase 2`
-- [ ] No secrets or tokens appear in any committed file.
-- [ ] Phase 2 snapshot committed to `specs/phases/phase-02/`.
-- [ ] `CHANGELOG.md` updated with Phase 2 changes.
-- [ ] `install.sh` tested locally with a real GitHub release tag.
+- [x] No secrets or tokens appear in any committed file.
+- [x] Phase 2 snapshot committed to `specs/phases/phase-02/`.
+- [x] `CHANGELOG.md` updated with Phase 2 changes.
+- [x] `install.sh` tested locally with a real GitHub release tag.

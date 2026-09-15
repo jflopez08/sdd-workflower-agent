@@ -48,8 +48,8 @@
 
 Before merging Phase 13 work into `main`:
 
-- [ ] All gates above are `✅ PASS`.
-- [ ] Phase 12 snapshot committed to `specs/phases/phase-12/`.
-- [ ] No secrets or tokens in any committed file.
-- [ ] `CHANGELOG.md` updated with Phase 13 entries.
-- [ ] `specs/spec-index.md` updated with Phase 13 deliverables.
+- [x] All gates above are `✅ PASS`.
+- [x] Phase 13 snapshot committed to `specs/phases/phase-13/`.
+- [x] No secrets or tokens in any committed file.
+- [x] `CHANGELOG.md` updated with Phase 13 entries.
+- [x] `specs/spec-index.md` updated with Phase 13 deliverables.

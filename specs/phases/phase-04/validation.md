@@ -332,8 +332,8 @@ grep -r 'version:' */SKILL.md | grep -v '"1.4.0"'
 
 Before merging Phase 4 work into `main`:
 
-- [ ] All gates above are `✅ PASS`.
-- [ ] `git log --oneline` shows Phase 4 commits:
+- [x] All gates above are `✅ PASS`.
+- [x] `git log --oneline` shows Phase 4 commits:
   - `feat(evals): add eval sets for sdd-docs, rotate-phase-sdd, status-sdd`
   - `feat(scripts): add grade-skill-evals.py and validate-skill.sh`
   - `feat(ci): add skill-eval.yml workflow and update ci-validate.sh`
@@ -341,6 +341,6 @@ Before merging Phase 4 work into `main`:
   - `feat(scripts): add per-skill validate_skill.py and shared eval-viewer`
   - `docs(specs): update SDD documents for Phase 4`
   - `feat(specs): add new-skill-candidates.md`
-- [ ] No secrets or tokens in any committed file.
-- [ ] Phase 4 snapshot committed to `specs/phases/phase-04/`.
-- [ ] `CHANGELOG.md` updated via `scripts/cleanup.sh`.
+- [x] No secrets or tokens in any committed file.
+- [x] Phase 4 snapshot committed to `specs/phases/phase-04/`.
+- [x] `CHANGELOG.md` updated via `scripts/cleanup.sh`.

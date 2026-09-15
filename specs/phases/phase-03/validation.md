@@ -291,15 +291,15 @@ grep -r 'version:' */SKILL.md | grep -v '"1.3.0"'
 
 Before merging Phase 3 work into `main`:
 
-- [ ] All gates above are `✅ PASS`.
-- [ ] `git log --oneline` shows Phase 3 commits:
+- [x] All gates above are `✅ PASS`.
+- [x] `git log --oneline` shows Phase 3 commits:
   - `feat(scripts): add cleanup.sh and ci-validate.sh`
   - `refactor(scripts): ci-release delegates to ci-validate`
   - `feat(skills): rewrite sdd-docs, rotate-phase-sdd, status-sdd SKILL.md`
   - `feat(references): add references/ and templates/ to SDD skills`
   - `feat(agents): add sdd-snapshot-agent and sdd-status-analyzer`
   - `docs(specs): update SDD documents for Phase 3`
-- [ ] No secrets or tokens in any committed file.
-- [ ] Phase 3 snapshot committed to `specs/phases/phase-03/`.
-- [ ] `CHANGELOG.md` updated via `scripts/cleanup.sh`.
-- [ ] `install.sh` and `install.ps1` agent lists reference new agent files (if applicable).
+- [x] No secrets or tokens in any committed file.
+- [x] Phase 3 snapshot committed to `specs/phases/phase-03/`.
+- [x] `CHANGELOG.md` updated via `scripts/cleanup.sh`.
+- [x] `install.sh` and `install.ps1` agent lists reference new agent files (if applicable).

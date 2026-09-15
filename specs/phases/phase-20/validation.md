@@ -47,7 +47,7 @@
 
 ## Merge Readiness Checklist
 
-- [ ] All required Phase 20 validation gates pass.
-- [ ] Phase 20 snapshot committed to `specs/phases/phase-20/`.
-- [ ] `CHANGELOG.md` updated with Phase 20 entries.
-- [ ] `v1.18.2` tag published and GitHub release visible.
+- [x] All required Phase 20 validation gates pass.
+- [x] Phase 20 snapshot committed to `specs/phases/phase-20/`.
+- [x] `CHANGELOG.md` updated with Phase 20 entries.
+- [x] `v1.18.2` tag published and GitHub release visible.

@@ -62,10 +62,42 @@ At the close of each phase:
 | Phase 16 | `task-commit` Skill Enhancement | ✅ Complete | v1.15.0 → v1.16.0 | `specs/phases/phase-16/` |
 | Phase 17 | `task-implement` Skill Enhancement | ✅ Complete | v1.16.0 → v1.17.0 | `specs/phases/phase-17/` |
 | Phase 18 | `task-verify` Skill Enhancement | ✅ Complete | v1.17.0 → v1.18.0 | `specs/phases/phase-18/` |
+| Phase 19 | `sdd-docs` Skill Enhancement | ✅ Complete | v1.18.0 → v1.18.1 | `specs/phases/phase-19/` |
+| Phase 20 | `sdd-plan-next-phase` Skill Enhancement | ✅ Complete | v1.18.1 → v1.18.2 | `specs/phases/phase-20/` |
+| Phase 21 | `sdd-populate-tasks` Skill Enhancement | ✅ Complete | v1.18.2 → v1.18.3 | `specs/phases/phase-21/` |
+| Phase 22 | `sdd-validate` Skill Enhancement | ✅ Complete | v1.18.3 → v1.18.4 | `specs/phases/phase-22/` |
 
 ---
 
 ## Frozen Snapshots
+
+### Phase 22 — `sdd-validate` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-22/`
+- **Closed:** 2026-09-15
+- **Version:** v1.18.4
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
+
+### Phase 21 — `sdd-populate-tasks` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-21/`
+- **Closed:** 2026-09-15
+- **Version:** v1.18.3
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
+
+### Phase 20 — `sdd-plan-next-phase` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-20/`
+- **Closed:** 2026-09-14
+- **Version:** v1.18.2
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
+
+### Phase 19 — `sdd-docs` Skill Enhancement
+
+- **Snapshot:** `specs/phases/phase-19/`
+- **Closed:** 2026-09-11
+- **Version:** v1.18.1
+- **Files:** `tasks.md`, `validation.md`, `plan.md`, `notes.md`
 
 ### Phase 18 — `task-verify` Skill Enhancement
 

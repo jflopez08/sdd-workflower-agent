@@ -95,10 +95,10 @@
 
 Before merging Phase 9 work into `main`:
 
-- [ ] All gates above are `✅ PASS` (V9-40/V9-41 confirmed after tag push).
-- [ ] Phase 8 snapshot committed to `specs/phases/phase-08/`.
-- [ ] No secrets or tokens in any committed file.
-- [ ] `CHANGELOG.md` updated with Phase 9 entries.
-- [ ] `specs/spec-index.md` updated with SPEC-048–SPEC-052 and Phase 9 version history entry.
-- [ ] `specs/decisions.md` contains DEC-021 and DEC-022.
-- [ ] `specs/risk-register.md` contains R-08 and R-09.
+- [x] All gates above are `✅ PASS` (V9-40/V9-41 confirmed after tag push).
+- [x] Phase 9 snapshot committed to `specs/phases/phase-09/`.
+- [x] No secrets or tokens in any committed file.
+- [x] `CHANGELOG.md` updated with Phase 9 entries.
+- [x] `specs/spec-index.md` updated with SPEC-048–SPEC-052 and Phase 9 version history entry.
+- [x] `specs/decisions.md` contains DEC-021 and DEC-022.
+- [x] `specs/risk-register.md` contains R-08 and R-09.

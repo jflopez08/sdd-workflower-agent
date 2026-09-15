@@ -101,10 +101,10 @@
 
 Before merging Phase 10 work into `main`:
 
-- [ ] All gates above are `✅ PASS` (V10-48/V10-49 confirmed after tag push).
-- [x] Phase 9 snapshot committed to `specs/phases/phase-09/`.
-- [ ] No secrets or tokens in any committed file.
-- [ ] `CHANGELOG.md` updated with Phase 10 entries.
+- [x] All gates above are `✅ PASS` (V10-48/V10-49 confirmed after tag push).
+- [x] Phase 10 snapshot committed to `specs/phases/phase-10/`.
+- [x] No secrets or tokens in any committed file.
+- [x] `CHANGELOG.md` updated with Phase 10 entries.
 - [x] `specs/spec-index.md` updated with SPEC-053–SPEC-057 and Phase 10 version history entry.
 - [x] `specs/decisions.md` contains DEC-022.
 - [x] `specs/risk-register.md` contains R-11 and R-12.

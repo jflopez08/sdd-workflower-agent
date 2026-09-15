@@ -47,7 +47,7 @@
 
 ## Merge Readiness Checklist
 
-- [ ] All required Phase 16 validation gates pass.
-- [ ] Phase 15 snapshot committed to `specs/phases/phase-15/`.
-- [ ] `CHANGELOG.md` updated with Phase 16 entries.
-- [ ] `v1.16.0` tag published and GitHub release visible.
+- [x] All required Phase 16 validation gates pass.
+- [x] Phase 16 snapshot committed to `specs/phases/phase-16/`.
+- [x] `CHANGELOG.md` updated with Phase 16 entries.
+- [x] `v1.16.0` tag published and GitHub release visible.

@@ -211,13 +211,13 @@ grep -r 'version:' */SKILL.md | grep -v '"1.5.0"'
 
 Before merging Phase 5 work into `main`:
 
-- [ ] All gates above are `✅ PASS`.
-- [ ] `git log --oneline` shows Phase 5 commits:
+- [x] All gates above are `✅ PASS`.
+- [x] `git log --oneline` shows Phase 5 commits:
   - `feat(skills): add sdd-validate skill`
   - `feat(skills): add sdd-plan-next-phase skill`
   - `feat(skills): activate subagent calls in rotate-phase-sdd and status-sdd`
   - `feat(install): add sdd-validate and sdd-plan-next-phase to install scripts`
   - `docs(specs): update SDD documents for Phase 5`
-- [ ] No secrets or tokens in any committed file.
-- [ ] Phase 5 snapshot committed to `specs/phases/phase-05/`.
-- [ ] `CHANGELOG.md` updated via `scripts/cleanup.sh`.
+- [x] No secrets or tokens in any committed file.
+- [x] Phase 5 snapshot committed to `specs/phases/phase-05/`.
+- [x] `CHANGELOG.md` updated via `scripts/cleanup.sh`.

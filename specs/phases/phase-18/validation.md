@@ -53,6 +53,6 @@
 ## Merge Readiness Checklist
 
 - [x] All required Phase 18 validation gates pass.
-- [x] Phase 17 snapshot committed to `specs/phases/phase-17/`.
+- [x] Phase 18 snapshot committed to `specs/phases/phase-18/`.
 - [x] `CHANGELOG.md` updated with Phase 18 entries.
 - [x] `v1.18.0` tag published and GitHub release visible.

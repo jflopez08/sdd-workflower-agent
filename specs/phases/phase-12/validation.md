@@ -38,8 +38,8 @@
 
 Before merging Phase 12 work into `main`:
 
-- [ ] All gates above are `✅ PASS`.
-- [ ] Phase 11 snapshot committed to `specs/phases/phase-11/`.
-- [ ] No secrets or tokens in any committed file.
-- [ ] `CHANGELOG.md` updated with Phase 12 entries.
-- [ ] `specs/spec-index.md` updated with SPEC-063–SPEC-067 and Phase 12 version history entry.
+- [x] All gates above are `✅ PASS`.
+- [x] Phase 12 snapshot committed to `specs/phases/phase-12/`.
+- [x] No secrets or tokens in any committed file.
+- [x] `CHANGELOG.md` updated with Phase 12 entries.
+- [x] `specs/spec-index.md` updated with SPEC-063–SPEC-067 and Phase 12 version history entry.

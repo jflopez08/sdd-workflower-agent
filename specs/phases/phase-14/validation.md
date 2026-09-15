@@ -71,7 +71,7 @@ Before merging Phase 14 work into `main`:
 
 - [x] All **Required** gates above are `✅ PASS`.
 - [x] Conditional gate G14-17 is marked `N/A` because DEC-028 is no-go.
-- [x] Phase 13 snapshot committed to `specs/phases/phase-13/`.
+- [x] Phase 14 snapshot committed to `specs/phases/phase-14/`.
 - [x] No secrets or tokens in any committed file.
 - [x] `CHANGELOG.md` updated with Phase 14 entries.
 - [x] `specs/spec-index.md` updated with SPEC-075 – SPEC-079 set to `Implemented`.
