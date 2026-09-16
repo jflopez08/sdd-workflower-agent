@@ -26,7 +26,7 @@
 | `sdd-status/references/status-commit-guide.md` exists | T23-07 | ✅ Yes | [x] | `test -f sdd-status/references/status-commit-guide.md && echo pass` |
 | `sdd-status/references/troubleshooting.md` exists | T23-08 | ✅ Yes | [x] | `test -f sdd-status/references/troubleshooting.md && echo pass` |
 | `sdd-status/templates/status-commit-message.md` exists | T23-09 | ✅ Yes | [x] | `test -f sdd-status/templates/status-commit-message.md && echo pass` |
-| `sdd-status/templates/status-report.md` exists | T23-10 | ✅ Yes | [ ] | `test -f sdd-status/templates/status-report.md && echo pass` |
+| `sdd-status/templates/status-report.md` exists | T23-10 | ✅ Yes | [x] | `test -f sdd-status/templates/status-report.md && echo pass` |
 | `sdd-status/evals/train.json` contains ≥ 20 entries | T23-11 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-status/evals/train.json')); sys.exit(0 if len(d)>=20 else 1)"` |
 | `sdd-status/eval-viewer/` directory exists | T23-12 | ✅ Yes | [ ] | `test -d sdd-status/eval-viewer && echo pass` |
 | `sdd-status/scripts/validate_skill.py` passes | T23-13 | ✅ Yes | [ ] | `python3 sdd-status/scripts/validate_skill.py` |

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+- `sdd-status/templates/status-report.md` — structured in-chat status report template (T23-10)
+
 ## [v1.18.4] - 2026-09-15
 
 ### Added

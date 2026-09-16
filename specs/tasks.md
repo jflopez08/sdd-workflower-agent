@@ -54,7 +54,7 @@ number of internal dependencies.
 | T23-07 | Create `sdd-status/references/status-commit-guide.md` | C | T23-05 | [x] |
 | T23-08 | Create `sdd-status/references/troubleshooting.md` | C | T23-05 | [x] |
 | T23-09 | Create `sdd-status/templates/status-commit-message.md` | D | T23-05 | [x] |
-| T23-10 | Create `sdd-status/templates/status-report.md` | D | T23-05 | [ ] |
+| T23-10 | Create `sdd-status/templates/status-report.md` | D | T23-05 | [x] |
 | T23-11 | Create `sdd-status/evals/train.json` (≥ 20 entries) | F | T23-05 | [ ] |
 | T23-12 | Copy shared eval viewer into `sdd-status/eval-viewer/` | F | T23-05 | [ ] |
 | T23-13 | Create or migrate `sdd-status/scripts/validate_skill.py` | F | T23-05 | [ ] |
