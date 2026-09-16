@@ -23,8 +23,8 @@
 | `sdd-status/SKILL.md` contains `/sdd-status` trigger phrase | T23-05 | ✅ Yes | [ ] | `grep -q "/sdd-status" sdd-status/SKILL.md && echo pass` |
 | No stale active `status-sdd` references outside frozen history | T23-05 | ✅ Yes | [ ] | `grep -rL "phase-" . --include="*.md" --include="*.sh" --include="*.yaml" \| xargs grep -l "status-sdd" 2>/dev/null \| grep -v "specs/decisions.md" \| grep -v "specs/phases/" \| wc -l \| awk '{exit ($1>0)}'  && echo pass` |
 | `sdd-status/references/companion-skills.md` exists | T23-06 | ✅ Yes | [x] | `test -f sdd-status/references/companion-skills.md && echo pass` |
-| `sdd-status/references/status-commit-guide.md` exists | T23-07 | ✅ Yes | [ ] | `test -f sdd-status/references/status-commit-guide.md && echo pass` |
-| `sdd-status/references/troubleshooting.md` exists | T23-08 | ✅ Yes | [ ] | `test -f sdd-status/references/troubleshooting.md && echo pass` |
+| `sdd-status/references/status-commit-guide.md` exists | T23-07 | ✅ Yes | [x] | `test -f sdd-status/references/status-commit-guide.md && echo pass` |
+| `sdd-status/references/troubleshooting.md` exists | T23-08 | ✅ Yes | [x] | `test -f sdd-status/references/troubleshooting.md && echo pass` |
 | `sdd-status/templates/status-commit-message.md` exists | T23-09 | ✅ Yes | [ ] | `test -f sdd-status/templates/status-commit-message.md && echo pass` |
 | `sdd-status/templates/status-report.md` exists | T23-10 | ✅ Yes | [ ] | `test -f sdd-status/templates/status-report.md && echo pass` |
 | `sdd-status/evals/train.json` contains ≥ 20 entries | T23-11 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-status/evals/train.json')); sys.exit(0 if len(d)>=20 else 1)"` |
