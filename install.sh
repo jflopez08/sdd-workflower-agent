@@ -47,7 +47,7 @@ SKILL_DIRS=(
     "sdd-populate-tasks"
     "sdd-plan-next-phase"
     "sdd-validate"
-    "status-sdd"
+    "sdd-status"
     "task-commit"
     "task-implement"
     "task-merge"

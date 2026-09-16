@@ -1,4 +1,4 @@
-# Commit Patterns — `status-sdd`
+# Commit Patterns — `sdd-status`
 
 Reference for generating conventional commit messages during SDD status updates.
 
@@ -25,7 +25,7 @@ Refs T3-XX
 | `refactor(<scope>)` | Code change without feature or fix |
 | `test(<scope>)` | Test-only change |
 
-> **In-progress commits** (status-sdd) typically use `feat`, `docs`, or `chore` depending on
+> **In-progress commits** (sdd-status) typically use `feat`, `docs`, or `chore` depending on
 > the primary change. Use `feat` when a task step produces a concrete deliverable even if the
 > task itself isn't complete yet.
 
@@ -58,7 +58,7 @@ in the body.
 
 ### Example: in-progress skill rewrite
 ```
-docs(skills): tighten step descriptions in status-sdd SKILL.md
+docs(skills): tighten step descriptions in sdd-status SKILL.md
 
 Added Companion Skills and Subagent Usage sections.
 References T3-07
@@ -66,7 +66,7 @@ References T3-07
 
 ### Example: reference file creation
 ```
-docs(references): create status-sdd references directory
+docs(references): create sdd-status references directory
 
 Adds commit-patterns.md and subagent-guide.md per T3-12 spec.
 References T3-12
@@ -89,7 +89,7 @@ Also updates docs(references)/ci-patterns.md with new flag table.
 References T3-02, T3-08
 ```
 
-If the changes are large enough to warrant separate commits, split them — run `status-sdd`
+If the changes are large enough to warrant separate commits, split them — run `sdd-status`
 twice, once per scope.
 
 ---
@@ -98,9 +98,9 @@ twice, once per scope.
 
 | Situation | Skill to use |
 |-----------|-------------|
-| Task is **in progress** — saving checkpoint | `status-sdd` |
+| Task is **in progress** — saving checkpoint | `sdd-status` |
 | Task is **fully complete** — ready to commit | `task-commit` |
 | Task is complete + needs PR review | `task-run` (full pipeline) |
 
-Use `status-sdd` for incremental progress. Switch to `task-commit` once the task passes all
+Use `sdd-status` for incremental progress. Switch to `task-commit` once the task passes all
 verification gates.

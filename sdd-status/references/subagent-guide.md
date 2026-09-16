@@ -1,8 +1,8 @@
-# Subagent Usage Guide — `status-sdd`
+# Subagent Usage Guide — `sdd-status`
 
 When to spawn `sdd-status-analyzer`, what to pass it, and how to integrate its output.
 
-> **Status:** The `spawn_subagent` call pattern below is **activated** in `status-sdd/SKILL.md`
+> **Status:** The `spawn_subagent` call pattern below is **activated** in `sdd-status/SKILL.md`
 > (Subagent Usage section). This document is the canonical reference for the call variables,
 > output schema, verification commands, and failure modes.
 

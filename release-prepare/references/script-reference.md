@@ -282,7 +282,7 @@ None. Requires `python3` in `PATH`.
 
 **Location:** `scripts/validate-skill.sh`  
 **Role:** Validates a single skill directory for structural compliance. Called by `ci-validate.sh`
-for the SDD skills (`sdd-docs`, `rotate-phase-sdd`, `status-sdd`). Can also be run directly for
+for the SDD skills (`sdd-docs`, `rotate-phase-sdd`, `sdd-status`). Can also be run directly for
 ad-hoc checks.
 
 ### Usage

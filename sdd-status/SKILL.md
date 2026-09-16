@@ -1,10 +1,10 @@
 ---
-name: status-sdd
+name: sdd-status
 description: >-
   Update project status, commit progress, and sync documentation in a spec-driven development
   project. Use this skill whenever you need to commit in-progress SDD work, sync tasks.md
   status, update CHANGELOG.md, or push a progress snapshot without completing a full phase.
-  Also trigger for "/status-sdd", "update the project status and commit progress", "sync SDD
+  Also trigger for "/sdd-status", "update the project status and commit progress", "sync SDD
   docs and push a status commit", "commit my SDD progress", or "checkpoint the current work".
 metadata:
   user-invocable: true
@@ -15,10 +15,10 @@ metadata:
   short_description: Updates project status, syncs SDD documentation, and commits progress in a spec-driven development project.
   iconName: status
   example_prompts:
-    - "/status-sdd"
+    - "/sdd-status"
     - "Update the project status and commit progress"
     - "Sync the SDD docs and push a status commit"
-    - "/status-sdd \"feat(utils): implement network utilities\""
+    - "/sdd-status \"feat(utils): implement network utilities\""
     - "Commit my SDD progress with a status update"
 ---
 
@@ -35,13 +35,13 @@ For subagent delegation with large task lists, see
 ## Usage
 
 ```
-/status-sdd
+/sdd-status
 ```
 
 Or with an optional commit message:
 
 ```
-/status-sdd "feat(utils): implement network utilities"
+/sdd-status "feat(utils): implement network utilities"
 ```
 
 ---
@@ -142,7 +142,7 @@ For multi-scope commits and workstream-specific examples, see
 | [`git-workflows`](../git-workflows/SKILL.md) | Branch strategy decisions during active development |
 | [`github-cli`](../github-cli/SKILL.md) | Open a PR after a status commit when working on a feature branch |
 
-> **status-sdd vs task-commit:** Use `status-sdd` for in-progress checkpoints. Switch to
+> **sdd-status vs task-commit:** Use `sdd-status` for in-progress checkpoints. Switch to
 > `task-commit` once the task passes all verification gates and is ready for review.
 > `github-cli` is the right follow-up when the commit lands on a feature branch and needs a PR.
 

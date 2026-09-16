@@ -319,7 +319,7 @@ the agent **must** activate the `skill-creator` skill before applying changes:
 git-workflows/      go-qa/              python-qa/
 quick-commit/       release-notes/      release-prepare/
 release-publish/    release-run/        rotate-phase-sdd/
-rust-qa/            sdd-docs/           status-sdd/
+rust-qa/            sdd-docs/           sdd-status/
 task-commit/        task-implement/     task-merge/
 task-run/           task-verify/
 ```

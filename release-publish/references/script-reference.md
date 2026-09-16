@@ -177,7 +177,7 @@ Called automatically by `release.sh` (step 3). Can also be run standalone in CI 
 `name`, `description`, `metadata.author`, `metadata.version`, `metadata.display_name`,
 `metadata.short_description`, `metadata.iconName`, `metadata.example_prompts`
 
-**Structure checks** (SDD skills only: `sdd-docs`, `rotate-phase-sdd`, `status-sdd`)
+**Structure checks** (SDD skills only: `sdd-docs`, `rotate-phase-sdd`, `sdd-status`)
 
 - `references/` subdirectory must exist inside the skill directory.
 - Skill body must be ≤ 500 lines.

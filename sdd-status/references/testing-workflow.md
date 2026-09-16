@@ -1,6 +1,6 @@
-# status-sdd — Testing Workflow
+# sdd-status — Testing Workflow
 
-This workflow is for validating the `status-sdd` skill with formal, iterative eval runs
+This workflow is for validating the `sdd-status` skill with formal, iterative eval runs
 (typically 30–60 minutes). It connects the eval prompts in `evals/evals.json`, the grader
 in `scripts/grade-skill-evals.py`, and the review UI in `scripts/eval-viewer/` into a
 coherent improvement loop.
@@ -48,12 +48,12 @@ using the verification steps in SKILL.md directly.
 
 ## Step 1: Choose Eval Prompts
 
-The 6 prompts in `evals/evals.json` cover the main usage patterns for the `status-sdd` skill:
+The 6 prompts in `evals/evals.json` cover the main usage patterns for the `sdd-status` skill:
 
 | ID | What it tests |
 |----|---------------|
 | 1  | Partial task commit — marks T3-04 as in-progress (`[-]`), appends CHANGELOG entry, commits and pushes |
-| 2  | Bare invocation — `/status-sdd` with no arguments; skill infers everything from git and tasks.md |
+| 2  | Bare invocation — `/sdd-status` with no arguments; skill infers everything from git and tasks.md |
 | 3  | User-supplied commit message — skill uses the provided string verbatim without overriding it |
 | 4  | Multi-file status commit — enumerates all changed files, runs consistency check, commits scoped to T3-07 |
 | 5  | Feature branch with PR — commits progress then opens a PR from the feature branch against main |
@@ -70,7 +70,7 @@ Create a workspace directory **outside** the skill repo to avoid permission prom
 
 ```
 <your-projects-dir>/
-└── status-sdd-workspace/
+└── sdd-status-workspace/
     └── iteration-1/
         ├── eval-2-bare-invocation/
         │   ├── with_skill/outputs/
@@ -104,7 +104,7 @@ from `evals/evals.json` automatically using `eval_id` to match.
 
 ## Step 3: Run the Evals
 
-Run each prompt twice: once with the `status-sdd` skill loaded (with-skill) and once in a clean
+Run each prompt twice: once with the `sdd-status` skill loaded (with-skill) and once in a clean
 context without it (without-skill). The without-skill run gives a baseline to compare against.
 
 Save each run's full response as `response.md` inside the appropriate output directory:
@@ -124,10 +124,10 @@ Collect the actual output as a JSON run file before grading:
 [
   {
     "id": 2,
-    "prompt": "/status-sdd",
+    "prompt": "/sdd-status",
     "actual_output": "<full response text>",
     "expected_behaviors": [
-      "The skill handles the bare /status-sdd invocation without asking for additional input",
+      "The skill handles the bare /sdd-status invocation without asking for additional input",
       "The skill reads specs/tasks.md to identify the active phase and in-progress tasks"
     ]
   }
@@ -164,7 +164,7 @@ See `references/eval-schemas.md` for the exact `grading.json` structure the grad
 ### What the grader checks
 
 The grader applies case-insensitive substring matching for every string listed in
-`expected_behaviors`. For `status-sdd` evals this covers:
+`expected_behaviors`. For `sdd-status` evals this covers:
 
 | Eval | Key checks |
 |------|-----------|
@@ -184,7 +184,7 @@ The grader applies case-insensitive substring matching for every string listed i
 ```bash
 python scripts/eval-viewer/generate_review.py \
   <workspace>/iteration-1 \
-  --skill-name status-sdd \
+  --skill-name sdd-status \
   --static <workspace>/iteration-1/review.html
 ```
 
@@ -193,7 +193,7 @@ For iteration 2+, add the previous workspace for side-by-side comparison:
 ```bash
 python scripts/eval-viewer/generate_review.py \
   <workspace>/iteration-2 \
-  --skill-name status-sdd \
+  --skill-name sdd-status \
   --previous-workspace <workspace>/iteration-1 \
   --static <workspace>/iteration-2/review.html
 ```
@@ -263,8 +263,8 @@ Run the trigger eval loop from the skills root:
 ```bash
 cd ~/.bob/skills
 python -m skill-creator.scripts.run_loop \
-  --skill-path status-sdd \
-  --eval-set status-sdd/evals/train.json \
+  --skill-path sdd-status \
+  --eval-set sdd-status/evals/train.json \
   --max-iterations 5
 ```
 
@@ -273,5 +273,5 @@ iterate on the description automatically. Review the output to identify queries 
 mis-triggering or failing to trigger.
 
 Trigger testing is optional — only useful if users report the skill isn't activating when
-expected (e.g., on `/status-sdd` commands), or is firing on unrelated requests like general
+expected (e.g., on `/sdd-status` commands), or is firing on unrelated requests like general
 git commits, SDD document creation, or phase rotations.

@@ -1,6 +1,6 @@
 [
   {
-    "query": "/status-sdd",
+    "query": "/sdd-status",
     "trigger": true
   },
   {
@@ -32,7 +32,7 @@
     "trigger": true
   },
   {
-    "query": "/status-sdd \"feat(api): partial T3-07 — endpoint wired, tests pending\"",
+    "query": "/sdd-status \"feat(api): partial T3-07 — endpoint wired, tests pending\"",
     "trigger": true
   },
   {

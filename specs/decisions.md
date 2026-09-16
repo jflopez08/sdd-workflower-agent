@@ -291,7 +291,7 @@ skill directories must activate the `skill-creator` skill **before** making chan
 
 ```
 git-workflows, go-qa, python-qa, quick-commit, release-notes, release-prepare,
-release-publish, release-run, rotate-phase-sdd, rust-qa, sdd-docs, status-sdd,
+release-publish, release-run, rotate-phase-sdd, rust-qa, sdd-docs, sdd-status,
 task-commit, task-implement, task-merge, task-run, task-verify
 ```
 
@@ -1939,7 +1939,7 @@ or marked N/A.
 | Context size savings | ✅ Pass — condenses an arbitrarily large `tasks.md` (which can contain hundreds of lines of task blocks, dependency tables, and prose) into a compact JSON array plus a 3-line plain-text summary. Avoids loading and parsing the full file in the primary agent context. |
 | Idempotency | ✅ Pass — read-only file analysis is fully idempotent. |
 
-**Verdict for `sdd-docs` status reporting reuse: Go.** Directly delegatable from `sdd-docs` or `status-sdd` skill workflows for progress analysis. Passes all three criteria. The `sdd-docs` skill should invoke `sdd-status-analyzer` via `spawn_subagent` whenever a structured status summary is needed.
+**Verdict for `sdd-docs` status reporting reuse: Go.** Directly delegatable from `sdd-docs` or `sdd-status` skill workflows for progress analysis. Passes all three criteria. The `sdd-docs` skill should invoke `sdd-status-analyzer` via `spawn_subagent` whenever a structured status summary is needed.
 
 ---
 
@@ -1984,7 +1984,7 @@ A proposed `sdd-docs-coordinator` persona would orchestrate the full `sdd-docs` 
 **Reuse verdict for existing personas:**
 
 1. **`agents/sdd-snapshot-agent.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for snapshot creation; returns `files_written`, `notes_summary`, and `warnings`.
-2. **`agents/sdd-status-analyzer.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` / `status-sdd` for progress analysis; returns a JSON task array and plain-text summary.
+2. **`agents/sdd-status-analyzer.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` / `sdd-status` for progress analysis; returns a JSON task array and plain-text summary.
 3. **`agents/git-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for commit message linting and branch hygiene; returns a 5-field structured JSON report.
 4. **`agents/gh-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for PR status and release readiness checks; returns a 6-field structured JSON report.
 
@@ -2409,7 +2409,7 @@ structure, and integration contracts are unchanged:
 ### Context
 
 Phase 23 Workstream E requires evaluating whether existing agent personas can handle the local
-commit and remote push steps in the `sdd-status` workflow (Step 3 of `status-sdd/SKILL.md`), and
+commit and remote push steps in the `sdd-status` workflow (Step 3 of `sdd-status/SKILL.md`), and
 whether a dedicated `status-commit` persona adds value.
 
 The `sdd-status` commit pipeline is a **four-step linear workflow** within a larger skill:
@@ -2420,7 +2420,7 @@ The `sdd-status` commit pipeline is a **four-step linear workflow** within a lar
 4. **Step 3.4** — Push (`git push`), optionally followed by a PR via `github-cli`.
 
 Unlike `task-commit`, there is no hard interactive confirmation gate embedded inside Step 3. The
-user invokes `sdd-status` (or `/status-sdd`) knowing a commit will be made; the commit message
+user invokes `sdd-status` (or `/sdd-status`) knowing a commit will be made; the commit message
 may be supplied upfront or derived by the skill. The pipeline is designed for lightweight,
 in-progress checkpoints — not full-task-complete verification.
 

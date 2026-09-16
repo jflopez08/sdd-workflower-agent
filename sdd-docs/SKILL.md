@@ -264,7 +264,7 @@ Use these skills and agent personas alongside `sdd-docs` throughout the SDD life
 | [`git-workflows`](../git-workflows/SKILL.md) | Branching strategy decisions, conventional commit hygiene, and pre-merge checks at phase boundaries |
 | [`github-cli`](../github-cli/SKILL.md) | Opening PRs after task/phase commits, polling CI status, and managing GitHub releases |
 | [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) | Snapshot + rotate at phase close; archives completed phase artifacts |
-| [`status-sdd`](../status-sdd/SKILL.md) | Commit in-progress state mid-phase without full task completion |
+| [`sdd-status`](../sdd-status/SKILL.md) | Commit in-progress state mid-phase without full task completion |
 | [`task-implement`](../task-implement/SKILL.md) | Implement a single task from `tasks.md` step-by-step |
 | [`task-run`](../task-run/SKILL.md) | Full pipeline for a task — implement → verify → commit → PR |
 | [`task-verify`](../task-verify/SKILL.md) | Run verification commands for a completed task |

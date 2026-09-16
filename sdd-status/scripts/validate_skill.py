@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-validate_skill.py — Thin wrapper that validates the status-sdd skill directory.
+validate_skill.py — Thin wrapper that validates the sdd-status skill directory.
 
 Calls scripts/validate-skill.sh from the repo root and emits a JSON result:
   { "skill": "<name>", "passed": true|false, "messages": ["..."] }
@@ -20,7 +20,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 
 # Repo root is two levels above the skill root
-# (repo_root/status-sdd/scripts/validate_skill.py  →  repo_root)
+# (repo_root/sdd-status/scripts/validate_skill.py  →  repo_root)
 REPO_ROOT = SKILL_ROOT.parent
 
 VALIDATE_SCRIPT = REPO_ROOT / "scripts" / "validate-skill.sh"

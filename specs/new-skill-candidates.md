@@ -9,7 +9,7 @@
 ## Purpose
 
 This document records skill candidates surfaced during Phase 4 eval runs and quality
-review across `sdd-docs`, `rotate-phase-sdd`, and `status-sdd`. It provides a prioritised
+review across `sdd-docs`, `rotate-phase-sdd`, and `sdd-status`. It provides a prioritised
 shortlist with go/no-go rationale for each candidate.
 
 The two Phase 5 pre-approved skills (`sdd-validate`, `sdd-plan-next-phase`) are listed for
@@ -182,7 +182,7 @@ reaches 10 or more skill directories — likely Phase 9.
 > **Phase 8 Evidence (T8-10):**
 > - Eval corpus count: **7** skill directories with `evals/evals.json`
 >   (`release-prepare`, `release-run`, `rotate-phase-sdd`, `sdd-docs`, `sdd-populate-tasks`,
->   `status-sdd`, `external-references/persona-creator`)
+>   `sdd-status`, `external-references/persona-creator`)
 > - Promotion threshold: ≥ 10 skill directories
 > - Pass rate: N/A (promotion criterion is corpus size, not pass rate)
 > - Disposition: **Deferred** — 3 directories short of threshold; revisit Phase 9
@@ -199,7 +199,7 @@ format, validation commands pass, no spec documents modified without justificati
 **Gap identified:** The `task-merge` skill (SPEC-007) covers generic PR review and merge.
 However, it has no SDD-specific awareness — it does not check that the PR closes a task
 from `specs/tasks.md`, that the commit message references a task ID, or that changed
-`specs/` files are consistent with the task's Expected changes block. The `status-sdd` eval
+`specs/` files are consistent with the task's Expected changes block. The `sdd-status` eval
 case 5 reveals that feature-branch PR creation is partially supported — the skill detects
 the branch and can invoke `github-cli` — but post-creation review for SDD compliance is
 absent. Users relying only on `task-merge` may merge PRs that leave `specs/tasks.md`
@@ -225,7 +225,7 @@ rate below 85%. As of the T8-11 re-evaluation, `task-merge` has no eval corpus i
 repository — it is an external platform skill not tracked by the SDD project's CI eval gate.
 The 7 skill directories with `evals/evals.json` files (threshold reached after Phase 8:
 `release-prepare`, `release-run`, `rotate-phase-sdd`, `sdd-docs`, `sdd-populate-tasks`,
-`status-sdd`, and `external-references/persona-creator`) do not include `task-merge`.
+`sdd-status`, and `external-references/persona-creator`) do not include `task-merge`.
 Without an SDD-specific PR pass-rate signal, the promotion condition cannot be satisfied.
 The gap remains real but is partially mitigated by the existing `task-merge` + `task-verify`
 combination. Revisit when a `task-merge` eval set covering SDD PR scenarios is available —

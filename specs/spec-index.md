@@ -38,7 +38,7 @@ Use this file to quickly answer:
 |----|-----------------|--------|---------------|--------------|
 | SPEC-001 | SDD documentation creation and rotation | Maintained | Phase 1 (v1.0.0) | [`sdd-docs/SKILL.md`](../sdd-docs/SKILL.md), [`requirements.md`](requirements.md) |
 | SPEC-002 | Phase snapshot and rotation workflow | Maintained | Phase 1 (v1.0.0) | [`rotate-phase-sdd/SKILL.md`](../rotate-phase-sdd/SKILL.md) |
-| SPEC-003 | Project status update and commit | Maintained | Phase 1 (v1.0.0) | [`status-sdd/SKILL.md`](../status-sdd/SKILL.md) |
+| SPEC-003 | Project status update and commit | Maintained | Phase 1 (v1.0.0) | [`sdd-status/SKILL.md`](../sdd-status/SKILL.md) |
 | SPEC-004 | Task implementation workflow | Maintained | Phase 1 (v1.0.0) | [`task-implement/SKILL.md`](../task-implement/SKILL.md) |
 | SPEC-005 | Task verification workflow | Maintained | Phase 1 (v1.0.0) | [`task-verify/SKILL.md`](../task-verify/SKILL.md) |
 | SPEC-006 | Task commit and PR creation | Maintained | Phase 1 (v1.0.0) | [`task-commit/SKILL.md`](../task-commit/SKILL.md) |
@@ -68,7 +68,7 @@ Use this file to quickly answer:
 | SPEC-030 | Shared eval-viewer (`scripts/eval-viewer/`) | Implemented | Phase 4 (v1.4.0) | [`phases/phase-04/tasks.md`](phases/phase-04/tasks.md), [`decisions.md DEC-015`](decisions.md) |
 | SPEC-031 | CI eval gate (`.github/workflows/skill-eval.yml`, `ci-validate.sh` integration) | Implemented | Phase 4 (v1.4.0) | [`phases/phase-04/tasks.md`](phases/phase-04/tasks.md) |
 | SPEC-032 | New SDD skills (`sdd-validate`, `sdd-plan-next-phase`) | Implemented | Phase 5 (v1.5.0) | [`sdd-validate/SKILL.md`](../sdd-validate/SKILL.md), [`sdd-plan-next-phase/SKILL.md`](../sdd-plan-next-phase/SKILL.md) |
-| SPEC-033 | Subagent integration for rotate-phase-sdd and status-sdd | Implemented | Phase 5 (v1.5.0) | [`rotate-phase-sdd/SKILL.md`](../rotate-phase-sdd/SKILL.md), [`status-sdd/SKILL.md`](../status-sdd/SKILL.md), [`decisions.md DEC-017`](decisions.md) |
+| SPEC-033 | Subagent integration for rotate-phase-sdd and sdd-status | Implemented | Phase 5 (v1.5.0) | [`rotate-phase-sdd/SKILL.md`](../rotate-phase-sdd/SKILL.md), [`sdd-status/SKILL.md`](../sdd-status/SKILL.md), [`decisions.md DEC-017`](decisions.md) |
 | SPEC-035 | `release-prepare` enhancement (references/, adaptive Step 0, project detection) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-01–T6-03`](tasks.md), [`plan.md §Phase 6`](plan.md) |
 | SPEC-036 | `release-publish` enhancement (references/, corrected cleanup, language-agnostic paths) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-04–T6-05`](tasks.md), [`plan.md §Phase 6`](plan.md) |
 | SPEC-037 | `release-run` enhancement (references/, project-type context passing to subagents) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-06–T6-07`](tasks.md), [`plan.md §Phase 6`](plan.md) |
@@ -252,7 +252,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   backstop.
 - **Managed directories:**
   `git-workflows`, `go-qa`, `python-qa`, `quick-commit`, `release-notes`, `release-prepare`,
-  `release-publish`, `release-run`, `rotate-phase-sdd`, `rust-qa`, `sdd-docs`, `status-sdd`,
+  `release-publish`, `release-run`, `rotate-phase-sdd`, `rust-qa`, `sdd-docs`, `sdd-status`,
   `task-commit`, `task-implement`, `task-merge`, `task-run`, `task-verify`
 
 > **Note:** `gh-workflows/` was removed from the repository after Phase 1 and is no longer
@@ -305,14 +305,14 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 
 ---
 
-### SPEC-033: Subagent integration for `rotate-phase-sdd` and `status-sdd`
+### SPEC-033: Subagent integration for `rotate-phase-sdd` and `sdd-status`
 
 - **Status:** Implemented
 - **Summary:** Two existing SDD skills upgraded in Phase 5 to issue real `spawn_subagent`
   calls using the agent personas drafted in Phase 3:
   - **`rotate-phase-sdd`** — delegates parallel snapshot file creation to `sdd-snapshot-agent`,
     reducing sequential I/O in the phase-rotation workflow.
-  - **`status-sdd`** — delegates large task list progress analysis to `sdd-status-analyzer`,
+  - **`sdd-status`** — delegates large task list progress analysis to `sdd-status-analyzer`,
     returning a structured summary (completed / in-progress / blocked counts).
 - **Current State:** Both skills updated in Phase 5 (v1.5.0). Subagent calls documented in
   the per-skill `references/subagent-guide.md` companion files.

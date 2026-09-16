@@ -1,6 +1,6 @@
-# status-sdd — Eval Schemas
+# sdd-status — Eval Schemas
 
-This document defines the JSON schemas used by the `status-sdd` eval system.
+This document defines the JSON schemas used by the `sdd-status` eval system.
 
 ## Contents
 
@@ -11,8 +11,8 @@ This document defines the JSON schemas used by the `status-sdd` eval system.
 
 ## evals.json
 
-Defines the functional eval cases for the `status-sdd` skill. Located at
-`status-sdd/evals/evals.json`.
+Defines the functional eval cases for the `sdd-status` skill. Located at
+`sdd-status/evals/evals.json`.
 
 Each entry represents a single prompt-based test case with expected behaviors that the
 grader checks against the actual model output.
@@ -72,8 +72,8 @@ See `references/testing-workflow.md` for how to run eval cases end-to-end.
 
 ## train.json
 
-Defines trigger-classification examples for the `status-sdd` skill. Located at
-`status-sdd/evals/train.json`.
+Defines trigger-classification examples for the `sdd-status` skill. Located at
+`sdd-status/evals/train.json`.
 
 Each entry is a query/trigger pair used to test whether the skill activates on the right
 prompts and stays silent on unrelated ones. This exercises the `description` field in the
@@ -100,7 +100,7 @@ SKILL.md frontmatter.
 ```json
 [
   {
-    "query": "/status-sdd",
+    "query": "/sdd-status",
     "trigger": true
   },
   {
@@ -120,14 +120,14 @@ SKILL.md frontmatter.
 
 **Trigger examples (should activate the skill):**
 
-- `"/status-sdd"`
+- `"/sdd-status"`
 - `"Update the project status and commit progress"`
 - `"Sync SDD docs and push a status commit"`
 - `"Commit my SDD progress with a status update"`
 - `"I finished a couple of steps on T3-04 — update tasks.md and push a progress checkpoint"`
 - `"Mark T4-02 as in-progress, update CHANGELOG, and commit"`
 - `"Push a status snapshot so the team can see where we are"`
-- `"/status-sdd \"feat(api): partial T3-07 — endpoint wired, tests pending\""`
+- `"/sdd-status \"feat(api): partial T3-07 — endpoint wired, tests pending\""`
 
 **Non-trigger examples (should not activate the skill):**
 
@@ -144,8 +144,8 @@ SKILL.md frontmatter.
 ```bash
 cd ~/.bob/skills
 python -m skill-creator.scripts.run_loop \
-  --skill-path status-sdd \
-  --eval-set status-sdd/evals/train.json \
+  --skill-path sdd-status \
+  --eval-set sdd-status/evals/train.json \
   --max-iterations 5
 ```
 

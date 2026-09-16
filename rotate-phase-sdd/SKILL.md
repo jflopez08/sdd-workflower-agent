@@ -193,7 +193,7 @@ Changelog updated: CHANGELOG.md
 Next steps:
   - Populate specs/tasks.md with Phase NN+1 tasks from specs/plan.md
   - Update specs/validation.md with Phase NN+1 acceptance criteria
-  - Run /status-sdd when tasks are added
+  - Run /sdd-status when tasks are added
 ```
 
 ---
@@ -216,7 +216,7 @@ Next steps:
 | Skill | When to invoke |
 |-------|---------------|
 | [`sdd-docs`](../sdd-docs/SKILL.md) | Understand or set up the full SDD document layout |
-| [`status-sdd`](../status-sdd/SKILL.md) | Commit in-progress state mid-phase without rotating |
+| [`sdd-status`](../sdd-status/SKILL.md) | Commit in-progress state mid-phase without rotating |
 | [`task-implement`](../task-implement/SKILL.md) | Implement remaining tasks before rotation |
 | [`task-run`](../task-run/SKILL.md) | Full pipeline (implement → verify → commit → PR) for a task |
 | [`release-prepare`](../release-prepare/SKILL.md) | Draft `RELEASE_NOTES.md` before tagging at rotation |

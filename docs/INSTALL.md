@@ -219,7 +219,7 @@ bash install.sh
 | `sdd-plan-next-phase`  | Draft the next phase section in `specs/plan.md` from current exit status |
 | `sdd-populate-tasks`   | Generate `specs/tasks.md` task blocks from a phase plan in `specs/plan.md` |
 | `sdd-validate`         | Validate `specs/` documents against structural rules in `constitution.md` |
-| `status-sdd`           | Update project status, commit progress, sync SDD documentation          |
+| `sdd-status`           | Update project status, commit progress, sync SDD documentation          |
 | `task-commit`          | Commit and push a completed `tasks.md` task, open a PR                  |
 | `task-implement`       | Implement a task from `tasks.md` step by step                           |
 | `task-merge`           | Review and merge a PR created by `task-run` or `task-commit`            |
@@ -263,7 +263,7 @@ To remove all installed skills and agents:
 # Remove all sdd-workflow skills
 for skill in git-workflows go-qa python-qa quick-commit release-notes \
              release-prepare release-publish release-run rotate-phase-sdd \
-             rust-qa sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-validate status-sdd \
+             rust-qa sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-validate sdd-status \
              task-commit task-implement task-merge task-run task-verify; do
   rm -rf "${HOME}/.bob/skills/${skill}"
   echo "Removed: ${skill}"
@@ -280,7 +280,7 @@ done
 $skills = @(
     "git-workflows", "go-qa", "python-qa", "quick-commit", "release-notes",
     "release-prepare", "release-publish", "release-run", "rotate-phase-sdd",
-    "rust-qa", "sdd-docs", "sdd-plan-next-phase", "sdd-populate-tasks", "sdd-validate", "status-sdd",
+    "rust-qa", "sdd-docs", "sdd-plan-next-phase", "sdd-populate-tasks", "sdd-validate", "sdd-status",
     "task-commit", "task-implement", "task-merge", "task-run", "task-verify"
 )
 foreach ($skill in $skills) {

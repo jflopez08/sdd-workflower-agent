@@ -11,7 +11,7 @@ to invoke each relative to the SDD lifecycle.
 |-------|-------------------|---------------|
 | [`sdd-docs`](../../sdd-docs/SKILL.md) | "set up SDD docs", "create plan.md", "initialize spec-driven workspace" | Project start — create the `specs/` layout and core documents |
 | [`rotate-phase-sdd`](../../rotate-phase-sdd/SKILL.md) | "rotate phase", "close phase", "snapshot and rotate" | At phase close — freeze artifacts into `specs/phases/phase-XX/`, clear root files, update CHANGELOG |
-| [`status-sdd`](../../status-sdd/SKILL.md) | "status commit", "mid-phase commit", "checkpoint" | Mid-phase — commit in-progress state without full task completion |
+| [`sdd-status`](../../sdd-status/SKILL.md) | "status commit", "mid-phase commit", "checkpoint" | Mid-phase — commit in-progress state without full task completion |
 
 ---
 
@@ -60,7 +60,7 @@ Active phase
   ├─► task-verify                   verify only
   ├─► task-commit                   commit only
   ├─► task-merge                    merge PR
-  └─► status-sdd                   mid-phase status checkpoint commit
+  └─► sdd-status                   mid-phase status checkpoint commit
 
 Phase close
   └─► rotate-phase-sdd             snapshot + rotate + optional release
@@ -85,7 +85,7 @@ Miscellaneous
 | Just want to run tests after coding | `task-verify` |
 | Committing without running tests first | `task-commit` |
 | Merging a feature branch | `task-merge` |
-| Saving mid-phase progress without closing the phase | `status-sdd` |
+| Saving mid-phase progress without closing the phase | `sdd-status` |
 | Closing a phase and starting the next | `rotate-phase-sdd` |
 | Tagging and publishing a version | `release-publish` or `release-run` |
 | Ad-hoc doc fix, no PR needed | `quick-commit` |

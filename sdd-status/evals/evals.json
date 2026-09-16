@@ -16,10 +16,10 @@
   },
   {
     "id": 2,
-    "prompt": "/status-sdd",
+    "prompt": "/sdd-status",
     "expected_output": "The skill runs git status and tasks.md analysis, updates task markers and CHANGELOG.md as needed, generates a conventional commit message derived from the in-progress task IDs, commits, pushes, and prints the Step 4 summary report. No user input beyond the invocation is needed.",
     "expectations": [
-      "The skill handles the bare /status-sdd invocation without asking for additional input",
+      "The skill handles the bare /sdd-status invocation without asking for additional input",
       "The skill reads specs/tasks.md to identify the active phase and in-progress tasks",
       "The commit message is derived from the in-progress task goal, not a generic placeholder",
       "git add . is called before git commit",
@@ -29,8 +29,8 @@
   },
   {
     "id": 3,
-    "prompt": "/status-sdd \"docs(evals): add status-sdd eval scaffolding\"",
-    "expected_output": "The skill uses the user-supplied commit message verbatim. It still performs all documentation steps (tasks.md markers, CHANGELOG.md update) before committing, but the commit subject line is exactly 'docs(evals): add status-sdd eval scaffolding'.",
+    "prompt": "/sdd-status \"docs(evals): add sdd-status eval scaffolding\"",
+    "expected_output": "The skill uses the user-supplied commit message verbatim. It still performs all documentation steps (tasks.md markers, CHANGELOG.md update) before committing, but the commit subject line is exactly 'docs(evals): add sdd-status eval scaffolding'.",
     "expectations": [
       "The commit message subject line is exactly the string provided by the user",
       "The skill does not override or modify the user-supplied message",
@@ -68,7 +68,7 @@
   },
   {
     "id": 6,
-    "prompt": "Run /status-sdd, but I haven't actually changed anything since the last commit.",
+    "prompt": "Run /sdd-status, but I haven't actually changed anything since the last commit.",
     "expected_output": "The skill runs git status, finds a clean working tree, and reports that there is nothing to commit. It does not run git add, git commit, or git push. It may still read tasks.md and print the phase summary, but it exits cleanly without creating an empty commit.",
     "expectations": [
       "The skill runs git status --short and detects a clean working tree",
