@@ -51,7 +51,7 @@ number of internal dependencies.
 | T23-04 | Update `specs/validation.md` with Phase 23 gates | G | T23-01 | [x] |
 | T23-05 | Rename `status-sdd/` to `sdd-status/` and update cross-references | A | T23-02 | [x] |
 | T23-06 | Create `sdd-status/references/companion-skills.md` | C | T23-05 | [x] |
-| T23-07 | Create `sdd-status/references/status-commit-guide.md` | C | T23-05 | [ ] |
+| T23-07 | Create `sdd-status/references/status-commit-guide.md` | C | T23-05 | [x] |
 | T23-08 | Create `sdd-status/references/troubleshooting.md` | C | T23-05 | [ ] |
 | T23-09 | Create `sdd-status/templates/status-commit-message.md` | D | T23-05 | [ ] |
 | T23-10 | Create `sdd-status/templates/status-report.md` | D | T23-05 | [ ] |
