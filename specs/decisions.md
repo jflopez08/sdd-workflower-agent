@@ -2396,3 +2396,181 @@ structure, and integration contracts are unchanged:
   occurrences are noted in T23-05's execution log.
 - After T23-05 merges, `status-sdd` has no active references and the rename is complete.
 - `specs/spec-index.md` is updated in T23-05 to reflect the new skill name.
+
+---
+
+## DEC-038: `sdd-status` persona reuse evaluation — status-commit delegate strategy
+
+- **Date:** Phase 23 (Workstream E)
+- **Status:** Accepted
+- **Scope:** Architecture — agent persona evaluation for `sdd-status` pipeline
+- **Related Docs:** [`plan.md §Phase 23 Workstream E`](plan.md), [`tasks.md T23-03`](tasks.md), [`tasks.md T23-16`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-026`](#dec-026-persona-architecture-decision--two-focused-gitgh-personas), [`DEC-036`](#dec-036-sdd-validate-persona-reuse-evaluation--validation-reporter-delegate-strategy)
+
+### Context
+
+Phase 23 Workstream E requires evaluating whether existing agent personas can handle the local
+commit and remote push steps in the `sdd-status` workflow (Step 3 of `status-sdd/SKILL.md`), and
+whether a dedicated `status-commit` persona adds value.
+
+The `sdd-status` commit pipeline is a **four-step linear workflow** within a larger skill:
+
+1. **Step 3.1** — Stage all pending changes (`git add .`).
+2. **Step 3.2** — Generate or accept a conventional commit message.
+3. **Step 3.3** — Commit (`git commit -m "<message>"`).
+4. **Step 3.4** — Push (`git push`), optionally followed by a PR via `github-cli`.
+
+Unlike `task-commit`, there is no hard interactive confirmation gate embedded inside Step 3. The
+user invokes `sdd-status` (or `/status-sdd`) knowing a commit will be made; the commit message
+may be supplied upfront or derived by the skill. The pipeline is designed for lightweight,
+in-progress checkpoints — not full-task-complete verification.
+
+Candidate personas evaluated (as specified in T23-03):
+
+- `agents/git-workflows-runner.yaml` — headless local Git hygiene
+- `agents/gh-workflows-runner.yaml` — headless GitHub remote operations
+
+The DEC-017 three-criterion framework is applied to each candidate:
+
+1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
+2. **Context size savings** — does offloading save meaningful context tokens?
+3. **Idempotency** — is re-running the delegated operation safe?
+
+Additionally, a new `agents/status-commit-agent.yaml` persona is evaluated against the
+DEC-017 prerequisite criteria: **distinct role, distinct tool set, and distinct output schema**.
+
+---
+
+### Evaluation
+
+#### `agents/git-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable to `sdd-status` commit steps — `git-workflows-runner` is a read-only check-only persona. It runs `validate_commit.sh` and `clean_branches.sh --dry-run`; it cannot stage files, write a commit, or push. Using it as a pre-commit lint delegate before Step 3.3 would add a subagent round-trip without providing the actual commit side-effect. The benefit of context isolation applies only when the subagent performs the write — not when it audits before a write that must still happen inline. |
+| Context size savings | ❌ Minimal. The `sdd-status` commit step is short (three `execute_command` calls: `git add`, `git commit`, `git push`). The output volume of these commands is not large enough to justify a separate subagent context. `quick-commit-agent` already encapsulates commit-subject validation internally when called by `task-commit`; if `sdd-status` were to reuse it, the same savings would apply — but `git-workflows-runner` is not `quick-commit-agent`. |
+| Idempotency | ✅ Pass — `git-workflows-runner` is read-only; all its operations are inherently idempotent. However, idempotency alone does not justify delegation when isolation benefit and context savings are both absent. |
+
+**Verdict: No-go.** `git-workflows-runner` is scoped to local Git hygiene checks and is
+explicitly forbidden from writing, staging, committing, or pushing. It cannot fulfil any step in
+the `sdd-status` commit sub-workflow. Adding it as a pre-commit lint gate would be redundant:
+`sdd-status` already validates the commit message format inline, and the checkpoint-style nature
+of the skill makes a blocking validation pass unnecessary overhead. This is consistent with the
+same verdict reached in DEC-030, DEC-033, DEC-034, DEC-035, and DEC-036 for this persona.
+
+---
+
+#### `agents/gh-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable — `gh-workflows-runner` is an explicitly read-only remote status reporter. It cannot push code, create branches, or issue a `git push` equivalent. The only post-push GitHub action in `sdd-status` is optionally opening a PR via `github-cli`, which is an inline tool call, not a GitHub monitoring query. |
+| Context size savings | ❌ None. The `sdd-status` skill does not perform PR audits, CI run checks, or release readiness queries during a status commit. None of `gh-workflows-runner`'s six output fields (`open_prs`, `failing_workflows`, `issue_backlog_health`, `release_readiness`, `blocking_issues`, `recommendations`) map to any step in the `sdd-status` workflow. |
+| Idempotency | ✅ Pass — read-only operations are inherently idempotent. Again, idempotency alone does not justify delegation when there is no overlap with the skill workflow. |
+
+**Verdict: No-go.** `gh-workflows-runner` is entirely out of scope for the `sdd-status` commit
+pipeline. It monitors the remote repository state but cannot perform any write operation that
+`sdd-status` requires. This is consistent with DEC-033, DEC-034, DEC-035, and DEC-036.
+
+---
+
+#### Proposed `agents/status-commit-agent.yaml`
+
+A new persona would be responsible for accepting a staged file list, a commit message (or summary
+for generation), and a branch name, then performing the `git add` + `git commit` + `git push`
+sequence on behalf of the `sdd-status` skill.
+
+Evaluation against DEC-017 prerequisites (distinct role, distinct tool set, distinct output
+schema) and the three delegation criteria:
+
+**Distinct role assessment:**
+
+`quick-commit-agent` already performs exactly this job: it accepts `branch`, `staged_files`, and
+`change_summary`; generates or validates a conventional commit subject; runs `git add`, `git
+commit`, and `git push`; and returns a four-field structured result. A `status-commit-agent`
+would be functionally identical. The only candidate differentiator is that `sdd-status` commits
+are in-progress checkpoints rather than task-complete commits — but this distinction is a
+semantic labeling concern, not a role boundary. The underlying Git operations are identical.
+**No distinct role.**
+
+**Distinct tool set assessment:**
+
+Both `quick-commit-agent` and a hypothetical `status-commit-agent` require only `execute` tools
+for `git add`, `git commit`, `git push`, and `git log`. There is no tool group or capability
+that a status-commit persona would need that `quick-commit-agent` does not already have.
+**No distinct tool set.**
+
+**Distinct output schema assessment:**
+
+`quick-commit-agent` returns `commit_sha`, `pushed_branch`, `push_outcome`, and `error` — exactly
+the four fields `sdd-status` would need to construct its Step 4 report. No additional schema
+fields are needed for a status-commit context; the same four fields suffice.
+**No distinct output schema.**
+
+**Delegation criteria:**
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Conditional pass — delegating `git add` + `git commit` + `git push` to a headless agent does isolate the commit side-effects from the parent context. However, `quick-commit-agent` already provides this isolation with an identical interface. A new persona would duplicate `quick-commit-agent` rather than provide new isolation value. |
+| Context size savings | ✅ Conditional pass — offloading the three git commands keeps the parent free from intermediate command output. Again, `quick-commit-agent` already provides this. A new persona offers no additional savings. |
+| Idempotency | ✅ Pass — the same atomic commit-then-push pattern applies. Push failures leave the commit in a recoverable local state; re-running is safe. `quick-commit-agent`'s non-fast-forward guard already handles this correctly. |
+
+**Verdict: No-go.** A `status-commit-agent` persona fails the three DEC-017 preconditions
+(distinct role, distinct tool set, distinct output schema) because `agents/quick-commit-agent.yaml`
+already covers the identical operation. Creating a second persona for the same job would produce
+an unmaintainable duplicate. If `sdd-status` chooses to delegate Steps 3.1–3.4 to a subagent,
+it SHOULD reuse `quick-commit-agent` directly (following the DEC-017 delegation conditions) rather
+than introducing a new persona. Task T23-16 is **marked N/A**.
+
+---
+
+### Decision
+
+**Reuse verdict for existing personas:**
+
+1. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and
+   branch-audit scope does not overlap with any write step in the `sdd-status` commit pipeline.
+   Adding it as a pre-commit lint gate is redundant and adds subagent overhead with no benefit.
+
+2. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Remote GitHub monitoring operations
+   are entirely out of scope for a local status-commit workflow.
+
+**Reuse verdict for `agents/quick-commit-agent.yaml`:**
+
+3. **`agents/quick-commit-agent.yaml`** — ✅ **Optional reuse for Steps 3.1–3.4 (stage + commit
+   + push).** The `sdd-status` skill MAY delegate these steps to `quick-commit-agent` via
+   `spawn_subagent` when: (a) the commit message has been determined (generated or user-supplied),
+   and (b) the staged files are known. This delegation is **optional**: the three git commands are
+   short enough to execute inline without meaningful context inflation. Skill authors implementing
+   `sdd-status/SKILL.md` (T23-14) may document this as an optional optimization.
+
+**New persona verdict:** ❌ **No-go for `agents/status-commit-agent.yaml`.** The persona fails
+all three DEC-017 preconditions. `quick-commit-agent` already covers the role, tool set, and
+output schema without modification. Task T23-16 is **marked N/A**.
+
+### Alternatives Considered
+
+- **Reuse `git-workflows-runner` as a pre-commit validation gate** — Rejected. `sdd-status`
+  validates commit message format inline; the checkpoint nature of the skill makes a blocking
+  external validation pass unnecessary overhead with no context savings.
+- **Reuse `gh-workflows-runner` to verify remote push succeeded** — Rejected. Post-push remote
+  state verification is outside the scope of a status-commit workflow. `git push` exit codes
+  provide sufficient success/failure signal inline.
+- **New `status-commit-agent` with a lighter input schema than `quick-commit-agent`** — Rejected.
+  A lighter schema would reduce input flexibility without eliminating the functional duplication.
+  `quick-commit-agent`'s optional `confirmed_main_push` field does not add overhead for the typical
+  `sdd-status` feature-branch case.
+- **New `status-commit-agent` with in-progress commit conventions baked in** — Rejected. Commit
+  message conventions are configuration, not architecture. Encoding them in a persona instead of
+  in `sdd-status/references/` creates a separate maintenance surface with no runtime benefit.
+
+### Consequences
+
+- Task T23-16 (`agents/status-commit-agent.yaml`) is **N/A** — no new status-commit persona will
+  be created.
+- `sdd-status/SKILL.md` (T23-14) MAY document an optional subagent delegation of Steps 3.1–3.4
+  to `agents/quick-commit-agent.yaml`, following DEC-017 delegation conditions and DEC-030's
+  established precedent for `task-commit`.
+- `sdd-status/references/companion-skills.md` (T23-06) SHOULD document `quick-commit-agent` as
+  an optional delegation target for the commit sub-steps, alongside the rationale for why
+  `git-workflows-runner` and `gh-workflows-runner` are not delegation targets.
+- No new agent persona files are created as part of this decision.
