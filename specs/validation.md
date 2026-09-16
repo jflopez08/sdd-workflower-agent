@@ -1,10 +1,10 @@
-# Validation — Phase 22: `sdd-validate` Skill Enhancement
+# Validation — Phase 23: `status-sdd` → `sdd-status` Rename & Enhancement
 
-**Phase:** 22 — `sdd-validate` Skill Enhancement
+**Phase:** 23 — `status-sdd` → `sdd-status` Rename & Enhancement
 **Status:** 🔲 In Progress
-**Target tag:** v1.18.4
+**Target tag:** v1.18.5
 
-> **Phase 21 validation** is archived at [`specs/phases/phase-21/validation.md`](phases/phase-21/validation.md).
+> **Phase 22 validation** is archived at [`specs/phases/phase-22/validation.md`](phases/phase-22/validation.md).
 
 ---
 
@@ -12,26 +12,37 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `sdd-validate/references/companion-skills.md` exists | T22-01 | ✅ Yes | [ ] | `test -f sdd-validate/references/companion-skills.md && echo pass` |
-| `sdd-validate/references/validation-rules.md` exists | T22-02 | ✅ Yes | [ ] | `test -f sdd-validate/references/validation-rules.md && echo pass` |
-| `sdd-validate/references/troubleshooting.md` exists | T22-03 | ✅ Yes | [ ] | `test -f sdd-validate/references/troubleshooting.md && echo pass` |
-| `sdd-validate/templates/validation-report.md` exists | T22-04 | ✅ Yes | [ ] | `test -f sdd-validate/templates/validation-report.md && echo pass` |
-| `sdd-validate/templates/fix-checklist.md` exists | T22-05 | ✅ Yes | [ ] | `test -f sdd-validate/templates/fix-checklist.md && echo pass` |
-| `sdd-validate/evals/train.json` contains ≥ 20 entries | T22-06 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-validate/evals/train.json')); sys.exit(0 if len(d)>=20 else 1)"` |
-| `sdd-validate/eval-viewer/` directory exists | T22-07 | ✅ Yes | [ ] | `test -d sdd-validate/eval-viewer && echo pass` |
-| `sdd-validate/scripts/validate_skill.py` passes | T22-08 | ✅ Yes | [ ] | `python3 sdd-validate/scripts/validate_skill.py` |
-| `specs/tasks.md` contains T22-01 through T22-18 | T22-09 | ✅ Yes | [x] | `grep -q "T22-18" specs/tasks.md && echo pass` |
-| DEC-036 recorded in `specs/decisions.md` | T22-10 | ✅ Yes | [x] | `grep -q "DEC-036" specs/decisions.md && echo pass` |
-| DEC-036 contains the T22-11 persona verdict | T22-11 | ✅ Yes | [x] | `grep -q "Verdict for T22-11" specs/decisions.md && echo pass` |
-| `specs/validation.md` contains Phase 22 gates | T22-12 | ✅ Yes | [ ] | `grep -q "T22-12" specs/validation.md && echo pass` |
-| `sdd-validate/SKILL.md` passes CI validation and has required sections | T22-13 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh && grep -q "Companion Skills" sdd-validate/SKILL.md` |
-| `sdd-validate/SKILL.md` version is `"1.18.4"` | T22-13 | ✅ Yes | [ ] | `grep -q '"1.18.4"' sdd-validate/SKILL.md && echo pass` |
-| `sdd-validate/evals/evals.json` contains exactly 6 prompts | T22-14 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-validate/evals/evals.json')); sys.exit(0 if len(d)==6 else 1)"` |
-| `scripts/ci-validate.sh` references `sdd-validate` | T22-16 | ✅ Yes | [ ] | `grep -q "sdd-validate" scripts/ci-validate.sh && echo pass` |
-| `specs/spec-index.md` contains SPEC-115 through SPEC-119 | T22-17 | ✅ Yes | [ ] | `grep "^| SPEC-11[5-9]" specs/spec-index.md \| wc -l \| awk '{print ($1==5)}'` |
-| `specs/phases/phase-22/` snapshot contains required files | T22-18 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-22/$f" \|\| exit 1; done && echo pass` |
-| `v1.18.4` tag exists | T22-18 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.18.4$" && echo pass` |
-| GitHub release `v1.18.4` visible | T22-18 | ✅ Yes | [ ] | `gh release view v1.18.4 --json tagName -q .tagName` |
+| `specs/tasks.md` contains T23-01 through T23-19 | T23-01 | ✅ Yes | [ ] | `grep -q "T23-19" specs/tasks.md && echo pass` |
+| DEC-037 recorded in `specs/decisions.md` | T23-02 | ✅ Yes | [ ] | `grep -q "DEC-037" specs/decisions.md && echo pass` |
+| DEC-037 maps `status-sdd` to `sdd-status` with no-behavior-change scope | T23-02 | ✅ Yes | [ ] | `grep -q "status-sdd" specs/decisions.md && grep -q "sdd-status" specs/decisions.md && echo pass` |
+| DEC-038 recorded in `specs/decisions.md` | T23-03 | ✅ Yes | [ ] | `grep -q "DEC-038" specs/decisions.md && echo pass` |
+| DEC-038 contains explicit verdict on new persona | T23-03 | ✅ Yes | [ ] | `grep -q "T23-16" specs/decisions.md && echo pass` |
+| `specs/validation.md` contains Phase 23 gates | T23-04 | ✅ Yes | [ ] | `grep -q "T23-04" specs/validation.md && echo pass` |
+| `sdd-status/` directory exists and `status-sdd/` does not | T23-05 | ✅ Yes | [ ] | `test -d sdd-status && test ! -d status-sdd && echo pass` |
+| `sdd-status/SKILL.md` frontmatter `name` is `sdd-status` | T23-05 | ✅ Yes | [ ] | `grep -q "^name: sdd-status$" sdd-status/SKILL.md && echo pass` |
+| `sdd-status/SKILL.md` contains `/sdd-status` trigger phrase | T23-05 | ✅ Yes | [ ] | `grep -q "/sdd-status" sdd-status/SKILL.md && echo pass` |
+| No stale active `status-sdd` references outside frozen history | T23-05 | ✅ Yes | [ ] | `grep -rL "phase-" . --include="*.md" --include="*.sh" --include="*.yaml" \| xargs grep -l "status-sdd" 2>/dev/null \| grep -v "specs/decisions.md" \| grep -v "specs/phases/" \| wc -l \| awk '{exit ($1>0)}'  && echo pass` |
+| `sdd-status/references/companion-skills.md` exists | T23-06 | ✅ Yes | [ ] | `test -f sdd-status/references/companion-skills.md && echo pass` |
+| `sdd-status/references/status-commit-guide.md` exists | T23-07 | ✅ Yes | [ ] | `test -f sdd-status/references/status-commit-guide.md && echo pass` |
+| `sdd-status/references/troubleshooting.md` exists | T23-08 | ✅ Yes | [ ] | `test -f sdd-status/references/troubleshooting.md && echo pass` |
+| `sdd-status/templates/status-commit-message.md` exists | T23-09 | ✅ Yes | [ ] | `test -f sdd-status/templates/status-commit-message.md && echo pass` |
+| `sdd-status/templates/status-report.md` exists | T23-10 | ✅ Yes | [ ] | `test -f sdd-status/templates/status-report.md && echo pass` |
+| `sdd-status/evals/train.json` contains ≥ 20 entries | T23-11 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-status/evals/train.json')); sys.exit(0 if len(d)>=20 else 1)"` |
+| `sdd-status/eval-viewer/` directory exists | T23-12 | ✅ Yes | [ ] | `test -d sdd-status/eval-viewer && echo pass` |
+| `sdd-status/scripts/validate_skill.py` passes | T23-13 | ✅ Yes | [ ] | `python3 sdd-status/scripts/validate_skill.py` |
+| `sdd-status/SKILL.md` `name` is `sdd-status` | T23-14 | ✅ Yes | [ ] | `grep -q "^name: sdd-status$" sdd-status/SKILL.md && echo pass` |
+| `sdd-status/SKILL.md` version is `"1.18.5"` | T23-14 | ✅ Yes | [ ] | `grep -q '"1.18.5"' sdd-status/SKILL.md && echo pass` |
+| `sdd-status/SKILL.md` contains **Companion Skills** section | T23-14 | ✅ Yes | [ ] | `grep -q "Companion Skills" sdd-status/SKILL.md && echo pass` |
+| `sdd-status/scripts/validate_skill.py` passes after SKILL.md rewrite | T23-14 | ✅ Yes | [ ] | `python3 sdd-status/scripts/validate_skill.py` |
+| `sdd-status/evals/evals.json` contains exactly 6 prompts | T23-15 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-status/evals/evals.json')); sys.exit(0 if len(d)==6 else 1)"` |
+| `scripts/ci-validate.sh` references `sdd-status` | T23-17 | ✅ Yes | [ ] | `grep -q "sdd-status" scripts/ci-validate.sh && echo pass` |
+| `scripts/ci-validate.sh` does not reference `status-sdd` | T23-17 | ✅ Yes | [ ] | `grep -qv "status-sdd" scripts/ci-validate.sh && echo pass` |
+| `scripts/ci-validate.sh` passes without new warnings | T23-17 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh` |
+| `specs/spec-index.md` contains SPEC-120 through SPEC-124 | T23-18 | ✅ Yes | [ ] | `grep -c "^| SPEC-12[0-4]" specs/spec-index.md \| awk '{exit ($1!=5)}' && echo pass` |
+| SPEC-003 in `specs/spec-index.md` references `sdd-status/` | T23-18 | ✅ Yes | [ ] | `grep "SPEC-003" specs/spec-index.md \| grep -q "sdd-status" && echo pass` |
+| `specs/phases/phase-23/` snapshot contains required files | T23-19 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-23/$f" \|\| exit 1; done && echo pass` |
+| `v1.18.5` tag exists | T23-19 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.18.5$" && echo pass` |
+| GitHub release `v1.18.5` visible | T23-19 | ✅ Yes | [ ] | `gh release view v1.18.5 --json tagName -q .tagName` |
 
 ---
 
@@ -39,13 +50,13 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `agents/sdd-validate-reporter.yaml` exists (only if DEC-036 warrants) | T22-15 | ⬜ Conditional | ✅ N/A — DEC-036 no-go | `grep -q "Verdict for T22-15" specs/decisions.md && echo pass` |
+| `agents/status-commit-agent.yaml` exists (only if DEC-038 warrants) | T23-16 | ⬜ Conditional | ✅ N/A — DEC-038 no-go | `grep -q "T23-16" specs/decisions.md && echo pass` |
 
 ---
 
 ## Merge Readiness Checklist
 
-- [x] All required Phase 22 validation gates pass.
-- [x] Phase 22 snapshot committed to `specs/phases/phase-22/`.
-- [x] `CHANGELOG.md` updated with Phase 22 entries.
-- [x] `v1.18.4` tag published and GitHub release visible.
+- [ ] All required Phase 23 validation gates pass.
+- [ ] Phase 23 snapshot committed to `specs/phases/phase-23/`.
+- [ ] `CHANGELOG.md` updated with Phase 23 entries.
+- [ ] `v1.18.5` tag published and GitHub release visible.
