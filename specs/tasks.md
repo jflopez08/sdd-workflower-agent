@@ -57,7 +57,7 @@ number of internal dependencies.
 | T23-10 | Create `sdd-status/templates/status-report.md` | D | T23-05 | [x] |
 | T23-11 | Create `sdd-status/evals/train.json` (≥ 20 entries) | F | T23-05 | [x] |
 | T23-12 | Copy shared eval viewer into `sdd-status/eval-viewer/` | F | T23-05 | [x] |
-| T23-13 | Create or migrate `sdd-status/scripts/validate_skill.py` | F | T23-05 | [ ] |
+| T23-13 | Create or migrate `sdd-status/scripts/validate_skill.py` | F | T23-05 | [x] |
 | T23-14 | Rewrite `sdd-status/SKILL.md` (v1.18.5) | B | T23-05 – T23-08 | [ ] |
 | T23-15 | Create `sdd-status/evals/evals.json` (6 prompts) | F | T23-14 | [ ] |
 | T23-16 | Author a status-commit persona if DEC-038 warrants | E | T23-03, T23-05 | [ ] |

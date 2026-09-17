@@ -29,7 +29,7 @@
 | `sdd-status/templates/status-report.md` exists | T23-10 | ✅ Yes | [x] | `test -f sdd-status/templates/status-report.md && echo pass` |
 | `sdd-status/evals/train.json` contains ≥ 20 entries | T23-11 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-status/evals/train.json')); sys.exit(0 if len(d)>=20 else 1)"` |
 | `sdd-status/eval-viewer/` directory exists | T23-12 | ✅ Yes | [ ] | `test -d sdd-status/eval-viewer && echo pass` |
-| `sdd-status/scripts/validate_skill.py` passes | T23-13 | ✅ Yes | [ ] | `python3 sdd-status/scripts/validate_skill.py` |
+| `sdd-status/scripts/validate_skill.py` passes | T23-13 | ✅ Yes | [x] | `python3 sdd-status/scripts/validate_skill.py` |
 | `sdd-status/SKILL.md` `name` is `sdd-status` | T23-14 | ✅ Yes | [ ] | `grep -q "^name: sdd-status$" sdd-status/SKILL.md && echo pass` |
 | `sdd-status/SKILL.md` version is `"1.18.5"` | T23-14 | ✅ Yes | [ ] | `grep -q '"1.18.5"' sdd-status/SKILL.md && echo pass` |
 | `sdd-status/SKILL.md` contains **Companion Skills** section | T23-14 | ✅ Yes | [ ] | `grep -q "Companion Skills" sdd-status/SKILL.md && echo pass` |
