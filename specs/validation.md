@@ -38,8 +38,8 @@
 | `scripts/ci-validate.sh` references `sdd-status` | T23-17 | ✅ Yes | [x] | `grep -q "sdd-status" scripts/ci-validate.sh && echo pass` |
 | `scripts/ci-validate.sh` does not reference `status-sdd` | T23-17 | ✅ Yes | [x] | `grep -qv "status-sdd" scripts/ci-validate.sh && echo pass` |
 | `scripts/ci-validate.sh` passes without new warnings | T23-17 | ✅ Yes | [x] | `bash scripts/ci-validate.sh` |
-| `specs/spec-index.md` contains SPEC-120 through SPEC-124 | T23-18 | ✅ Yes | [ ] | `grep -c "^| SPEC-12[0-4]" specs/spec-index.md \| awk '{exit ($1!=5)}' && echo pass` |
-| SPEC-003 in `specs/spec-index.md` references `sdd-status/` | T23-18 | ✅ Yes | [ ] | `grep "SPEC-003" specs/spec-index.md \| grep -q "sdd-status" && echo pass` |
+| `specs/spec-index.md` contains SPEC-120 through SPEC-124 | T23-18 | ✅ Yes | [x] | `grep -c "^| SPEC-12[0-4]" specs/spec-index.md \| awk '{exit ($1!=5)}' && echo pass` |
+| SPEC-003 in `specs/spec-index.md` references `sdd-status/` | T23-18 | ✅ Yes | [x] | `grep "SPEC-003" specs/spec-index.md \| grep -q "sdd-status" && echo pass` |
 | `specs/phases/phase-23/` snapshot contains required files | T23-19 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-23/$f" \|\| exit 1; done && echo pass` |
 | `v1.18.5` tag exists | T23-19 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.18.5$" && echo pass` |
 | GitHub release `v1.18.5` visible | T23-19 | ✅ Yes | [ ] | `gh release view v1.18.5 --json tagName -q .tagName` |

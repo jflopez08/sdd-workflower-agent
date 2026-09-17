@@ -62,7 +62,7 @@ number of internal dependencies.
 | T23-15 | Create `sdd-status/evals/evals.json` (6 prompts) | F | T23-14 | [x] |
 | T23-16 | Author a status-commit persona if DEC-038 warrants | E | T23-03, T23-05 | [x] |
 | T23-17 | Update `scripts/ci-validate.sh` for `sdd-status` | F | T23-11, T23-13, T23-15 | [x] |
-| T23-18 | Update `specs/spec-index.md` (SPEC-120–SPEC-124 and SPEC-003) | G | T23-05 – T23-17 | [ ] |
+| T23-18 | Update `specs/spec-index.md` (SPEC-120–SPEC-124 and SPEC-003) | G | T23-05 – T23-17 | [x] |
 | T23-19 | Snapshot Phase 23 and cut `v1.18.5` release | G | T23-01 – T23-18 | [ ] |
 
 ---
