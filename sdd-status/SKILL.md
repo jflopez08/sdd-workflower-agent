@@ -10,7 +10,7 @@ metadata:
   user-invocable: true
   disable-model-invocation: false
   author: Product Excellence Office
-  version: "1.18.4"
+  version: "1.18.5"
   display_name: Status (SDD)
   short_description: Updates project status, syncs SDD documentation, and commits progress in a spec-driven development project.
   iconName: status
@@ -141,6 +141,8 @@ For multi-scope commits and workstream-specific examples, see
 | [`quick-commit`](../quick-commit/SKILL.md) | Commit miscellaneous changes directly to `main` without a PR |
 | [`git-workflows`](../git-workflows/SKILL.md) | Branch strategy decisions during active development |
 | [`github-cli`](../github-cli/SKILL.md) | Open a PR after a status commit when working on a feature branch |
+| [`git-workflows-runner`](../git-workflows-runner/SKILL.md) | Headless local Git inspection, commit-message linting, and pre-merge checks via subagent |
+| [`gh-workflows-runner`](../gh-workflows-runner/SKILL.md) | Headless remote PR and CI monitoring via subagent after a status push |
 
 > **sdd-status vs task-commit:** Use `sdd-status` for in-progress checkpoints. Switch to
 > `task-commit` once the task passes all verification gates and is ready for review.
@@ -200,3 +202,6 @@ For the full input/output contract and merge guidance, see
 |----------|----------|
 | [`references/commit-patterns.md`](references/commit-patterns.md) | Conventional commit format, scope examples per SDD workstream, type guide, multi-scope guidance |
 | [`references/subagent-guide.md`](references/subagent-guide.md) | When to spawn `sdd-status-analyzer`, input/output contract, merge guidance |
+| [`references/companion-skills.md`](references/companion-skills.md) | Catalogue of companion skills and delegatable personas used by `sdd-status` |
+| [`references/status-commit-guide.md`](references/status-commit-guide.md) | Normative rules for status commit content and Git behavior |
+| [`references/troubleshooting.md`](references/troubleshooting.md) | Diagnostics and remediation for common `sdd-status` failures and edge cases |
