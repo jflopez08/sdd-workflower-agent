@@ -8,7 +8,7 @@ description: >-
   "add type hints", "configure mypy", "parametrize a test", "add fixtures", or "Python coverage".
 metadata:
   author: Product Excellence Office
-  version: "1.18.4"
+  version: "1.18.5"
   display_name: Python QA
   short_description: Comprehensive Python QA — pytest, ruff, mypy/pyright, fixtures, parametrization, and CI/CD integration.
   iconName: checkmark
