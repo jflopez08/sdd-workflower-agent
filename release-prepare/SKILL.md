@@ -8,7 +8,7 @@ description: >-
   user needs to write release-notes/RELEASE_NOTES.md before running /release-publish.
 metadata:
   author: Product Excellence Office
-  version: "1.18.4"
+  version: "1.18.5"
   display_name: Release Prepare
   short_description: Analyzes git history since the last tag, proposes the next version bump, and drafts release-notes/RELEASE_NOTES.md in Keep a Changelog format.
   iconName: document
