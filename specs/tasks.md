@@ -56,7 +56,7 @@ number of internal dependencies.
 | T24-07 | Create `sdd-rotate-phase/references/rotation-checklist.md` | C | T24-05 | [x] |
 | T24-08 | Create `sdd-rotate-phase/references/troubleshooting.md` | C | T24-05 | [x] |
 | T24-09 | Create `sdd-rotate-phase/references/plan-md-trimming-guide.md` | C | T24-05 | [x] |
-| T24-10 | Create `sdd-rotate-phase/templates/rotation-commit-message.md` | D | T24-05 | [ ] |
+| T24-10 | Create `sdd-rotate-phase/templates/rotation-commit-message.md` | D | T24-05 | [x] |
 | T24-11 | Create `sdd-rotate-phase/templates/phase-snapshot-manifest.md` | D | T24-05 | [ ] |
 | T24-12 | Create `sdd-rotate-phase/templates/plan-snapshot.md` | D | T24-05 | [ ] |
 | T24-13 | Create `sdd-rotate-phase/evals/train.json` (≥ 20 entries) | F | T24-05 | [ ] |
