@@ -54,7 +54,7 @@ number of internal dependencies.
 | T24-05 | Rename `rotate-phase-sdd/` to `sdd-rotate-phase/` and update cross-references | A | T24-02 | [x] |
 | T24-06 | Create `sdd-rotate-phase/references/companion-skills.md` | C | T24-05 | [x] |
 | T24-07 | Create `sdd-rotate-phase/references/rotation-checklist.md` | C | T24-05 | [x] |
-| T24-08 | Create `sdd-rotate-phase/references/troubleshooting.md` | C | T24-05 | [ ] |
+| T24-08 | Create `sdd-rotate-phase/references/troubleshooting.md` | C | T24-05 | [x] |
 | T24-09 | Create `sdd-rotate-phase/references/plan-md-trimming-guide.md` | C | T24-05 | [ ] |
 | T24-10 | Create `sdd-rotate-phase/templates/rotation-commit-message.md` | D | T24-05 | [ ] |
 | T24-11 | Create `sdd-rotate-phase/templates/phase-snapshot-manifest.md` | D | T24-05 | [ ] |
@@ -256,6 +256,8 @@ number of internal dependencies.
 
 **Verification:**
 - The file exists and covers all six required failure modes.
+
+**Status:** ✅ Complete (2025-01-15) — Implemented in PR #397
 
 ---
 

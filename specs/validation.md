@@ -25,7 +25,7 @@
 | No stale active `rotate-phase-sdd` references outside frozen history | T24-05 | ✅ Yes | [ ] | `grep -rL "phase-" . --include="*.md" --include="*.sh" --include="*.yaml" \| xargs grep -l "rotate-phase-sdd" 2>/dev/null \| grep -v "specs/decisions.md" \| grep -v "specs/phases/" \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
 | `sdd-rotate-phase/references/companion-skills.md` exists | T24-06 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/references/companion-skills.md && echo pass` |
 | `sdd-rotate-phase/references/rotation-checklist.md` exists | T24-07 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/references/rotation-checklist.md && echo pass` |
-| `sdd-rotate-phase/references/troubleshooting.md` exists | T24-08 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/references/troubleshooting.md && echo pass` |
+| `sdd-rotate-phase/references/troubleshooting.md` exists | T24-08 | ✅ Yes | [x] | `test -f sdd-rotate-phase/references/troubleshooting.md && echo pass` |
 | `sdd-rotate-phase/references/plan-md-trimming-guide.md` exists | T24-09 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/references/plan-md-trimming-guide.md && echo pass` |
 | `sdd-rotate-phase/templates/rotation-commit-message.md` exists | T24-10 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/templates/rotation-commit-message.md && echo pass` |
 | `sdd-rotate-phase/templates/phase-snapshot-manifest.md` exists | T24-11 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/templates/phase-snapshot-manifest.md && echo pass` |
