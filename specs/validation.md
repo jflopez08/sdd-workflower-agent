@@ -31,7 +31,7 @@
 | `sdd-rotate-phase/templates/phase-snapshot-manifest.md` exists | T24-11 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/templates/phase-snapshot-manifest.md && echo pass` |
 | `sdd-rotate-phase/templates/plan-snapshot.md` exists | T24-12 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/templates/plan-snapshot.md && echo pass` |
 | `sdd-rotate-phase/evals/train.json` contains ≥ 20 entries | T24-13 | ✅ Yes | [ ] | `python3 -c "import json,sys; d=json.load(open('sdd-rotate-phase/evals/train.json')); sys.exit(0 if len(d)>=20 else 1)"` |
-| `sdd-rotate-phase/eval-viewer/` directory exists | T24-14 | ✅ Yes | [ ] | `test -d sdd-rotate-phase/eval-viewer && echo pass` |
+| `sdd-rotate-phase/eval-viewer/` directory exists | T24-14 | ✅ Yes | [x] | `test -d sdd-rotate-phase/eval-viewer && echo pass` |
 | `sdd-rotate-phase/scripts/validate_skill.py` passes | T24-15 | ✅ Yes | [ ] | `python3 sdd-rotate-phase/scripts/validate_skill.py` |
 | `sdd-rotate-phase/SKILL.md` version is `"1.18.6"` | T24-16 | ✅ Yes | [ ] | `grep -q '"1.18.6"' sdd-rotate-phase/SKILL.md && echo pass` |
 | `sdd-rotate-phase/SKILL.md` contains **Companion Skills** section | T24-16 | ✅ Yes | [ ] | `grep -q "Companion Skills" sdd-rotate-phase/SKILL.md && echo pass` |
