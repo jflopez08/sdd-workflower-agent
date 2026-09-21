@@ -26,7 +26,7 @@
 | `sdd-rotate-phase/references/companion-skills.md` exists | T24-06 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/references/companion-skills.md && echo pass` |
 | `sdd-rotate-phase/references/rotation-checklist.md` exists | T24-07 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/references/rotation-checklist.md && echo pass` |
 | `sdd-rotate-phase/references/troubleshooting.md` exists | T24-08 | ✅ Yes | [x] | `test -f sdd-rotate-phase/references/troubleshooting.md && echo pass` |
-| `sdd-rotate-phase/references/plan-md-trimming-guide.md` exists | T24-09 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/references/plan-md-trimming-guide.md && echo pass` |
+| `sdd-rotate-phase/references/plan-md-trimming-guide.md` exists | T24-09 | ✅ Yes | [x] | `test -f sdd-rotate-phase/references/plan-md-trimming-guide.md && echo pass` |
 | `sdd-rotate-phase/templates/rotation-commit-message.md` exists | T24-10 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/templates/rotation-commit-message.md && echo pass` |
 | `sdd-rotate-phase/templates/phase-snapshot-manifest.md` exists | T24-11 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/templates/phase-snapshot-manifest.md && echo pass` |
 | `sdd-rotate-phase/templates/plan-snapshot.md` exists | T24-12 | ✅ Yes | [ ] | `test -f sdd-rotate-phase/templates/plan-snapshot.md && echo pass` |
