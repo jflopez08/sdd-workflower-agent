@@ -2651,3 +2651,199 @@ structure, and integration contracts are unchanged:
 - `specs/spec-index.md` is updated in T24-05 to reflect the new skill name.
 
 ---
+
+## DEC-040: `sdd-rotate-phase` persona reuse evaluation — snapshot commit and PR creation delegate strategy
+
+- **Date:** Phase 24 (Workstream E)
+- **Status:** Accepted
+- **Scope:** Architecture — agent persona evaluation for `sdd-rotate-phase` pipeline
+- **Related Docs:** [`plan.md §Phase 24 Workstream E`](plan.md), [`tasks.md T24-03`](tasks.md), [`tasks.md T24-18`](tasks.md), [`DEC-008`](#dec-008-mandatory-persona-creator-consultation-for-agent-persona-files), [`DEC-017`](#dec-017-subagent-delegation-strategy-for-sdd-skills), [`DEC-022`](#dec-022-quick-commit-agent-persona--headless-commit-delegate), [`DEC-026`](#dec-026-persona-architecture-decision--two-focused-gitgh-personas), [`DEC-038`](#dec-038-sdd-status-persona-reuse-evaluation--status-commit-delegate-strategy), [`DEC-039`](#dec-039-rename-skill-rotate-phase-sdd--sdd-rotate-phase)
+
+### Context
+
+Phase 24 Workstream E requires evaluating whether existing agent personas can handle the snapshot
+commit and PR creation steps in the `sdd-rotate-phase` workflow, and whether a dedicated
+phase-rotation persona adds value.
+
+The `sdd-rotate-phase` commit pipeline occurs at **Step 5** of `rotate-phase-sdd/SKILL.md` and is
+a **four-step sequence** that follows snapshot creation (Step 3) and root-file rotation (Step 4):
+
+1. **Step 5.1** — Stage all rotation changes: `git add specs/ CHANGELOG.md`.
+2. **Step 5.2** — Commit: `git commit -m "chore(phase-XX): complete phase XX — rotate to phase NN+1"`.
+3. **Step 5.3** — Optionally tag: `git tag -a v<version> -m "..."` + `git push origin v<version>`.
+4. **Step 5.4** — Push: `git push origin <branch>`; optionally open a phase-completion PR via
+   `github-cli`.
+
+The snapshot file writes in Step 3 are already delegated to `agents/sdd-snapshot-agent.yaml`.
+The evaluation here is scoped to the **Step 5 commit, push, and optional PR operations only**.
+
+Candidate personas evaluated (as specified in T24-03):
+
+- `agents/git-workflows-runner.yaml` — headless local Git hygiene checker
+- `agents/gh-workflows-runner.yaml` — headless GitHub remote operations reporter
+
+The DEC-017 three-criterion framework is applied to each candidate:
+
+1. **Isolation benefit** — does delegation isolate side-effects from the parent context?
+2. **Context size savings** — does offloading save meaningful context tokens?
+3. **Idempotency** — is re-running the delegated operation safe?
+
+Additionally, a new `agents/sdd-rotate-phase-agent.yaml` persona is evaluated against the
+DEC-017 prerequisite criteria: **distinct role, distinct tool set, and distinct output schema**.
+
+---
+
+### Evaluation
+
+#### `agents/git-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable to Step 5 — `git-workflows-runner` is a read-only check persona scoped to `validate_commit.sh` and `clean_branches.sh --dry-run`. It cannot stage files, write a commit, push to a remote, or create a version tag. No Step 5 side-effect can be delegated to it. |
+| Context size savings | ❌ None. The three `execute_command` calls for `git add`, `git commit`, and `git push` produce minimal output. A pre-commit lint pass via `git-workflows-runner` would add a full subagent round-trip without performing the write operations that Step 5 requires. |
+| Idempotency | ✅ Pass — all `git-workflows-runner` operations are inherently idempotent (read-only). However, idempotency alone does not justify delegation when isolation benefit and context savings are both absent and the persona cannot perform the required work. |
+
+**Verdict: No-go.** `git-workflows-runner` is scoped to local Git hygiene checks and is
+explicitly forbidden from writing, staging, committing, pushing, or tagging. It cannot fulfil
+any Step 5 operation in the `sdd-rotate-phase` workflow. This verdict is consistent with the
+same finding reached in DEC-030, DEC-033, DEC-034, DEC-035, DEC-036, and DEC-038.
+
+---
+
+#### `agents/gh-workflows-runner.yaml`
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ❌ Not applicable — `gh-workflows-runner` is an explicitly read-only remote status reporter. It runs `gh pr list`, `gh issue list`, `gh run list`, and `gh release list`. It cannot push code, create branches, open PRs with content, or issue any write command to GitHub. The optional PR creation at Step 5.4 is an inline `gh pr create` call, not a repository-audit query. |
+| Context size savings | ❌ None. The `sdd-rotate-phase` Step 5 does not perform PR audits, CI run checks, issue backlog queries, or release readiness assessments. None of `gh-workflows-runner`'s six output fields (`open_prs`, `failing_workflows`, `issue_backlog_health`, `release_readiness`, `blocking_issues`, `recommendations`) map to any Step 5 operation. |
+| Idempotency | ✅ Pass — all `gh-workflows-runner` operations are read-only and inherently idempotent. Idempotency alone does not justify delegation when the persona is entirely out of scope. |
+
+**Verdict: No-go.** `gh-workflows-runner` is entirely out of scope for the `sdd-rotate-phase`
+Step 5 pipeline. It monitors remote repository state but cannot perform any write operation that
+Step 5 requires. This verdict is consistent with DEC-033, DEC-034, DEC-035, DEC-036, and DEC-038.
+
+---
+
+#### Proposed `agents/sdd-rotate-phase-agent.yaml`
+
+A new persona would be responsible for accepting a phase number, commit message, optional version
+tag, and branch name, then performing `git add specs/ CHANGELOG.md`, `git commit`, optional
+`git tag` + `git push origin <tag>`, `git push origin <branch>`, and optional `gh pr create` on
+behalf of the `sdd-rotate-phase` skill.
+
+Evaluation against DEC-017 prerequisites (distinct role, distinct tool set, distinct output
+schema) and the three delegation criteria:
+
+**Distinct role assessment:**
+
+`quick-commit-agent` already performs `git add` + `git commit` + `git push` and returns a
+four-field structured result (`commit_sha`, `pushed_branch`, `push_outcome`, `error`). The
+Step 5.1–5.2–5.4 sequence (stage → commit → push) is functionally identical to what
+`quick-commit-agent` does. The only candidate differentiator for a phase-rotation persona is
+the **optional `git tag` step** (Step 5.3) and the **optional `gh pr create` call** (Step 5.4).
+
+However:
+
+- The version tag is conditional on `specs/plan.md` designating a release tag for this phase.
+  Most phase rotations do not produce a version tag. Encoding this conditional logic into a
+  dedicated persona adds complexity without providing a distinct role boundary; the parent skill
+  already holds the plan context needed to decide whether tagging applies.
+- The `gh pr create` call is an optional inline `github-cli` invocation already documented in
+  `rotate-phase-sdd/SKILL.md §Step 5.4`. It is a single command, not a monitoring workflow,
+  and does not benefit from subagent isolation.
+- The combined workload (stage + commit + tag? + push + pr?) describes an optional pipeline
+  variation, not a stable distinct role. **No distinct role.**
+
+**Distinct tool set assessment:**
+
+A phase-rotation commit persona would require `execute` tools — identical to `quick-commit-agent`.
+The optional tag push uses `git push origin <tag>`, which is within the same `execute` tool scope.
+The optional PR creation uses `gh pr create`, which is also an `execute` call. No tool group or
+capability beyond `execute` is needed that `quick-commit-agent` does not already hold.
+**No distinct tool set.**
+
+**Distinct output schema assessment:**
+
+`quick-commit-agent` returns `commit_sha`, `pushed_branch`, `push_outcome`, and `error` — the
+four fields the `sdd-rotate-phase` skill needs to confirm Step 5 completion and build its Step 6
+report. The optional tag push result could be appended as a fifth field, but this is a minor
+schema extension, not a fundamentally distinct schema. A thin wrapper adding one optional field
+does not satisfy the "distinct output schema" criterion.
+**No distinct output schema.**
+
+**Delegation criteria:**
+
+| Criterion | Assessment |
+|-----------|-----------|
+| Isolation benefit | ✅ Conditional pass — delegating stage + commit + push to a headless agent does isolate commit side-effects from the parent context. However, `quick-commit-agent` already provides this isolation with an identical interface for the core step. A new persona would duplicate `quick-commit-agent` rather than provide new isolation value. |
+| Context size savings | ✅ Conditional pass — offloading three git commands keeps the parent free from intermediate command output. Again, `quick-commit-agent` already provides this. A new persona offers no additional savings. |
+| Idempotency | ✅ Pass — the same atomic commit-then-push pattern applies. The optional tag push is also idempotent if the tag does not yet exist. `quick-commit-agent`'s non-fast-forward guard handles push failures correctly. |
+
+**Verdict: No-go.** A `sdd-rotate-phase-agent` persona fails all three DEC-017 preconditions
+(distinct role, distinct tool set, distinct output schema). `agents/quick-commit-agent.yaml`
+already covers the stage + commit + push role, tool set, and output schema without modification.
+The optional tag and PR steps are thin conditional additions that do not justify a new persona.
+Creating a second persona for substantively the same job would produce an unmaintainable duplicate,
+consistent with the same verdict reached in DEC-038 for `status-commit-agent`. Task T24-18 is
+**marked N/A**.
+
+---
+
+### Decision
+
+**Reuse verdict for existing personas:**
+
+1. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and
+   branch-audit scope does not overlap with any write operation in the `sdd-rotate-phase` Step 5
+   pipeline. Adding it as a pre-commit lint gate is redundant overhead with no benefit.
+
+2. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Remote GitHub monitoring operations
+   are entirely out of scope for a phase-rotation commit workflow.
+
+**Reuse verdict for `agents/quick-commit-agent.yaml`:**
+
+3. **`agents/quick-commit-agent.yaml`** — ✅ **Optional reuse for Steps 5.1–5.2–5.4 (stage +
+   commit + push).** The `sdd-rotate-phase` skill MAY delegate these steps to `quick-commit-agent`
+   via `spawn_subagent` when: (a) the commit message has been determined (typically the fixed
+   `chore(phase-XX): ...` format), and (b) the staged files are known (`specs/` and `CHANGELOG.md`).
+   This delegation is **optional**: the three git commands are short enough to execute inline
+   without meaningful context inflation. When tagging is required, the tag commands MUST be
+   executed inline by the parent skill before or after the `quick-commit-agent` subagent call,
+   since `quick-commit-agent` does not support `git tag` operations.
+
+**New persona verdict:** ❌ **No-go for `agents/sdd-rotate-phase-agent.yaml`.** The persona fails
+all three DEC-017 preconditions. `quick-commit-agent` already covers the role, tool set, and
+output schema for the core commit-and-push steps. The optional tag and PR-creation steps are
+handled inline by the parent skill without requiring a dedicated persona. Task T24-18 is
+**marked N/A**.
+
+### Alternatives Considered
+
+- **Reuse `git-workflows-runner` as a pre-commit validation gate** — Rejected. `sdd-rotate-phase`
+  derives the commit message from a fixed template (`chore(phase-XX): ...`); format validation
+  is trivially satisfied inline. A blocking external validation pass adds subagent overhead with
+  no context savings.
+- **Reuse `gh-workflows-runner` to verify remote push succeeded** — Rejected. Post-push remote
+  state verification is outside the scope of a phase-rotation commit workflow. `git push` exit
+  codes provide sufficient success/failure signal inline.
+- **New `sdd-rotate-phase-agent` with tag support added to `quick-commit-agent`'s schema** —
+  Rejected. Encoding the optional tag step into a persona (whether new or as an extension to
+  `quick-commit-agent`) adds interface complexity for a step that is conditional on plan metadata
+  the parent skill already holds. Inline execution of the tag commands is clearer and simpler.
+- **New `sdd-rotate-phase-agent` with PR-creation baked in** — Rejected. PR creation is a
+  single `gh pr create` call that the parent skill can issue inline after the push. Delegating a
+  single CLI command to a subagent provides no context savings and introduces an extra failure
+  surface.
+
+### Consequences
+
+- Task T24-18 (`agents/sdd-rotate-phase-agent.yaml` or equivalent) is **N/A** — no new
+  phase-rotation persona will be created.
+- `sdd-rotate-phase/SKILL.md` (T24-05) MAY document an optional subagent delegation of
+  Steps 5.1–5.2–5.4 to `agents/quick-commit-agent.yaml`, following DEC-017 delegation conditions
+  and DEC-030/DEC-038's established precedent.
+- When a version tag is required, the parent skill handles the `git tag` + `git push origin <tag>`
+  commands inline, before or after delegating the main commit-and-push to `quick-commit-agent`.
+- No new agent persona files are created as part of this decision.
+
+---

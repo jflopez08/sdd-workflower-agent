@@ -49,7 +49,7 @@ number of internal dependencies.
 |---------|-------|------------|------|--------|
 | T24-01 | Update `specs/tasks.md` (this file) | G | — | [x] <!-- self-completing: authoring this file is the task --> |
 | T24-02 | Record DEC-039 rename decision | A | — | [x] |
-| T24-03 | Evaluate personas and record DEC-040 | E | — | [ ] |
+| T24-03 | Evaluate personas and record DEC-040 | E | — | [x] |
 | T24-04 | Update `specs/validation.md` with Phase 24 gates | G | T24-01 | [ ] |
 | T24-05 | Rename `rotate-phase-sdd/` to `sdd-rotate-phase/` and update cross-references | A | T24-02 | [ ] |
 | T24-06 | Create `sdd-rotate-phase/references/companion-skills.md` | C | T24-05 | [ ] |
