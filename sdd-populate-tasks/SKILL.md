@@ -241,7 +241,7 @@ Objectives section.>
 5. **Subagent Delegation (DEC-035):**
    - **Pre-commit validation:** Spawn `git-workflows-runner` to run `commit-lint` and check branch hygiene before committing `specs/tasks.md`.
    - **Remote PR & CI checks:** After pushing, spawn `gh-workflows-runner` with scope `pr-status` or `all` to monitor PR creation and CI health.
-6. Do **not** archive or rotate the previous `specs/tasks.md` — that is the responsibility of [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md).
+6. Do **not** archive or rotate the previous `specs/tasks.md` — that is the responsibility of [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md).
 
 ---
 
@@ -268,7 +268,7 @@ Use these skills and agent personas alongside `sdd-populate-tasks`. For complete
 | Skill | When to invoke |
 |-------|---------------|
 | [`sdd-docs`](../sdd-docs/SKILL.md) | Initial SDD workspace setup and tasks.md format rules |
-| [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) | Snapshot and rotate at phase close |
+| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | Snapshot and rotate at phase close |
 | [`git-workflows`](../git-workflows/SKILL.md) | Branching strategy and conventional commit hygiene for `tasks.md` changes |
 | [`github-cli`](../github-cli/SKILL.md) | Opening PRs, checking CI, and managing GitHub reviews for task specifications |
 | [`task-implement`](../task-implement/SKILL.md) | Implement a single task from the generated list |

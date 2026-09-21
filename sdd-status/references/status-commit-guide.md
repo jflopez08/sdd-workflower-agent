@@ -173,7 +173,7 @@ Format for a completed task entry:
 ## 6. Release Trigger Rules
 
 A status commit does **not** automatically trigger a release. A release is triggered when:
-1. A phase is fully complete (all tasks `[x]`) **and** `rotate-phase-sdd` is run, **or**
+1. A phase is fully complete (all tasks `[x]`) **and** `sdd-rotate-phase` is run, **or**
 2. The user explicitly invokes `release-run` or `release-prepare`.
 
 Status commits accumulate in `CHANGELOG.md` under `[Unreleased]`. The release pipeline

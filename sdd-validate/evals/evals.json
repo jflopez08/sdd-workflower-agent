@@ -29,12 +29,12 @@
   {
     "id": 3,
     "prompt": "Validate my specs/ folder. The phase summary in plan.md marks Phase 3 as complete, but specs/tasks.md still contains incomplete tasks (status [ ]) for Phase 3 — the tasks have not been rotated to a snapshot.",
-    "expected_output": "The skill detects that tasks.md contains open tasks ([ ] status) for a phase that plan.md marks as complete, and reports this as a ❌ FAIL or ⚠️ WARN with a clear message that the tasks have not been rotated. It recommends running rotate-phase-sdd to archive the completed phase's tasks into a phase snapshot. No other core documents trigger findings.",
+    "expected_output": "The skill detects that tasks.md contains open tasks ([ ] status) for a phase that plan.md marks as complete, and reports this as a ❌ FAIL or ⚠️ WARN with a clear message that the tasks have not been rotated. It recommends running sdd-rotate-phase to archive the completed phase's tasks into a phase snapshot. No other core documents trigger findings.",
     "expectations": [
       "The skill detects the inconsistency between plan.md (phase marked complete) and tasks.md (tasks still open)",
       "A finding is reported — either ❌ FAIL or ⚠️ WARN — referencing the un-rotated tasks",
       "The finding names the specific phase and the affected file (specs/tasks.md)",
-      "The remediation step recommends running rotate-phase-sdd",
+      "The remediation step recommends running sdd-rotate-phase",
       "Other core documents that are structurally sound report ✅ PASS",
       "The skill does not silently pass when a completed phase still has open tasks in tasks.md"
     ]

@@ -120,7 +120,7 @@ For each `specs/phases/phase-XX/` directory:
 | `notes.md` | ⚠️ Warning if absent |
 
 Phase snapshot checks are advisory (⚠️ WARN) because snapshot completeness is
-enforced at rotation time (`rotate-phase-sdd`), not during ongoing validation.
+enforced at rotation time (`sdd-rotate-phase`), not during ongoing validation.
 
 ---
 

@@ -106,7 +106,7 @@ Rules:
 ```
 release-publish/SKILL.md  →  scripts/sync-skill-versions.sh  →  VERSION
 release-run/SKILL.md      →  release-publish (via skill orchestration)
-rotate-phase-sdd/SKILL.md →  sdd-docs convention (docs only)
+sdd-rotate-phase/SKILL.md →  sdd-docs convention (docs only)
 ```
 
 No other cross-skill hard dependencies are permitted. Soft references (documentation links
@@ -318,7 +318,7 @@ the agent **must** activate the `skill-creator` skill before applying changes:
 ```
 git-workflows/      go-qa/              python-qa/
 quick-commit/       release-notes/      release-prepare/
-release-publish/    release-run/        rotate-phase-sdd/
+release-publish/    release-run/        sdd-rotate-phase/
 rust-qa/            sdd-docs/           sdd-status/
 task-commit/        task-implement/     task-merge/
 task-run/           task-verify/

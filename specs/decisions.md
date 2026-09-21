@@ -291,7 +291,7 @@ skill directories must activate the `skill-creator` skill **before** making chan
 
 ```
 git-workflows, go-qa, python-qa, quick-commit, release-notes, release-prepare,
-release-publish, release-run, rotate-phase-sdd, rust-qa, sdd-docs, sdd-status,
+release-publish, release-run, sdd-rotate-phase, rust-qa, sdd-docs, sdd-status,
 task-commit, task-implement, task-merge, task-run, task-verify
 ```
 
@@ -2665,7 +2665,7 @@ Phase 24 Workstream E requires evaluating whether existing agent personas can ha
 commit and PR creation steps in the `sdd-rotate-phase` workflow, and whether a dedicated
 phase-rotation persona adds value.
 
-The `sdd-rotate-phase` commit pipeline occurs at **Step 5** of `rotate-phase-sdd/SKILL.md` and is
+The `sdd-rotate-phase` commit pipeline occurs at **Step 5** of `sdd-rotate-phase/SKILL.md` and is
 a **four-step sequence** that follows snapshot creation (Step 3) and root-file rotation (Step 4):
 
 1. **Step 5.1** — Stage all rotation changes: `git add specs/ CHANGELOG.md`.
@@ -2749,7 +2749,7 @@ However:
   dedicated persona adds complexity without providing a distinct role boundary; the parent skill
   already holds the plan context needed to decide whether tagging applies.
 - The `gh pr create` call is an optional inline `github-cli` invocation already documented in
-  `rotate-phase-sdd/SKILL.md §Step 5.4`. It is a single command, not a monitoring workflow,
+  `sdd-rotate-phase/SKILL.md §Step 5.4`. It is a single command, not a monitoring workflow,
   and does not benefit from subagent isolation.
 - The combined workload (stage + commit + tag? + push + pr?) describes an optional pipeline
   variation, not a stable distinct role. **No distinct role.**

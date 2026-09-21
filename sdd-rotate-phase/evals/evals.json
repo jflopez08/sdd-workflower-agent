@@ -18,7 +18,7 @@
   },
   {
     "id": 2,
-    "prompt": "/rotate-phase-sdd 03",
+    "prompt": "/sdd-rotate-phase 03",
     "expected_output": "The skill uses the explicitly provided phase number 03. It creates specs/phases/phase-03/ with all four snapshot files, updates CHANGELOG.md and specs/plan.md to mark Phase 03 complete, clears specs/tasks.md and specs/validation.md with Phase 04 stubs, and updates specs/phases/README.md.",
     "expectations": [
       "The phase number used is 03 — taken from the explicit argument, not inferred",

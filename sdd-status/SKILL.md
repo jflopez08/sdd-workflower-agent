@@ -134,7 +134,7 @@ For multi-scope commits and workstream-specific examples, see
 | Skill | When to invoke |
 |-------|---------------|
 | [`sdd-docs`](../sdd-docs/SKILL.md) | Understand or set up the full SDD document layout |
-| [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) | Snapshot + rotate at phase close (not just a status commit) |
+| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | Snapshot + rotate at phase close (not just a status commit) |
 | [`task-implement`](../task-implement/SKILL.md) | Implement a single task from `tasks.md` step-by-step |
 | [`task-run`](../task-run/SKILL.md) | Full pipeline for a task — implement → verify → commit → PR |
 | [`task-commit`](../task-commit/SKILL.md) | Preferred alternative when a task is **fully complete** rather than in progress |

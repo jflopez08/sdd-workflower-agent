@@ -154,12 +154,12 @@ Rules with an `A` suffix are **advisory** (⚠️).
    rotation; they are informational during normal development.
 
 5. **Rotation-policy rules** (`VR-PLAN-06`, `VR-TASKS-10`, `VR-VAL-07`, `VR-VAL-08`) mirror
-   the gates enforced by the `rotate-phase-sdd` skill.
+   the gates enforced by the `sdd-rotate-phase` skill.
 
 ---
 
 ## Companion Skills
 
 - [`sdd-validate`](../SKILL.md) — consumes these rules during Steps 3–7 of the validation workflow.
-- [`rotate-phase-sdd`](../../rotate-phase-sdd/SKILL.md) — enforces exit-criteria rules at phase close.
+- [`sdd-rotate-phase`](../../sdd-rotate-phase/SKILL.md) — enforces exit-criteria rules at phase close.
 - [`quick-reference.md`](quick-reference.md) — per-document section checklists (section match patterns).

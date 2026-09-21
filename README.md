@@ -17,7 +17,7 @@ A curated set of Bob skills for spec-driven development (SDD) — from project i
 | Skill | Trigger | Purpose |
 |-------|---------|---------|
 | [`sdd-docs`](sdd-docs/SKILL.md) | "set up SDD docs", "create plan.md" | Bootstrap the `specs/` folder with all 5 core documents and optional governance docs |
-| [`rotate-phase-sdd`](rotate-phase-sdd/SKILL.md) | `/rotate-phase-sdd` | Complete a phase, snapshot to `specs/phases/`, clear for next phase |
+| [`sdd-rotate-phase`](sdd-rotate-phase/SKILL.md) | `/sdd-rotate-phase` | Complete a phase, snapshot to `specs/phases/`, clear for next phase |
 | [`sdd-status`](sdd-status/SKILL.md) | `/sdd-status` | Sync `specs/tasks.md`, update `CHANGELOG.md`, commit progress |
 
 ### Core SDD Cycle — Task Execution

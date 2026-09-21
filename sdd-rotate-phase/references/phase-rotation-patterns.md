@@ -1,6 +1,6 @@
 # Phase Rotation Patterns
 
-Reference for common scenarios encountered during `rotate-phase-sdd` execution.
+Reference for common scenarios encountered during `sdd-rotate-phase` execution.
 
 ---
 

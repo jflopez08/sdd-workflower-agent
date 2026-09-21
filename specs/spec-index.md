@@ -37,7 +37,7 @@ Use this file to quickly answer:
 | ID | Capability Area | Status | Introduced In | Primary Docs |
 |----|-----------------|--------|---------------|--------------|
 | SPEC-001 | SDD documentation creation and rotation | Maintained | Phase 1 (v1.0.0) | [`sdd-docs/SKILL.md`](../sdd-docs/SKILL.md), [`requirements.md`](requirements.md) |
-| SPEC-002 | Phase snapshot and rotation workflow | Maintained | Phase 1 (v1.0.0) | [`rotate-phase-sdd/SKILL.md`](../rotate-phase-sdd/SKILL.md) |
+| SPEC-002 | Phase snapshot and rotation workflow | Maintained | Phase 1 (v1.0.0) | [`sdd-rotate-phase/SKILL.md`](../sdd-rotate-phase/SKILL.md) |
 | SPEC-003 | Project status update and commit | Maintained | Phase 1 (v1.0.0) | [`sdd-status/SKILL.md`](../sdd-status/SKILL.md) |
 | SPEC-004 | Task implementation workflow | Maintained | Phase 1 (v1.0.0) | [`task-implement/SKILL.md`](../task-implement/SKILL.md) |
 | SPEC-005 | Task verification workflow | Maintained | Phase 1 (v1.0.0) | [`task-verify/SKILL.md`](../task-verify/SKILL.md) |
@@ -68,7 +68,7 @@ Use this file to quickly answer:
 | SPEC-030 | Shared eval-viewer (`scripts/eval-viewer/`) | Implemented | Phase 4 (v1.4.0) | [`phases/phase-04/tasks.md`](phases/phase-04/tasks.md), [`decisions.md DEC-015`](decisions.md) |
 | SPEC-031 | CI eval gate (`.github/workflows/skill-eval.yml`, `ci-validate.sh` integration) | Implemented | Phase 4 (v1.4.0) | [`phases/phase-04/tasks.md`](phases/phase-04/tasks.md) |
 | SPEC-032 | New SDD skills (`sdd-validate`, `sdd-plan-next-phase`) | Implemented | Phase 5 (v1.5.0) | [`sdd-validate/SKILL.md`](../sdd-validate/SKILL.md), [`sdd-plan-next-phase/SKILL.md`](../sdd-plan-next-phase/SKILL.md) |
-| SPEC-033 | Subagent integration for rotate-phase-sdd and sdd-status | Implemented | Phase 5 (v1.5.0) | [`rotate-phase-sdd/SKILL.md`](../rotate-phase-sdd/SKILL.md), [`sdd-status/SKILL.md`](../sdd-status/SKILL.md), [`decisions.md DEC-017`](decisions.md) |
+| SPEC-033 | Subagent integration for sdd-rotate-phase and sdd-status | Implemented | Phase 5 (v1.5.0) | [`sdd-rotate-phase/SKILL.md`](../sdd-rotate-phase/SKILL.md), [`sdd-status/SKILL.md`](../sdd-status/SKILL.md), [`decisions.md DEC-017`](decisions.md) |
 | SPEC-035 | `release-prepare` enhancement (references/, adaptive Step 0, project detection) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-01–T6-03`](tasks.md), [`plan.md §Phase 6`](plan.md) |
 | SPEC-036 | `release-publish` enhancement (references/, corrected cleanup, language-agnostic paths) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-04–T6-05`](tasks.md), [`plan.md §Phase 6`](plan.md) |
 | SPEC-037 | `release-run` enhancement (references/, project-type context passing to subagents) | Planned | Phase 6 (v1.6.0) | [`tasks.md T6-06–T6-07`](tasks.md), [`plan.md §Phase 6`](plan.md) |
@@ -81,7 +81,7 @@ Use this file to quickly answer:
 | SPEC-044 | `sdd-populate-tasks` skill | Planned | Phase 8 (v1.8.0) | [`sdd-populate-tasks/SKILL.md`](../sdd-populate-tasks/SKILL.md), [`plan.md §Phase 8 Workstream B`](plan.md) |
 | SPEC-045 | `sdd-populate-tasks` eval set | Planned | Phase 8 (v1.8.0) | [`sdd-populate-tasks/evals/evals.json`](../sdd-populate-tasks/evals/evals.json), [`plan.md §Phase 8 Workstream B`](plan.md) |
 | SPEC-046 | Deferred candidate re-evaluation (Phase 8) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream C`](plan.md), [`new-skill-candidates.md`](new-skill-candidates.md) |
-| SPEC-047 | Subagent guide reference docs (Phase 8) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream A`](plan.md), [`rotate-phase-sdd/references/subagent-guide.md`](../rotate-phase-sdd/references/subagent-guide.md) |
+| SPEC-047 | Subagent guide reference docs (Phase 8) | Planned | Phase 8 (v1.8.0) | [`plan.md §Phase 8 Workstream A`](plan.md), [`sdd-rotate-phase/references/subagent-guide.md`](../sdd-rotate-phase/references/subagent-guide.md) |
 | SPEC-048 | `quick-commit` SKILL.md rewrite (any-branch, ≤500 lines) | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream A`](plan.md), [`quick-commit/SKILL.md`](../quick-commit/SKILL.md), [`decisions.md DEC-021`](decisions.md) |
 | SPEC-049 | `quick-commit` reference files (`branch-strategy.md`, `conventional-commits.md`) | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream B`](plan.md), [`quick-commit/references/`](../quick-commit/references/) |
 | SPEC-050 | `quick-commit/scripts/validate_commit.py` — conventional commit validator | Implemented | Phase 9 (v1.9.0) | [`plan.md §Phase 9 Workstream D`](plan.md), [`quick-commit/scripts/validate_commit.py`](../quick-commit/scripts/validate_commit.py), [`risk-register.md R-08`](risk-register.md) |
@@ -252,7 +252,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   backstop.
 - **Managed directories:**
   `git-workflows`, `go-qa`, `python-qa`, `quick-commit`, `release-notes`, `release-prepare`,
-  `release-publish`, `release-run`, `rotate-phase-sdd`, `rust-qa`, `sdd-docs`, `sdd-status`,
+  `release-publish`, `release-run`, `sdd-rotate-phase`, `rust-qa`, `sdd-docs`, `sdd-status`,
   `task-commit`, `task-implement`, `task-merge`, `task-run`, `task-verify`
 
 > **Note:** `gh-workflows/` was removed from the repository after Phase 1 and is no longer
@@ -305,12 +305,12 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 
 ---
 
-### SPEC-033: Subagent integration for `rotate-phase-sdd` and `sdd-status`
+### SPEC-033: Subagent integration for `sdd-rotate-phase` and `sdd-status`
 
 - **Status:** Implemented
 - **Summary:** Two existing SDD skills upgraded in Phase 5 to issue real `spawn_subagent`
   calls using the agent personas drafted in Phase 3:
-  - **`rotate-phase-sdd`** — delegates parallel snapshot file creation to `sdd-snapshot-agent`,
+  - **`sdd-rotate-phase`** — delegates parallel snapshot file creation to `sdd-snapshot-agent`,
     reducing sequential I/O in the phase-rotation workflow.
   - **`sdd-status`** — delegates large task list progress analysis to `sdd-status-analyzer`,
     returning a structured summary (completed / in-progress / blocked counts).

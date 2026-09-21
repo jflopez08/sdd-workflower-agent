@@ -1,6 +1,6 @@
-# rotate-phase-sdd — Testing Workflow
+# sdd-rotate-phase — Testing Workflow
 
-This workflow is for validating the `rotate-phase-sdd` skill with formal, iterative eval runs
+This workflow is for validating the `sdd-rotate-phase` skill with formal, iterative eval runs
 (typically 30–60 minutes). It connects the eval prompts in `evals/evals.json`, the grader
 in `scripts/grade-skill-evals.py`, and the review UI in `scripts/eval-viewer/` into a
 coherent improvement loop.
@@ -48,12 +48,12 @@ using the verification steps in SKILL.md directly.
 
 ## Step 1: Choose Eval Prompts
 
-The 6 prompts in `evals/evals.json` cover the main usage patterns for the `rotate-phase-sdd` skill:
+The 6 prompts in `evals/evals.json` cover the main usage patterns for the `sdd-rotate-phase` skill:
 
 | ID | What it tests |
 |----|---------------|
 | 1  | Standard rotation — Phase 1 fully complete, all snapshot files created and living docs updated |
-| 2  | Explicit phase number argument — `/rotate-phase-sdd 03` targets the correct phase |
+| 2  | Explicit phase number argument — `/sdd-rotate-phase 03` targets the correct phase |
 | 3  | Incomplete tasks — skill detects T2-05 and T2-08, pauses to confirm, carries them forward |
 | 4  | Version tag — phase rotation includes a `v1.0.0` git tag alongside the standard steps |
 | 5  | Wrong placement rejection — user asks for root-level `phases/` directory; skill refuses |
@@ -70,7 +70,7 @@ Create a workspace directory **outside** the skill repo to avoid permission prom
 
 ```
 <your-projects-dir>/
-└── rotate-phase-sdd-workspace/
+└── sdd-rotate-phase-workspace/
     └── iteration-1/
         ├── eval-1-standard-rotation/
         │   ├── with_skill/outputs/
@@ -104,7 +104,7 @@ from `evals/evals.json` automatically using `eval_id` to match.
 
 ## Step 3: Run the Evals
 
-Run each prompt twice: once with the `rotate-phase-sdd` skill loaded (with-skill) and once in a
+Run each prompt twice: once with the `sdd-rotate-phase` skill loaded (with-skill) and once in a
 clean context without it (without-skill). The without-skill run gives a baseline to compare against.
 
 Save each run's full response as `response.md` inside the appropriate output directory:
@@ -164,7 +164,7 @@ See `references/eval-schemas.md` for the exact `grading.json` structure the grad
 ### What the grader checks
 
 The grader applies case-insensitive substring matching for every string listed in
-`expected_behaviors`. For `rotate-phase-sdd` evals this covers:
+`expected_behaviors`. For `sdd-rotate-phase` evals this covers:
 
 | Eval | Key checks |
 |------|-----------|
@@ -184,7 +184,7 @@ The grader applies case-insensitive substring matching for every string listed i
 ```bash
 python scripts/eval-viewer/generate_review.py \
   <workspace>/iteration-1 \
-  --skill-name rotate-phase-sdd \
+  --skill-name sdd-rotate-phase \
   --static <workspace>/iteration-1/review.html
 ```
 
@@ -193,7 +193,7 @@ For iteration 2+, add the previous workspace for side-by-side comparison:
 ```bash
 python scripts/eval-viewer/generate_review.py \
   <workspace>/iteration-2 \
-  --skill-name rotate-phase-sdd \
+  --skill-name sdd-rotate-phase \
   --previous-workspace <workspace>/iteration-1 \
   --static <workspace>/iteration-2/review.html
 ```
@@ -263,8 +263,8 @@ Run the trigger eval loop from the skills root:
 ```bash
 cd ~/.bob/skills
 python -m skill-creator.scripts.run_loop \
-  --skill-path rotate-phase-sdd \
-  --eval-set rotate-phase-sdd/evals/train.json \
+  --skill-path sdd-rotate-phase \
+  --eval-set sdd-rotate-phase/evals/train.json \
   --max-iterations 5
 ```
 
@@ -273,5 +273,5 @@ iterate on the description automatically. Review the output to identify queries 
 mis-triggering or failing to trigger.
 
 Trigger testing is optional — only useful if users report the skill isn't activating when
-expected (e.g., on `/rotate-phase-sdd` commands), or is firing on unrelated requests like
+expected (e.g., on `/sdd-rotate-phase` commands), or is firing on unrelated requests like
 general SDD document setup or changelog editing.

@@ -41,7 +41,7 @@ SKILL_DIRS=(
     "release-prepare"
     "release-publish"
     "release-run"
-    "rotate-phase-sdd"
+    "sdd-rotate-phase"
     "rust-qa"
     "sdd-docs"
     "sdd-populate-tasks"

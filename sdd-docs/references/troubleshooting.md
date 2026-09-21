@@ -164,7 +164,7 @@ Phase rotation is rejected with a message indicating no snapshot exists for the 
 **Remediation**
 
 - If the snapshot folder is missing entirely: do **not** rotate first. Run the snapshot step
-  using the `rotate-phase-sdd` skill to create the snapshot, then retry rotation.
+  using the `sdd-rotate-phase` skill to create the snapshot, then retry rotation.
 - If the folder exists but is incomplete: add the missing files by copying the current live
   versions, then commit:
   ```bash

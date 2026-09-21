@@ -4,7 +4,7 @@
     "trigger": true
   },
   {
-    "query": "/rotate-phase-sdd",
+    "query": "/sdd-rotate-phase",
     "trigger": true
   },
   {
@@ -24,7 +24,7 @@
     "trigger": true
   },
   {
-    "query": "/rotate-phase-sdd 04",
+    "query": "/sdd-rotate-phase 04",
     "trigger": true
   },
   {

@@ -181,7 +181,7 @@ are outdated.
    - Correct: `sdd-validate` (no argument, runs against `specs/`)
    - Incorrect: `sdd-validate specs/phases/phase-02/`
 4. Note that snapshot folders are **read-only audit artefacts** — they are created by
-   `rotate-phase-sdd` and should never be the target of a live validation run.
+   `sdd-rotate-phase` and should never be the target of a live validation run.
 
 ### Remediation
 
@@ -197,4 +197,4 @@ are outdated.
 
 - [`validation-rules.md`](./validation-rules.md) — full normative rule listing with rule IDs and `constitution.md` references
 - [`quick-reference.md`](./quick-reference.md) — per-document section checklists
-- [`companion-skills.md`](./companion-skills.md) — related skills (`sdd-docs`, `rotate-phase-sdd`, `sdd-status`)
+- [`companion-skills.md`](./companion-skills.md) — related skills (`sdd-docs`, `sdd-rotate-phase`, `sdd-status`)

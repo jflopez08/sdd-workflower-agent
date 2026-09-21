@@ -9,7 +9,7 @@
 ## Purpose
 
 This document records skill candidates surfaced during Phase 4 eval runs and quality
-review across `sdd-docs`, `rotate-phase-sdd`, and `sdd-status`. It provides a prioritised
+review across `sdd-docs`, `sdd-rotate-phase`, and `sdd-status`. It provides a prioritised
 shortlist with go/no-go rationale for each candidate.
 
 The two Phase 5 pre-approved skills (`sdd-validate`, `sdd-plan-next-phase`) are listed for
@@ -72,9 +72,9 @@ is currently no way to detect document drift after initial creation. The eval in
 **Description:** Guided workflow for drafting the next phase section in `specs/plan.md`
 based on `requirements.md`, current phase exit status, and any open risks or deferred tasks.
 
-**Gap identified:** The `rotate-phase-sdd` eval (case 3) covers the scenario where
+**Gap identified:** The `sdd-rotate-phase` eval (case 3) covers the scenario where
 incomplete tasks must be carried forward — but the skill provides no guidance on how to
-*populate the next phase plan*. After `rotate-phase-sdd` clears `specs/tasks.md` and
+*populate the next phase plan*. After `sdd-rotate-phase` clears `specs/tasks.md` and
 `specs/validation.md`, users are left with stubs and no structured way to translate
 `requirements.md` and phase notes into a concrete `## Phase N+1` section in `plan.md`.
 The `sdd-docs` train data contains no trigger phrases for this scenario; coverage is zero.
@@ -94,7 +94,7 @@ Deliverables, Non-Goals, Dependencies, and Exit Criteria derived from open requi
 deferred tasks, and lessons from the completed phase notes.
 
 **Go/No-Go rationale:** **Go.** No current skill covers post-rotation planning. The gap is
-directly evidenced by the `rotate-phase-sdd` eval step 6 report, which ends with
+directly evidenced by the `sdd-rotate-phase` eval step 6 report, which ends with
 *"Populate specs/tasks.md with Phase NN+1 tasks from specs/plan.md"* — but the step of
 *writing* that plan section is unsupported. Pre-approved for Phase 5.
 
@@ -161,7 +161,7 @@ eval *authoring* but not eval *execution and iteration*. No current skill bridge
 - "run the evals for sdd-docs"
 - "test this skill with its eval set"
 - "grade the skill outputs"
-- "run the eval loop for rotate-phase-sdd"
+- "run the eval loop for sdd-rotate-phase"
 - "iterate on the skill with evals"
 - "skill quality check"
 - "benchmark skill against eval set"
@@ -181,7 +181,7 @@ reaches 10 or more skill directories — likely Phase 9.
 
 > **Phase 8 Evidence (T8-10):**
 > - Eval corpus count: **7** skill directories with `evals/evals.json`
->   (`release-prepare`, `release-run`, `rotate-phase-sdd`, `sdd-docs`, `sdd-populate-tasks`,
+>   (`release-prepare`, `release-run`, `sdd-rotate-phase`, `sdd-docs`, `sdd-populate-tasks`,
 >   `sdd-status`, `external-references/persona-creator`)
 > - Promotion threshold: ≥ 10 skill directories
 > - Pass rate: N/A (promotion criterion is corpus size, not pass rate)
@@ -224,7 +224,7 @@ verdict was contingent on Phase 7 `task-merge` usage data showing an SDD-specifi
 rate below 85%. As of the T8-11 re-evaluation, `task-merge` has no eval corpus in this
 repository — it is an external platform skill not tracked by the SDD project's CI eval gate.
 The 7 skill directories with `evals/evals.json` files (threshold reached after Phase 8:
-`release-prepare`, `release-run`, `rotate-phase-sdd`, `sdd-docs`, `sdd-populate-tasks`,
+`release-prepare`, `release-run`, `sdd-rotate-phase`, `sdd-docs`, `sdd-populate-tasks`,
 `sdd-status`, and `external-references/persona-creator`) do not include `task-merge`.
 Without an SDD-specific PR pass-rate signal, the promotion condition cannot be satisfied.
 The gap remains real but is partially mitigated by the existing `task-merge` + `task-verify`
@@ -244,10 +244,10 @@ likely Phase 9 or later.
 
 **Description:** Guided workflow for reviewing and updating `specs/risk-register.md` at
 phase boundaries — scanning completed tasks for mitigated risks, escalating new risks found
-during phase execution, and producing a summary of open risks for the `rotate-phase-sdd`
+during phase execution, and producing a summary of open risks for the `sdd-rotate-phase`
 validation step.
 
-**Gap identified:** The `rotate-phase-sdd` skill Step 1 validation includes checking
+**Gap identified:** The `sdd-rotate-phase` skill Step 1 validation includes checking
 `specs/risk-register.md` for 🔴 Open risks, and Step 2 includes updating risk statuses.
 However, the procedure is manual and vague. During Phase 4, risk register updates were
 deferred (T4-21 scope was limited to `spec-index.md` and `decisions.md`). The `sdd-docs`
@@ -271,7 +271,7 @@ summary of remaining 🔴 Open risks for the phase rotation gate.
 was contingent on `specs/risk-register.md` growing to more than 10 active rows. As of the
 T8-12 re-evaluation, the register contains **7 active rows** (R-01 through R-07), still 3
 short of the threshold. The gap exists but the workflow is adequately covered by the
-`rotate-phase-sdd` Step 2 procedure for projects at current scale. Revisit when the register
+`sdd-rotate-phase` Step 2 procedure for projects at current scale. Revisit when the register
 grows beyond 10 active rows — not projected before Phase 9 or later.
 
 > **Phase 8 Evidence (T8-12):**
@@ -311,7 +311,7 @@ grows beyond 10 active rows — not projected before Phase 9 or later.
 Phase 5 Workstream A should proceed with the pre-approved pair:
 
 1. **`sdd-validate`** (P0) — highest ROI; closes the only structural gap with no existing workaround.
-2. **`sdd-plan-next-phase`** (P0) — fills the post-rotation planning void directly evidenced by rotate-phase-sdd Step 6.
+2. **`sdd-plan-next-phase`** (P0) — fills the post-rotation planning void directly evidenced by sdd-rotate-phase Step 6.
 
 **Recommend adding to Phase 5 scope:**
 

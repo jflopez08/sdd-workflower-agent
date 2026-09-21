@@ -42,9 +42,9 @@ following phase.
 
 ## When to Use This Skill
 
-Run `sdd-plan-next-phase` after `rotate-phase-sdd` clears `specs/tasks.md` and
+Run `sdd-plan-next-phase` after `sdd-rotate-phase` clears `specs/tasks.md` and
 `specs/validation.md` — or any time you want to plan ahead before phase rotation.
-This skill fills the gap left by `rotate-phase-sdd` Step 6 (*"Populate specs/tasks.md
+This skill fills the gap left by `sdd-rotate-phase` Step 6 (*"Populate specs/tasks.md
 with Phase N+1 tasks from specs/plan.md"*): it writes the plan section that
 `sdd-populate-tasks` or `task-implement` will later execute against.
 

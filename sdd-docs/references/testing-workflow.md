@@ -240,7 +240,7 @@ Empty feedback = that eval looked fine. Focus improvements on runs with specific
 | Pattern | Likely cause | Fix |
 |---------|-------------|-----|
 | Files placed at root instead of `specs/` | Placement rule not prominent | Strengthen the mandatory file placement rule in STEP 1 |
-| Phase snapshot missing or incomplete | `rotate-phase-sdd` delegation note unclear | Add an explicit delegation block in the snapshot section |
+| Phase snapshot missing or incomplete | `sdd-rotate-phase` delegation note unclear | Add an explicit delegation block in the snapshot section |
 | `decisions.md` ADR format wrong | Template too vague | Provide a concrete `DEC-001` sample in the template reference |
 | Eval 6 produces files anyway | Refusal gate not explicit enough | Add a "Do not create any file" constraint to the root-placement guard |
 | `spec-index.md` status values wrong | Allowed values not enumerated | List all allowed status values inline in the relevant SKILL.md step |

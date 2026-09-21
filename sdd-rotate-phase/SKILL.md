@@ -1,10 +1,10 @@
 ---
-name: rotate-phase-sdd
+name: sdd-rotate-phase
 description: >-
   Complete current phase, snapshot documentation, and prepare for next phase in a spec-driven
   development project. Use this skill whenever a SDD phase is finishing and you need to snapshot
   the executed tasks and validation, clear the root specs/ files for the next phase, and update
-  the plan, changelog, and phase history. Also trigger for "/rotate-phase-sdd", "complete the
+  the plan, changelog, and phase history. Also trigger for "/sdd-rotate-phase", "complete the
   current phase", "snapshot phase and start next phase", "rotate phase", or "finish phase and
   prepare phase N+1".
 metadata:
@@ -16,10 +16,10 @@ metadata:
   short_description: Completes the current SDD phase, snapshots specs/ artifacts into phases/phase-XX/, and prepares for the next phase.
   iconName: renew
   example_prompts:
-    - "/rotate-phase-sdd"
+    - "/sdd-rotate-phase"
     - "Complete the current phase and start the next one"
     - "Rotate phase 01 of the SDD project"
-    - "/rotate-phase-sdd 02"
+    - "/sdd-rotate-phase 02"
     - "Snapshot phase 01 and prepare phase 02"
 ---
 
@@ -58,7 +58,7 @@ Files legitimately outside `specs/` during rotation: `CHANGELOG.md` (root) and g
 ## Step 0 — Determine Phase Numbers
 
 1. Read `specs/tasks.md` (or `specs/plan.md`) to identify the current phase.
-2. If the user passed a phase number (e.g. `/rotate-phase-sdd 02`), use that; otherwise infer
+2. If the user passed a phase number (e.g. `/sdd-rotate-phase 02`), use that; otherwise infer
    from the phase heading.
 3. Compute next phase: `current + 1`, zero-padded (e.g. `01` → `02`).
 

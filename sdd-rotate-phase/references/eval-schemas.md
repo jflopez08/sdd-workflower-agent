@@ -1,6 +1,6 @@
-# rotate-phase-sdd — Eval Schemas
+# sdd-rotate-phase — Eval Schemas
 
-This document defines the JSON schemas used by the `rotate-phase-sdd` eval system.
+This document defines the JSON schemas used by the `sdd-rotate-phase` eval system.
 
 ## Contents
 
@@ -11,8 +11,8 @@ This document defines the JSON schemas used by the `rotate-phase-sdd` eval syste
 
 ## evals.json
 
-Defines the functional eval cases for the `rotate-phase-sdd` skill. Located at
-`rotate-phase-sdd/evals/evals.json`.
+Defines the functional eval cases for the `sdd-rotate-phase` skill. Located at
+`sdd-rotate-phase/evals/evals.json`.
 
 Each entry represents a single prompt-based test case with expected behaviors that the
 grader checks against the actual model output.
@@ -74,8 +74,8 @@ See `references/testing-workflow.md` for how to run eval cases end-to-end.
 
 ## train.json
 
-Defines trigger-classification examples for the `rotate-phase-sdd` skill. Located at
-`rotate-phase-sdd/evals/train.json`.
+Defines trigger-classification examples for the `sdd-rotate-phase` skill. Located at
+`sdd-rotate-phase/evals/train.json`.
 
 Each entry is a query/trigger pair used to test whether the skill activates on the right
 prompts and stays silent on unrelated ones. This exercises the `description` field in the
@@ -106,7 +106,7 @@ SKILL.md frontmatter.
     "trigger": true
   },
   {
-    "query": "/rotate-phase-sdd",
+    "query": "/sdd-rotate-phase",
     "trigger": true
   },
   {
@@ -123,7 +123,7 @@ SKILL.md frontmatter.
 **Trigger examples (should activate the skill):**
 
 - `"We've finished all the tasks in Phase 2. Rotate the phase and prepare Phase 3."`
-- `"/rotate-phase-sdd"`
+- `"/sdd-rotate-phase"`
 - `"Complete the current phase and start the next one"`
 - `"Snapshot phase 01 and prepare phase 02"`
 - `"Rotate phase 03 of the SDD project"`
@@ -144,8 +144,8 @@ SKILL.md frontmatter.
 ```bash
 cd ~/.bob/skills
 python -m skill-creator.scripts.run_loop \
-  --skill-path rotate-phase-sdd \
-  --eval-set rotate-phase-sdd/evals/train.json \
+  --skill-path sdd-rotate-phase \
+  --eval-set sdd-rotate-phase/evals/train.json \
   --max-iterations 5
 ```
 

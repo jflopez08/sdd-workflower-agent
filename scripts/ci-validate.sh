@@ -214,7 +214,7 @@ PYEOF
     echo ""
 
     local struct_failed=0
-    local sdd_skills=("sdd-docs" "rotate-phase-sdd" "sdd-status" "release-prepare" "release-publish" "release-run" "quick-commit" "go-qa" "rust-qa" "python-qa" "git-workflows" "task-run" "task-merge" "task-commit" "task-implement" "task-verify" "sdd-plan-next-phase" "sdd-populate-tasks" "sdd-validate")
+    local sdd_skills=("sdd-docs" "sdd-rotate-phase" "sdd-status" "release-prepare" "release-publish" "release-run" "quick-commit" "go-qa" "rust-qa" "python-qa" "git-workflows" "task-run" "task-merge" "task-commit" "task-implement" "task-verify" "sdd-plan-next-phase" "sdd-populate-tasks" "sdd-validate")
 
     for skill_dir in "${sdd_skills[@]}"; do
         local struct_result

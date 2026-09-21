@@ -217,7 +217,7 @@ See [`templates/spec-index.md.template`](templates/spec-index.md.template).
 5. Write `phases/phase-xx/notes.md` — deviations, lessons learned, risks, follow-ups
 6. Update `specs/phases/README.md`
 
-Use [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) to run this procedure end-to-end.
+Use [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) to run this procedure end-to-end.
 
 ### Root file rotation after snapshot
 
@@ -263,7 +263,7 @@ Use these skills and agent personas alongside `sdd-docs` throughout the SDD life
 |-------|---------------|
 | [`git-workflows`](../git-workflows/SKILL.md) | Branching strategy decisions, conventional commit hygiene, and pre-merge checks at phase boundaries |
 | [`github-cli`](../github-cli/SKILL.md) | Opening PRs after task/phase commits, polling CI status, and managing GitHub releases |
-| [`rotate-phase-sdd`](../rotate-phase-sdd/SKILL.md) | Snapshot + rotate at phase close; archives completed phase artifacts |
+| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | Snapshot + rotate at phase close; archives completed phase artifacts |
 | [`sdd-status`](../sdd-status/SKILL.md) | Commit in-progress state mid-phase without full task completion |
 | [`task-implement`](../task-implement/SKILL.md) | Implement a single task from `tasks.md` step-by-step |
 | [`task-run`](../task-run/SKILL.md) | Full pipeline for a task — implement → verify → commit → PR |
@@ -293,7 +293,7 @@ The following four agent personas can be spawned via `spawn_subagent` to offload
 
 Spawning subagents in SDD workflows isolates verbose tool execution and keeps the parent agent focused on orchestration:
 
-1. **Phase snapshot creation:** `rotate-phase-sdd` delegates frozen artifact generation to `sdd-snapshot-agent`.
+1. **Phase snapshot creation:** `sdd-rotate-phase` delegates frozen artifact generation to `sdd-snapshot-agent`.
 2. **Large task-list analysis:** For complex roadmaps, `sdd-status-analyzer` digests task status without consuming parent context.
 3. **Local git automation:** Offload Git staging, commit, and branch management to `git-workflows-runner`.
 4. **Remote operations & CI checks:** Delegate PR creation and CI polling to `gh-workflows-runner`.

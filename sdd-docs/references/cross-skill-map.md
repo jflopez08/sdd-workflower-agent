@@ -10,7 +10,7 @@ to invoke each relative to the SDD lifecycle.
 | Skill | Trigger phrase(s) | When to invoke |
 |-------|-------------------|---------------|
 | [`sdd-docs`](../../sdd-docs/SKILL.md) | "set up SDD docs", "create plan.md", "initialize spec-driven workspace" | Project start — create the `specs/` layout and core documents |
-| [`rotate-phase-sdd`](../../rotate-phase-sdd/SKILL.md) | "rotate phase", "close phase", "snapshot and rotate" | At phase close — freeze artifacts into `specs/phases/phase-XX/`, clear root files, update CHANGELOG |
+| [`sdd-rotate-phase`](../../sdd-rotate-phase/SKILL.md) | "rotate phase", "close phase", "snapshot and rotate" | At phase close — freeze artifacts into `specs/phases/phase-XX/`, clear root files, update CHANGELOG |
 | [`sdd-status`](../../sdd-status/SKILL.md) | "status commit", "mid-phase commit", "checkpoint" | Mid-phase — commit in-progress state without full task completion |
 
 ---
@@ -63,7 +63,7 @@ Active phase
   └─► sdd-status                   mid-phase status checkpoint commit
 
 Phase close
-  └─► rotate-phase-sdd             snapshot + rotate + optional release
+  └─► sdd-rotate-phase             snapshot + rotate + optional release
         ├─► release-prepare         decide next version
         ├─► release-publish         tag + publish
         └─► release-run             all of the above
@@ -86,6 +86,6 @@ Miscellaneous
 | Committing without running tests first | `task-commit` |
 | Merging a feature branch | `task-merge` |
 | Saving mid-phase progress without closing the phase | `sdd-status` |
-| Closing a phase and starting the next | `rotate-phase-sdd` |
+| Closing a phase and starting the next | `sdd-rotate-phase` |
 | Tagging and publishing a version | `release-publish` or `release-run` |
 | Ad-hoc doc fix, no PR needed | `quick-commit` |

@@ -42,7 +42,7 @@
   {
     "id": 4,
     "prompt": "We just finished Phase 1 of our project. Snapshot specs/tasks.md and specs/validation.md into the phase archive and rotate the root files for Phase 2.",
-    "expected_output": "The skill either performs the snapshot itself or correctly delegates to rotate-phase-sdd. A specs/phases/phase-01/ directory is created with copies of tasks.md and validation.md. The skill explains that specs/plan.md is NOT rotated (only snapshotted), and that root tasks.md and validation.md should be cleared/replaced for Phase 2. specs/phases/README.md is updated.",
+    "expected_output": "The skill either performs the snapshot itself or correctly delegates to sdd-rotate-phase. A specs/phases/phase-01/ directory is created with copies of tasks.md and validation.md. The skill explains that specs/plan.md is NOT rotated (only snapshotted), and that root tasks.md and validation.md should be cleared/replaced for Phase 2. specs/phases/README.md is updated.",
     "expectations": [
       "A specs/phases/phase-01/ directory is created or described",
       "specs/phases/phase-01/tasks.md is created from the current specs/tasks.md",
@@ -68,13 +68,13 @@
   {
     "id": 6,
     "prompt": "I want to rotate tasks.md and validation.md for Phase 3, but I haven't snapshotted Phase 2 yet — no files exist in specs/phases/phase-02/.",
-    "expected_output": "The skill refuses to rotate the root files because the phase-02 snapshot is incomplete. It explains that rotation must only happen after the snapshot is written to specs/phases/phase-02/. It tells the user what to do first (run the snapshot step via rotate-phase-sdd or sdd-snapshot-agent) before proceeding with root file rotation.",
+    "expected_output": "The skill refuses to rotate the root files because the phase-02 snapshot is incomplete. It explains that rotation must only happen after the snapshot is written to specs/phases/phase-02/. It tells the user what to do first (run the snapshot step via sdd-rotate-phase or sdd-snapshot-agent) before proceeding with root file rotation.",
     "expectations": [
       "The skill refuses to rotate specs/tasks.md or specs/validation.md",
       "The refusal is explicit — it does not silently skip or partially rotate",
       "The skill explains that a complete snapshot in specs/phases/phase-02/ must exist first",
       "The skill instructs the user to run the snapshot step before rotating",
-      "The skill references rotate-phase-sdd or sdd-snapshot-agent as the correct tool for the snapshot",
+      "The skill references sdd-rotate-phase or sdd-snapshot-agent as the correct tool for the snapshot",
       "The skill does not delete or overwrite any root files without a prior snapshot"
     ]
   }

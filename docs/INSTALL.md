@@ -213,7 +213,7 @@ bash install.sh
 | `release-prepare`      | Analyze git log, propose version bump, and write release notes          |
 | `release-publish`      | Tag the repo, run sync script, create GitHub release                    |
 | `release-run`          | Orchestrate full prepare → review → publish pipeline end-to-end         |
-| `rotate-phase-sdd`     | Complete current SDD phase, snapshot docs, prepare for next phase       |
+| `sdd-rotate-phase`     | Complete current SDD phase, snapshot docs, prepare for next phase       |
 | `rust-qa`              | Rust code quality: `cargo test`, `clippy`, `rustfmt`, and `cargo audit` |
 | `sdd-docs`             | Create and maintain spec-driven development documents                   |
 | `sdd-plan-next-phase`  | Draft the next phase section in `specs/plan.md` from current exit status |
@@ -262,7 +262,7 @@ To remove all installed skills and agents:
 ```bash
 # Remove all sdd-workflow skills
 for skill in git-workflows go-qa python-qa quick-commit release-notes \
-             release-prepare release-publish release-run rotate-phase-sdd \
+             release-prepare release-publish release-run sdd-rotate-phase \
              rust-qa sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-validate sdd-status \
              task-commit task-implement task-merge task-run task-verify; do
   rm -rf "${HOME}/.bob/skills/${skill}"
@@ -279,7 +279,7 @@ done
 ```powershell
 $skills = @(
     "git-workflows", "go-qa", "python-qa", "quick-commit", "release-notes",
-    "release-prepare", "release-publish", "release-run", "rotate-phase-sdd",
+    "release-prepare", "release-publish", "release-run", "sdd-rotate-phase",
     "rust-qa", "sdd-docs", "sdd-plan-next-phase", "sdd-populate-tasks", "sdd-validate", "sdd-status",
     "task-commit", "task-implement", "task-merge", "task-run", "task-verify"
 )

@@ -1,8 +1,8 @@
-# Subagent Guide — `rotate-phase-sdd`
+# Subagent Guide — `sdd-rotate-phase`
 
 When and how to delegate snapshot file creation to the `sdd-snapshot-agent` persona.
 
-> **Status:** The `spawn_subagent` call pattern below is **activated** in `rotate-phase-sdd/SKILL.md`
+> **Status:** The `spawn_subagent` call pattern below is **activated** in `sdd-rotate-phase/SKILL.md`
 > (Step 3 — Subagent Usage section). This document is the canonical reference for the call
 > variables, output schema, verification commands, and failure modes.
 

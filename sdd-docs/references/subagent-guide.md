@@ -76,7 +76,7 @@ Use the plain-text summary as the `Phase:` line in the status commit report.
 
 ### 2. Phase Snapshot File Creation
 
-When `rotate-phase-sdd` closes a phase, it must write four frozen artifact files. Delegate to
+When `sdd-rotate-phase` closes a phase, it must write four frozen artifact files. Delegate to
 `sdd-snapshot-agent` when all four files are needed and the main context should stay clean.
 
 ```javascript
