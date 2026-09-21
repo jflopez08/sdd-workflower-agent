@@ -52,7 +52,7 @@ number of internal dependencies.
 | T24-03 | Evaluate personas and record DEC-040 | E | — | [x] |
 | T24-04 | Update `specs/validation.md` with Phase 24 gates | G | T24-01 | [x] |
 | T24-05 | Rename `rotate-phase-sdd/` to `sdd-rotate-phase/` and update cross-references | A | T24-02 | [x] |
-| T24-06 | Create `sdd-rotate-phase/references/companion-skills.md` | C | T24-05 | [ ] |
+| T24-06 | Create `sdd-rotate-phase/references/companion-skills.md` | C | T24-05 | [x] |
 | T24-07 | Create `sdd-rotate-phase/references/rotation-checklist.md` | C | T24-05 | [ ] |
 | T24-08 | Create `sdd-rotate-phase/references/troubleshooting.md` | C | T24-05 | [ ] |
 | T24-09 | Create `sdd-rotate-phase/references/plan-md-trimming-guide.md` | C | T24-05 | [ ] |
