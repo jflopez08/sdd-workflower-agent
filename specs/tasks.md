@@ -61,7 +61,7 @@ number of internal dependencies.
 | T24-12 | Create `sdd-rotate-phase/templates/plan-snapshot.md` | D | T24-05 | [x] |
 | T24-13 | Create `sdd-rotate-phase/evals/train.json` (≥ 20 entries) | F | T24-05 | [x] |
 | T24-14 | Copy shared eval viewer into `sdd-rotate-phase/eval-viewer/` | F | T24-05 | [x] |
-| T24-15 | Create or migrate `sdd-rotate-phase/scripts/validate_skill.py` | F | T24-05 | [ ] |
+| T24-15 | Create or migrate `sdd-rotate-phase/scripts/validate_skill.py` | F | T24-05 | [x] |
 | T24-16 | Rewrite `sdd-rotate-phase/SKILL.md` (v1.18.6) | B | T24-05 – T24-12 | [ ] |
 | T24-17 | Create `sdd-rotate-phase/evals/evals.json` (6 prompts) | F | T24-16 | [ ] |
 | T24-18 | Author a phase-rotation persona if DEC-040 warrants | E | T24-03, T24-05 | [ ] |
