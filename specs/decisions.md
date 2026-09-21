@@ -2574,3 +2574,80 @@ output schema without modification. Task T23-16 is **marked N/A**.
   an optional delegation target for the commit sub-steps, alongside the rationale for why
   `git-workflows-runner` and `gh-workflows-runner` are not delegation targets.
 - No new agent persona files are created as part of this decision.
+
+## DEC-039: Rename skill `rotate-phase-sdd` → `sdd-rotate-phase`
+
+- **Date:** Phase 24 (Workstream A)
+- **Status:** Accepted
+- **Scope:** Cosmetic / naming
+- **Related Docs:** [`tasks.md`](tasks.md) (T24-02, T24-05), [`plan.md`](plan.md), [`spec-index.md`](spec-index.md)
+
+### Context
+
+The skill directory and all associated identifiers (frontmatter `name`, trigger phrase
+`/rotate-phase-sdd`, cross-references in install scripts, README, constitution, and SDD documents)
+currently use the name `rotate-phase-sdd`. This name is inconsistent with the `sdd-<action>`
+convention adopted by its sibling skills:
+
+| Skill | Convention |
+|---|---|
+| `sdd-docs` | `sdd-<action>` |
+| `sdd-status` | `sdd-<action>` |
+| `sdd-validate` | `sdd-<action>` |
+| `rotate-phase-sdd` | `<action>-phase-sdd` ← inverted |
+
+The inverted prefix (`rotate-phase-sdd` instead of `sdd-rotate-phase`) makes the skill harder to
+discover via name-prefix autocomplete and breaks the alphabetical grouping of `sdd-*` skills in
+listings and the spec index. The inconsistency was noted during the Phase 24 planning review,
+following the successful precedent set by DEC-037 (`status-sdd` → `sdd-status`).
+
+### Decision
+
+**Rename `rotate-phase-sdd` to `sdd-rotate-phase` across the entire repository.**
+
+The rename covers:
+
+1. **Directory:** `rotate-phase-sdd/` → `sdd-rotate-phase/`
+2. **Frontmatter:** `name: rotate-phase-sdd` → `name: sdd-rotate-phase` in `sdd-rotate-phase/SKILL.md`
+3. **Trigger phrase:** `/rotate-phase-sdd` → `/sdd-rotate-phase` in `sdd-rotate-phase/SKILL.md`
+4. **All active cross-references** — install scripts (`install.sh`, `install.ps1`), `README.md`,
+   `CONTRIBUTING.md`, `specs/spec-index.md`, `specs/plan.md`, `specs/constitution.md`, and any
+   other file that contains an active reference to `rotate-phase-sdd`.
+5. **Frozen historical snapshots** — references inside completed phase snapshots (e.g.,
+   `specs/phase-snapshots/`) that record executed history **must not** be rewritten; any such
+   occurrences are intentionally left unchanged and must be documented inline.
+
+### Scope and Behavior Impact
+
+This rename is **purely cosmetic**. The skill's workflow behavior, pipeline steps, document
+structure, and integration contracts are unchanged:
+
+- All phase rotation workflow steps (snapshot creation, plan trimming, branch/PR operations) remain
+  identical.
+- The sub-steps added for plan snapshot format and root plan trimming are preserved verbatim.
+- The trigger phrase is updated but no underlying capability is added or removed.
+- No version bump is required beyond the standard cross-reference update pass.
+
+### Alternatives Considered
+
+1. **Keep `rotate-phase-sdd`** — Rejected. The inverted prefix actively harms discoverability and
+   breaks the alphabetical `sdd-*` grouping. The cost of correcting it grows with each new
+   cross-reference added, so earlier is better. The DEC-037 precedent for `status-sdd` makes this
+   the natural next correction.
+2. **Rename to `sdd-phase-rotate`** — Rejected. The word order `sdd-phase-rotate` is less natural
+   than `sdd-rotate-phase` and diverges from the verb-first pattern used in sibling skills
+   (`sdd-docs`, `sdd-status`, `sdd-validate`). `sdd-rotate-phase` is concise, consistent, and
+   immediately communicates the action.
+3. **Alias only (keep both names)** — Rejected. Dual-naming creates maintenance overhead and
+   ambiguity in the spec index. A clean cut is preferable for a cosmetic rename with no behavior
+   change, consistent with the approach taken in DEC-037.
+
+### Consequences
+
+- Task T24-05 implements the directory move and all cross-reference updates.
+- Frozen phase snapshots that reference `rotate-phase-sdd` are intentionally preserved; any such
+  occurrences are noted in T24-05's execution log.
+- After T24-05 merges, `rotate-phase-sdd` has no active references and the rename is complete.
+- `specs/spec-index.md` is updated in T24-05 to reflect the new skill name.
+
+---
