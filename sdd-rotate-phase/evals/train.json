@@ -1,9 +1,5 @@
 [
   {
-    "query": "We've finished all the tasks in Phase 2. Rotate the phase and prepare Phase 3.",
-    "trigger": true
-  },
-  {
     "query": "/sdd-rotate-phase",
     "trigger": true
   },
@@ -12,15 +8,7 @@
     "trigger": true
   },
   {
-    "query": "Snapshot phase 01 and prepare phase 02",
-    "trigger": true
-  },
-  {
     "query": "Rotate phase 03 of the SDD project",
-    "trigger": true
-  },
-  {
-    "query": "Finish phase 2 and freeze the spec documents into the phase snapshot",
     "trigger": true
   },
   {
@@ -28,39 +16,75 @@
     "trigger": true
   },
   {
-    "query": "All tasks in the current phase are done. Close it out and prepare for the next phase.",
+    "query": "Snapshot phase 02 and prepare phase 03",
     "trigger": true
   },
   {
-    "query": "Create the phase-02 snapshot directory and update the phase index",
+    "query": "We finished phase 01 — snapshot and move to phase 02",
     "trigger": true
   },
   {
-    "query": "I want to rotate the phase and carry forward two incomplete tasks to the next one",
+    "query": "Finish phase and prepare phase N+1",
     "trigger": true
   },
   {
-    "query": "Clear tasks.md and validation.md for the next phase after snapshotting the current one",
+    "query": "Close out the current SDD phase and open the next one",
     "trigger": true
   },
   {
-    "query": "Phase 1 is complete — freeze the artifacts, update the changelog, and prepare Phase 2",
+    "query": "Archive the current phase specs and reset for the next phase",
     "trigger": true
   },
   {
-    "query": "Fix the authentication bug in my login module",
+    "query": "Freeze the phase artifacts into specs/phases/phase-05/ and prepare phase 06",
+    "trigger": true
+  },
+  {
+    "query": "The phase is done, rotate it and start fresh",
+    "trigger": true
+  },
+  {
+    "query": "Write the phase snapshot and update tasks.md for the next phase",
+    "trigger": true
+  },
+  {
+    "query": "Update CHANGELOG.md and phase history after completing phase 02",
+    "trigger": true
+  },
+  {
+    "query": "All tasks are complete — can you rotate the phase now?",
+    "trigger": true
+  },
+  {
+    "query": "Move the completed phase tasks into a phase snapshot folder",
+    "trigger": true
+  },
+  {
+    "query": "sdd-rotate-phase — we just finished workstream A",
+    "trigger": true
+  },
+  {
+    "query": "Rotate the SDD docs to start phase 07",
+    "trigger": true
+  },
+  {
+    "query": "Phase rotation — freeze current specs and cut new tasks.md",
+    "trigger": true
+  },
+  {
+    "query": "We're done with this iteration; snapshot it and prep the next",
+    "trigger": true
+  },
+  {
+    "query": "Cut a phase snapshot for phase-01 and initialize phase-02 tracking",
+    "trigger": true
+  },
+  {
+    "query": "Fix a bug in the authentication service",
     "trigger": false
   },
   {
-    "query": "Write a Python script to parse CSV files",
-    "trigger": false
-  },
-  {
-    "query": "Create SDD docs and plan.md for a new project from scratch",
-    "trigger": false
-  },
-  {
-    "query": "Initialize the specs/ folder with requirements.md and constitution.md",
+    "query": "Write a Python script that parses JSON logs",
     "trigger": false
   },
   {
@@ -68,31 +92,31 @@
     "trigger": false
   },
   {
-    "query": "Generate a PowerPoint presentation from these bullet points",
+    "query": "Summarize this meeting transcript into action items",
     "trigger": false
   },
   {
-    "query": "Create a Jira ticket for this bug",
+    "query": "Create a Jira ticket for the performance regression",
     "trigger": false
   },
   {
-    "query": "Design an agent persona for a senior security analyst",
+    "query": "Generate a PowerPoint presentation from these slides",
     "trigger": false
   },
   {
-    "query": "Run the unit tests for the authentication module",
+    "query": "Run the unit tests for the login module",
     "trigger": false
   },
   {
-    "query": "Write a CHANGELOG entry for the v2.1.0 release",
+    "query": "Write a CHANGELOG entry for the v3.0.0 release",
     "trigger": false
   },
   {
-    "query": "Summarize this meeting transcript",
+    "query": "Help me refactor this React component to use hooks",
     "trigger": false
   },
   {
-    "query": "Search IBM documentation for QRadar upgrade procedures",
+    "query": "Set up SDD docs for my new project",
     "trigger": false
   }
 ]
