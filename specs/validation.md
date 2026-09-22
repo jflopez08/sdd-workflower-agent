@@ -1,7 +1,7 @@
 # Validation — Phase 24: `rotate-phase-sdd` → `sdd-rotate-phase` Rename & Enhancement
 
 **Phase:** 24 — `rotate-phase-sdd` → `sdd-rotate-phase` Rename & Enhancement
-**Status:** 🔵 In Progress
+**Status:** ✅ Complete
 **Target tag:** v1.18.6
 
 > **Phase 23 validation** is archived at [`specs/phases/phase-23/validation.md`](phases/phase-23/validation.md).
@@ -51,9 +51,9 @@
 | SPEC-002 in `specs/spec-index.md` references `sdd-rotate-phase/` | T24-20 | ✅ Yes | [x] | `grep "SPEC-002" specs/spec-index.md \| grep -q "sdd-rotate-phase" && echo pass` |
 | SPEC-125 through SPEC-129 have statuses consistent with delivered files | T24-20 | ✅ Yes | [x] | `grep -c 'SPEC-12[5-9]' specs/spec-index.md \| awk '{exit ($1!=5)}' && echo pass` |
 | `specs/decisions.md` contains DEC-039 and DEC-040 | T24-20 | ✅ Yes | [x] | `grep -q 'DEC-039' specs/decisions.md && grep -q 'DEC-040' specs/decisions.md && echo pass` |
-| `specs/phases/phase-24/` snapshot contains required files | T24-21 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-24/$f" \|\| exit 1; done && echo pass` |
-| `v1.18.6` tag exists | T24-21 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.18.6$" && echo pass` |
-| GitHub release `v1.18.6` visible | T24-21 | ✅ Yes | [ ] | `gh release view v1.18.6 --json tagName -q .tagName` |
+| `specs/phases/phase-24/` snapshot contains required files | T24-21 | ✅ Yes | [x] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-24/$f" \|\| exit 1; done && echo pass` |
+| `v1.18.6` tag exists | T24-21 | ✅ Yes | [x] | `git tag \| grep -q "^v1.18.6$" && echo pass` |
+| GitHub release `v1.18.6` visible | T24-21 | ✅ Yes | [x] | `gh release view v1.18.6 --json tagName -q .tagName` |
 
 ---
 
@@ -67,7 +67,7 @@
 
 ## Merge Readiness Checklist
 
-- [ ] All required Phase 24 validation gates pass.
-- [ ] Phase 24 snapshot committed to `specs/phases/phase-24/`.
-- [ ] `CHANGELOG.md` updated with Phase 24 entries.
-- [ ] `v1.18.6` tag published and GitHub release visible.
+- [x] All required Phase 24 validation gates pass.
+- [x] Phase 24 snapshot committed to `specs/phases/phase-24/`.
+- [x] `CHANGELOG.md` updated with Phase 24 entries.
+- [x] `v1.18.6` tag published and GitHub release visible.

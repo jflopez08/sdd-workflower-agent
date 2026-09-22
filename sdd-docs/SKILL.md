@@ -11,7 +11,7 @@ description: >-
   or "create spec-index".
 metadata:
   author: Product Excellence Office
-  version: "1.18.5"
+  version: "1.18.6"
   display_name: SDD Docs
   short_description: Creates and maintains spec-driven development documents — requirements, plan, tasks, validation, constitution — with specs/ layout and phase snapshots.
   iconName: notebook

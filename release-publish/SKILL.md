@@ -8,7 +8,7 @@ description: >-
 metadata:
   argument-hint: "[version, e.g. v1.9.0]"
   author: Product Excellence Office
-  version: "1.18.5"
+  version: "1.18.6"
   display_name: Release Publish
   short_description: Executes the full release pipeline — git tag, build, package, GitHub release, and changelog update — using build-release.sh when available.
   iconName: deploy

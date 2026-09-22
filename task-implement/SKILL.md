@@ -7,7 +7,7 @@ description: >
   steps methodically with update_todo_list tracking.
 metadata:
   author: Product Excellence Office
-  version: "1.18.5"
+  version: "1.18.6"
   display_name: Task Implement
   short_description: Implements a task from tasks.md by reading its definition, checking dependencies, and executing steps methodically.
   iconName: tools
