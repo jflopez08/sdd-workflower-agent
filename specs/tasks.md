@@ -64,7 +64,7 @@ number of internal dependencies.
 | T24-15 | Create or migrate `sdd-rotate-phase/scripts/validate_skill.py` | F | T24-05 | [x] |
 | T24-16 | Rewrite `sdd-rotate-phase/SKILL.md` (v1.18.6) | B | T24-05 – T24-12 | [x] |
 | T24-17 | Create `sdd-rotate-phase/evals/evals.json` (6 prompts) | F | T24-16 | [x] |
-| T24-18 | Author a phase-rotation persona if DEC-040 warrants | E | T24-03, T24-05 | [ ] |
+| T24-18 | Author a phase-rotation persona if DEC-040 warrants | E | T24-03, T24-05 | [N/A] |
 | T24-19 | Update `scripts/ci-validate.sh` for `sdd-rotate-phase` | F | T24-13, T24-15, T24-17 | [ ] |
 | T24-20 | Update `specs/spec-index.md` (SPEC-125–SPEC-129 and SPEC-002) | G | T24-05 – T24-19 | [ ] |
 | T24-21 | Snapshot Phase 24 and cut `v1.18.6` release | G | T24-01 – T24-20 | [ ] |
@@ -191,6 +191,12 @@ number of internal dependencies.
 **Verification:**
 - If warranted, the new `agents/*.yaml` file passes the persona schema and repository validation.
 - If not warranted, the task is marked N/A and DEC-040 contains the rationale.
+
+**Status: N/A** — DEC-040 concluded no-go on a dedicated phase-rotation persona. The proposed
+`agents/sdd-rotate-phase-agent.yaml` fails all three DEC-017 preconditions (distinct role, distinct
+tool set, distinct output schema). `agents/quick-commit-agent.yaml` already covers the
+stage + commit + push role for Steps 5.1–5.2–5.4. No new persona file created. ✅ Done — N/A
+verdict recorded in [`specs/decisions.md §DEC-040`](decisions.md).
 
 ---
 

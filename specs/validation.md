@@ -61,7 +61,7 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `agents/` contains a phase-rotation persona YAML (only if DEC-040 warrants) | T24-18 | ⬜ Conditional | [ ] | `grep -q "T24-18" specs/decisions.md && echo pass` |
+| `agents/` contains a phase-rotation persona YAML (only if DEC-040 warrants) | T24-18 | ⬜ Conditional | ✅ N/A — DEC-040 no-go | `grep -q "T24-18" specs/decisions.md && echo pass` |
 
 ---
 
