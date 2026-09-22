@@ -47,10 +47,10 @@
 | `scripts/ci-validate.sh` references `sdd-rotate-phase` | T24-19 | ✅ Yes | [ ] | `grep -q "sdd-rotate-phase" scripts/ci-validate.sh && echo pass` |
 | `scripts/ci-validate.sh` does not reference `rotate-phase-sdd` | T24-19 | ✅ Yes | [ ] | `grep -qv "rotate-phase-sdd" scripts/ci-validate.sh && echo pass` |
 | `scripts/ci-validate.sh` passes without new warnings | T24-19 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh` |
-| `specs/spec-index.md` contains SPEC-125 through SPEC-129 | T24-20 | ✅ Yes | [ ] | `grep -c 'SPEC-12[5-9]' specs/spec-index.md \| awk '{exit ($1!=5)}' && echo pass` |
-| SPEC-002 in `specs/spec-index.md` references `sdd-rotate-phase/` | T24-20 | ✅ Yes | [ ] | `grep "SPEC-002" specs/spec-index.md \| grep -q "sdd-rotate-phase" && echo pass` |
-| SPEC-125 through SPEC-129 have statuses consistent with delivered files | T24-20 | ✅ Yes | [ ] | `grep -c 'SPEC-12[5-9]' specs/spec-index.md \| awk '{exit ($1!=5)}' && echo pass` |
-| `specs/decisions.md` contains DEC-039 and DEC-040 | T24-20 | ✅ Yes | [ ] | `grep -q 'DEC-039' specs/decisions.md && grep -q 'DEC-040' specs/decisions.md && echo pass` |
+| `specs/spec-index.md` contains SPEC-125 through SPEC-129 | T24-20 | ✅ Yes | [x] | `grep -c 'SPEC-12[5-9]' specs/spec-index.md \| awk '{exit ($1!=5)}' && echo pass` |
+| SPEC-002 in `specs/spec-index.md` references `sdd-rotate-phase/` | T24-20 | ✅ Yes | [x] | `grep "SPEC-002" specs/spec-index.md \| grep -q "sdd-rotate-phase" && echo pass` |
+| SPEC-125 through SPEC-129 have statuses consistent with delivered files | T24-20 | ✅ Yes | [x] | `grep -c 'SPEC-12[5-9]' specs/spec-index.md \| awk '{exit ($1!=5)}' && echo pass` |
+| `specs/decisions.md` contains DEC-039 and DEC-040 | T24-20 | ✅ Yes | [x] | `grep -q 'DEC-039' specs/decisions.md && grep -q 'DEC-040' specs/decisions.md && echo pass` |
 | `specs/phases/phase-24/` snapshot contains required files | T24-21 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-24/$f" \|\| exit 1; done && echo pass` |
 | `v1.18.6` tag exists | T24-21 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.18.6$" && echo pass` |
 | GitHub release `v1.18.6` visible | T24-21 | ✅ Yes | [ ] | `gh release view v1.18.6 --json tagName -q .tagName` |

@@ -66,7 +66,7 @@ number of internal dependencies.
 | T24-17 | Create `sdd-rotate-phase/evals/evals.json` (6 prompts) | F | T24-16 | [x] |
 | T24-18 | Author a phase-rotation persona if DEC-040 warrants | E | T24-03, T24-05 | [N/A] |
 | T24-19 | Update `scripts/ci-validate.sh` for `sdd-rotate-phase` | F | T24-13, T24-15, T24-17 | [x] |
-| T24-20 | Update `specs/spec-index.md` (SPEC-125–SPEC-129 and SPEC-002) | G | T24-05 – T24-19 | [ ] |
+| T24-20 | Update `specs/spec-index.md` (SPEC-125–SPEC-129 and SPEC-002) | G | T24-05 – T24-19 | [x] |
 | T24-21 | Snapshot Phase 24 and cut `v1.18.6` release | G | T24-01 – T24-20 | [ ] |
 
 ---

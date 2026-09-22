@@ -159,11 +159,11 @@ Use this file to quickly answer:
 | SPEC-122 | `sdd-status` reference files (`companion-skills.md`, `status-commit-guide.md`, `troubleshooting.md`) | Implemented | Phase 23 (v1.18.5) | [`plan.md §Phase 23 Workstream C`](plan.md), [`sdd-status/references/`](../sdd-status/references/) |
 | SPEC-123 | `sdd-status` templates (`status-commit-message.md`, `status-report.md`) | Implemented | Phase 23 (v1.18.5) | [`plan.md §Phase 23 Workstream D`](plan.md), [`sdd-status/templates/`](../sdd-status/templates/) |
 | SPEC-124 | `sdd-status` agent persona evaluation, optional new persona (DEC-038), and eval infrastructure | Implemented | Phase 23 (v1.18.5) | [`plan.md §Phase 23 Workstreams E+F`](plan.md), [`decisions.md DEC-038`](decisions.md) |
-| SPEC-125 | `rotate-phase-sdd` → `sdd-rotate-phase` directory rename and SKILL.md `name` field update (DEC-039) | Planned | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream A`](plan.md), [`decisions.md DEC-039`](decisions.md) |
-| SPEC-126 | `sdd-rotate-phase/SKILL.md` update (companion skills section, phase plan.md snapshot format rule, root plan.md trimming rule, version 1.18.6) | Planned | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream B`](plan.md), [`sdd-rotate-phase/SKILL.md`](../sdd-rotate-phase/SKILL.md) |
-| SPEC-127 | `sdd-rotate-phase` reference files (`companion-skills.md`, `rotation-checklist.md`, `troubleshooting.md`, `plan-md-trimming-guide.md`) | Planned | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream C`](plan.md), [`sdd-rotate-phase/references/`](../sdd-rotate-phase/references/) |
-| SPEC-128 | `sdd-rotate-phase` templates (`rotation-commit-message.md`, `phase-snapshot-manifest.md`, `plan-snapshot.md`) | Planned | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream D`](plan.md), [`sdd-rotate-phase/templates/`](../sdd-rotate-phase/templates/) |
-| SPEC-129 | `sdd-rotate-phase` agent persona evaluation, optional new persona (DEC-040), and eval infrastructure | Planned | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstreams E+F`](plan.md), [`decisions.md DEC-040`](decisions.md) |
+| SPEC-125 | `rotate-phase-sdd` → `sdd-rotate-phase` directory rename and SKILL.md `name` field update (DEC-039) | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream A`](plan.md), [`decisions.md DEC-039`](decisions.md) |
+| SPEC-126 | `sdd-rotate-phase/SKILL.md` update (companion skills section, phase plan.md snapshot format rule, root plan.md trimming rule, version 1.18.6) | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream B`](plan.md), [`sdd-rotate-phase/SKILL.md`](../sdd-rotate-phase/SKILL.md) |
+| SPEC-127 | `sdd-rotate-phase` reference files (`companion-skills.md`, `rotation-checklist.md`, `troubleshooting.md`, `plan-md-trimming-guide.md`) | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream C`](plan.md), [`sdd-rotate-phase/references/`](../sdd-rotate-phase/references/) |
+| SPEC-128 | `sdd-rotate-phase` templates (`rotation-commit-message.md`, `phase-snapshot-manifest.md`, `plan-snapshot.md`) | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream D`](plan.md), [`sdd-rotate-phase/templates/`](../sdd-rotate-phase/templates/) |
+| SPEC-129 | `sdd-rotate-phase` agent persona evaluation, optional new persona (DEC-040), and eval infrastructure | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstreams E+F`](plan.md), [`decisions.md DEC-040`](decisions.md) |
 
 ---
 
@@ -411,3 +411,13 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   (`sdd-populate-tasks/SKILL.md` update), SPEC-111 (reference files), SPEC-112 (templates),
   SPEC-113 (persona evaluation, DEC-035 N/A), and SPEC-114 (eval infrastructure) as
   Implemented Phase 21 items.
+- **v3.6** (Phase 22 close, T22-17): Marked SPEC-115 (`sdd-validate/SKILL.md` update),
+  SPEC-116 (reference files), SPEC-117 (templates), SPEC-118 (persona evaluation, DEC-036 N/A),
+  and SPEC-119 (eval infrastructure) as Implemented Phase 22 items.
+- **v3.7** (Phase 23 close, T23-17): Marked SPEC-120 (`status-sdd` → `sdd-status` rename, DEC-037),
+  SPEC-121 (`sdd-status/SKILL.md` update), SPEC-122 (reference files), SPEC-123 (templates),
+  and SPEC-124 (persona evaluation DEC-038 N/A and eval infrastructure) as Implemented Phase 23 items.
+- **v3.8** (Phase 24 close, T24-20): Marked SPEC-125 (`rotate-phase-sdd` → `sdd-rotate-phase` rename, DEC-039),
+  SPEC-126 (`sdd-rotate-phase/SKILL.md` rewrite), SPEC-127 (reference files), SPEC-128 (templates),
+  and SPEC-129 (persona evaluation DEC-040 N/A and eval infrastructure) as Implemented Phase 24 items.
+  Verified SPEC-002 references `sdd-rotate-phase/`.
