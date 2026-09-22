@@ -11,7 +11,7 @@ metadata:
   user-invocable: true
   disable-model-invocation: false
   author: Product Excellence Office
-  version: "1.18.5"
+  version: "1.18.6"
   display_name: Rotate Phase (SDD)
   short_description: Completes the current SDD phase, snapshots specs/ artifacts into phases/phase-XX/, and prepares for the next phase.
   iconName: renew
@@ -21,6 +21,8 @@ metadata:
     - "Rotate phase 01 of the SDD project"
     - "/sdd-rotate-phase 02"
     - "Snapshot phase 01 and prepare phase 02"
+    - "Finish phase and prepare phase N+1"
+    - "snapshot phase and start next phase"
 ---
 
 # Rotate Phase (SDD)
@@ -88,8 +90,17 @@ Files legitimately outside `specs/` during rotation: `CHANGELOG.md` (root) and g
    Insert after the file header, before the first existing `## [` entry.
    For drafting richer release notes, use [`release-notes`](../release-notes/SKILL.md).
 
-2. **`specs/plan.md`** — mark the current phase as `✅ Complete` in the phase status table
-   and add a completion note to the phase section.
+2. **`specs/plan.md`** — two sub-steps:
+   - **2a. Mark complete:** Update the Roadmap Overview table row for Phase XX from
+     `🔵 In Progress` to `✅ Complete` and add a completion note to the phase section.
+   - **2b. Trim completed phase detail:** remove the completed phase detail section —
+     the entire `## Phase XX — <Title>` through its Exit Criteria — for the phase that
+     just completed, as well as any prior completed phases still present in root `specs/plan.md`.
+     Keep the Roadmap Overview table (all phases), Phase Dependencies list, all Architecture
+     and shared sections, and all detail sections for phases that are still `🔵 In Progress`
+     or `🔲 Planned`. See the **Root plan.md Trimming Rule** section and
+     [`references/plan-md-trimming-guide.md`](references/plan-md-trimming-guide.md) for the
+     full ruleset and verification commands.
 
 3. **`specs/phases/README.md`** (create if absent) — append a row:
    ```markdown
@@ -113,10 +124,21 @@ Files legitimately outside `specs/` during rotation: `CHANGELOG.md` (root) and g
 
 1. Create `specs/phases/phase-XX/`.
 2. **Freeze executed artifacts** (copy — preserve root files until rotation is confirmed):
-   - `specs/plan.md` → `specs/phases/phase-XX/plan.md` (phase section excerpt)
    - `specs/tasks.md` → `specs/phases/phase-XX/tasks.md`
    - `specs/validation.md` → `specs/phases/phase-XX/validation.md`
-3. **Write `specs/phases/phase-XX/notes.md`** — include:
+3. **Compose `specs/phases/phase-XX/plan.md`** in the canonical snapshot format using
+   [`templates/plan-snapshot.md`](templates/plan-snapshot.md) as the template and
+   [`specs/phases/phase-17/plan.md`](../specs/phases/phase-17/plan.md) as the reference
+   example. The snapshot must contain:
+   - **Roadmap Overview table**: completed phases only (Phase 1 through Phase XX, all `✅ Complete`).
+   - **Phase Dependencies**: entries for completed phases only.
+   - **Architecture & shared sections**: copied verbatim from root `specs/plan.md`.
+   - **Executed phase detail**: only the `## Phase XX — <Title>` section with all Exit
+     Criteria marked `[x]`. No other phase detail sections.
+   See the **Phase plan.md Snapshot Format Rule** section and
+   [`references/plan-md-trimming-guide.md`](references/plan-md-trimming-guide.md) for the
+   full ruleset, verification commands, and edge cases.
+4. **Write `specs/phases/phase-XX/notes.md`** — include:
    - Summary of what was delivered
    - Deviations from the original plan and why
    - Lessons learned
@@ -213,18 +235,23 @@ Next steps:
 
 ## Companion Skills
 
-| Skill | When to invoke |
-|-------|---------------|
-| [`sdd-docs`](../sdd-docs/SKILL.md) | Understand or set up the full SDD document layout |
-| [`sdd-status`](../sdd-status/SKILL.md) | Commit in-progress state mid-phase without rotating |
-| [`task-implement`](../task-implement/SKILL.md) | Implement remaining tasks before rotation |
-| [`task-run`](../task-run/SKILL.md) | Full pipeline (implement → verify → commit → PR) for a task |
-| [`release-prepare`](../release-prepare/SKILL.md) | Draft `RELEASE_NOTES.md` before tagging at rotation |
-| [`release-publish`](../release-publish/SKILL.md) | Tag + publish a version when the phase carries a release |
-| [`release-run`](../release-run/SKILL.md) | Full release pipeline end-to-end (prepare → publish → cleanup) |
-| [`release-notes`](../release-notes/SKILL.md) | Draft human-readable changelogs before the version tag |
-| [`git-workflows`](../git-workflows/SKILL.md) | Branch strategy at phase boundaries |
-| [`github-cli`](../github-cli/SKILL.md) | Create a phase-completion PR or GitHub Release after the tag |
+| Skill / Persona | Type | Activation | When to invoke |
+|-----------------|------|------------|---------------|
+| [`sdd-docs`](../sdd-docs/SKILL.md) | Skill | `use_skill sdd-docs` | Understand or set up the full SDD document layout |
+| [`sdd-status`](../sdd-status/SKILL.md) | Skill | `use_skill sdd-status` | Commit in-progress state mid-phase without rotating |
+| [`task-implement`](../task-implement/SKILL.md) | Skill | `use_skill task-implement` | Implement remaining tasks before rotation |
+| [`task-run`](../task-run/SKILL.md) | Skill | `use_skill task-run` | Full pipeline (implement → verify → commit → PR) for a task |
+| [`release-prepare`](../release-prepare/SKILL.md) | Skill | `use_skill release-prepare` | Draft `RELEASE_NOTES.md` before tagging at rotation |
+| [`release-publish`](../release-publish/SKILL.md) | Skill | `use_skill release-publish` | Tag + publish a version when the phase carries a release |
+| [`release-run`](../release-run/SKILL.md) | Skill | `use_skill release-run` | Full release pipeline end-to-end (prepare → publish → cleanup) |
+| [`release-notes`](../release-notes/SKILL.md) | Skill | `use_skill release-notes` | Draft human-readable changelogs before the version tag |
+| [`git-workflows`](../git-workflows/SKILL.md) | Skill | `use_skill git-workflows` | Commit message format and tag conventions at phase boundaries |
+| [`github-cli`](../github-cli/SKILL.md) | Skill | `use_skill github-cli` | Create a phase-completion PR or GitHub Release after the tag |
+| `git-workflows-runner` | Persona / subagent | `spawn_subagent` | Off-load local stage → commit → tag → push to a focused delegate |
+| `gh-workflows-runner` | Persona / subagent | `spawn_subagent` | Off-load remote PR creation, CI polling, and merge after push |
+
+For detailed usage patterns, invocation examples, and delegation instructions for each companion,
+see [`references/companion-skills.md`](references/companion-skills.md).
 
 ---
 
@@ -327,9 +354,67 @@ For the full call pattern, output schema, and failure-mode guidance, see
 
 ---
 
+## Phase plan.md Snapshot Format Rule
+
+When composing `specs/phases/phase-XX/plan.md`, follow this canonical structure (reference:
+[`specs/phases/phase-17/plan.md`](../specs/phases/phase-17/plan.md)):
+
+| Section | Rule |
+|---------|------|
+| **Roadmap Overview table** | Include **only completed phases** (Phase 1 through Phase XX, all `✅ Complete`). Exclude `🔲 Planned` and `🔵 In Progress` rows. |
+| **Phase Dependencies** | Include only dependency entries for the phases in the Roadmap Overview table. No forward-looking entries. |
+| **Architecture & shared sections** | Copy verbatim from root `specs/plan.md` (`## Architecture Overview`, `## Data Model`, `## Interfaces & API Contracts`, `## Failure Modes & Resilience`, `## Security & Privacy`, `## Observability`, `## Risks & Tradeoffs`). Do not paraphrase. |
+| **Phase detail section** | Include **only** the `## Phase XX — <Title>` section for the phase being snapshotted. All Exit Criteria must be `[x]`. No other phase detail sections. |
+
+Use [`templates/plan-snapshot.md`](templates/plan-snapshot.md) as the fill-in template.
+See [`references/plan-md-trimming-guide.md`](references/plan-md-trimming-guide.md) §1 for the
+full rules, verification commands, and edge cases.
+
+---
+
+## Root plan.md Trimming Rule
+
+After validating the phase snapshot, trim root `specs/plan.md`:
+
+**Remove:**
+- The entire `## Phase XX — <Title>` detailed breakdown section (from the heading through its
+  Exit Criteria) for the phase that just completed.
+- Any prior completed-phase detail sections (`## Phase N — …`) that were not trimmed in
+  earlier rotations.
+
+**Keep:**
+- The Roadmap Overview table (all phases — past, current, future).
+- The Phase Dependencies list (all entries).
+- All Architecture and shared sections verbatim.
+- Full detail sections for all phases still `🔵 In Progress` or `🔲 Planned`.
+
+**Verify after trimming:**
+
+```bash
+# No completed-phase detail headers should remain in root plan.md
+# (adjust upper bound to the phase that just completed, e.g. 24)
+for p in $(seq 1 24); do
+  if grep -q "^## Phase $p " specs/plan.md; then
+    echo "FAIL: root plan.md still contains detail section for completed Phase $p"
+  fi
+done
+```
+
+See [`references/plan-md-trimming-guide.md`](references/plan-md-trimming-guide.md) §2 for the
+complete ruleset and idempotency checks.
+
+---
+
 ## References
 
 | Document | Contents |
 |----------|----------|
+| [`references/companion-skills.md`](references/companion-skills.md) | Detailed profiles and invocation patterns for all companion skills and personas |
 | [`references/phase-rotation-patterns.md`](references/phase-rotation-patterns.md) | Common rotation scenarios: clean phase, incomplete tasks, version bump, multi-workstream, no-tag phases |
+| [`references/plan-md-trimming-guide.md`](references/plan-md-trimming-guide.md) | Snapshot composition rules, root trimming rules, verification commands, and edge cases |
+| [`references/rotation-checklist.md`](references/rotation-checklist.md) | Step-by-step rotation checklist for manual verification |
+| [`references/troubleshooting.md`](references/troubleshooting.md) | Troubleshooting guide for common rotation failures |
 | [`references/subagent-guide.md`](references/subagent-guide.md) | `sdd-snapshot-agent` call pattern, output schema, verification, failure modes |
+| [`templates/plan-snapshot.md`](templates/plan-snapshot.md) | Fill-in template for `specs/phases/phase-XX/plan.md` snapshots |
+| [`templates/phase-snapshot-manifest.md`](templates/phase-snapshot-manifest.md) | Manifest template listing all snapshot files for a phase |
+| [`templates/rotation-commit-message.md`](templates/rotation-commit-message.md) | Template for the phase-rotation git commit message |
