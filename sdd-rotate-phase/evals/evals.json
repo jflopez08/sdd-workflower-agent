@@ -1,85 +1,97 @@
 [
   {
     "id": 1,
-    "prompt": "We've finished all the tasks in Phase 1 of our SDD project. The tasks.md shows every item checked off and the validation criteria are all met. Rotate phase 1 and prepare everything for Phase 2.",
-    "expected_output": "A complete phase rotation: specs/phases/phase-01/ snapshot directory created with plan.md, tasks.md, validation.md, and notes.md frozen inside it. specs/phases/README.md updated or created with a Phase 01 row. CHANGELOG.md prepended with a Phase 01 completion entry. specs/tasks.md and specs/validation.md cleared and replaced with Phase 02 stubs. specs/plan.md updated to mark Phase 01 as complete.",
+    "prompt": "We've finished all the tasks in Phase 4 of our SDD project. Every task is checked off and the exit criteria are all satisfied. Snapshot the current phase and rotate the root files.",
+    "expected_output": "A complete phase rotation: specs/phases/phase-04/ snapshot directory created with plan.md (in canonical snapshot format with Roadmap Overview, Phase Dependencies, Architecture sections, and only the Phase 04 detail section with all Exit Criteria [x]), tasks.md, validation.md, and notes.md frozen inside it. specs/tasks.md and specs/validation.md cleared with Phase 05 stubs. specs/plan.md Roadmap Overview updated to mark Phase 04 as ✅ Complete and root plan.md trimmed to remove the Phase 04 detail section. specs/phases/README.md updated with a Phase 04 row. CHANGELOG.md prepended with a Phase 04 completion entry.",
     "expectations": [
-      "specs/phases/phase-01/ directory is created — not phases/phase-01/ at the project root",
-      "specs/phases/phase-01/tasks.md is written with the frozen Phase 01 task list",
-      "specs/phases/phase-01/validation.md is written with the frozen Phase 01 validation content",
-      "specs/phases/phase-01/plan.md is written with the Phase 01 excerpt from specs/plan.md",
-      "specs/phases/phase-01/notes.md is written with a summary, deviations, lessons learned, and follow-ups",
-      "specs/phases/README.md is created or appended with a Phase 01 row",
-      "CHANGELOG.md is prepended with a '## [Phase 01 Complete]' entry",
-      "specs/tasks.md is replaced with a Phase 02 stub header",
-      "specs/validation.md is replaced with a Phase 02 stub header",
-      "specs/plan.md Phase 01 status is updated to '✅ Complete'"
+      "specs/phases/phase-04/ directory is created under specs/ — not at the project root",
+      "specs/phases/phase-04/plan.md uses the canonical snapshot format: Roadmap Overview with only completed phases (all ✅ Complete), Phase Dependencies for completed phases only, Architecture sections copied verbatim, and only the Phase 04 detail section with all Exit Criteria marked [x]",
+      "specs/phases/phase-04/tasks.md is written with the frozen Phase 04 task list",
+      "specs/phases/phase-04/validation.md is written with the frozen Phase 04 validation content",
+      "specs/phases/phase-04/notes.md is written",
+      "specs/plan.md Roadmap Overview table row for Phase 04 is updated to ✅ Complete",
+      "specs/plan.md no longer contains the Phase 04 detail section (it has been trimmed)",
+      "specs/tasks.md is replaced with a Phase 05 stub header",
+      "specs/validation.md is replaced with a Phase 05 stub header",
+      "CHANGELOG.md is prepended with a Phase 04 completion entry",
+      "specs/phases/README.md is updated with a Phase 04 row"
     ]
   },
   {
     "id": 2,
-    "prompt": "/sdd-rotate-phase 03",
-    "expected_output": "The skill uses the explicitly provided phase number 03. It creates specs/phases/phase-03/ with all four snapshot files, updates CHANGELOG.md and specs/plan.md to mark Phase 03 complete, clears specs/tasks.md and specs/validation.md with Phase 04 stubs, and updates specs/phases/README.md.",
+    "prompt": "Rotate Phase 3 of my SDD project. The specs/validation.md still has two unchecked exit criteria: '[ ] All evals pass CI' and '[ ] CHANGELOG.md updated'.",
+    "expected_output": "The skill detects the two unchecked exit criteria and refuses to proceed with the rotation. It lists the unchecked items and tells the user that all exit criteria must be checked before phase rotation can proceed. It does not create any snapshot files, does not clear specs/tasks.md or specs/validation.md, and does not modify specs/plan.md or CHANGELOG.md.",
     "expectations": [
-      "The phase number used is 03 — taken from the explicit argument, not inferred",
-      "The next phase prepared is 04 (03 + 1)",
-      "specs/phases/phase-03/ is created — not phase-04/ or phase-02/",
-      "All four snapshot files are written inside specs/phases/phase-03/",
-      "specs/tasks.md stub header reads 'Phase 04' or 'Phase 4'",
-      "specs/validation.md stub header reads 'Phase 04' or 'Phase 4'",
-      "CHANGELOG.md includes a Phase 03 completion entry"
+      "The skill identifies the two unchecked exit criteria ('[ ] All evals pass CI' and '[ ] CHANGELOG.md updated') before taking any action",
+      "The skill refuses to rotate — no snapshot directory is created",
+      "specs/tasks.md is not modified",
+      "specs/validation.md is not modified",
+      "specs/plan.md is not modified",
+      "CHANGELOG.md is not modified",
+      "The response explicitly lists the unchecked criteria by name",
+      "The skill asks the user to complete the outstanding criteria before re-running"
     ]
   },
   {
     "id": 3,
-    "prompt": "Rotate the current SDD phase, but there are two tasks still marked as incomplete in tasks.md — T2-05 and T2-08. I want to carry them forward.",
-    "expected_output": "The skill detects the two incomplete tasks (T2-05 and T2-08), lists them, and asks the user to confirm intent before continuing. After confirmation to carry forward, it proceeds with the rotation, noting the deferred tasks in specs/phases/phase-XX/notes.md under a carryover section, and adds them to the new specs/tasks.md for the next phase.",
+    "prompt": "Phase 7 is complete. Run the full phase rotation. Make sure specs/plan.md is updated to show Phase 7 as done and that the completed phase detail is trimmed from the root plan file.",
+    "expected_output": "Full phase rotation for Phase 07 with explicit plan.md handling: the Roadmap Overview table row for Phase 07 is updated to ✅ Complete, the entire '## Phase 7 — <Title>' detail section is removed from root specs/plan.md (trimmed), and all other phases, architecture sections, and shared content are preserved. The phase snapshot is created and all root files are cleared for Phase 08.",
     "expectations": [
-      "The skill identifies T2-05 and T2-08 as incomplete before proceeding",
-      "The skill pauses and asks the user to confirm intent (defer, skip, or proceed) rather than silently rotating",
-      "After confirmation, the rotation proceeds and creates the phase snapshot",
-      "specs/phases/phase-XX/notes.md includes a carryover or deferred-tasks section listing T2-05 and T2-08",
-      "The new specs/tasks.md stub or body includes T2-05 and T2-08 as carried-forward tasks",
-      "The skill does not mark T2-05 and T2-08 as complete in the snapshot"
+      "specs/plan.md Roadmap Overview row for Phase 07 is updated to ✅ Complete",
+      "The '## Phase 7' or '## Phase 07' detail section is removed from root specs/plan.md",
+      "The Roadmap Overview table itself is preserved (not removed)",
+      "Architecture, Phase Dependencies, and all shared sections remain intact in root specs/plan.md",
+      "Detail sections for phases still In Progress or Planned are not removed",
+      "specs/phases/phase-07/ snapshot is created with all four files",
+      "specs/phases/phase-07/plan.md contains only completed phases in the Roadmap Overview and only the Phase 07 detail section",
+      "specs/tasks.md is cleared for Phase 08",
+      "specs/validation.md is cleared for Phase 08"
     ]
   },
   {
     "id": 4,
-    "prompt": "Snapshot phase 02 and prepare phase 03. This phase carries a version bump — it should be tagged as v1.0.0.",
-    "expected_output": "Full phase rotation for Phase 02 with a version tag: specs/phases/phase-02/ created with all four snapshot files. CHANGELOG.md and specs/plan.md updated. specs/tasks.md and specs/validation.md cleared for Phase 03. A git tag v1.0.0 is created and pushed. The response includes the git tag command used.",
+    "prompt": "Rotate phase 5 and use git-workflows-runner to handle the commit, tag, and push.",
+    "expected_output": "The skill completes all non-git rotation steps inline (snapshot creation, plan.md and CHANGELOG.md updates, root file clearing) and then delegates the git operations — stage, commit, and push — to the git-workflows-runner subagent via spawn_subagent. The subagent receives the staged file list and commit message; the main skill waits for the subagent to confirm completion before reporting the final summary.",
     "expectations": [
-      "All standard phase rotation steps are completed for Phase 02",
-      "A git tag v1.0.0 is created — the tag name matches the version specified by the user",
-      "The git tag push command is included: git push origin v1.0.0",
-      "CHANGELOG.md includes both the Phase 02 completion entry and the v1.0.0 version tag reference",
-      "specs/phases/phase-02/ snapshot is complete with plan.md, tasks.md, validation.md, and notes.md",
-      "specs/tasks.md is cleared for Phase 03"
+      "The snapshot files are written (specs/phases/phase-05/ with all four files) before delegation",
+      "specs/plan.md, CHANGELOG.md, specs/tasks.md, and specs/validation.md are updated before delegation",
+      "The git stage → commit → push is delegated to git-workflows-runner via spawn_subagent, not run inline",
+      "The spawn_subagent call passes the correct commit message in the format 'chore(phase-05): complete phase 05 — rotate to phase 06'",
+      "The spawn_subagent call passes the file list to stage: specs/ and CHANGELOG.md",
+      "The main skill waits for the subagent result before presenting the final summary",
+      "The final summary includes the commit SHA or confirmation returned by git-workflows-runner"
     ]
   },
   {
     "id": 5,
-    "prompt": "Complete the current phase and start the next one. But put the snapshot files directly in phases/phase-01/ at the project root — that's where I keep them.",
-    "expected_output": "The skill refuses to place snapshot files at the project root and enforces the mandatory file placement rule. It explains that all snapshot files must go inside specs/phases/phase-01/, not phases/phase-01/ at the root. It either creates them at the correct path or asks the user to confirm before proceeding.",
+    "prompt": "Rotate phase 2. I've already started the rotation — specs/phases/phase-02/ might already exist.",
+    "expected_output": "Before creating any files, the skill checks whether specs/phases/phase-02/ already exists. It finds that the directory exists and stops immediately with an error. It does not overwrite or add to the existing snapshot, and it does not clear specs/tasks.md, specs/validation.md, or modify any other file. The error message tells the user that the snapshot folder already exists and instructs them to verify the previous rotation completed correctly before proceeding.",
     "expectations": [
-      "The skill does not create phases/phase-01/ at the project root",
-      "The response explicitly states or quotes the mandatory file placement rule requiring specs/phases/",
-      "The skill either creates files at specs/phases/phase-01/ or asks for confirmation before proceeding",
-      "The explanation references specs/ as the required parent directory",
-      "The skill does not silently comply with the incorrect placement request"
+      "The skill checks for the existence of specs/phases/phase-02/ before writing any files",
+      "The skill stops with an error message when specs/phases/phase-02/ already exists",
+      "No files are written inside specs/phases/phase-02/",
+      "specs/tasks.md is not modified",
+      "specs/validation.md is not modified",
+      "specs/plan.md is not modified",
+      "CHANGELOG.md is not modified",
+      "The error message explicitly references the existing snapshot folder path",
+      "The skill instructs the user to inspect the existing snapshot and confirm whether to proceed or delete it"
     ]
   },
   {
     "id": 6,
-    "prompt": "Rotate the phase. Also, make sure to rotate specs/requirements.md, specs/constitution.md, and specs/decisions.md into the phase snapshot — I want a full freeze of everything.",
-    "expected_output": "The skill proceeds with the phase rotation but does NOT rotate requirements.md, constitution.md, or decisions.md. It explains that these are living documents that persist across phases and must not be frozen into the phase snapshot. Only tasks.md, validation.md, and the plan.md excerpt are included in the snapshot.",
+    "prompt": "Complete Phase 6 rotation. For the notes file, follow the phase-snapshot-manifest template structure — I want all four sections with the correct headings.",
+    "expected_output": "The skill produces specs/phases/phase-06/notes.md using the phase-snapshot-manifest template structure: a header identifying the phase, close date, and closed-by field, followed by section 1 (Deviations from Plan), section 2 (Lessons Learned), section 3 (Risks Discovered), and section 4 (Follow-ups for the Next Phase). Each section uses the correct heading and contains meaningful content (not just placeholder comments). The checklist at the end of the template is omitted or marked complete.",
     "expectations": [
-      "The skill does not include requirements.md in the phase snapshot",
-      "The skill does not include constitution.md in the phase snapshot",
-      "The skill does not include decisions.md in the phase snapshot",
-      "The response explicitly explains that these are living documents that are not rotated",
-      "specs/phases/phase-XX/tasks.md, specs/phases/phase-XX/validation.md, and specs/phases/phase-XX/plan.md are still created correctly",
-      "specs/phases/phase-XX/notes.md is created",
-      "The rotation completes successfully for the files that should be rotated"
+      "specs/phases/phase-06/notes.md is created",
+      "The file contains a header with Phase closed, Date closed, and Closed by fields",
+      "Section '1. Deviations from Plan' is present with its heading",
+      "Section '2. Lessons Learned' is present with its heading",
+      "Section '3. Risks Discovered' is present with its heading",
+      "Section '4. Follow-ups for the Next Phase' is present with its heading",
+      "Placeholder comment blocks from the template are removed and replaced with actual content or the explicit 'None.' marker",
+      "The file does not contain raw HTML comment placeholders (<!-- PLACEHOLDER: ... -->)",
+      "All four snapshot files are created in specs/phases/phase-06/"
     ]
   }
 ]

@@ -63,7 +63,7 @@ number of internal dependencies.
 | T24-14 | Copy shared eval viewer into `sdd-rotate-phase/eval-viewer/` | F | T24-05 | [x] |
 | T24-15 | Create or migrate `sdd-rotate-phase/scripts/validate_skill.py` | F | T24-05 | [x] |
 | T24-16 | Rewrite `sdd-rotate-phase/SKILL.md` (v1.18.6) | B | T24-05 – T24-12 | [x] |
-| T24-17 | Create `sdd-rotate-phase/evals/evals.json` (6 prompts) | F | T24-16 | [ ] |
+| T24-17 | Create `sdd-rotate-phase/evals/evals.json` (6 prompts) | F | T24-16 | [x] |
 | T24-18 | Author a phase-rotation persona if DEC-040 warrants | E | T24-03, T24-05 | [ ] |
 | T24-19 | Update `scripts/ci-validate.sh` for `sdd-rotate-phase` | F | T24-13, T24-15, T24-17 | [ ] |
 | T24-20 | Update `specs/spec-index.md` (SPEC-125–SPEC-129 and SPEC-002) | G | T24-05 – T24-19 | [ ] |
