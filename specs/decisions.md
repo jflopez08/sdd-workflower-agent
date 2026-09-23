@@ -2900,3 +2900,54 @@ Rename the GitHub remote repository from `sdd-workflow` to `sdd-workflower-agent
 - Frozen `specs/phases/` snapshots permanently retain the old repository name; `specs/phases/README.md`
   carries an explanatory note so auditors are not confused.
 - All active in-repo references are updated as part of the Phase 25 workstream (T25-04).
+
+---
+
+## DEC-042: Source directory rename — `agents/` → `agent_personas/`
+
+- **Date:** Phase 25
+- **Status:** Accepted
+- **Scope:** Repository / Structure
+- **Related Docs:** [`tasks.md`](tasks.md), [`plan.md`](plan.md), [`constitution.md`](constitution.md), [`spec-index.md`](spec-index.md)
+
+### Context
+
+The repository contains a top-level `agents/` directory that stores agent persona YAML definitions.
+The directory name `agents/` is ambiguous and easily conflated with executable agents, autonomous
+processes, or subagent runners. In reality, the files in this directory are declarative persona
+specifications (YAML metadata, system instructions, and tool restrictions) designed to be loaded by Bob.
+
+Renaming `agents/` to `agent_personas/` establishes clear terminology across the codebase, distinguishing
+declarative persona definitions from actual agent runtime execution.
+
+### Decision
+
+Rename the top-level repository source directory from `agents/` to `agent_personas/`.
+
+- **Old path:** `agents/`
+- **New path:** `agent_personas/`
+- **Scope of change:**
+  - Git rename of directory and all persona YAML files (`git mv agents agent_personas`)
+  - Update repository source path references in `install.sh`, `install.ps1`, `docs/INSTALL.md`
+  - Update specifications, documentation, and references across `specs/` and skill companion files
+- **Install target explicitly unchanged:**
+  - The Bob target directory remains `~/.bob/agents/` (or platform equivalent).
+  - The rename applies only to the in-repository source directory name (`agent_personas/`), preserving
+    exact compatibility with Bob's persona loading convention at `~/.bob/agents/`.
+
+### Alternatives Considered
+
+1. **Keep `agents/`** — Rejected. Does not convey that the directory houses declarative persona
+   definitions and conflicts with standard terminology distinguishing agents from personas.
+2. **Rename to `personas/`** — Rejected. Less explicit than `agent_personas/` and diverges from the
+   established convention used in skills (`persona-creator`).
+3. **Change the install target path as well (`~/.bob/agent_personas/`)** — Rejected. Bob expects
+   agent definitions in `~/.bob/agents/`. Changing the target path would break user configurations
+   and Bob platform expectations.
+
+### Consequences
+
+- All persona YAML files are located under `agent_personas/` in the repository root.
+- Installation scripts (`install.sh`, `install.ps1`) copy from `agent_personas/` to `~/.bob/agents/`.
+- All active repository documentation and path references are updated to reference `agent_personas/`.
+- Historical snapshot records under `specs/phases/` remain untouched.
