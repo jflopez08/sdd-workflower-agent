@@ -716,8 +716,9 @@ The `sdd-workflower` mode must:
 3. Incorporate the `task-run` pipeline (implement → verify → commit → merge) as an internal workflow step.
 4. Incorporate the `release-run` pipeline (release-prepare → release-publish) as an internal workflow step.
 5. Provide an explicit approval gate before any destructive action (commit, PR, tag, merge, release).
-6. Surface the companion agent personas from `agent_personas/` as available delegates.
-7. Enforce the constitutional rules in `specs/constitution.md` (minimal diffs, no broad refactors, test updates required).
+6. Use the globally installed `github-cli` skill for all GitHub-side version control operations: opening pull requests, managing branches, tagging releases, and linking commits to issues.
+7. Surface the companion agent personas from `agent_personas/` as available delegates.
+8. Enforce the constitutional rules in `specs/constitution.md` (minimal diffs, no broad refactors, test updates required).
 
 #### How the mode coordinates skills and personas
 
@@ -748,7 +749,8 @@ sdd-workflower mode
 │
 ├── Version Control
 │   ├── git-workflows
-│   └── quick-commit
+│   ├── quick-commit
+│   └── github-cli  [globally installed skill — PR creation, branch management, release tagging, issue linking]
 │
 └── Status & Monitoring
     └── sdd-status

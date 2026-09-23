@@ -32,11 +32,11 @@ removes those two skills after validating full coverage.
 **Workstreams:**
 - **G**: SDD Docs Phase 25 — 3 tasks (governance, validation update, snapshot/release)
 - **A**: Repository Rename — 6 tasks
-- **B**: Agent Personas Directory Rename — 10 tasks
+- **B**: Agent Personas Directory Rename — 11 tasks
 - **C**: Skills Directory Consolidation — 14 tasks
 - **D**: Architecture Documentation — 5 tasks
 - **E**: `sdd-workflower` Mode — 7 tasks
-- **F**: Skill Deprecation — 10 tasks
+- **F**: Skill Deprecation — 11 tasks
 
 ### Task Index
 
@@ -62,7 +62,8 @@ number of internal dependencies.
 | T25-13 | Update `specs/decisions.md` DEC-008 for `agent_personas/` | B | T25-09 | [ ] |
 | T25-14 | Update `specs/constitution.md` §7.6 for `agent_personas/` | B | T25-09 | [ ] |
 | T25-15 | Update `docs/INSTALL.md` for `agent_personas/` | B | T25-09 | [ ] |
-| T25-16 | Run CI lint after Goal B changes | B | T25-10 – T25-15 | [ ] |
+| T25-54 | Update `companion-skills.md` and SKILL.md files referencing `agents/` | B | T25-09 | [ ] |
+| T25-16 | Run CI lint after Goal B changes | B | T25-10 – T25-15, T25-54 | [ ] |
 | T25-17 | Create root `skills/` directory | C | T25-06, T25-16 | [ ] |
 | T25-18 | `git mv` all 19 skill directories into `skills/` | C | T25-17 | [ ] |
 | T25-19 | Audit all bare skill-directory path references | C | T25-18 | [ ] |
@@ -97,7 +98,8 @@ number of internal dependencies.
 | T25-49 | Update `specs/spec-index.md` SPEC-008 and SPEC-011 to Removed | F | T25-44 | [ ] |
 | T25-50 | Update `specs/constitution.md` managed-directories list | F | T25-44 | [ ] |
 | T25-51 | Update `companion-skills.md` files referencing `task-run` or `release-run` | F | T25-44 | [ ] |
-| T25-52 | Run CI lint and validate after Goal F changes | F | T25-45 – T25-51 | [ ] |
+| T25-55 | Remove `task-run` and `release-run` sections from `README.md` and `docs/INSTALL.md` | F | T25-44 | [ ] |
+| T25-52 | Run CI lint and validate after Goal F changes | F | T25-45 – T25-51, T25-55 | [ ] |
 | T25-53 | Snapshot Phase 25 and cut `v1.19.0` release | G | T25-01 – T25-52 | [ ] |
 
 ---
@@ -237,12 +239,15 @@ number of internal dependencies.
 **Steps:**
 1. For each file from T25-04 (excluding `specs/phases/` subdirectories), replace `sdd-workflow`
    with `sdd-workflower-agent`.
-2. Add a note to `specs/phases/README.md`: "This repository was renamed from `sdd-workflow` to
-   `sdd-workflower-agent` in Phase 25 (v1.19.0). Snapshot files retain the original name."
+2. Create `specs/phases/README.md` if it does not already exist, then add the note: "This
+   repository was renamed from `sdd-workflow` to `sdd-workflower-agent` in Phase 25 (v1.19.0).
+   Snapshot files retain the original name."
 
 **Verification:**
 - `grep -r "sdd-workflow" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1" | grep -v "specs/phases/"` returns no matches.
-- `specs/phases/README.md` contains a rename note.
+- `test -f specs/phases/README.md` passes.
+- `specs/phases/README.md` contains the rename note.
+- `grep -E "badge|shield|img\.shields" README.md | grep -q "sdd-workflower-agent"` passes (badge URLs updated).
 
 ---
 
@@ -403,11 +408,31 @@ number of internal dependencies.
 
 ---
 
+#### T25-54 — Update `companion-skills.md` and SKILL.md files referencing `agents/`
+
+- **Task ID:** `T25-54`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-09
+- **Files:** Any `skills/*/references/companion-skills.md` or `skills/*/SKILL.md` that contains
+  a cross-reference to the `agents/` source path
+- **Goal:** Replace `agents/` source-path references in companion and skill files with
+  `agent_personas/`, keeping `~/.bob/agents/` install-target references unchanged.
+
+**Steps:**
+1. Run: `grep -rl "agents/" skills/ --include="*.md" --include="*.yaml" | grep -v '~/.bob/agents'`
+2. For each returned file, replace bare `agents/` source-path references with `agent_personas/`.
+
+**Verification:**
+- `grep -rl "agents/" skills/ --include="*.md" --include="*.yaml" | grep -v '~/.bob/agents'`
+  returns no files.
+
+---
+
 #### T25-16 — Run CI lint after Workstream B changes
 
 - **Task ID:** `T25-16`
 - **Workstream:** B (Agent Personas Directory Rename)
-- **Dependencies:** T25-10, T25-11, T25-12, T25-13, T25-14, T25-15
+- **Dependencies:** T25-10, T25-11, T25-12, T25-13, T25-14, T25-15, T25-54
 - **Files:** None (CI check only)
 - **Goal:** Confirm no CI/CD regressions from Workstream B updates.
 
@@ -518,6 +543,7 @@ number of internal dependencies.
 - `grep -q "skills/" scripts/sync-skill-versions.sh` passes.
 - `grep -q "skills/" scripts/ci-lint.sh` passes.
 - `grep -q "skills/" scripts/ci-validate.sh` passes.
+- `grep -q "skills/" scripts/ci-release.sh` passes.
 
 ---
 
@@ -967,11 +993,33 @@ number of internal dependencies.
 
 ---
 
+#### T25-55 — Remove `task-run` and `release-run` sections from `README.md` and `docs/INSTALL.md`
+
+- **Task ID:** `T25-55`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-44
+- **Files:** `README.md`, `docs/INSTALL.md`
+- **Goal:** Remove or redirect all `task-run` and `release-run` user-facing documentation in
+  `README.md` and `docs/INSTALL.md`, replacing them with a reference to the `sdd-workflower` mode.
+
+**Context & requirements:**
+- Any section, list item, or table row that describes or links `task-run` or `release-run` as
+  installable skills should be removed or updated to point users to the `sdd-workflower` mode.
+- The install destination path (`~/.bob/skills/`) description is unchanged; only the skill-name
+  entries are removed.
+
+**Verification:**
+- `grep -q "task-run\|release-run" README.md` fails (no match, excluding any `DEC-043` or
+  `sdd-workflower` context lines).
+- `grep -q "task-run\|release-run" docs/INSTALL.md` fails (no match, excluding migration notes).
+
+---
+
 #### T25-52 — Run CI lint and validate after Workstream F changes
 
 - **Task ID:** `T25-52`
 - **Workstream:** F (Skill Deprecation)
-- **Dependencies:** T25-45, T25-46, T25-47, T25-48, T25-49, T25-50, T25-51
+- **Dependencies:** T25-45, T25-46, T25-47, T25-48, T25-49, T25-50, T25-51, T25-55
 - **Files:** None (CI check only)
 - **Goal:** Confirm no CI/CD regressions after removing `task-run` and `release-run`.
 
