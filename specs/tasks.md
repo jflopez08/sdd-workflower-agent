@@ -50,7 +50,7 @@ number of internal dependencies.
 | T25-07 | Record DEC-042 (`agents/` → `agent_personas/` rename decision) | B | — | [x] |
 | T25-33 | Update `specs/validation.md` with Phase 25 gates | G | T25-00 | [x] |
 | T25-02 | Rename GitHub remote repository | A | T25-01 | [x] |
-| T25-04 | Audit all `sdd-workflow` string references | A | T25-01 | [ ] |
+| T25-04 | Audit all `sdd-workflow` string references | A | T25-01 | [x] |
 | T25-08 | `git mv agents agent_personas` | B | T25-07 | [ ] |
 | T25-03 | Update local git remote URL | A | T25-02 | [ ] |
 | T25-05 | Update all active `sdd-workflow` references | A | T25-04 | [ ] |
@@ -219,6 +219,29 @@ number of internal dependencies.
 **Steps:**
 1. Run: `grep -r "sdd-workflow" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1" -l`
 2. Document the list; exclude `specs/phases/` from update scope.
+
+**Audit results (active files — exclude `specs/phases/` from updates):**
+- `release-prepare/references/script-reference.md`
+- `specs/requirements.md`
+- `specs/validation.md`
+- `specs/tasks.md`
+- `specs/plan.md`
+- `specs/spec-index.md`
+- `specs/decisions.md`
+- `install.sh`
+- `install.ps1`
+- `external-references/phase-25-prompt.md`
+- `sdd-rotate-phase/templates/plan-snapshot.md`
+- `docs/INSTALL.md`
+- `scripts/ci-test.sh`
+- `scripts/release.sh`
+- `scripts/cleanup.sh`
+- `release-publish/references/install-script-guide.md`
+- `sdd-populate-tasks/references/companion-skills.md`
+- `sdd-status/references/companion-skills.md`
+
+**Frozen snapshot files (excluded from updates):**
+- All files under `specs/phases/` (29 phase plan.md files + `specs/phases/README.md`)
 
 **Verification:**
 - Audit command completes and produces a file list.
