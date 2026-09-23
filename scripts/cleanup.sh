@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Post-release cleanup script for sdd-workflow
+# Post-release cleanup script for sdd-workflower-agent
 # Prepends release-notes/RELEASE_NOTES.md into CHANGELOG.md
 #
 # Usage:

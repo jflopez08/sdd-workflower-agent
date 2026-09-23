@@ -134,7 +134,7 @@
 ### System Components
 
 ```
-sdd-workflow/
+sdd-workflower-agent/
 ├── SKILL.md files          # One per skill directory; frontmatter = metadata contract
 ├── VERSION                 # Single source of version truth ("1.0.0", no v prefix)
 ├── CHANGELOG.md            # Keep a Changelog format; updated per release

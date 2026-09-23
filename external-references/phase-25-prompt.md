@@ -11,7 +11,7 @@ This request is for planning only. Do not implement any of the changes described
 
 ### 1. Rename the Repository
 
-Plan the repository rename from `sdd-workflow` to `sdd-workflower-agent`.
+Plan the repository rename to `sdd-workflower-agent`.
 
 The plan must account for:
 

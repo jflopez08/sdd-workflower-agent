@@ -101,7 +101,7 @@ comes from the signed git tag or the tag-scoped tarball URL on GitHub.
 
 | Variable | Default (bash) | Default (PowerShell) | Description |
 |----------|----------------|----------------------|-------------|
-| `REPO` | `jfls/sdd-workflow` | `jfls/sdd-workflow` | `org/repo` path on the GitHub host |
+| `REPO` | `jfls/sdd-workflower-agent` | `jfls/sdd-workflower-agent` | `org/repo` path on the GitHub host |
 | `GH_HOST` | `github.ibm.com` | `github.ibm.com` | GitHub host |
 | `VERSION` | _(latest)_ | _(latest)_ | Pin to a specific release tag |
 | `GH_TOKEN` | _(unset)_ | _(unset)_ | Personal access token |

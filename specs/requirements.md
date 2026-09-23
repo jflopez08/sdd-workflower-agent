@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-The `sdd-workflow` repository ships a suite of Bob skills (SKILL.md files) that guide
+The `sdd-workflower-agent` repository ships a suite of Bob skills (SKILL.md files) that guide
 spec-driven development workflows. Phase 1 addressed metadata completeness and version
 synchronization. Phase 2 addresses two new problems:
 
@@ -27,7 +27,7 @@ synchronization. Phase 2 addresses two new problems:
 
 ### Primary Users
 
-1. **Skill consumers** — Bob users who trigger skills from the `sdd-workflow` package. They
+1. **Skill consumers** — Bob users who trigger skills from the `sdd-workflower-agent` package. They
    rely on `display_name`, `short_description`, and `example_prompts` being complete and
    accurate for discoverability and correct skill activation.
 
@@ -58,7 +58,7 @@ synchronization. Phase 2 addresses two new problems:
 4. **One-command install** — Any Bob user on macOS, Linux, or Windows can install all skills
    and agents from this repository into their local Bob environment with a single command:
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/<org>/sdd-workflow/main/install.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/<org>/sdd-workflower-agent/main/install.sh | bash
    ```
    This copies all skill directories to `~/.bob/skills/<name>/` and all agent YAML files to
    `~/.bob/agents/`.
@@ -94,7 +94,7 @@ synchronization. Phase 2 addresses two new problems:
 2. **Automated content rewrites** — Phase 1 audits metadata completeness by hand (agent-assisted)
    and applies targeted patch diffs. There is no general-purpose SKILL.md content generator.
 
-3. **Cross-repository propagation** — Only skills within this repository (`sdd-workflow`) are
+3. **Cross-repository propagation** — Only skills within this repository (`sdd-workflower-agent`) are
    in scope. Skills installed in `~/.bob/skills/` from other repositories are not touched.
 
 4. **Skill eval infrastructure** — Deferred to Phase 3. No eval runner or eval sets are
@@ -126,7 +126,7 @@ synchronization. Phase 2 addresses two new problems:
 
 1. A Bob user visits the repository README or runs the install command:
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/<org>/sdd-workflow/main/install.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/<org>/sdd-workflower-agent/main/install.sh | bash
    ```
 2. The script auto-detects the latest GitHub release tag (or uses `$VERSION`).
 3. The repository is cloned at that tag into a temporary directory.

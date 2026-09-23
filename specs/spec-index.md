@@ -1,7 +1,7 @@
 # SDD Workflow Skills — Specification Index
 
 This document is the top-level index of implemented and planned capability areas for the
-`sdd-workflow` repository.
+`sdd-workflower-agent` repository.
 
 It provides a durable map between:
 - project goals in [`requirements.md`](requirements.md)
@@ -164,7 +164,7 @@ Use this file to quickly answer:
 | SPEC-127 | `sdd-rotate-phase` reference files (`companion-skills.md`, `rotation-checklist.md`, `troubleshooting.md`, `plan-md-trimming-guide.md`) | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream C`](plan.md), [`sdd-rotate-phase/references/`](../sdd-rotate-phase/references/) |
 | SPEC-128 | `sdd-rotate-phase` templates (`rotation-commit-message.md`, `phase-snapshot-manifest.md`, `plan-snapshot.md`) | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream D`](plan.md), [`sdd-rotate-phase/templates/`](../sdd-rotate-phase/templates/) |
 | SPEC-129 | `sdd-rotate-phase` agent persona evaluation, optional new persona (DEC-040), and eval infrastructure | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstreams E+F`](plan.md), [`decisions.md DEC-040`](decisions.md) |
-| SPEC-130 | Repository rename `sdd-workflow` → `sdd-workflower-agent` (DEC-041) | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 1`](plan.md), [`decisions.md DEC-041`](decisions.md) |
+| SPEC-130 | Repository rename to `sdd-workflower-agent` (DEC-041) | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 1`](plan.md), [`decisions.md DEC-041`](decisions.md) |
 | SPEC-131 | `agents/` → `agent_personas/` directory rename (DEC-042) | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 2`](plan.md), [`decisions.md DEC-042`](decisions.md) |
 | SPEC-132 | Skills consolidation under root `skills/` directory; all path references updated | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 3`](plan.md) |
 | SPEC-133 | `docs/ARCHITECTURE.md` — complete workflow and skill/persona inventory | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 4`](plan.md), [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) |
@@ -329,7 +329,7 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 
 ## Version History
 
-- **v1.0** (Phase 1 baseline): Initial specification index for `sdd-workflow` repository.
+- **v1.0** (Phase 1 baseline): Initial specification index for `sdd-workflower-agent` repository.
 - **v1.1** (Phase 1 amendment): Added SPEC-021 (v1.1.0 tag release), documented pyyaml
   venv requirement (DEC-005), and added DEC-006 (phase-1 tag release decision).
 - **v1.2** (Phase 1 amendment): Added SPEC-022 (skill-creator consultation for managed skill

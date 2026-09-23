@@ -91,7 +91,7 @@
 **Current layout (pre-Phase 25):**
 
 ```
-sdd-workflow/
+sdd-workflower-agent/
 ├── SKILL.md files          # One per skill directory; frontmatter = metadata contract
 ├── VERSION                 # Single source of version truth ("1.0.0", no v prefix)
 ├── CHANGELOG.md            # Keep a Changelog format; updated per release
@@ -413,7 +413,7 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 ### Objectives
 
-1. Rename the repository from `sdd-workflow` to `sdd-workflower-agent`.
+1. Rename the repository to `sdd-workflower-agent`.
 2. Rename the `agents/` directory to `agent_personas/`.
 3. Consolidate all skill directories under a root `skills/` directory.
 4. Document the complete repository architecture in `docs/ARCHITECTURE.md`.
@@ -427,7 +427,7 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 | # | Deliverable | Goal |
 |---|-------------|------|
 | D-25-01 | Repository renamed on GitHub and locally (`sdd-workflower-agent`) | Goal 1 |
-| D-25-02 | All in-repo name references updated (`sdd-workflow` → `sdd-workflower-agent`) | Goal 1 |
+| D-25-02 | All in-repo name references updated (`sdd-workflower-agent`) | Goal 1 |
 | D-25-03 | `agents/` renamed to `agent_personas/`; all references updated | Goal 2 |
 | D-25-04 | Root `skills/` directory created; 19 skill dirs moved inside it | Goal 3 |
 | D-25-05 | All path references to skill dirs updated across specs, docs, scripts, install scripts | Goal 3 |
@@ -479,13 +479,13 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 ---
 
-### Goal 1 — Rename the Repository (`sdd-workflow` → `sdd-workflower-agent`)
+### Goal 1 — Rename the Repository (`sdd-workflower-agent`)
 
 #### Scope
 
-Rename the GitHub repository and update the local git remote to point to the new name. Identify and update every file in the repository that references the old name `sdd-workflow`.
+Rename the GitHub repository and update the local git remote to point to the new name. Identify and update every file in the repository that references the old name.
 
-#### Files expected to reference `sdd-workflow`
+#### Files expected to reference repository name
 
 | File | Type of reference |
 |------|-------------------|
@@ -509,10 +509,10 @@ Rename the GitHub repository and update the local git remote to point to the new
 1. Record DEC-041: repository rename decision (rationale, old name, new name, scope).
 2. Run `gh repo rename sdd-workflower-agent` to rename the GitHub remote.
 3. Update local git remote: `git remote set-url origin <new-url>`.
-4. Audit all files for `sdd-workflow` string references (`grep -r "sdd-workflow" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1"`).
+4. Audit all files for repository string references.
 5. Update identified files (exclude `specs/phases/` frozen snapshots; add note in `phases/README.md` explaining the rename).
 6. Run `scripts/ci-lint.sh` and `scripts/ci-validate.sh` to confirm no breakage.
-7. Commit: `chore: rename repository sdd-workflow → sdd-workflower-agent`.
+7. Commit: `chore: rename repository to sdd-workflower-agent`.
 
 #### Acceptance criteria
 

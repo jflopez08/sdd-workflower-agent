@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# ci-test.sh — CI test runner for the sdd-workflow skill repository
+# ci-test.sh — CI test runner for the sdd-workflower-agent skill repository
 #
 # Exercises all automated checks available in the repository:
 #   - SKILL.md metadata validation (via ci-validate.sh)
@@ -86,7 +86,7 @@ run_syntax() {
 
 # ─── Main ────────────────────────────────────────────────────────────────────
 main() {
-    log_info "ci-test.sh — sdd-workflow CI test runner"
+    log_info "ci-test.sh — sdd-workflower-agent CI test runner"
     log_info "Test type: ${TEST_TYPE}"
     echo ""
 

@@ -1,13 +1,13 @@
-# Installing sdd-workflow Skills
+# Installing sdd-workflower-agent Skills
 
-This guide covers installing all skills and agent personas from the `sdd-workflow` repository
+This guide covers installing all skills and agent personas from the `sdd-workflower-agent` repository
 into your local Bob environment. For usage after installation see the [README](../README.md).
 
 ---
 
 ## Overview
 
-The `sdd-workflow` repository ships 20 Bob skills that guide spec-driven development,
+The `sdd-workflower-agent` repository ships 20 Bob skills that guide spec-driven development,
 release automation, code quality workflows, and more. The install scripts copy each skill
 directory into `~/.bob/skills/` and any agent persona YAML files into `~/.bob/agents/`.
 
@@ -22,7 +22,7 @@ content that Bob reads directly.
 - **Internet access** to reach `github.ibm.com`.
 - **`git`** in your PATH (recommended; the installer falls back to `curl` if git is absent).
 - **`GH_TOKEN`** — a GitHub Enterprise personal access token with the following minimum
-  permissions on the `jfls/sdd-workflow` repository:
+  permissions on the `jfls/sdd-workflower-agent` repository:
 
 | Permission  | Scope                | Why                                                              |
 |-------------|----------------------|------------------------------------------------------------------|
@@ -32,7 +32,7 @@ content that Bob reads directly.
 > **Classic PAT:** Select the `repo` scope (read-only access to private repositories is
 > sufficient — `public_repo` alone is not enough for GHE private repos).
 >
-> **Fine-grained PAT:** Grant **Contents → Read** on the `jfls/sdd-workflow` repository.
+> **Fine-grained PAT:** Grant **Contents → Read** on the `jfls/sdd-workflower-agent` repository.
 > No other permissions are needed.
 
 ---
@@ -51,7 +51,7 @@ export GH_TOKEN="ghp_your_token_here"
 
 # Install the latest release
 curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
+  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 ```
 
 **Option B — 1Password CLI (recommended; avoids storing the token in shell history):**
@@ -61,13 +61,13 @@ curl -fsSL -H "Authorization: token $GH_TOKEN" \
 # Replace "op://vault/item/field" with your actual secret reference
 GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
   curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
+  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 ```
 
 > **Tip:** You can also use `op run` to inject secrets automatically:
 > ```bash
 > op run --env-file=.env -- bash -c 'curl -fsSL -H "Authorization: token $GH_TOKEN" \
->   https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash'
+>   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash'
 > ```
 > where `.env` contains `GH_TOKEN=op://Tools/GHES-PAT/credential`.
 
@@ -90,7 +90,7 @@ $env:GH_TOKEN = "ghp_your_token_here"
 $headers = @{ Authorization = "token $env:GH_TOKEN" }
 
 # Install the latest release
-irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflow/main/install.ps1 | iex
+irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
 ```
 
 **Option B — 1Password CLI (recommended; avoids storing the token in session history):**
@@ -101,7 +101,7 @@ $env:GH_TOKEN = op read "op://Tools/GHES-PAT/credential"
 $headers = @{ Authorization = "token $env:GH_TOKEN" }
 
 # Install the latest release
-irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflow/main/install.ps1 | iex
+irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
 
 # Clear the token from the session when done
 Remove-Item Env:GH_TOKEN
@@ -125,14 +125,14 @@ This installs into:
 GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
   VERSION=v1.2.0 \
   curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
+  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 ```
 
 Or download and run directly:
 
 ```bash
 curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh -o install.sh
+  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh -o install.sh
 VERSION=v1.2.0 bash install.sh
 ```
 
@@ -143,7 +143,7 @@ $env:GH_TOKEN = op read "op://Tools/GHES-PAT/credential"
 $env:VERSION  = "v1.2.0"
 $headers      = @{ Authorization = "token $env:GH_TOKEN" }
 
-irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflow/main/install.ps1 | iex
+irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
 
 Remove-Item Env:GH_TOKEN
 ```
@@ -168,7 +168,7 @@ bash install.sh
 $env:SKILLS_DIR = "C:\custom\path\skills"
 $env:AGENTS_DIR = "C:\custom\path\agents"
 $headers = @{ Authorization = "token $env:GH_TOKEN" }
-irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflow/main/install.ps1 | iex
+irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
 ```
 
 ---
@@ -180,7 +180,7 @@ If you prefer to review the script before running it:
 ```bash
 # 1. Download the script
 curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh -o install.sh
+  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh -o install.sh
 
 # 2. Review it
 less install.sh
@@ -192,8 +192,8 @@ bash install.sh
 Alternatively, clone the repository and run the script from the clone:
 
 ```bash
-git clone --depth 1 https://x-token:$GH_TOKEN@github.ibm.com/jfls/sdd-workflow.git
-cd sdd-workflow
+git clone --depth 1 https://x-token:$GH_TOKEN@github.ibm.com/jfls/sdd-workflower-agent.git
+cd sdd-workflower-agent
 bash install.sh
 ```
 
@@ -242,13 +242,13 @@ existing skill directories are replaced cleanly.
 # Upgrade to latest
 GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
   curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
+  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 
 # Upgrade to a specific version
 GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
   VERSION=v1.3.0 \
   curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
+  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 ```
 
 ---
@@ -260,7 +260,7 @@ To remove all installed skills and agents:
 ### macOS / Linux
 
 ```bash
-# Remove all sdd-workflow skills
+# Remove all sdd-workflower-agent skills
 for skill in git-workflows go-qa python-qa quick-commit release-notes \
              release-prepare release-publish release-run sdd-rotate-phase \
              rust-qa sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-validate sdd-status \
@@ -270,7 +270,7 @@ for skill in git-workflows go-qa python-qa quick-commit release-notes \
 done
 
 # Remove agents (if any were installed)
-# ls ~/.bob/agents/  — identify files installed by sdd-workflow
+# ls ~/.bob/agents/  — identify files installed by sdd-workflower-agent
 # rm ~/.bob/agents/<agent-file>
 ```
 
@@ -350,6 +350,6 @@ Then retry the install command.
 | `SKILLS_DIR`      | bash       | `~/.bob/skills`   | Skills install directory                            |
 | `AGENTS_DIR`      | bash       | `~/.bob/agents`   | Agents install directory                            |
 | `GH_HOST`         | Both       | `github.ibm.com`  | GitHub host (use `github.com` for public GitHub)    |
-| `REPO`            | Both       | `jfls/sdd-workflow` | Repository path                                  |
+| `REPO`            | Both       | `jfls/sdd-workflower-agent` | Repository path                                  |
 | `$env:SKILLS_DIR` | PowerShell | `$HOME\.bob\skills` | Skills install directory                         |
 | `$env:AGENTS_DIR` | PowerShell | `$HOME\.bob\agents` | Agents install directory                         |

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# install.sh — Install or upgrade sdd-workflow skills and agents on macOS and Linux
+# install.sh — Install or upgrade sdd-workflower-agent skills and agents on macOS and Linux
 #
 # Usage:
 #   # Install latest release (token required for SAML-protected GHE)
 #   export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
 #   curl -fsSL -H "Authorization: token $GH_TOKEN" \
-#     https://raw.github.ibm.com/jfls/sdd-workflow/main/install.sh | bash
+#     https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 #
 #   # Install a specific version
 #   VERSION=v1.2.0 bash install.sh
@@ -16,7 +16,7 @@
 #   SKILLS_DIR   — override skills install directory (default: ~/.bob/skills)
 #   AGENTS_DIR   — override agents install directory (default: ~/.bob/agents)
 #   GH_HOST      — GitHub host (default: github.ibm.com)
-#   REPO         — repository path (default: jfls/sdd-workflow)
+#   REPO         — repository path (default: jfls/sdd-workflower-agent)
 
 set -euo pipefail
 
@@ -24,7 +24,7 @@ set -euo pipefail
 # Configuration (overridable via environment)
 # ---------------------------------------------------------------------------
 GH_HOST="${GH_HOST:-github.ibm.com}"
-REPO="${REPO:-jfls/sdd-workflow}"
+REPO="${REPO:-jfls/sdd-workflower-agent}"
 SKILLS_DIR="${SKILLS_DIR:-${HOME}/.bob/skills}"
 AGENTS_DIR="${AGENTS_DIR:-${HOME}/.bob/agents}"
 VERSION="${VERSION:-}"
@@ -267,7 +267,7 @@ print_summary() {
 # ---------------------------------------------------------------------------
 main() {
     echo ""
-    log_info "sdd-workflow skill installer"
+    log_info "sdd-workflower-agent skill installer"
     echo ""
 
     resolve_version

@@ -1,10 +1,10 @@
-# install.ps1 — Install or upgrade sdd-workflow skills and agents on Windows
+# install.ps1 — Install or upgrade sdd-workflower-agent skills and agents on Windows
 #
 # Usage:
 #   # Install latest release (token required for SAML-protected GHE)
 #   $env:GH_TOKEN = "your-pat"
 #   irm -Headers @{ Authorization = "token $env:GH_TOKEN" } `
-#     https://raw.github.ibm.com/jfls/sdd-workflow/main/install.ps1 | iex
+#     https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
 #
 #   # Install a specific version
 #   $env:VERSION = "v1.2.0"; .\install.ps1
@@ -15,7 +15,7 @@
 #   SKILLS_DIR   — override skills install directory (default: $HOME\.bob\skills)
 #   AGENTS_DIR   — override agents install directory (default: $HOME\.bob\agents)
 #   GH_HOST      — GitHub host (default: github.ibm.com)
-#   REPO         — repository path (default: jfls/sdd-workflow)
+#   REPO         — repository path (default: jfls/sdd-workflower-agent)
 #
 # Requirements: PowerShell 5.1+
 
@@ -30,7 +30,7 @@ $ErrorActionPreference = "Stop"
 # Configuration (overridable via environment variables)
 # ---------------------------------------------------------------------------
 $GheHost   = if ($env:GH_HOST)    { $env:GH_HOST }    else { "github.ibm.com" }
-$Repo      = if ($env:REPO)       { $env:REPO }       else { "jfls/sdd-workflow" }
+$Repo      = if ($env:REPO)       { $env:REPO }       else { "jfls/sdd-workflower-agent" }
 $SkillsDir = if ($env:SKILLS_DIR) { $env:SKILLS_DIR } else { Join-Path $HOME ".bob\skills" }
 $AgentsDir = if ($env:AGENTS_DIR) { $env:AGENTS_DIR } else { Join-Path $HOME ".bob\agents" }
 $Version   = if ($env:VERSION)    { $env:VERSION }    else { "" }
@@ -120,7 +120,7 @@ function Resolve-Version {
 # Clone or download the repository at the requested tag into a temp directory
 # ---------------------------------------------------------------------------
 function Clone-Repo {
-    $script:TmpDir = Join-Path $env:TEMP "sdd-workflow-install-$(Get-Random)"
+    $script:TmpDir = Join-Path $env:TEMP "sdd-workflower-agent-install-$(Get-Random)"
     New-Item -ItemType Directory -Path $script:TmpDir -Force | Out-Null
 
     $authHeaders = @{}
@@ -302,7 +302,7 @@ function Print-Summary {
 # ---------------------------------------------------------------------------
 function Main {
     Write-Host ""
-    Write-Info "sdd-workflow skill installer for Windows"
+    Write-Info "sdd-workflower-agent skill installer for Windows"
     Write-Host ""
 
     try {

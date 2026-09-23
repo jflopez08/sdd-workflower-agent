@@ -105,12 +105,12 @@ The agent accepts two inputs — `repository` (`owner/repo`) and `scope` — and
 ```
 # Poll CI status of the open tasks.md PR
 spawn gh-workflows-runner with:
-  repository: "org/sdd-workflow"
+  repository: "org/sdd-workflower-agent"
   scope: "pr-status"
 
 # Remote health audit
 spawn gh-workflows-runner with:
-  repository: "org/sdd-workflow"
+  repository: "org/sdd-workflower-agent"
   scope: "all"
 ```
 

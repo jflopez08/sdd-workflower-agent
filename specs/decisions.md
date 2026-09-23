@@ -1,7 +1,7 @@
 # SDD Workflow Skills — Decision Register
 
 This document records durable architectural, process, and scope decisions for the
-`sdd-workflow` repository.
+`sdd-workflower-agent` repository.
 
 It complements [`constitution.md`](constitution.md), [`requirements.md`](requirements.md),
 [`plan.md`](plan.md), and [`tasks.md`](tasks.md) by preserving the reasoning behind major choices.

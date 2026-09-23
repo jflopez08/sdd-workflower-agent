@@ -107,7 +107,7 @@ spawn_subagent:
   name: "general"
   description: |
     Use agents/gh-workflows-runner.yaml to monitor PR status and verify CI checks.
-    Repository: "owner/sdd-workflow"
+    Repository: "owner/sdd-workflower-agent"
     Scope: "pr-status"
 ```
 

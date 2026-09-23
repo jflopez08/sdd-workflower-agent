@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# release.sh — Full release pipeline for sdd-workflow
+# release.sh — Full release pipeline for sdd-workflower-agent
 #
 # Runs in order:
 #   1. Preflight checks     — clean tree, tag absent, VERSION matches
@@ -245,7 +245,7 @@ print_summary() {
 
 # ─── Main ────────────────────────────────────────────────────────────────────
 main() {
-    log_info "release.sh — release pipeline for sdd-workflow"
+    log_info "release.sh — release pipeline for sdd-workflower-agent"
     log_info "Version: ${TAG}"
     if "${DRY_RUN}"; then
         log_warn "DRY_RUN=true — commit/tag/push/release steps will be skipped"

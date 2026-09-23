@@ -1,9 +1,8 @@
 # Phase History — SDD Workflow Skills
 
-> **Repository renamed (Phase 25):** The GitHub remote was renamed from `sdd-workflow` to
-> `sdd-workflower-agent` as part of Phase 25 Workstream A (DEC-041). Frozen phase snapshots
+> **Repository renamed (Phase 25):** This repository was renamed from `sdd-workflow` to `sdd-workflower-agent` in Phase 25 (v1.19.0). Snapshot files retain the original name. Frozen phase snapshots
 > under `specs/phases/phase-XX/` were intentionally **not** updated — they are historical records
-> and must not be retroactively modified. Any occurrence of `sdd-workflow` inside a snapshot
+> and must not be retroactively modified. Any occurrence of the former name inside a snapshot
 > folder is correct for that point in time.
 
 This document records the snapshot policy and phase history for the `sdd-workflower-agent` repository.
