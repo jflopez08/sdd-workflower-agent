@@ -45,7 +45,7 @@ number of internal dependencies.
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T25-00 | Update `specs/tasks.md` (this file) | G | — | [ ] |
+| T25-00 | Update `specs/tasks.md` (this file) | G | — | [x] |
 | T25-01 | Record DEC-041 (repository rename decision) | A | — | [ ] |
 | T25-07 | Record DEC-042 (`agents/` → `agent_personas/` rename decision) | B | — | [ ] |
 | T25-33 | Update `specs/validation.md` with Phase 25 gates | G | T25-00 | [ ] |
