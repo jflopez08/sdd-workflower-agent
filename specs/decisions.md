@@ -2847,3 +2847,56 @@ handled inline by the parent skill without requiring a dedicated persona. Task T
 - No new agent persona files are created as part of this decision.
 
 ---
+
+## DEC-041: Repository rename — `sdd-workflow` → `sdd-workflower-agent`
+
+- **Date:** Phase 25
+- **Status:** Accepted
+- **Scope:** Repository / Infrastructure
+- **Related Docs:** [`tasks.md`](tasks.md), [`plan.md`](plan.md), [`specs/phases/README.md`](phases/README.md)
+
+### Context
+
+The repository has accumulated a set of skills centred on the `sdd-workflower` agent mode identity.
+The current name `sdd-workflow` is generic and no longer reflects the product scope: the repository
+now houses the full suite of skills and personas that power the `sdd-workflower` agent. Aligning the
+GitHub remote name with the mode identity makes the repository easier to discover, cite, and
+cross-reference in external documentation.
+
+### Decision
+
+Rename the GitHub remote repository from `sdd-workflow` to `sdd-workflower-agent`.
+
+- **Old name:** `sdd-workflow`
+- **New name:** `sdd-workflower-agent`
+- **Scope of change:**
+  - GitHub remote repository name (T25-02)
+  - Local `.git/config` remote URL (T25-03)
+  - All active in-repo string references — `README.md`, `CHANGELOG.md`, live `specs/` docs,
+    skill `SKILL.md` files, agent YAML files, shell scripts, and CI configuration (T25-04)
+- **Intentionally excluded from the string update:**
+  - Frozen phase snapshots under `specs/phases/phase-XX/` — these are historical records and
+    must not be retroactively modified. A note is added to `specs/phases/README.md` documenting
+    the rename so readers understand why snapshots still reference the old name.
+
+### Alternatives Considered
+
+1. **Keep `sdd-workflow`** — Rejected. The name is misleading; the repository ships agent skills
+   and personas, not a generic workflow library.
+2. **Rename to `sdd-workflower`** (without `-agent` suffix) — Rejected. The `-agent` suffix
+   distinguishes the skill/persona repository from a hypothetical future package of the same name
+   and is consistent with the existing `sdd-workflower` mode identifier.
+3. **Rename to `sdd-skills`** — Rejected. Too broad; does not communicate the `sdd-workflower`
+   identity or the SDD-specific scope.
+
+### Consequences
+
+- GitHub automatically creates a redirect from the old URL for an unspecified period; dependent
+  users with remotes pointing at `sdd-workflow` will continue to work until the redirect expires.
+- CI badge URLs embedded in `README.md` break immediately after the rename and must be updated in
+  the same workstream (T25-04).
+- Any external documentation or bookmarks pointing to the old GitHub URL will eventually stop
+  resolving and must be updated separately.
+- Frozen `specs/phases/` snapshots permanently retain the old repository name; `specs/phases/README.md`
+  carries an explanatory note so auditors are not confused.
+- All active in-repo references are updated as part of the Phase 25 workstream (T25-04).
