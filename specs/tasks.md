@@ -1,44 +1,42 @@
 # Current Tasks — SDD Workflow Skills
 
-**Phase:** 24 — `rotate-phase-sdd` → `sdd-rotate-phase` Rename & Enhancement
+**Phase:** 25 — Repository Restructure, Architecture Documentation & `sdd-workflower` Mode
 
-**Version:** v1.18.5 → v1.18.6
+**Version:** v1.18.6 → v1.19.0
 
-**Target Release:** `v1.18.6`
+**Target Release:** `v1.19.0`
 
-**Status:** ✅ Complete
+**Status:** 🔵 Planned
 
 ---
 
 > **Lifecycle notice**
 >
-> At Phase 24 close, this file will be snapshotted to
-> `specs/phases/phase-24/tasks.md` before root rotation.
+> At Phase 25 close, this file will be snapshotted to
+> `specs/phases/phase-25/tasks.md` before root rotation.
 >
-> **Phase 23 tasks** are archived in [`specs/phases/phase-23/tasks.md`](phases/phase-23/tasks.md).
+> **Phase 24 tasks** are archived in [`specs/phases/phase-24/tasks.md`](phases/phase-24/tasks.md).
 
 ---
 
-## Phase 24 — `rotate-phase-sdd` → `sdd-rotate-phase` Rename & Enhancement
+## Phase 25 — Repository Restructure, Architecture Documentation & `sdd-workflower` Mode
 
 ### Overview
 
-Phase 24 renames `rotate-phase-sdd/` to `sdd-rotate-phase/`, updates all repository cross-references,
-and enriches the renamed skill using the `external-references/persona-creator/` pattern. It adds a
-**Companion Skills** section, normative reference files (including a plan snapshot and trimming guide),
-structured templates, persona reuse evaluation, and eval infrastructure so `sdd-rotate-phase`
-participates in the CI eval gate. The phase also codifies the canonical phase plan snapshot format
-(matching `specs/phases/phase-17/plan.md`) and the root `specs/plan.md` trimming rule for completed
-phases.
+Phase 25 restructures the repository by renaming it to `sdd-workflower-agent`, renaming the
+`agents/` directory to `agent_personas/`, and consolidating all 19 skill directories under a new
+root `skills/` directory. It documents the complete workflow in `docs/ARCHITECTURE.md`, creates
+a `sdd-workflower` Bob mode that absorbs the pipelines of `task-run` and `release-run`, and
+removes those two skills after validating full coverage.
 
 **Workstreams:**
-- **A**: Rename — 2 tasks
-- **B**: SKILL.md Rewrite — 3 tasks
-- **C**: Reference Files — 4 tasks
-- **D**: Templates — 3 tasks
-- **E**: Agent Personas — 2 tasks
-- **F**: Eval Infrastructure — 5 tasks
-- **G**: SDD Docs Phase 24 — 4 tasks
+- **G**: SDD Docs Phase 25 — 3 tasks (governance, validation update, snapshot/release)
+- **A**: Repository Rename — 6 tasks
+- **B**: Agent Personas Directory Rename — 10 tasks
+- **C**: Skills Directory Consolidation — 14 tasks
+- **D**: Architecture Documentation — 5 tasks
+- **E**: `sdd-workflower` Mode — 7 tasks
+- **F**: Skill Deprecation — 10 tasks
 
 ### Task Index
 
@@ -47,530 +45,985 @@ number of internal dependencies.
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T24-01 | Update `specs/tasks.md` (this file) | G | — | [x] <!-- self-completing: authoring this file is the task --> |
-| T24-02 | Record DEC-039 rename decision | A | — | [x] |
-| T24-03 | Evaluate personas and record DEC-040 | E | — | [x] |
-| T24-04 | Update `specs/validation.md` with Phase 24 gates | G | T24-01 | [x] |
-| T24-05 | Rename `rotate-phase-sdd/` to `sdd-rotate-phase/` and update cross-references | A | T24-02 | [x] |
-| T24-06 | Create `sdd-rotate-phase/references/companion-skills.md` | C | T24-05 | [x] |
-| T24-07 | Create `sdd-rotate-phase/references/rotation-checklist.md` | C | T24-05 | [x] |
-| T24-08 | Create `sdd-rotate-phase/references/troubleshooting.md` | C | T24-05 | [x] |
-| T24-09 | Create `sdd-rotate-phase/references/plan-md-trimming-guide.md` | C | T24-05 | [x] |
-| T24-10 | Create `sdd-rotate-phase/templates/rotation-commit-message.md` | D | T24-05 | [x] |
-| T24-11 | Create `sdd-rotate-phase/templates/phase-snapshot-manifest.md` | D | T24-05 | [x] |
-| T24-12 | Create `sdd-rotate-phase/templates/plan-snapshot.md` | D | T24-05 | [x] |
-| T24-13 | Create `sdd-rotate-phase/evals/train.json` (≥ 20 entries) | F | T24-05 | [x] |
-| T24-14 | Copy shared eval viewer into `sdd-rotate-phase/eval-viewer/` | F | T24-05 | [x] |
-| T24-15 | Create or migrate `sdd-rotate-phase/scripts/validate_skill.py` | F | T24-05 | [x] |
-| T24-16 | Rewrite `sdd-rotate-phase/SKILL.md` (v1.18.6) | B | T24-05 – T24-12 | [x] |
-| T24-17 | Create `sdd-rotate-phase/evals/evals.json` (6 prompts) | F | T24-16 | [x] |
-| T24-18 | Author a phase-rotation persona if DEC-040 warrants | E | T24-03, T24-05 | [N/A] |
-| T24-19 | Update `scripts/ci-validate.sh` for `sdd-rotate-phase` | F | T24-13, T24-15, T24-17 | [x] |
-| T24-20 | Update `specs/spec-index.md` (SPEC-125–SPEC-129 and SPEC-002) | G | T24-05 – T24-19 | [x] |
-| T24-21 | Snapshot Phase 24 and cut `v1.18.6` release | G | T24-01 – T24-20 | [x] |
+| T25-00 | Update `specs/tasks.md` (this file) | G | — | [ ] |
+| T25-01 | Record DEC-041 (repository rename decision) | A | — | [ ] |
+| T25-07 | Record DEC-042 (`agents/` → `agent_personas/` rename decision) | B | — | [ ] |
+| T25-33 | Update `specs/validation.md` with Phase 25 gates | G | T25-00 | [ ] |
+| T25-02 | Rename GitHub remote repository | A | T25-01 | [ ] |
+| T25-04 | Audit all `sdd-workflow` string references | A | T25-01 | [ ] |
+| T25-08 | `git mv agents agent_personas` | B | T25-07 | [ ] |
+| T25-03 | Update local git remote URL | A | T25-02 | [ ] |
+| T25-05 | Update all active `sdd-workflow` references | A | T25-04 | [ ] |
+| T25-09 | Audit all `agents/` references | B | T25-08 | [ ] |
+| T25-06 | Run CI lint after Goal A changes | A | T25-05 | [ ] |
+| T25-10 | Update `install.sh` and `install.ps1` for `agent_personas/` | B | T25-09 | [ ] |
+| T25-11 | Update `specs/plan.md` Architecture Overview for `agent_personas/` | B | T25-09 | [ ] |
+| T25-12 | Update `specs/spec-index.md` SPEC-023 for `agent_personas/` | B | T25-09 | [ ] |
+| T25-13 | Update `specs/decisions.md` DEC-008 for `agent_personas/` | B | T25-09 | [ ] |
+| T25-14 | Update `specs/constitution.md` §7.6 for `agent_personas/` | B | T25-09 | [ ] |
+| T25-15 | Update `docs/INSTALL.md` for `agent_personas/` | B | T25-09 | [ ] |
+| T25-16 | Run CI lint after Goal B changes | B | T25-10 – T25-15 | [ ] |
+| T25-17 | Create root `skills/` directory | C | T25-06, T25-16 | [ ] |
+| T25-18 | `git mv` all 19 skill directories into `skills/` | C | T25-17 | [ ] |
+| T25-19 | Audit all bare skill-directory path references | C | T25-18 | [ ] |
+| T25-20 | Update `install.sh` for `skills/` source paths | C | T25-19 | [ ] |
+| T25-21 | Update `install.ps1` for `skills/` source paths | C | T25-19 | [ ] |
+| T25-22 | Update CI/CD scripts for `skills/` paths | C | T25-19 | [ ] |
+| T25-23 | Update `.github/workflows/` for `skills/` paths | C | T25-19 | [ ] |
+| T25-24 | Update `specs/plan.md` Architecture Overview for `skills/` | C | T25-19 | [ ] |
+| T25-25 | Update `specs/spec-index.md` Primary Docs links for `skills/` | C | T25-19 | [ ] |
+| T25-26 | Update `specs/constitution.md` managed-directories list | C | T25-19 | [ ] |
+| T25-27 | Update `specs/decisions.md` skill-dir path references | C | T25-19 | [ ] |
+| T25-28 | Update `README.md` repository layout for `skills/` | C | T25-19 | [ ] |
+| T25-29 | Update `docs/INSTALL.md` for `skills/` layout | C | T25-19 | [ ] |
+| T25-30 | Run CI lint and validate after Goal C changes | C | T25-20 – T25-29 | [ ] |
+| T25-31 | Read all SKILL.md files in `skills/` | D | T25-30 | [ ] |
+| T25-32 | Read all persona YAML files in `agent_personas/` | D | T25-30 | [ ] |
+| T25-34 | Author `docs/ARCHITECTURE.md` | D | T25-31, T25-32 | [ ] |
+| T25-35 | Verify all skills and personas mentioned in `docs/ARCHITECTURE.md` | D | T25-34 | [ ] |
+| T25-36 | Create `modes/` directory | E | T25-35 | [ ] |
+| T25-37 | Activate `create-mode` skill and read reference materials | E | T25-36 | [ ] |
+| T25-38 | Read `docs/ARCHITECTURE.md`, schema, and example mode | E | T25-37 | [ ] |
+| T25-39 | Author `modes/sdd-workflower.yaml` | E | T25-38 | [ ] |
+| T25-40 | Validate `modes/sdd-workflower.yaml` YAML syntax | E | T25-39 | [ ] |
+| T25-41 | Update `README.md` to document `sdd-workflower` mode | E | T25-40 | [ ] |
+| T25-42 | Commit `modes/sdd-workflower.yaml` | E | T25-41 | [ ] |
+| T25-43 | Record DEC-043 (task-run and release-run deprecation) | F | T25-42 | [ ] |
+| T25-44 | `git rm -r skills/task-run skills/release-run` | F | T25-43 | [ ] |
+| T25-45 | Remove `task-run` and `release-run` from `install.sh` | F | T25-44 | [ ] |
+| T25-46 | Remove from `install.ps1` | F | T25-44 | [ ] |
+| T25-47 | Remove from `scripts/ci-validate.sh` | F | T25-44 | [ ] |
+| T25-48 | Update `specs/plan.md` Architecture Overview (remove deprecated skills) | F | T25-44 | [ ] |
+| T25-49 | Update `specs/spec-index.md` SPEC-008 and SPEC-011 to Removed | F | T25-44 | [ ] |
+| T25-50 | Update `specs/constitution.md` managed-directories list | F | T25-44 | [ ] |
+| T25-51 | Update `companion-skills.md` files referencing `task-run` or `release-run` | F | T25-44 | [ ] |
+| T25-52 | Run CI lint and validate after Goal F changes | F | T25-45 – T25-51 | [ ] |
+| T25-53 | Snapshot Phase 25 and cut `v1.19.0` release | G | T25-01 – T25-52 | [ ] |
 
 ---
 
 ## Detailed Task Specifications
 
-### Workstream G — SDD Docs Phase 24
+### Workstream G — SDD Docs Phase 25
 
 ---
 
-#### T24-01 — Update `specs/tasks.md` (this file)
+#### T25-00 — Update `specs/tasks.md` (this file)
 
-- **Task ID:** `T24-01`
-- **Workstream:** G (SDD Docs Phase 24)
+- **Task ID:** `T25-00`
+- **Workstream:** G (SDD Docs Phase 25)
 - **Dependencies:** None
 - **Files:** `specs/tasks.md`
-- **Goal:** Initialize `specs/tasks.md` with the complete Phase 24 task index and detailed task
-  specifications.
+- **Goal:** Initialize `specs/tasks.md` with the complete Phase 25 task index and detailed task
+  specifications before any implementation begins.
 
 **Verification:**
-- `specs/tasks.md` contains T24-01 through T24-21.
-- The phase, version transition, target release, workstreams, and dependencies match Phase 24 in
+- `specs/tasks.md` contains T25-00 through T25-53.
+- The phase, version transition, target release, workstreams, and dependencies match Phase 25 in
   `specs/plan.md`.
 
 ---
 
-### Workstream A — Rename
+#### T25-33 — Update `specs/validation.md` with Phase 25 gates
+
+- **Task ID:** `T25-33`
+- **Workstream:** G (SDD Docs Phase 25)
+- **Dependencies:** T25-00
+- **Files:** `specs/validation.md`
+- **Goal:** Replace root `specs/validation.md` with Phase 25 acceptance gates before any
+  implementation tasks begin.
+
+**Context & requirements:**
+- Must cover all six Phase 25 goals: repository rename, `agent_personas/` rename, `skills/`
+  consolidation, architecture documentation, `sdd-workflower` mode, and skill deprecation.
+- Include functional, structural, and merge-readiness checks aligned with `specs/plan.md` Phase 25
+  exit criteria.
+
+**Verification:**
+- `test -f specs/validation.md` passes.
+- `grep -q "Phase 25" specs/validation.md` passes.
+- File contains at least one acceptance gate per goal (Goals 1–6).
 
 ---
 
-#### T24-02 — Record DEC-039 rename decision
+### Workstream A — Repository Rename
 
-- **Task ID:** `T24-02`
-- **Workstream:** A (Rename)
+---
+
+#### T25-01 — Record DEC-041 (repository rename decision)
+
+- **Task ID:** `T25-01`
+- **Workstream:** A (Repository Rename)
 - **Dependencies:** None
 - **Files:** `specs/decisions.md`
-- **Goal:** Record the decision to rename the skill from `rotate-phase-sdd` to `sdd-rotate-phase`
-  before the directory rename is executed.
+- **Goal:** Preserve the rationale for renaming `sdd-workflow` to `sdd-workflower-agent` before
+  executing the rename.
 
 **Context & requirements:**
-- Record the motivation, scope, compatibility impact, rejected alternatives, and required
-  repository-wide cross-reference updates.
-- Identify the rename as cosmetic: the phase rotation workflow steps remain intact while sub-steps
-  are added for plan snapshot format and root plan trimming.
+- Record motivation (naming alignment with the new `sdd-workflower` mode identity), scope
+  (GitHub remote + local remote + all active in-repo string references), and consequences
+  (GitHub redirect period, dependent users must update remotes, CI badge URLs break immediately).
+- Identify frozen `specs/phases/` snapshots as intentionally excluded from the string update;
+  add a note to `phases/README.md` explaining the rename instead.
 
 **Verification:**
-- `specs/decisions.md` contains a `DEC-039` heading and an accepted rename decision.
-- DEC-039 explicitly maps `rotate-phase-sdd` to `sdd-rotate-phase` and documents the scope.
+- `specs/decisions.md` contains a `DEC-041` heading with an accepted rename decision.
+- DEC-041 documents old name, new name, scope, consequences, and alternatives considered.
 
 ---
 
-#### T24-05 — Rename `rotate-phase-sdd/` to `sdd-rotate-phase/` and update cross-references
+#### T25-02 — Rename GitHub remote repository
 
-- **Task ID:** `T24-05`
-- **Workstream:** A (Rename)
-- **Dependencies:** T24-02
-- **Files:** `rotate-phase-sdd/`, `sdd-rotate-phase/`, `specs/spec-index.md`, `specs/plan.md`,
-  `specs/decisions.md`, `specs/constitution.md`, `install.sh`, `install.ps1`, `README.md`,
-  `CONTRIBUTING.md`, and any other file containing `rotate-phase-sdd`
-- **Goal:** Rename the skill directory and identifiers while preserving all existing content and
-  workflow behavior.
+- **Task ID:** `T25-02`
+- **Workstream:** A (Repository Rename)
+- **Dependencies:** T25-01
+- **Files:** GitHub remote (no local files)
+- **Goal:** Rename the GitHub repository from `sdd-workflow` to `sdd-workflower-agent`.
 
 **Steps:**
-1. Move `rotate-phase-sdd/` to `sdd-rotate-phase/` without dropping existing files.
-2. Change the `SKILL.md` frontmatter `name` from `rotate-phase-sdd` to `sdd-rotate-phase` and
-   replace the `/rotate-phase-sdd` trigger phrase with `/sdd-rotate-phase`.
-3. Search the full repository for `rotate-phase-sdd` and update active cross-references to
-   `sdd-rotate-phase`, including install scripts and SDD documents.
-4. Preserve frozen historical snapshots where changing a reference would rewrite executed phase
-   history; document any intentional historical occurrences.
+1. Run: `gh repo rename sdd-workflower-agent --yes`
+2. Confirm: `gh repo view --json name -q .name`
 
 **Verification:**
-- `test -d sdd-rotate-phase && test ! -d rotate-phase-sdd` passes.
-- `grep -q '^name: sdd-rotate-phase$' sdd-rotate-phase/SKILL.md` passes.
-- `grep -q '/sdd-rotate-phase' sdd-rotate-phase/SKILL.md` passes.
-- A repository search finds no stale active references to `rotate-phase-sdd`; any remaining matches
-  are confined to frozen history or the Phase 24 rename record.
-- Existing files from `rotate-phase-sdd/` are present under `sdd-rotate-phase/`.
+- `gh repo view --json name -q .name` returns `sdd-workflower-agent`.
 
 ---
 
-### Workstream E — Agent Personas
+#### T25-03 — Update local git remote URL
+
+- **Task ID:** `T25-03`
+- **Workstream:** A (Repository Rename)
+- **Dependencies:** T25-02
+- **Files:** Local `.git/config`
+- **Goal:** Point the local `origin` remote to the renamed GitHub repository.
+
+**Steps:**
+1. Determine new URL: `gh repo view --json url -q .url`
+2. Run: `git remote set-url origin <new-url>`
+
+**Verification:**
+- `git remote -v | grep -q "sdd-workflower-agent"` passes.
 
 ---
 
-#### T24-03 — Evaluate personas and record DEC-040
+#### T25-04 — Audit all `sdd-workflow` string references
 
-- **Task ID:** `T24-03`
-- **Workstream:** E (Agent Personas)
+- **Task ID:** `T25-04`
+- **Workstream:** A (Repository Rename)
+- **Dependencies:** T25-01
+- **Files:** Audit only; no changes
+- **Goal:** Identify every file containing the old repository name before updating.
+
+**Steps:**
+1. Run: `grep -r "sdd-workflow" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1" -l`
+2. Document the list; exclude `specs/phases/` from update scope.
+
+**Verification:**
+- Audit command completes and produces a file list.
+
+---
+
+#### T25-05 — Update all active `sdd-workflow` references
+
+- **Task ID:** `T25-05`
+- **Workstream:** A (Repository Rename)
+- **Dependencies:** T25-04
+- **Files:** `README.md`, `CONTRIBUTING.md`, `docs/INSTALL.md`, `install.sh`, `install.ps1`,
+  `specs/plan.md`, `specs/spec-index.md`, `specs/decisions.md`, `specs/constitution.md`,
+  `specs/requirements.md`, `scripts/ci-release.sh`, `.github/workflows/release.yml`,
+  `.github/workflows/skill-lint.yml`, `specs/phases/README.md` (note only)
+- **Goal:** Replace `sdd-workflow` with `sdd-workflower-agent` in all active (non-frozen) files.
+
+**Steps:**
+1. For each file from T25-04 (excluding `specs/phases/` subdirectories), replace `sdd-workflow`
+   with `sdd-workflower-agent`.
+2. Add a note to `specs/phases/README.md`: "This repository was renamed from `sdd-workflow` to
+   `sdd-workflower-agent` in Phase 25 (v1.19.0). Snapshot files retain the original name."
+
+**Verification:**
+- `grep -r "sdd-workflow" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1" | grep -v "specs/phases/"` returns no matches.
+- `specs/phases/README.md` contains a rename note.
+
+---
+
+#### T25-06 — Run CI lint after Workstream A changes
+
+- **Task ID:** `T25-06`
+- **Workstream:** A (Repository Rename)
+- **Dependencies:** T25-05
+- **Files:** None (CI check only)
+- **Goal:** Confirm no CI/CD regressions from Workstream A file updates.
+
+**Verification:**
+- `bash scripts/ci-lint.sh` exits 0 with no new warnings.
+
+---
+
+### Workstream B — Agent Personas Directory Rename
+
+---
+
+#### T25-07 — Record DEC-042 (`agents/` → `agent_personas/` rename decision)
+
+- **Task ID:** `T25-07`
+- **Workstream:** B (Agent Personas Directory Rename)
 - **Dependencies:** None
-- **Files:** `agents/`, `specs/decisions.md`
-- **Goal:** Determine whether existing personas can handle snapshot commit and PR creation steps in
-  the `sdd-rotate-phase` workflow and whether a dedicated phase-rotation persona adds value.
+- **Files:** `specs/decisions.md`
+- **Goal:** Document the rationale for renaming `agents/` to `agent_personas/` before executing
+  the rename.
 
 **Context & requirements:**
-- Review `agents/git-workflows-runner.yaml`, `agents/gh-workflows-runner.yaml`, and any other
-  relevant personas.
-- Assess direct delegation for rotation commits and PR operations using the DEC-017 criteria:
-  distinct role, distinct tool set, and distinct output schema.
-- Record the assessment and go/no-go verdict for T24-18 as DEC-040.
+- Record motivation (naming clarity: the directory holds Bob agent persona YAML files, not
+  general-purpose agents), and consequences (Bob install target `~/.bob/agents/` is unchanged;
+  only the source directory in the repository changes).
 
 **Verification:**
-- `specs/decisions.md` contains a `DEC-040` heading.
-- DEC-040 assesses both named personas and gives an explicit verdict on a new persona.
+- `specs/decisions.md` contains a `DEC-042` heading with an accepted rename decision.
+- DEC-042 explicitly notes that `~/.bob/agents/` is the unchanged install destination.
 
 ---
 
-#### T24-18 — Author a phase-rotation persona if DEC-040 warrants
-
-- **Task ID:** `T24-18`
-- **Workstream:** E (Agent Personas)
-- **Dependencies:** T24-03, T24-05
-- **Files:** `agents/` (conditional)
-- **Goal:** Create a dedicated phase-rotation persona only when DEC-040 demonstrates a distinct role,
-  tool set, and output schema; otherwise mark this task N/A.
-
-**Context & requirements:**
-- If warranted, activate `persona-creator` before authoring the YAML.
-- Define strict responsibilities, tool boundaries, canonical output, and refusal behavior.
-- If not warranted, do not create a redundant persona; record the N/A rationale against DEC-040.
-
-**Verification:**
-- If warranted, the new `agents/*.yaml` file passes the persona schema and repository validation.
-- If not warranted, the task is marked N/A and DEC-040 contains the rationale.
-
-**Status: N/A** — DEC-040 concluded no-go on a dedicated phase-rotation persona. The proposed
-`agents/sdd-rotate-phase-agent.yaml` fails all three DEC-017 preconditions (distinct role, distinct
-tool set, distinct output schema). `agents/quick-commit-agent.yaml` already covers the
-stage + commit + push role for Steps 5.1–5.2–5.4. No new persona file created. ✅ Done — N/A
-verdict recorded in [`specs/decisions.md §DEC-040`](decisions.md).
-
----
-
-### Workstream C — Reference Files
-
----
-
-#### T24-06 — Create `sdd-rotate-phase/references/companion-skills.md`
-
-- **Task ID:** `T24-06`
-- **Workstream:** C (Reference Files)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/references/companion-skills.md`
-- **Goal:** Catalogue the companion skills and delegatable personas used by phase rotation workflows.
-
-**Context & requirements:**
-- Cover `git-workflows` (commit conventions for snapshot and rotation commits), `github-cli` (PR
-  creation and CI status after rotation), `git-workflows-runner` (local Git delegate), and
-  `gh-workflows-runner` (remote GitHub ops delegate).
-- For each entry, explain when it is relevant, whether it is activated or delegated, and provide an
-  example invocation pattern.
-
-**Verification:**
-- The file exists and contains all four companion entries with usage guidance.
-
----
-
-#### T24-07 — Create `sdd-rotate-phase/references/rotation-checklist.md`
-
-- **Task ID:** `T24-07`
-- **Workstream:** C (Reference Files)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/references/rotation-checklist.md`
-- **Goal:** Define the normative step-by-step rotation checklist for phase close.
-
-**Context & requirements:**
-- Specify what must be snapshotted (`plan.md`, `tasks.md`, `validation.md`, optional `notes.md`).
-- Specify what must be rotated (fresh `tasks.md`, fresh `validation.md`, updated `plan.md`).
-- Specify what must remain untouched (`requirements.md`, `constitution.md`).
-- Explain how to verify the snapshot is complete before clearing root files.
-- Detail how to build the phase `plan.md` snapshot in the canonical format and how to trim root
-  `specs/plan.md`.
-
-**Verification:**
-- The checklist covers snapshot artifacts, rotation steps, invariant files, snapshot completeness
-  verification, plan snapshot composition, and root plan trimming.
-
----
-
-#### T24-08 — Create `sdd-rotate-phase/references/troubleshooting.md`
-
-- **Task ID:** `T24-08`
-- **Workstream:** C (Reference Files)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/references/troubleshooting.md`
-- **Goal:** Document diagnostics and remediation for common `sdd-rotate-phase` failures.
-
-**Context & requirements:**
-- Cover: snapshot folder already exists, root `tasks.md` not yet completed, exit criteria unchecked
-  before rotation, `plan.md` phase status not updated, `VERSION` file not incremented, and root
-  `plan.md` not trimmed (completed detail section still present after rotation).
-- Include observable symptoms, likely cause, safe remediation, and a verification check for each.
-
-**Verification:**
-- The file exists and covers all six required failure modes.
-
-**Status:** ✅ Complete (2025-01-15) — Implemented in PR #397
-
----
-
-#### T24-09 — Create `sdd-rotate-phase/references/plan-md-trimming-guide.md`
-
-- **Task ID:** `T24-09`
-- **Workstream:** C (Reference Files)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/references/plan-md-trimming-guide.md`
-- **Goal:** Provide the authoritative guide for both snapshot composition and root trimming
-  operations on `specs/plan.md`.
-
-**Context & requirements:**
-- **Snapshot format:** Document how to compose `specs/phases/phase-XX/plan.md`: Roadmap Overview
-  filtered to completed phases (no future rows), Phase Dependencies filtered to the same set, full
-  Architecture/Data Model/Interfaces/Failure Modes/Security/Observability/Risks sections verbatim,
-  and only the executed phase detail section. Reference `specs/phases/phase-17/plan.md` as canonical.
-- **Root trimming:** Specify which sections to keep vs. remove from root `specs/plan.md` at rotation.
-  Keep Roadmap Overview (all rows), Phase Dependencies (all entries), Architecture sections (all),
-  and detail sections for 🔲 Planned / 🔵 In Progress phases only. Remove detail sections for all
-  ✅ Complete phases.
-- **Idempotency check:** Provide verification checks to confirm no `✅ Complete` phase detail remains
-  in root `specs/plan.md` and no future phase rows appear in the snapshot.
-- **Edge cases:** Address partial phase completion, missing Architecture sections, and ambiguous
-  section boundaries.
-
-**Verification:**
-- The guide covers snapshot composition, root trimming rules, idempotency checks, and edge cases.
-- Canonical structure matches `specs/phases/phase-17/plan.md`.
-
----
-
-### Workstream D — Templates
-
----
-
-#### T24-10 — Create `sdd-rotate-phase/templates/rotation-commit-message.md`
-
-- **Task ID:** `T24-10`
-- **Workstream:** D (Templates)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/templates/rotation-commit-message.md`
-- **Goal:** Provide an annotated conventional commit template for SDD phase rotation.
-
-**Context & requirements:**
-- Include conventional commit subject (`chore(sdd): snapshot phase-XX and rotate root docs`), body
-  listing what was snapshotted and what was rotated, and trailer placeholders.
-- Distinguish guidance and comments from committed text.
-
-**Verification:**
-- The template contains subject, body listing snapshotted and rotated files, and trailer sections.
-
----
-
-#### T24-11 — Create `sdd-rotate-phase/templates/phase-snapshot-manifest.md`
-
-- **Task ID:** `T24-11`
-- **Workstream:** D (Templates)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/templates/phase-snapshot-manifest.md`
-- **Goal:** Provide the template for `specs/phases/phase-xx/notes.md` generated at phase rotation.
-
-**Context & requirements:**
-- Include sections for: Deviations from Plan, Lessons Learned, Risks Discovered, and Follow-ups for
-  the Next Phase.
-- Provide clear placeholders and guidance for capturing post-phase learnings.
-
-**Verification:**
-- The template contains all four standard post-phase review sections with placeholders.
-
----
-
-#### T24-12 — Create `sdd-rotate-phase/templates/plan-snapshot.md`
-
-- **Task ID:** `T24-12`
-- **Workstream:** D (Templates)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/templates/plan-snapshot.md`
-- **Goal:** Provide an annotated template showing the exact structure of a correctly composed
-  `specs/phases/phase-XX/plan.md` snapshot.
-
-**Context & requirements:**
-- Mirror the canonical format of `specs/phases/phase-17/plan.md`.
-- Include: Roadmap Overview (completed-only rows up to the snapshotted phase marked ✅ Complete),
-  Phase Dependencies (matching rows), Architecture/Data Model/Interfaces/Failure Modes/Security/
-  Observability/Risks sections (copied verbatim with annotation), and the executed phase detail
-  section (Objectives through Exit Criteria, all marked `[x]`).
-- Include annotated comments explaining inclusion and exclusion boundaries.
-
-**Verification:**
-- The template mirrors `specs/phases/phase-17/plan.md` structure and includes all required sections.
-
----
-
-### Workstream F — Eval Infrastructure
-
----
-
-#### T24-13 — Create `sdd-rotate-phase/evals/train.json` (≥ 20 entries)
-
-- **Task ID:** `T24-13`
-- **Workstream:** F (Eval Infrastructure)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/evals/train.json`
-- **Goal:** Build a trigger-training dataset with at least 20 diverse prompts for `sdd-rotate-phase`.
-
-**Verification:**
-- `python3 -c "import json; data=json.load(open('sdd-rotate-phase/evals/train.json')); assert len(data) >= 20"`
-  passes.
-- Prompts include direct, indirect, and negative trigger examples using `sdd-rotate-phase` terms.
-
----
-
-#### T24-14 — Copy shared eval viewer into `sdd-rotate-phase/eval-viewer/`
-
-- **Task ID:** `T24-14`
-- **Workstream:** F (Eval Infrastructure)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/eval-viewer/`
-- **Goal:** Provide the shared local web viewer for inspecting `sdd-rotate-phase` eval results.
-
-**Context & requirements:**
-- Migrate any usable existing viewer content from the renamed skill and fill missing files from the
-  repository's shared eval-viewer pattern.
-- Do not introduce skill-specific behavior beyond configuration required for `sdd-rotate-phase`.
-
-**Verification:**
-- `sdd-rotate-phase/eval-viewer/` exists and contains the same required viewer files as the shared pattern.
-
----
-
-#### T24-15 — Create or migrate `sdd-rotate-phase/scripts/validate_skill.py`
-
-- **Task ID:** `T24-15`
-- **Workstream:** F (Eval Infrastructure)
-- **Dependencies:** T24-05
-- **Files:** `sdd-rotate-phase/scripts/validate_skill.py`
-- **Goal:** Provide a per-skill validation wrapper for frontmatter, size, links, and eval syntax.
-
-**Context & requirements:**
-- Migrate the existing validator if present; otherwise use the established per-skill validator pattern.
-- Validate the renamed skill identifier and paths rather than `rotate-phase-sdd`.
-
-**Verification:**
-- `python3 sdd-rotate-phase/scripts/validate_skill.py` executes successfully.
-- The validator rejects the old skill name and broken local references.
-
----
-
-### Workstream B — SKILL.md Rewrite
-
----
-
-#### T24-16 — Rewrite `sdd-rotate-phase/SKILL.md` (v1.18.6)
-
-- **Task ID:** `T24-16`
-- **Workstream:** B (SKILL.md Rewrite)
-- **Dependencies:** T24-05, T24-06, T24-07, T24-08, T24-09, T24-10, T24-11, T24-12
-- **Files:** `sdd-rotate-phase/SKILL.md`
-- **Goal:** Enrich the renamed skill with companion guidance, snapshot format rules, root trimming
-  rules, and supporting references.
-
-**Context & requirements:**
-- Activate `skill-creator` before making any `SKILL.md` modification (DEC-007 and §7.5).
-- Set frontmatter `name` to `sdd-rotate-phase`, update trigger phrases, and set version to `"1.18.6"`.
-- Add a **Companion Skills** section covering `git-workflows`, `github-cli`, `git-workflows-runner`,
-  and `gh-workflows-runner`.
-- Add a **Phase plan.md Snapshot Format Rule** section (Roadmap Overview with completed phases only,
-  verbatim Architecture sections, executed phase detail only; reference `phase-17/plan.md`).
-- Add a **Root plan.md Trimming Rule** section (pruning completed phase detail sections from root
-  `specs/plan.md` while keeping Roadmap Overview, dependencies, architecture, and incomplete phase
-  details).
-- Update Step 2 with explicit sub-step to remove completed phase detail from root `specs/plan.md`.
-- Update Step 3 with explicit sub-step to compose `specs/phases/phase-XX/plan.md` in the canonical format.
-- Cross-reference all reference files under `sdd-rotate-phase/references/` and templates under
-  `sdd-rotate-phase/templates/`.
-
-**Verification:**
-- `grep -q '^name: sdd-rotate-phase$' sdd-rotate-phase/SKILL.md` passes.
-- `grep -q 'version: "1.18.6"' sdd-rotate-phase/SKILL.md` passes.
-- `grep -q 'Companion Skills' sdd-rotate-phase/SKILL.md` passes.
-- `grep -q 'Phase plan.md Snapshot Format Rule' sdd-rotate-phase/SKILL.md` passes.
-- `grep -q 'Root plan.md Trimming Rule' sdd-rotate-phase/SKILL.md` passes.
-- `python3 sdd-rotate-phase/scripts/validate_skill.py` passes.
-
----
-
-### Workstream F — Eval Infrastructure (continued)
-
----
-
-#### T24-17 — Create `sdd-rotate-phase/evals/evals.json` (6 prompts)
-
-- **Task ID:** `T24-17`
-- **Workstream:** F (Eval Infrastructure)
-- **Dependencies:** T24-16
-- **Files:** `sdd-rotate-phase/evals/evals.json`
-- **Goal:** Add six execution-quality eval cases covering the core `sdd-rotate-phase` workflow.
-
-**Context & requirements:**
-- Cover exactly these scenarios:
-  1. Snapshot the current phase and rotate root files correctly (verifying snapshot plan.md format).
-  2. Refuse to rotate when exit criteria still have unchecked items.
-  3. Update `plan.md` phase status to ✅ Complete after snapshot and trim root `plan.md`.
-  4. Delegate the rotation commit to `git-workflows-runner`.
-  5. Detect that a snapshot folder already exists and stop with an error.
-  6. Produce a `phases/phase-xx/notes.md` using the phase-snapshot-manifest template.
-
-**Verification:**
-- `sdd-rotate-phase/evals/evals.json` is valid JSON and contains exactly 6 prompt entries.
-- Each required scenario is represented once with objective expected behavior.
-
----
-
-#### T24-19 — Update `scripts/ci-validate.sh` for `sdd-rotate-phase`
-
-- **Task ID:** `T24-19`
-- **Workstream:** F (Eval Infrastructure)
-- **Dependencies:** T24-13, T24-15, T24-17
-- **Files:** `scripts/ci-validate.sh`
-- **Goal:** Replace the old skill path in CI validation and include all `sdd-rotate-phase` eval assets
-  in the repository gate.
-
-**Verification:**
-- `grep -q 'sdd-rotate-phase' scripts/ci-validate.sh` passes.
-- `grep -q 'rotate-phase-sdd' scripts/ci-validate.sh` fails.
-- `./scripts/ci-validate.sh` passes without new warnings.
-
----
-
-### Workstream G — SDD Docs Phase 24 (continued)
-
----
-
-#### T24-04 — Update `specs/validation.md` with Phase 24 gates
-
-- **Task ID:** `T24-04`
-- **Workstream:** G (SDD Docs Phase 24)
-- **Dependencies:** T24-01
-- **Files:** `specs/validation.md`
-- **Goal:** Define objective Phase 24 acceptance, edge-case, and merge-readiness checks.
-
-**Verification:**
-- `specs/validation.md` maps Phase 24 objectives and exit criteria to evidence commands.
-- Gates cover rename completeness, references, templates, personas, SKILL.md rewrite, evals, CI,
-  and release checks.
-
----
-
-#### T24-20 — Update `specs/spec-index.md` (SPEC-125–SPEC-129 and SPEC-002)
-
-- **Task ID:** `T24-20`
-- **Workstream:** G (SDD Docs Phase 24)
-- **Dependencies:** T24-05 through T24-19
-- **Files:** `specs/spec-index.md`, `specs/decisions.md` (verification only)
-- **Goal:** Register the Phase 24 deliverables and correct the original rotate-phase skill path.
-
-**Context & requirements:**
-- Add / update SPEC-125 through SPEC-129 for the Phase 24 rename/enrichment deliverables.
-- Update SPEC-002 to reference `sdd-rotate-phase` and its renamed path.
-- Set implementation statuses based on actual completion evidence.
-- Confirm that `specs/decisions.md` contains both DEC-039 (written by T24-02) and DEC-040
-  (written by T24-03) before marking this task complete — Workstream G owns the `specs/` file
-  set and this task is the natural final check on all `specs/` deliverables.
-
-**Verification:**
-- `grep -c 'SPEC-12[5-9]' specs/spec-index.md` returns 5.
-- SPEC-002 references `sdd-rotate-phase/` and no longer references the old active path.
-- SPEC-125 through SPEC-129 have statuses consistent with delivered files.
-- `grep -q 'DEC-039' specs/decisions.md && grep -q 'DEC-040' specs/decisions.md` passes.
-
----
-
-#### T24-21 — Snapshot Phase 24 and cut `v1.18.6` release
-
-- **Task ID:** `T24-21`
-- **Workstream:** G (SDD Docs Phase 24)
-- **Dependencies:** T24-01 through T24-20
-- **Pre-condition:** All Phase 24 exit criteria pass and Phase 23 is already archived under
-  `specs/phases/phase-23/`.
+#### T25-08 — `git mv agents agent_personas`
+
+- **Task ID:** `T25-08`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-07
+- **Files:** `agents/` → `agent_personas/` (all 10 persona YAML files)
+- **Goal:** Rename the directory in git history.
 
 **Steps:**
-1. Activate `sdd-rotate-phase`; snapshot the executed Phase 24 `plan.md`, `tasks.md`,
-   `validation.md`, and `notes.md` into `specs/phases/phase-24/`, then rotate root phase-scoped
+1. Run: `git mv agents agent_personas`
+
+**Verification:**
+- `test -d agent_personas && test ! -d agents` passes.
+
+---
+
+#### T25-09 — Audit all `agents/` references
+
+- **Task ID:** `T25-09`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-08
+- **Files:** Audit only; no changes
+- **Goal:** Identify every file containing the old directory path before updating.
+
+**Steps:**
+1. Run: `grep -r "agents/" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1" | grep -v "specs/phases/" | grep -v '~/.bob/agents'`
+
+**Verification:**
+- Audit command completes and produces a file list.
+
+---
+
+#### T25-10 — Update `install.sh` and `install.ps1` for `agent_personas/`
+
+- **Task ID:** `T25-10`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-09
+- **Files:** `install.sh`, `install.ps1`
+- **Goal:** Point the install scripts to the renamed directory while preserving the Bob install
+  target (`~/.bob/agents/`).
+
+**Context & requirements:**
+- Source path changes from `agents/` to `agent_personas/`. Destination `~/.bob/agents/` must
+  not change.
+
+**Verification:**
+- `grep -q "agent_personas" install.sh` passes.
+- `grep -q "agent_personas" install.ps1` passes.
+
+---
+
+#### T25-11 — Update `specs/plan.md` Architecture Overview for `agent_personas/`
+
+- **Task ID:** `T25-11`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-09
+- **Files:** `specs/plan.md`
+- **Goal:** Reflect the renamed directory in the Architecture Overview component table.
+
+**Verification:**
+- `grep -q "agent_personas" specs/plan.md` passes.
+
+---
+
+#### T25-12 — Update `specs/spec-index.md` SPEC-023 for `agent_personas/`
+
+- **Task ID:** `T25-12`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-09
+- **Files:** `specs/spec-index.md`
+- **Goal:** Update SPEC-023 description and links to reference `agent_personas/`.
+
+**Verification:**
+- `grep "SPEC-023" specs/spec-index.md | grep -q "agent_personas"` passes.
+
+---
+
+#### T25-13 — Update `specs/decisions.md` DEC-008 for `agent_personas/`
+
+- **Task ID:** `T25-13`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-09
+- **Files:** `specs/decisions.md`
+- **Goal:** Update DEC-008 and any subsequent decisions that reference `agents/` path.
+
+**Verification:**
+- `grep -v "specs/phases/" specs/decisions.md | grep -c "agents/"` returns 0.
+
+---
+
+#### T25-14 — Update `specs/constitution.md` §7.6 for `agent_personas/`
+
+- **Task ID:** `T25-14`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-09
+- **Files:** `specs/constitution.md`
+- **Goal:** Update the governing rule for the persona directory path.
+
+**Verification:**
+- `grep -q "agent_personas" specs/constitution.md` passes.
+
+---
+
+#### T25-15 — Update `docs/INSTALL.md` for `agent_personas/`
+
+- **Task ID:** `T25-15`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-09
+- **Files:** `docs/INSTALL.md`
+- **Goal:** Reflect the directory rename in user-facing installation documentation.
+
+**Context & requirements:**
+- Replace source-path references `agents/` with `agent_personas/`; retain `~/.bob/agents/` as
+  the install destination description.
+
+**Verification:**
+- `grep -q "agent_personas" docs/INSTALL.md` passes.
+
+---
+
+#### T25-16 — Run CI lint after Workstream B changes
+
+- **Task ID:** `T25-16`
+- **Workstream:** B (Agent Personas Directory Rename)
+- **Dependencies:** T25-10, T25-11, T25-12, T25-13, T25-14, T25-15
+- **Files:** None (CI check only)
+- **Goal:** Confirm no CI/CD regressions from Workstream B updates.
+
+**Verification:**
+- `bash scripts/ci-lint.sh` exits 0 with no new warnings.
+
+---
+
+### Workstream C — Skills Directory Consolidation
+
+---
+
+#### T25-17 — Create root `skills/` directory
+
+- **Task ID:** `T25-17`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-06, T25-16
+- **Files:** New `skills/` directory at repository root
+- **Goal:** Create the `skills/` directory as the consolidated home for all skill directories.
+
+**Verification:**
+- `test -d skills` passes.
+
+---
+
+#### T25-18 — `git mv` all 19 skill directories into `skills/`
+
+- **Task ID:** `T25-18`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-17
+- **Files:** All 19 skill directories relocated to `skills/<name>/`
+- **Goal:** Move all skill directories under `skills/` while preserving git history.
+
+**Steps:**
+1. For each skill (`git-workflows`, `go-qa`, `python-qa`, `quick-commit`, `release-prepare`,
+   `release-publish`, `sdd-docs`, `sdd-plan-next-phase`, `sdd-populate-tasks`,
+   `sdd-rotate-phase`, `sdd-status`, `sdd-validate`, `rust-qa`, `task-commit`,
+   `task-implement`, `task-merge`, `task-run`, `task-verify`, `release-run`), run:
+   `git mv <skill> skills/<skill>`
+
+**Verification:**
+- `test -d skills/git-workflows && test -d skills/task-verify && test -d skills/release-run`
+  passes.
+- No skill directories remain at repository root.
+
+---
+
+#### T25-19 — Audit all bare skill-directory path references
+
+- **Task ID:** `T25-19`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-18
+- **Files:** Audit only; no changes
+- **Goal:** Identify every file containing bare skill-directory names that now need a `skills/`
+  prefix.
+
+**Steps:**
+1. Run the audit grep across all non-frozen files for the 19 skill directory names.
+
+**Verification:**
+- Audit command completes; file list documented before proceeding to T25-20.
+
+---
+
+#### T25-20 — Update `install.sh` for `skills/` source paths
+
+- **Task ID:** `T25-20`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `install.sh`
+- **Goal:** Make `install.sh` copy skill directories from `skills/<name>/` instead of `<name>/`.
+
+**Context & requirements:**
+- Source path prefix changes to `skills/`; destination `~/.bob/skills/<skill>` remains unchanged.
+
+**Verification:**
+- `grep -q "skills/" install.sh` passes.
+
+---
+
+#### T25-21 — Update `install.ps1` for `skills/` source paths
+
+- **Task ID:** `T25-21`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `install.ps1`
+- **Goal:** Apply the same `skills/` source path update to the Windows install script.
+
+**Verification:**
+- `grep -q "skills/" install.ps1` passes.
+
+---
+
+#### T25-22 — Update CI/CD scripts for `skills/` paths
+
+- **Task ID:** `T25-22`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `scripts/sync-skill-versions.sh`, `scripts/ci-lint.sh`, `scripts/ci-validate.sh`,
+  `scripts/ci-release.sh`
+- **Goal:** Update all scripts in `scripts/` that discover or reference skill directories.
+
+**Context & requirements:**
+- Shell globs like `*/SKILL.md` must become `skills/*/SKILL.md` or they will silently find zero
+  files.
+
+**Verification:**
+- `grep -q "skills/" scripts/sync-skill-versions.sh` passes.
+- `grep -q "skills/" scripts/ci-lint.sh` passes.
+- `grep -q "skills/" scripts/ci-validate.sh` passes.
+
+---
+
+#### T25-23 — Update `.github/workflows/` for `skills/` paths
+
+- **Task ID:** `T25-23`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `.github/workflows/skill-lint.yml`, `.github/workflows/release.yml`
+- **Goal:** Update GitHub Actions workflow files that reference skill directories.
+
+**Verification:**
+- `grep -q "skills/" .github/workflows/skill-lint.yml` passes.
+- `grep -q "skills/" .github/workflows/release.yml` passes.
+
+---
+
+#### T25-24 — Update `specs/plan.md` Architecture Overview for `skills/`
+
+- **Task ID:** `T25-24`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `specs/plan.md`
+- **Goal:** Ensure the Architecture Overview Component Responsibilities table reflects the
+  `skills/` prefix for all skill entries.
+
+**Verification:**
+- `grep -q "skills/" specs/plan.md` passes.
+
+---
+
+#### T25-25 — Update `specs/spec-index.md` Primary Docs links for `skills/`
+
+- **Task ID:** `T25-25`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `specs/spec-index.md`
+- **Goal:** Update the ~129 `Primary Docs` relative links from `../git-workflows/` to
+  `../skills/git-workflows/` (and all equivalent skill paths).
+
+**Steps:**
+1. For each of the 19 skills, replace `../<skill>/` with `../skills/<skill>/` in
+   `specs/spec-index.md`. A scripted sed substitution is recommended.
+
+**Verification:**
+- `grep -q "../skills/git-workflows/" specs/spec-index.md` passes.
+- `grep -q "\.\./sdd-rotate-phase/" specs/spec-index.md` returns no matches (all updated).
+
+---
+
+#### T25-26 — Update `specs/constitution.md` managed-directories list
+
+- **Task ID:** `T25-26`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `specs/constitution.md`
+- **Goal:** Update the managed-directories list in §7.5 to read `skills/<name>` instead of
+  bare `<name>`.
+
+**Verification:**
+- `grep -q "skills/git-workflows\|skills/sdd-docs" specs/constitution.md` passes.
+
+---
+
+#### T25-27 — Update `specs/decisions.md` skill-dir path references
+
+- **Task ID:** `T25-27`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `specs/decisions.md`
+- **Goal:** Update any decision entries that contain relative paths to skill directories.
+
+**Verification:**
+- `grep -c "\.\./git-workflows\b" specs/decisions.md` returns 0.
+
+---
+
+#### T25-28 — Update `README.md` repository layout for `skills/`
+
+- **Task ID:** `T25-28`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `README.md`
+- **Goal:** Update the repository layout diagram in `README.md` to show `skills/` as the parent
+  of all skill directories.
+
+**Verification:**
+- `grep -q "skills/" README.md` passes.
+
+---
+
+#### T25-29 — Update `docs/INSTALL.md` for `skills/` layout
+
+- **Task ID:** `T25-29`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-19
+- **Files:** `docs/INSTALL.md`
+- **Goal:** Update the install guide to reflect the new `skills/` directory structure.
+
+**Verification:**
+- `grep -q "skills/" docs/INSTALL.md` passes.
+
+---
+
+#### T25-30 — Run CI lint and validate after Workstream C changes
+
+- **Task ID:** `T25-30`
+- **Workstream:** C (Skills Directory Consolidation)
+- **Dependencies:** T25-20, T25-21, T25-22, T25-23, T25-24, T25-25, T25-26, T25-27, T25-28, T25-29
+- **Files:** None (CI check only)
+- **Goal:** Confirm no CI/CD regressions from Workstream C restructuring.
+
+**Verification:**
+- `bash scripts/ci-lint.sh` exits 0 with no new warnings.
+- `bash scripts/ci-validate.sh` exits 0 with no new warnings.
+
+---
+
+### Workstream D — Architecture Documentation
+
+---
+
+#### T25-31 — Read all SKILL.md files in `skills/`
+
+- **Task ID:** `T25-31`
+- **Workstream:** D (Architecture Documentation)
+- **Dependencies:** T25-30
+- **Files:** Read-only; no changes
+- **Goal:** Collect trigger phrases, descriptions, and workflow steps from every skill before
+  authoring the architecture document.
+
+**Verification:**
+- `ls skills/*/SKILL.md | wc -l` returns ≥ 17 (after Workstream F removes task-run and
+  release-run, the count is 17; at this point before F it is 19).
+
+---
+
+#### T25-32 — Read all persona YAML files in `agent_personas/`
+
+- **Task ID:** `T25-32`
+- **Workstream:** D (Architecture Documentation)
+- **Dependencies:** T25-30
+- **Files:** Read-only; no changes
+- **Goal:** Collect delegation roles and owning skills from every agent persona before authoring
+  the architecture document.
+
+**Verification:**
+- `ls agent_personas/*.yaml | wc -l` returns ≥ 10.
+
+---
+
+#### T25-34 — Author `docs/ARCHITECTURE.md`
+
+- **Task ID:** `T25-34`
+- **Workstream:** D (Architecture Documentation)
+- **Dependencies:** T25-31, T25-32
+- **Files:** `docs/ARCHITECTURE.md` (new file)
+- **Goal:** Produce a comprehensive architecture document describing the full repository workflow.
+
+**Context & requirements:**
+- Required sections: Overview, Directory Layout (post-Phase-25), Skill Inventory (table of all
+  skills with trigger phrases and description), Agent Persona Inventory (table of all personas
+  with owning skill and delegation role), Workflow Diagrams (at minimum: task execution pipeline,
+  release pipeline, QA pipelines), Skill Interactions, Governance references.
+
+**Verification:**
+- `test -f docs/ARCHITECTURE.md` passes.
+- File contains sections for: overview, skill inventory, agent persona inventory, at least one
+  workflow diagram, and directory layout.
+
+---
+
+#### T25-35 — Verify all skills and personas mentioned in `docs/ARCHITECTURE.md`
+
+- **Task ID:** `T25-35`
+- **Workstream:** D (Architecture Documentation)
+- **Dependencies:** T25-34
+- **Files:** `docs/ARCHITECTURE.md` (edits if coverage gaps found)
+- **Goal:** Confirm completeness of the architecture document before proceeding to mode creation.
+
+**Steps:**
+1. Run a coverage check: all 19 skill names and all 10 persona names must appear in
+   `docs/ARCHITECTURE.md`.
+2. Fix any gaps.
+
+**Verification:**
+- Every skill directory name appears in `docs/ARCHITECTURE.md`.
+- Every persona YAML filename (without extension) appears in `docs/ARCHITECTURE.md`.
+
+---
+
+### Workstream E — `sdd-workflower` Mode
+
+---
+
+#### T25-36 — Create `modes/` directory
+
+- **Task ID:** `T25-36`
+- **Workstream:** E (`sdd-workflower` Mode)
+- **Dependencies:** T25-35
+- **Files:** New `modes/` directory at repository root
+- **Goal:** Create the `modes/` directory as the home for Bob mode YAML files.
+
+**Verification:**
+- `test -d modes` passes.
+
+---
+
+#### T25-37 — Activate `create-mode` skill and read reference materials
+
+- **Task ID:** `T25-37`
+- **Workstream:** E (`sdd-workflower` Mode)
+- **Dependencies:** T25-36
+- **Files:** None (skill activation only)
+- **Goal:** Prepare to author the mode YAML by loading the `create-mode` skill instructions and
+  the mode YAML schema.
+
+**Steps:**
+1. Activate `create-mode` skill.
+2. Read `external-references/custom_modes.yaml` for the mode YAML schema.
+3. Read `external-references/spec-driven-dev-spec-kit.yaml` for a reference example.
+
+**Verification:**
+- `create-mode` skill is active in context.
+
+---
+
+#### T25-38 — Read `docs/ARCHITECTURE.md`, schema, and example mode
+
+- **Task ID:** `T25-38`
+- **Workstream:** E (`sdd-workflower` Mode)
+- **Dependencies:** T25-37
+- **Files:** Read-only
+- **Goal:** Gather all inputs needed to write the mode YAML.
+
+**Verification:**
+- All three inputs (`docs/ARCHITECTURE.md`, schema reference, example mode) have been read
+  before authoring begins.
+
+---
+
+#### T25-39 — Author `modes/sdd-workflower.yaml`
+
+- **Task ID:** `T25-39`
+- **Workstream:** E (`sdd-workflower` Mode)
+- **Dependencies:** T25-38
+- **Files:** `modes/sdd-workflower.yaml` (new file)
+- **Goal:** Create the `sdd-workflower` Bob mode YAML incorporating the `task-run` and
+  `release-run` pipeline workflows.
+
+**Context & requirements:**
+- Required fields: `slug: sdd-workflower`, `name` with icon prefix, `roleDefinition` (expert
+  SDD orchestrator covering the full lifecycle), `whenToUse` (includes all trigger phrases from
+  `task-run` and `release-run`), `description`.
+- The `whenToUse` field must explicitly describe handling of: "implement task", "run task",
+  "task-run", "start the next task", "release", "run release", "release-run", "cut a release".
+
+**Verification:**
+- `test -f modes/sdd-workflower.yaml` passes.
+- `grep -q "sdd-workflower" modes/sdd-workflower.yaml` passes.
+- `grep -q "roleDefinition" modes/sdd-workflower.yaml` passes.
+- `grep -q "whenToUse" modes/sdd-workflower.yaml` passes.
+
+---
+
+#### T25-40 — Validate `modes/sdd-workflower.yaml` YAML syntax
+
+- **Task ID:** `T25-40`
+- **Workstream:** E (`sdd-workflower` Mode)
+- **Dependencies:** T25-39
+- **Files:** `modes/sdd-workflower.yaml` (fixes if invalid)
+- **Goal:** Confirm the mode YAML is valid before committing.
+
+**Verification:**
+- `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))"` exits 0.
+
+---
+
+#### T25-41 — Update `README.md` to document `sdd-workflower` mode
+
+- **Task ID:** `T25-41`
+- **Workstream:** E (`sdd-workflower` Mode)
+- **Dependencies:** T25-40
+- **Files:** `README.md`
+- **Goal:** Make the mode discoverable to repository users.
+
+**Verification:**
+- `grep -q "sdd-workflower" README.md` passes.
+
+---
+
+#### T25-42 — Commit `modes/sdd-workflower.yaml`
+
+- **Task ID:** `T25-42`
+- **Workstream:** E (`sdd-workflower` Mode)
+- **Dependencies:** T25-41
+- **Files:** Git commit
+- **Goal:** Commit the new mode file and README update.
+
+**Steps:**
+1. `git add modes/sdd-workflower.yaml README.md`
+2. `git commit -m "feat: add sdd-workflower mode"`
+
+**Verification:**
+- `git log --oneline -1 | grep -q "sdd-workflower"` passes.
+
+---
+
+### Workstream F — Skill Deprecation
+
+---
+
+#### T25-43 — Record DEC-043 (task-run and release-run deprecation)
+
+- **Task ID:** `T25-43`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-42
+- **Files:** `specs/decisions.md`
+- **Goal:** Document the rationale for removing `task-run` and `release-run` before removing them.
+
+**Context & requirements:**
+- Record coverage proof: mode YAML contains explicit `task-run` and `release-run` pipeline steps
+  and trigger phrases.
+- Record consequences: backward-compatible trigger phrases preserved in mode `whenToUse`;
+  migration path documented in CHANGELOG.
+
+**Verification:**
+- `specs/decisions.md` contains a `DEC-043` heading with an accepted deprecation decision.
+- DEC-043 references the coverage proof checks from `specs/validation.md`.
+
+---
+
+#### T25-44 — `git rm -r skills/task-run skills/release-run`
+
+- **Task ID:** `T25-44`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-43
+- **Files:** `skills/task-run/` removed, `skills/release-run/` removed
+- **Goal:** Delete the deprecated skill directories from the repository.
+
+**Steps:**
+1. Verify all four functional coverage gates in `specs/validation.md` Goal 6 table pass.
+2. Run: `git rm -r skills/task-run skills/release-run`
+
+**Verification:**
+- `test ! -d skills/task-run && test ! -d skills/release-run` passes.
+
+---
+
+#### T25-45 — Remove `task-run` and `release-run` from `install.sh`
+
+- **Task ID:** `T25-45`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-44
+- **Files:** `install.sh`
+- **Goal:** Prevent the install script from referencing removed skill directories.
+
+**Verification:**
+- `grep -q "task-run" install.sh` fails (no match).
+- `grep -q "release-run" install.sh` fails (no match).
+
+---
+
+#### T25-46 — Remove from `install.ps1`
+
+- **Task ID:** `T25-46`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-44
+- **Files:** `install.ps1`
+- **Goal:** Apply the same removal to the Windows install script.
+
+**Verification:**
+- `grep -q "task-run" install.ps1` fails (no match).
+- `grep -q "release-run" install.ps1` fails (no match).
+
+---
+
+#### T25-47 — Remove from `scripts/ci-validate.sh`
+
+- **Task ID:** `T25-47`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-44
+- **Files:** `scripts/ci-validate.sh`
+- **Goal:** Remove `task-run` and `release-run` validation entries from the CI validation script.
+
+**Verification:**
+- `grep -q "task-run" scripts/ci-validate.sh` fails (no match).
+- `grep -q "release-run" scripts/ci-validate.sh` fails (no match).
+
+---
+
+#### T25-48 — Update `specs/plan.md` Architecture Overview (post-removal)
+
+- **Task ID:** `T25-48`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-44
+- **Files:** `specs/plan.md`
+- **Goal:** Remove `task-run` and `release-run` from the Architecture Overview component table;
+  note `sdd-workflower` mode as their replacement.
+
+**Verification:**
+- Component Responsibilities table does not list `task-run` or `release-run` as active skills.
+- A note references `sdd-workflower` mode as the replacement.
+
+---
+
+#### T25-49 — Update `specs/spec-index.md` SPEC-008 and SPEC-011 to Removed
+
+- **Task ID:** `T25-49`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-44
+- **Files:** `specs/spec-index.md`
+- **Goal:** Mark `task-run` (SPEC-008) and `release-run` (SPEC-011) as Removed in the
+  specification index; update Primary Docs links to reference DEC-043.
+
+**Verification:**
+- `grep "SPEC-008" specs/spec-index.md | grep -q "Removed"` passes.
+- `grep "SPEC-011" specs/spec-index.md | grep -q "Removed"` passes.
+
+---
+
+#### T25-50 — Update `specs/constitution.md` managed-directories list
+
+- **Task ID:** `T25-50`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-44
+- **Files:** `specs/constitution.md`
+- **Goal:** Remove `skills/task-run` and `skills/release-run` from the managed-directories list.
+
+**Verification:**
+- `grep -q "skills/task-run\|skills/release-run" specs/constitution.md` fails (no match).
+
+---
+
+#### T25-51 — Update `companion-skills.md` files referencing `task-run` or `release-run`
+
+- **Task ID:** `T25-51`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-44
+- **Files:** Any `skills/*/references/companion-skills.md` that references `task-run` or
+  `release-run`
+- **Goal:** Replace cross-references to deprecated skills with a note pointing to
+  `sdd-workflower` mode.
+
+**Verification:**
+- `grep -rl "task-run\|release-run" skills/*/references/companion-skills.md` returns no files.
+
+---
+
+#### T25-52 — Run CI lint and validate after Workstream F changes
+
+- **Task ID:** `T25-52`
+- **Workstream:** F (Skill Deprecation)
+- **Dependencies:** T25-45, T25-46, T25-47, T25-48, T25-49, T25-50, T25-51
+- **Files:** None (CI check only)
+- **Goal:** Confirm no CI/CD regressions after removing `task-run` and `release-run`.
+
+**Verification:**
+- `bash scripts/ci-lint.sh` exits 0 with no new warnings.
+- `bash scripts/ci-validate.sh` exits 0 with no new warnings.
+
+---
+
+### Workstream G — SDD Docs Phase 25 (continued)
+
+---
+
+#### T25-53 — Snapshot Phase 25 and cut `v1.19.0` release
+
+- **Task ID:** `T25-53`
+- **Workstream:** G (SDD Docs Phase 25)
+- **Dependencies:** T25-01 through T25-52
+- **Pre-condition:** All Phase 25 exit criteria pass; Phase 24 is already archived under
+  `specs/phases/phase-24/`.
+- **Files:** `specs/phases/phase-25/`, `VERSION`, `CHANGELOG.md`, git tag `v1.19.0`
+
+**Steps:**
+1. Activate `sdd-rotate-phase` (using the globally installed skill at `~/.bob/skills/sdd-rotate-phase`); snapshot the executed Phase 25 `plan.md`, `tasks.md`,
+   `validation.md`, and `notes.md` into `specs/phases/phase-25/`, then rotate root phase-scoped
    files and trim root `specs/plan.md`.
-2. Activate and execute `release-run` for `v1.18.6`. Let that workflow generate release outputs,
-   update version metadata, tag, and publish; do not pre-emptively duplicate its work.
-3. Confirm the tag and GitHub release are visible.
+2. Update `VERSION` to `1.19.0` and run `bash scripts/sync-skill-versions.sh`.
+3. Update `CHANGELOG.md` with Phase 25 entries including migration notes for the repo rename,
+   `agents/` rename, `skills/` path change, and `task-run`/`release-run` removal.
+4. Activate and execute `release-run` (using the globally installed skill at `~/.bob/skills/release-run`) for `v1.19.0`; let it generate release outputs, update
+   version metadata, tag, and publish.
+5. Confirm the tag and GitHub release are visible.
 
 **Acceptance criteria:**
-- `specs/phases/phase-24/` contains `plan.md`, `tasks.md`, `validation.md`, and `notes.md`.
-- Snapshot `specs/phases/phase-24/plan.md` matches the canonical snapshot format.
-- Root `specs/plan.md` has completed phase details pruned.
-- `release-run` completes without errors.
-- `git tag | grep -q '^v1.18.6$'` exits 0.
-- `gh release view v1.18.6 --json tagName -q .tagName` returns `v1.18.6`.
+- `specs/phases/phase-25/` contains `plan.md`, `tasks.md`, `validation.md`, and `notes.md`.
+- Snapshot `specs/phases/phase-25/plan.md` matches the canonical snapshot format.
+- Root `specs/plan.md` has completed Phase 25 detail pruned.
+- `git tag | grep -q '^v1.19.0$'` exits 0.
+- `gh release view v1.19.0 --json tagName -q .tagName` returns `v1.19.0`.
 
 ---
 
-> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 24**
+> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 25**
+>
+> All workflow skills invoked during task execution (e.g., `sdd-rotate-phase`, `release-run`, `create-mode`, `skill-creator`, `persona-creator`) are the globally installed Bob skills (located in `~/.bob/skills/`), not the working copy within this repository.
 >
 > These rules are codified in [`constitution.md §7.5`](constitution.md) and
 > [`§7.6`](constitution.md) and enforced at PR review time (§6.2 checklist):
 >
 > 1. **Before modifying any `SKILL.md`:** You MUST activate the `skill-creator` skill.
 >    Do not write or edit frontmatter or instructions without `skill-creator` active.
-> 2. **Before authoring any agent persona (`agents/*.yaml`):** You MUST activate the
+> 2. **Before authoring any agent persona (`agent_personas/*.yaml`):** You MUST activate the
 >    `persona-creator` skill. Follow its structured process: identity design, tool selection,
 >    output schema, behavioral constraints.
 >
