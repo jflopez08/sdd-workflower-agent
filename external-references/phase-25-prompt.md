@@ -1,5 +1,3 @@
-/sdd-docs
-
 ## Objective
 
 Plan **phase 25**, targeting tag version **1.19.0**, by updating only:
