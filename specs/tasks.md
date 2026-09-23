@@ -51,7 +51,7 @@ number of internal dependencies.
 | T25-33 | Update `specs/validation.md` with Phase 25 gates | G | T25-00 | [x] |
 | T25-02 | Rename GitHub remote repository | A | T25-01 | [x] |
 | T25-04 | Audit all `sdd-workflow` string references | A | T25-01 | [x] |
-| T25-08 | `git mv agents agent_personas` | B | T25-07 | [ ] |
+| T25-08 | `git mv agents agent_personas` | B | T25-07 | [x] |
 | T25-03 | Update local git remote URL | A | T25-02 | [ ] |
 | T25-05 | Update all active `sdd-workflow` references | A | T25-04 | [ ] |
 | T25-09 | Audit all `agents/` references | B | T25-08 | [ ] |

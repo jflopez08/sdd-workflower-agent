@@ -25,8 +25,8 @@
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
 | DEC-042 recorded in `specs/decisions.md` | T25-07 | ✅ Yes | [ ] | `grep -q "DEC-042" specs/decisions.md && echo pass` |
-| `agent_personas/` directory exists | T25-08 | ✅ Yes | [ ] | `test -d agent_personas && echo pass` |
-| `agents/` directory does not exist | T25-08 | ✅ Yes | [ ] | `test ! -d agents && echo pass` |
+| `agent_personas/` directory exists | T25-08 | ✅ Yes | [x] | `test -d agent_personas && echo pass` |
+| `agents/` directory does not exist | T25-08 | ✅ Yes | [x] | `test ! -d agents && echo pass` |
 | No `agents/` references outside frozen snapshots (excluding `~/.bob/agents`) | T25-09–T25-16 | ✅ Yes | [ ] | `grep -r "agents/" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1" \| grep -v "specs/phases/" \| grep -v '~/.bob/agents' \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
 | `install.sh` sources from `agent_personas/` | T25-10 | ✅ Yes | [ ] | `grep -q "agent_personas" install.sh && echo pass` |
 | `install.ps1` sources from `agent_personas/` | T25-10 | ✅ Yes | [ ] | `grep -q "agent_personas" install.ps1 && echo pass` |
