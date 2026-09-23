@@ -49,7 +49,7 @@ number of internal dependencies.
 | T25-01 | Record DEC-041 (repository rename decision) | A | — | [x] |
 | T25-07 | Record DEC-042 (`agents/` → `agent_personas/` rename decision) | B | — | [x] |
 | T25-33 | Update `specs/validation.md` with Phase 25 gates | G | T25-00 | [x] |
-| T25-02 | Rename GitHub remote repository | A | T25-01 | [ ] |
+| T25-02 | Rename GitHub remote repository | A | T25-01 | [x] |
 | T25-04 | Audit all `sdd-workflow` string references | A | T25-01 | [ ] |
 | T25-08 | `git mv agents agent_personas` | B | T25-07 | [ ] |
 | T25-03 | Update local git remote URL | A | T25-02 | [ ] |
