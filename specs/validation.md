@@ -91,8 +91,8 @@
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
 | `specs/phases/phase-25/` snapshot contains required files | T25-53 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-25/$f" \|\| exit 1; done && echo pass` |
-| `v1.19.0` tag exists | T25-54 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.19.0$" && echo pass` |
-| GitHub release `v1.19.0` visible | T25-54 | ✅ Yes | [ ] | `gh release view v1.19.0 --json tagName -q .tagName` |
+| `v1.19.0` tag exists | T25-53 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.19.0$" && echo pass` |
+| GitHub release `v1.19.0` visible | T25-53 | ✅ Yes | [ ] | `gh release view v1.19.0 --json tagName -q .tagName` |
 
 ---
 
