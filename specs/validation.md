@@ -30,7 +30,7 @@
 | No `agents/` references outside frozen snapshots (excluding `~/.bob/agents`) | T25-09–T25-16 | ✅ Yes | [ ] | `grep -r "agents/" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1" \| grep -v "specs/phases/" \| grep -v '~/.bob/agents' \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
 | `install.sh` sources from `agent_personas/` | T25-10 | ✅ Yes | [ ] | `grep -q "agent_personas" install.sh && echo pass` |
 | `install.ps1` sources from `agent_personas/` | T25-10 | ✅ Yes | [ ] | `grep -q "agent_personas" install.ps1 && echo pass` |
-| `scripts/ci-lint.sh` passes after rename updates | T25-16 | ✅ Yes | [ ] | `bash scripts/ci-lint.sh` |
+| `scripts/ci-lint.sh` passes after rename updates | T25-16 | ✅ Yes | [x] | `bash scripts/ci-lint.sh` |
 
 ### Goal 3 — Skills Directory Consolidation
 
