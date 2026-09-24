@@ -333,17 +333,17 @@ This is codified in `constitution.md` §7.5 and enforced by the §6.2 PR review 
 Several skills in this repository can be enhanced to leverage subagents — for example,
 a skill that spawns a focused investigator or builder subagent to reduce main-context
 token usage (see `cavecrew` pattern). When such enhancements are made, the corresponding
-agent persona YAML files are placed in `agents/` (at the repository root). Without a
+agent persona YAML files are placed in `agent_personas/` (at the repository root). Without a
 governing rule, those files could be authored inconsistently: missing system prompt
 structure, using more tools than necessary, omitting a canonical output schema, or lacking
 behavior constraints — all of which degrade subagent reliability.
 
 The parallel situation for SKILL.md files is covered by DEC-007 (`skill-creator`
-consultation). A symmetric rule is needed for `agents/`.
+consultation). A symmetric rule is needed for `agent_personas/`.
 
 ### Decision
 
-Any agent or human contributor creating or modifying a persona YAML file in `agents/`
+Any agent or human contributor creating or modifying a persona YAML file in `agent_personas/`
 must activate the `persona-creator` skill **before** making changes. This is codified in
 `constitution.md` §7.6.
 
@@ -939,7 +939,7 @@ the publish subagent path directly).
 
 ### Consequences
 
-- `agents/release-changelog-validator.yaml` and `agents/release-qa-reviewer.yaml` are created
+- `agent_personas/release-changelog-validator.yaml` and `agent_personas/release-qa-reviewer.yaml` are created
   in T8-02, along with corresponding `references/subagent-guide.md` files and parent SKILL.md
   updates.
 - `release-notes-formatter` is deferred with no agent YAML created. It is recorded here for
@@ -1016,7 +1016,7 @@ are the authoritative gate; the advisory in the skill is a best-effort guardrail
 
 ### Context
 
-Phase 9 Workstream E requires an agent persona (`agents/quick-commit-agent.yaml`) that
+Phase 9 Workstream E requires an agent persona (`agent_personas/quick-commit-agent.yaml`) that
 parent skills (e.g., `task-commit`, `task-run`) can delegate commit-and-push operations to
 without carrying the full `quick-commit` SKILL.md into their own context.
 
@@ -1032,7 +1032,7 @@ The three-criterion framework from DEC-017 was applied:
 
 ### Decision
 
-Create `agents/quick-commit-agent.yaml` as a Go-verdict headless persona. The persona:
+Create `agent_personas/quick-commit-agent.yaml` as a Go-verdict headless persona. The persona:
 
 - Accepts: `branch` (string), `staged_files` (list), `change_summary` (string).
 - Runs: conventional commit message generation → `git commit` → `git push`.
@@ -1051,7 +1051,7 @@ confirmation in the `change_summary` payload before proceeding.
 
 ### Consequences
 
-- `agents/quick-commit-agent.yaml` is created in T9-05.
+- `agent_personas/quick-commit-agent.yaml` is created in T9-05.
 - A `quick-commit/references/subagent-guide.md` file documents how parent skills invoke the
   agent and handle the structured result.
 - `ci-validate.sh` must pass after the persona is created (T9-08 adds `quick-commit` to the
@@ -1068,7 +1068,7 @@ confirmation in the `change_summary` payload before proceeding.
 
 ### Context
 
-Phase 10 Workstream E requires an agent persona (`agents/go-qa-runner.yaml`) that the
+Phase 10 Workstream E requires an agent persona (`agent_personas/go-qa-runner.yaml`) that the
 `go-qa` skill can delegate QA execution to without carrying full check-runner logic in the
 parent skill context. The agent wraps `go-qa/scripts/run_checks.sh` and returns a structured
 QA report.
@@ -1085,7 +1085,7 @@ The three-criterion framework from DEC-017 was applied:
 
 ### Decision
 
-Create `agents/go-qa-runner.yaml` as a Go-verdict headless persona. The persona:
+Create `agent_personas/go-qa-runner.yaml` as a Go-verdict headless persona. The persona:
 
 - Accepts: `module_root` (string), `scope` (string — `unit | lint | all`).
 - Runs: `bash go-qa/scripts/run_checks.sh --project-dir <module_root> --scope <scope>`.
@@ -1110,7 +1110,7 @@ Create `agents/go-qa-runner.yaml` as a Go-verdict headless persona. The persona:
 
 ### Consequences
 
-- `agents/go-qa-runner.yaml` is created in T10-10.
+- `agent_personas/go-qa-runner.yaml` is created in T10-10.
 - The agent can be invoked via `spawn_subagent` from `go-qa` skill to run checks concurrently
   with other work.
 - `scripts/validate_agent.py` must exit 0 after the persona is created.
@@ -1126,7 +1126,7 @@ Create `agents/go-qa-runner.yaml` as a Go-verdict headless persona. The persona:
 
 ### Context
 
-Phase 11 Workstream E requires an agent persona (`agents/rust-qa-runner.yaml`) that the
+Phase 11 Workstream E requires an agent persona (`agent_personas/rust-qa-runner.yaml`) that the
 `rust-qa` skill can delegate QA execution to without carrying full check-runner logic in the
 parent skill context. The agent wraps `rust-qa/scripts/run_checks.sh` and returns a structured
 QA report. This mirrors the pattern established in DEC-023 for the Go QA runner.
@@ -1143,7 +1143,7 @@ The three-criterion framework from DEC-017 was applied:
 
 ### Decision
 
-Create `agents/rust-qa-runner.yaml` as a Rust-verdict headless persona. The persona:
+Create `agent_personas/rust-qa-runner.yaml` as a Rust-verdict headless persona. The persona:
 
 - Accepts: `workspace_root` (string), `scope` (string — `unit | clippy | all`).
 - Runs: `bash rust-qa/scripts/run_checks.sh --workspace <workspace_root> --scope <scope>`.
@@ -1169,7 +1169,7 @@ Create `agents/rust-qa-runner.yaml` as a Rust-verdict headless persona. The pers
 
 ### Consequences
 
-- `agents/rust-qa-runner.yaml` is created in T11-12.
+- `agent_personas/rust-qa-runner.yaml` is created in T11-12.
 - The agent can be invoked via `spawn_subagent` from `rust-qa` skill to run checks concurrently
   with other work.
 - `scripts/validate_agent.py` must exit 0 after the persona is created.
@@ -1185,7 +1185,7 @@ Create `agents/rust-qa-runner.yaml` as a Rust-verdict headless persona. The pers
 
 ### Context
 
-Phase 12 Workstream E requires an agent persona (`agents/python-qa-runner.yaml`) that the
+Phase 12 Workstream E requires an agent persona (`agent_personas/python-qa-runner.yaml`) that the
 `python-qa` skill can delegate QA execution to without carrying full check-runner logic in the
 parent skill context. The agent wraps `python-qa/scripts/run_checks.sh` and returns a structured
 QA report. This mirrors the pattern established in DEC-023 for the Go QA runner and DEC-024 for
@@ -1203,7 +1203,7 @@ The three-criterion framework from DEC-017 was applied:
 
 ### Decision
 
-Create `agents/python-qa-runner.yaml` as a Python-verdict headless persona. The persona:
+Create `agent_personas/python-qa-runner.yaml` as a Python-verdict headless persona. The persona:
 
 - Accepts: `project_root` (string), `scope` (string — `unit | lint | types | all`).
 - Runs: `bash python-qa/scripts/run_checks.sh --project-dir <project_root> --scope <scope>`.
@@ -1229,7 +1229,7 @@ Create `agents/python-qa-runner.yaml` as a Python-verdict headless persona. The 
 
 ### Consequences
 
-- `agents/python-qa-runner.yaml` is created in T12-12.
+- `agent_personas/python-qa-runner.yaml` is created in T12-12.
 - The agent can be invoked via `spawn_subagent` from `python-qa` skill to run checks
   concurrently with other work.
 - `scripts/validate_agent.py` must exit 0 after the persona is created.
@@ -1275,8 +1275,8 @@ Create two dedicated agent personas with a hard boundary:
 
 ### Consequences
 
-- `agents/git-workflows-runner.yaml` is created in T13-10.
-- `agents/gh-workflows-runner.yaml` is created in T13-11.
+- `agent_personas/git-workflows-runner.yaml` is created in T13-10.
+- `agent_personas/gh-workflows-runner.yaml` is created in T13-11.
 - Both agents are validated with `scripts/validate_agent.py` to ensure they meet the structural standards.
 
 ---
@@ -1290,7 +1290,7 @@ Create two dedicated agent personas with a hard boundary:
 
 ### Context
 
-`quick-commit/SKILL.md` handles ad-hoc commits directly in the main agent context. With the introduction of `agents/quick-commit-agent.yaml` in DEC-022, a question arises: when should the `quick-commit` skill delegate to the headless agent subagent vs. running commit steps inline?
+`quick-commit/SKILL.md` handles ad-hoc commits directly in the main agent context. With the introduction of `agent_personas/quick-commit-agent.yaml` in DEC-022, a question arises: when should the `quick-commit` skill delegate to the headless agent subagent vs. running commit steps inline?
 
 The three-criterion framework from DEC-017 was applied:
 
@@ -1304,7 +1304,7 @@ The three-criterion framework from DEC-017 was applied:
 
 ### Decision
 
-The `quick-commit` skill MUST delegate to `agents/quick-commit-agent.yaml` via `spawn_subagent` when **all** of the following conditions are met:
+The `quick-commit` skill MUST delegate to `agent_personas/quick-commit-agent.yaml` via `spawn_subagent` when **all** of the following conditions are met:
 
 1. The user invokes `/quick-commit` explicitly (or an equivalent trigger phrase).
 2. The working tree has changes that are clearly unambiguous — no unexpected artefacts or secrets flagged.
@@ -1319,9 +1319,9 @@ When any condition is not met (ambiguous changes, secrets detected, protected-br
 
 ### Consequences
 
-- `quick-commit` skill uses `spawn_subagent` with `agents/quick-commit-agent.yaml` for clean, single-shot commit-and-push operations.
+- `quick-commit` skill uses `spawn_subagent` with `agent_personas/quick-commit-agent.yaml` for clean, single-shot commit-and-push operations.
 - Interactive confirmation steps (protected-branch advisory, artefact flagging) remain inline in the skill.
-- `scripts/validate_agent.py` must continue to exit 0 for `agents/quick-commit-agent.yaml`.
+- `scripts/validate_agent.py` must continue to exit 0 for `agent_personas/quick-commit-agent.yaml`.
 
 ---
 
@@ -1339,10 +1339,10 @@ in the `task-run` pipeline (specifically in Phase 2 Verify and Phase 3 Commit), 
 a new `task-run-orchestrator` persona would add meaningful value.
 
 Candidate personas to evaluate:
-- `agents/git-workflows-runner.yaml` — local Git operations (setup hooks, validate commit, clean branches)
-- `agents/gh-workflows-runner.yaml` — GitHub remote operations (PR creation, CI status, review)
-- `agents/quick-commit-agent.yaml` — headless commit + push delegate
-- `agents/go-qa-runner.yaml`, `agents/rust-qa-runner.yaml`, `agents/python-qa-runner.yaml` — language-specific QA runners
+- `agent_personas/git-workflows-runner.yaml` — local Git operations (setup hooks, validate commit, clean branches)
+- `agent_personas/gh-workflows-runner.yaml` — GitHub remote operations (PR creation, CI status, review)
+- `agent_personas/quick-commit-agent.yaml` — headless commit + push delegate
+- `agent_personas/go-qa-runner.yaml`, `agent_personas/rust-qa-runner.yaml`, `agent_personas/python-qa-runner.yaml` — language-specific QA runners
 
 The three-criterion framework from DEC-017 was applied to each candidate and to the proposed
 `task-run-orchestrator` persona:
@@ -1353,7 +1353,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ### Evaluation
 
-#### `agents/git-workflows-runner.yaml`
+#### `agent_personas/git-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1365,7 +1365,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ---
 
-#### `agents/gh-workflows-runner.yaml`
+#### `agent_personas/gh-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1377,7 +1377,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ---
 
-#### `agents/quick-commit-agent.yaml`
+#### `agent_personas/quick-commit-agent.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1385,11 +1385,11 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 | Context size savings | ✅ Pass — offloading commit-and-push logic (including git command output, SHA capture, and error handling) keeps the parent skill free from intermediate git noise. Particularly valuable when `task-run` SKILL.md, `tasks.md`, and project files are all loaded concurrently. |
 | Idempotency | ✅ Pass — performing a git commit is atomic; if push fails with non-fast-forward the agent surfaces the error without partial state, and the parent can abort cleanly. The protected-branch guard (`confirmed_main_push`) ensures the Phase 0 feature-branch invariant is respected. |
 
-**Verdict: Go.** `quick-commit-agent` is directly reusable for Phase 3 Commit — specifically the commit + push step (before PR creation). The `task-run` SKILL.md SHOULD delegate the commit-and-push sub-step to `agents/quick-commit-agent.yaml` via `spawn_subagent` when the working tree is clean and the push target is a non-protected branch (following the delegation rules already established in DEC-027). PR creation via `create_pull_request` (or `gh pr create`) must remain inline because it is not within the agent's scope.
+**Verdict: Go.** `quick-commit-agent` is directly reusable for Phase 3 Commit — specifically the commit + push step (before PR creation). The `task-run` SKILL.md SHOULD delegate the commit-and-push sub-step to `agent_personas/quick-commit-agent.yaml` via `spawn_subagent` when the working tree is clean and the push target is a non-protected branch (following the delegation rules already established in DEC-027). PR creation via `create_pull_request` (or `gh pr create`) must remain inline because it is not within the agent's scope.
 
 ---
 
-#### `agents/go-qa-runner.yaml`
+#### `agent_personas/go-qa-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1401,7 +1401,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ---
 
-#### `agents/rust-qa-runner.yaml`
+#### `agent_personas/rust-qa-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1413,7 +1413,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ---
 
-#### `agents/python-qa-runner.yaml`
+#### `agent_personas/python-qa-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1425,7 +1425,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ---
 
-#### Proposed `agents/task-run-orchestrator.yaml`
+#### Proposed `agent_personas/task-run-orchestrator.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1439,19 +1439,19 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/quick-commit-agent.yaml`** — ✅ **Reuse in Phase 3 Commit.** The `task-run` skill SHOULD delegate the commit-and-push sub-step to this agent via `spawn_subagent` (following DEC-027 delegation conditions: non-interactive, clean working tree, non-protected branch). PR creation remains inline.
+1. **`agent_personas/quick-commit-agent.yaml`** — ✅ **Reuse in Phase 3 Commit.** The `task-run` skill SHOULD delegate the commit-and-push sub-step to this agent via `spawn_subagent` (following DEC-027 delegation conditions: non-interactive, clean working tree, non-protected branch). PR creation remains inline.
 
-2. **`agents/go-qa-runner.yaml`** — ✅ **Reuse in Phase 2 Verify** for Go projects. The `task-run` skill SHOULD spawn this agent to run `go test ./...` and `go vet ./...` concurrently when the project toolchain is Go.
+2. **`agent_personas/go-qa-runner.yaml`** — ✅ **Reuse in Phase 2 Verify** for Go projects. The `task-run` skill SHOULD spawn this agent to run `go test ./...` and `go vet ./...` concurrently when the project toolchain is Go.
 
-3. **`agents/rust-qa-runner.yaml`** — ✅ **Reuse in Phase 2 Verify** for Rust projects. Parallel spawning alongside `go-qa-runner` or `python-qa-runner` is supported.
+3. **`agent_personas/rust-qa-runner.yaml`** — ✅ **Reuse in Phase 2 Verify** for Rust projects. Parallel spawning alongside `go-qa-runner` or `python-qa-runner` is supported.
 
-4. **`agents/python-qa-runner.yaml`** — ✅ **Reuse in Phase 2 Verify** for Python projects. Parallel spawning alongside other QA runners is supported.
+4. **`agent_personas/python-qa-runner.yaml`** — ✅ **Reuse in Phase 2 Verify** for Python projects. Parallel spawning alongside other QA runners is supported.
 
-5. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only git-check scope does not overlap with any `task-run` phase responsibility.
+5. **`agent_personas/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only git-check scope does not overlap with any `task-run` phase responsibility.
 
-6. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Read-only GitHub query scope; cannot create PRs or push commits.
+6. **`agent_personas/gh-workflows-runner.yaml`** — ❌ **No reuse.** Read-only GitHub query scope; cannot create PRs or push commits.
 
-**New persona verdict:** ❌ **No-go for `agents/task-run-orchestrator.yaml`.** The pipeline's mandatory Confirmation Pause makes end-to-end orchestration via a headless persona incompatible with the safety contract. Task T14-09 is **marked N/A**.
+**New persona verdict:** ❌ **No-go for `agent_personas/task-run-orchestrator.yaml`.** The pipeline's mandatory Confirmation Pause makes end-to-end orchestration via a headless persona incompatible with the safety contract. Task T14-09 is **marked N/A**.
 
 ### Alternatives Considered
 
@@ -1461,9 +1461,9 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ### Consequences
 
-- T14-09 (`agents/task-run-orchestrator.yaml`) is **N/A** — no new orchestrator persona will be created.
-- `task-run/SKILL.md` guidance on Phase 2 Verify SHOULD reference `agents/go-qa-runner.yaml`, `agents/rust-qa-runner.yaml`, and `agents/python-qa-runner.yaml` as the preferred parallel subagent delegates for language-specific QA suites.
-- `task-run/SKILL.md` guidance on Phase 3 Commit SHOULD reference `agents/quick-commit-agent.yaml` for the commit-and-push step, following the delegation conditions from DEC-027.
+- T14-09 (`agent_personas/task-run-orchestrator.yaml`) is **N/A** — no new orchestrator persona will be created.
+- `task-run/SKILL.md` guidance on Phase 2 Verify SHOULD reference `agent_personas/go-qa-runner.yaml`, `agent_personas/rust-qa-runner.yaml`, and `agent_personas/python-qa-runner.yaml` as the preferred parallel subagent delegates for language-specific QA suites.
+- `task-run/SKILL.md` guidance on Phase 3 Commit SHOULD reference `agent_personas/quick-commit-agent.yaml` for the commit-and-push step, following the delegation conditions from DEC-027.
 - No new agent persona files are created as part of this decision.
 
 ## DEC-029: `task-merge` persona reuse evaluation — reviewer vs. delegate strategy
@@ -1481,8 +1481,8 @@ phases), and whether a new `task-merge-reviewer` persona would add meaningful va
 
 Candidate personas to evaluate (as specified in T15-09):
 
-- `agents/git-workflows-runner.yaml` — local Git operations (commit-lint, branch-audit, pre-merge checks)
-- `agents/gh-workflows-runner.yaml` — GitHub remote operations (PR list, CI status, issue audit, release check)
+- `agent_personas/git-workflows-runner.yaml` — local Git operations (commit-lint, branch-audit, pre-merge checks)
+- `agent_personas/gh-workflows-runner.yaml` — GitHub remote operations (PR list, CI status, issue audit, release check)
 
 The three-criterion framework from DEC-017 was applied to each candidate and to the proposed
 `task-merge-reviewer` persona:
@@ -1493,7 +1493,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ### Evaluation
 
-#### `agents/git-workflows-runner.yaml`
+#### `agent_personas/git-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1505,7 +1505,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ---
 
-#### `agents/gh-workflows-runner.yaml`
+#### `agent_personas/gh-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1517,7 +1517,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ---
 
-#### Proposed `agents/task-merge-reviewer.yaml`
+#### Proposed `agent_personas/task-merge-reviewer.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1531,11 +1531,11 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and branch-audit scope does not overlap with any `task-merge` phase responsibility. Phase 2 requires diff analysis; Phase 3 requires rebase/merge execution. Neither is within this agent's scope.
+1. **`agent_personas/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and branch-audit scope does not overlap with any `task-merge` phase responsibility. Phase 2 requires diff analysis; Phase 3 requires rebase/merge execution. Neither is within this agent's scope.
 
-2. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Read-only GitHub query scope (PR list, CI status, issue audit, release check). Cannot review diff content, execute merges, or perform post-merge cleanup. Incompatible with every write step in Phase 3.
+2. **`agent_personas/gh-workflows-runner.yaml`** — ❌ **No reuse.** Read-only GitHub query scope (PR list, CI status, issue audit, release check). Cannot review diff content, execute merges, or perform post-merge cleanup. Incompatible with every write step in Phase 3.
 
-**New persona verdict:** ❌ **No-go for `agents/task-merge-reviewer.yaml`.** The pipeline's mandatory user confirmation gate between Phase 2 and Phase 3 makes delegation via a headless persona incompatible with the safety contract of `task-merge`. Task T15-10 is **marked N/A**.
+**New persona verdict:** ❌ **No-go for `agent_personas/task-merge-reviewer.yaml`.** The pipeline's mandatory user confirmation gate between Phase 2 and Phase 3 makes delegation via a headless persona incompatible with the safety contract of `task-merge`. Task T15-10 is **marked N/A**.
 
 ### Alternatives Considered
 
@@ -1545,7 +1545,7 @@ The three-criterion framework from DEC-017 was applied to each candidate and to 
 
 ### Consequences
 
-- T15-10 (`agents/task-merge-reviewer.yaml`) is **N/A** — no new reviewer persona will be created.
+- T15-10 (`agent_personas/task-merge-reviewer.yaml`) is **N/A** — no new reviewer persona will be created.
 - `task-merge/SKILL.md` does not need updating for persona delegation; the existing inline review and merge steps are correct.
 - No new agent persona files are created as part of this decision.
 
@@ -1567,8 +1567,8 @@ whether a new `task-commit`-specific persona is warranted.
 
 Candidate personas to evaluate (as specified in T16-12):
 
-- `agents/quick-commit-agent.yaml` — headless commit + push delegate
-- `agents/git-workflows-runner.yaml` — local Git hygiene
+- `agent_personas/quick-commit-agent.yaml` — headless commit + push delegate
+- `agent_personas/git-workflows-runner.yaml` — local Git hygiene
 
 The three-criterion framework from DEC-017 is applied to each candidate:
 
@@ -1588,7 +1588,7 @@ already been approved and staging is complete.
 
 ### Evaluation
 
-#### `agents/quick-commit-agent.yaml`
+#### `agent_personas/quick-commit-agent.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1597,7 +1597,7 @@ already been approved and staging is complete.
 | Idempotency | ✅ Pass — the agent performs an atomic git commit; if push fails with non-fast-forward the agent surfaces the error without partial state, and the parent can abort cleanly. The protected-branch guard (`confirmed_main_push`) respects the Phase 0 feature-branch invariant that `task-commit` establishes. Re-running after a push failure is safe: the commit exists locally and push can be retried. |
 
 **Verdict: Go.** `quick-commit-agent` is directly reusable for Steps 6–7 of `task-commit`
-(commit + push). The skill SHOULD delegate these two steps to `agents/quick-commit-agent.yaml`
+(commit + push). The skill SHOULD delegate these two steps to `agent_personas/quick-commit-agent.yaml`
 via `spawn_subagent` when: (a) the commit message has been approved in Step 5, (b) staging is
 complete from Step 4, and (c) the push target is a feature branch (non-protected). Step 5
 (message preview) must remain inline. Step 8 (PR creation via `create_pull_request`) must remain
@@ -1605,7 +1605,7 @@ inline because PR creation is outside the agent's scope.
 
 ---
 
-#### `agents/git-workflows-runner.yaml`
+#### `agent_personas/git-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1621,7 +1621,7 @@ same agent.
 
 ---
 
-#### Proposed `agents/task-commit-agent.yaml`
+#### Proposed `agent_personas/task-commit-agent.yaml`
 
 A new persona would need to accept a task ID and branch name as inputs and execute the full
 nine-step workflow including staging, committing, pushing, and PR creation.
@@ -1641,17 +1641,17 @@ creation) that must remain inline. Task T16-16 is **marked N/A**.
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/quick-commit-agent.yaml`** — ✅ **Reuse in Steps 6–7 (commit + push).** The
+1. **`agent_personas/quick-commit-agent.yaml`** — ✅ **Reuse in Steps 6–7 (commit + push).** The
    `task-commit` skill SHOULD delegate the commit-and-push sub-steps to this agent via
    `spawn_subagent` when the commit message is approved (Step 5), staging is complete (Step 4),
    and the push target is a feature branch (following DEC-027 delegation conditions). Step 5
    (message preview) and Step 8 (PR creation) must remain inline.
 
-2. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and
+2. **`agent_personas/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and
    branch-audit scope does not overlap with any `task-commit` step. Adding a pre-commit lint
    pass is redundant given `quick-commit-agent`'s built-in `validate_commit.py` validation.
 
-**New persona verdict:** ❌ **No-go for `agents/task-commit-agent.yaml`.** A full-pipeline
+**New persona verdict:** ❌ **No-go for `agent_personas/task-commit-agent.yaml`.** A full-pipeline
 persona cannot support the interactive Step 5 message preview or Step 8 PR creation that must
 remain in the parent context. Task T16-16 is **marked N/A**.
 
@@ -1669,9 +1669,9 @@ remain in the parent context. Task T16-16 is **marked N/A**.
 
 ### Consequences
 
-- T16-16 (`agents/task-commit-agent.yaml`) is **N/A** — no new `task-commit`-specific persona
+- T16-16 (`agent_personas/task-commit-agent.yaml`) is **N/A** — no new `task-commit`-specific persona
   will be created.
-- `task-commit/SKILL.md` guidance on Steps 6–7 MAY reference `agents/quick-commit-agent.yaml`
+- `task-commit/SKILL.md` guidance on Steps 6–7 MAY reference `agent_personas/quick-commit-agent.yaml`
   as an optional subagent delegate for commit + push, following DEC-027 delegation conditions.
 - No new agent persona files are created as part of this decision.
 
@@ -1689,8 +1689,8 @@ Phase 17 Workstream D requires evaluating whether existing agent personas can be
 
 Candidate personas to evaluate (as specified in T17-12):
 
-- `agents/sdd-snapshot-agent.yaml` — can it read task state or dependency status?
-- `agents/sdd-status-analyzer.yaml` — can it determine whether predecessor tasks are complete?
+- `agent_personas/sdd-snapshot-agent.yaml` — can it read task state or dependency status?
+- `agent_personas/sdd-status-analyzer.yaml` — can it determine whether predecessor tasks are complete?
 
 The three-criterion framework from DEC-017 is applied to each candidate:
 
@@ -1712,7 +1712,7 @@ Step 5 requires full access to workspace editing tools and interactive problem s
 
 ### Evaluation
 
-#### `agents/sdd-snapshot-agent.yaml`
+#### `agent_personas/sdd-snapshot-agent.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1724,7 +1724,7 @@ Step 5 requires full access to workspace editing tools and interactive problem s
 
 ---
 
-#### `agents/sdd-status-analyzer.yaml`
+#### `agent_personas/sdd-status-analyzer.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1736,7 +1736,7 @@ Step 5 requires full access to workspace editing tools and interactive problem s
 
 ---
 
-#### Proposed `agents/task-implement-assistant.yaml`
+#### Proposed `agent_personas/task-implement-assistant.yaml`
 
 A proposed implementation assistant persona would accept a task ID and `tasks.md` path, parse the task block, verify predecessor task checkboxes, and return a structured JSON implementation plan (file list, ordered steps, expected verification commands).
 
@@ -1752,10 +1752,10 @@ A proposed implementation assistant persona would accept a task ID and `tasks.md
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/sdd-snapshot-agent.yaml`** — ❌ **No reuse.** Scoped exclusively to phase snapshot directory creation; cannot read task state or evaluate dependencies.
-2. **`agents/sdd-status-analyzer.yaml`** — ❌ **No reuse.** Produces whole-file aggregate summaries and does not parse `Depends on` dependency fields or task execution blocks.
+1. **`agent_personas/sdd-snapshot-agent.yaml`** — ❌ **No reuse.** Scoped exclusively to phase snapshot directory creation; cannot read task state or evaluate dependencies.
+2. **`agent_personas/sdd-status-analyzer.yaml`** — ❌ **No reuse.** Produces whole-file aggregate summaries and does not parse `Depends on` dependency fields or task execution blocks.
 
-**New persona verdict:** ❌ **No-go for `agents/task-implement-assistant.yaml`.** A task extraction persona adds latency and subagent overhead without meaningful context savings or isolation benefit. Inline execution of Steps 1–6 via `task-implement` is the optimal, robust architecture.
+**New persona verdict:** ❌ **No-go for `agent_personas/task-implement-assistant.yaml`.** A task extraction persona adds latency and subagent overhead without meaningful context savings or isolation benefit. Inline execution of Steps 1–6 via `task-implement` is the optimal, robust architecture.
 
 **Verdict for T17-16:** **No-go.** Task T17-16 is **marked N/A**.
 
@@ -1767,7 +1767,7 @@ A proposed implementation assistant persona would accept a task ID and `tasks.md
 
 ### Consequences
 
-- Task T17-16 (`agents/task-implement-assistant.yaml`) is **N/A** — no new `task-implement`-specific persona will be created.
+- Task T17-16 (`agent_personas/task-implement-assistant.yaml`) is **N/A** — no new `task-implement`-specific persona will be created.
 - `task-implement/SKILL.md` retains inline task lookup, dependency checking, and execution steps without requiring persona delegation.
 - No new agent persona files are created as part of this decision.
 
@@ -1785,10 +1785,10 @@ Phase 18 Workstream D requires evaluating whether existing agent personas can be
 
 Candidate personas to evaluate (as specified in T18-11):
 
-- `agents/go-qa-runner.yaml` — can it be directly delegated to from `task-verify` Phase 4 (Broader Test Suite) for Go projects?
-- `agents/rust-qa-runner.yaml` — same assessment for Rust projects
-- `agents/python-qa-runner.yaml` — same assessment for Python projects
-- `agents/git-workflows-runner.yaml` — can it handle pre-verify branch hygiene checks?
+- `agent_personas/go-qa-runner.yaml` — can it be directly delegated to from `task-verify` Phase 4 (Broader Test Suite) for Go projects?
+- `agent_personas/rust-qa-runner.yaml` — same assessment for Rust projects
+- `agent_personas/python-qa-runner.yaml` — same assessment for Python projects
+- `agent_personas/git-workflows-runner.yaml` — can it handle pre-verify branch hygiene checks?
 
 The three-criterion framework from DEC-017 is applied to each candidate:
 
@@ -1796,12 +1796,12 @@ The three-criterion framework from DEC-017 is applied to each candidate:
 2. **Context size savings** — does offloading save meaningful context tokens?
 3. **Idempotency** — is re-running the delegated operation safe?
 
-The verdict determines whether T18-15 (author `agents/task-verify-coordinator.yaml`) is executed
+The verdict determines whether T18-15 (author `agent_personas/task-verify-coordinator.yaml`) is executed
 or marked N/A.
 
 ### Evaluation
 
-#### `agents/go-qa-runner.yaml`
+#### `agent_personas/go-qa-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1813,7 +1813,7 @@ or marked N/A.
 
 ---
 
-#### `agents/rust-qa-runner.yaml`
+#### `agent_personas/rust-qa-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1825,7 +1825,7 @@ or marked N/A.
 
 ---
 
-#### `agents/python-qa-runner.yaml`
+#### `agent_personas/python-qa-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1837,7 +1837,7 @@ or marked N/A.
 
 ---
 
-#### `agents/git-workflows-runner.yaml`
+#### `agent_personas/git-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1849,7 +1849,7 @@ or marked N/A.
 
 ---
 
-#### Proposed `agents/task-verify-coordinator.yaml`
+#### Proposed `agent_personas/task-verify-coordinator.yaml`
 
 A proposed language-agnostic verification coordinator persona would detect the workspace toolchain and dispatch to the appropriate QA runner subagents, then aggregate the results into a consolidated report.
 
@@ -1865,12 +1865,12 @@ A proposed language-agnostic verification coordinator persona would detect the w
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/go-qa-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `task-verify` Step 4 for Go projects; returns structured test, lint, and coverage results.
-2. **`agents/rust-qa-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `task-verify` Step 4 for Rust projects; returns structured test, clippy, formatting, and coverage results.
-3. **`agents/python-qa-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `task-verify` Step 4 for Python projects; returns structured test, ruff, mypy, and formatting results.
-4. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse (No-go).** Scoped to commit message validation and branch cleanup audits; out of scope for test and artifact verification. Post-verify branch hygiene is deferred to companion skills.
+1. **`agent_personas/go-qa-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `task-verify` Step 4 for Go projects; returns structured test, lint, and coverage results.
+2. **`agent_personas/rust-qa-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `task-verify` Step 4 for Rust projects; returns structured test, clippy, formatting, and coverage results.
+3. **`agent_personas/python-qa-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `task-verify` Step 4 for Python projects; returns structured test, ruff, mypy, and formatting results.
+4. **`agent_personas/git-workflows-runner.yaml`** — ❌ **No reuse (No-go).** Scoped to commit message validation and branch cleanup audits; out of scope for test and artifact verification. Post-verify branch hygiene is deferred to companion skills.
 
-**New persona verdict:** ❌ **No-go for `agents/task-verify-coordinator.yaml`.** The `task-verify` skill directly orchestrates toolchain detection and parallel dispatch to existing QA runners without requiring an intermediate coordinator subagent.
+**New persona verdict:** ❌ **No-go for `agent_personas/task-verify-coordinator.yaml`.** The `task-verify` skill directly orchestrates toolchain detection and parallel dispatch to existing QA runners without requiring an intermediate coordinator subagent.
 
 **Verdict for T18-15:** **No-go.** Task T18-15 is **marked N/A**.
 
@@ -1882,7 +1882,7 @@ A proposed language-agnostic verification coordinator persona would detect the w
 
 ### Consequences
 
-- Task T18-15 (`agents/task-verify-coordinator.yaml`) is **N/A** — no new verification coordinator persona will be created.
+- Task T18-15 (`agent_personas/task-verify-coordinator.yaml`) is **N/A** — no new verification coordinator persona will be created.
 - `task-verify/references/parallel-verification.md` and `task-verify/references/companion-skills.md` document direct delegation to `go-qa-runner`, `rust-qa-runner`, and `python-qa-runner`.
 - `task-verify/SKILL.md` retains direct toolchain detection and runner dispatch without an intermediate coordinator persona.
 - No new agent persona files are created as part of this decision.
@@ -1903,10 +1903,10 @@ Phase 19 Workstream D requires evaluating whether existing agent personas can be
 
 Candidate personas to evaluate (as specified in T19-11):
 
-- `agents/sdd-snapshot-agent.yaml` — can it be directly delegated to from `sdd-docs` phase-close workflows for snapshot creation?
-- `agents/sdd-status-analyzer.yaml` — can it be directly delegated to from `sdd-docs` for progress reporting and status analysis?
-- `agents/git-workflows-runner.yaml` — can it handle phase-close commit delegation from `sdd-docs` workflows?
-- `agents/gh-workflows-runner.yaml` — can it handle PR creation and remote workflow checks as part of `sdd-docs` phase-close delegation?
+- `agent_personas/sdd-snapshot-agent.yaml` — can it be directly delegated to from `sdd-docs` phase-close workflows for snapshot creation?
+- `agent_personas/sdd-status-analyzer.yaml` — can it be directly delegated to from `sdd-docs` for progress reporting and status analysis?
+- `agent_personas/git-workflows-runner.yaml` — can it handle phase-close commit delegation from `sdd-docs` workflows?
+- `agent_personas/gh-workflows-runner.yaml` — can it handle PR creation and remote workflow checks as part of `sdd-docs` phase-close delegation?
 
 The three-criterion framework from DEC-017 is applied to each candidate:
 
@@ -1914,12 +1914,12 @@ The three-criterion framework from DEC-017 is applied to each candidate:
 2. **Context size savings** — does offloading save meaningful context tokens?
 3. **Idempotency** — is re-running the delegated operation safe?
 
-The verdict determines whether T19-15 (author `agents/sdd-docs-coordinator.yaml`) is executed
+The verdict determines whether T19-15 (author `agent_personas/sdd-docs-coordinator.yaml`) is executed
 or marked N/A.
 
 ### Evaluation
 
-#### `agents/sdd-snapshot-agent.yaml`
+#### `agent_personas/sdd-snapshot-agent.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1931,7 +1931,7 @@ or marked N/A.
 
 ---
 
-#### `agents/sdd-status-analyzer.yaml`
+#### `agent_personas/sdd-status-analyzer.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1943,7 +1943,7 @@ or marked N/A.
 
 ---
 
-#### `agents/git-workflows-runner.yaml`
+#### `agent_personas/git-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1955,7 +1955,7 @@ or marked N/A.
 
 ---
 
-#### `agents/gh-workflows-runner.yaml`
+#### `agent_personas/gh-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -1967,7 +1967,7 @@ or marked N/A.
 
 ---
 
-#### Proposed `agents/sdd-docs-coordinator.yaml`
+#### Proposed `agent_personas/sdd-docs-coordinator.yaml`
 
 A proposed `sdd-docs-coordinator` persona would orchestrate the full `sdd-docs` phase-close pipeline: snapshot, commit-lint, git hygiene, PR creation, and remote status checks.
 
@@ -1983,12 +1983,12 @@ A proposed `sdd-docs-coordinator` persona would orchestrate the full `sdd-docs` 
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/sdd-snapshot-agent.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for snapshot creation; returns `files_written`, `notes_summary`, and `warnings`.
-2. **`agents/sdd-status-analyzer.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` / `sdd-status` for progress analysis; returns a JSON task array and plain-text summary.
-3. **`agents/git-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for commit message linting and branch hygiene; returns a 5-field structured JSON report.
-4. **`agents/gh-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for PR status and release readiness checks; returns a 6-field structured JSON report.
+1. **`agent_personas/sdd-snapshot-agent.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for snapshot creation; returns `files_written`, `notes_summary`, and `warnings`.
+2. **`agent_personas/sdd-status-analyzer.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` / `sdd-status` for progress analysis; returns a JSON task array and plain-text summary.
+3. **`agent_personas/git-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for commit message linting and branch hygiene; returns a 5-field structured JSON report.
+4. **`agent_personas/gh-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from `sdd-docs` phase-close for PR status and release readiness checks; returns a 6-field structured JSON report.
 
-**New persona verdict:** ❌ **No-go for `agents/sdd-docs-coordinator.yaml`.** The `sdd-docs` skill directly orchestrates all phase-close delegation to the four existing personas without requiring an intermediate coordinator subagent.
+**New persona verdict:** ❌ **No-go for `agent_personas/sdd-docs-coordinator.yaml`.** The `sdd-docs` skill directly orchestrates all phase-close delegation to the four existing personas without requiring an intermediate coordinator subagent.
 
 **Verdict for T19-15:** **No-go.** Task T19-15 is **marked N/A**.
 
@@ -2000,7 +2000,7 @@ A proposed `sdd-docs-coordinator` persona would orchestrate the full `sdd-docs` 
 
 ### Consequences
 
-- Task T19-15 (`agents/sdd-docs-coordinator.yaml`) is **N/A** — no new coordinator persona will be created.
+- Task T19-15 (`agent_personas/sdd-docs-coordinator.yaml`) is **N/A** — no new coordinator persona will be created.
 - `sdd-docs/SKILL.md` (T19-13) must document direct `spawn_subagent` delegation to all four personas: `sdd-snapshot-agent`, `sdd-status-analyzer`, `git-workflows-runner`, and `gh-workflows-runner`.
 - `sdd-docs/references/companion-skills.md` (T19-02) must list all four personas with their delegation scopes.
 - No new agent persona files are created as part of this decision.
@@ -2020,9 +2020,9 @@ Phase 20 Workstream D requires evaluating whether existing agent personas can be
 The plan-next-phase skill produces a new phase section inside `plan.md` and, optionally, commits and
 pushes it to the repository. The workflow therefore involves two distinct delegation candidates:
 
-- `agents/git-workflows-runner.yaml` — can it be delegated to for local Git checks (commit-lint,
+- `agent_personas/git-workflows-runner.yaml` — can it be delegated to for local Git checks (commit-lint,
   branch hygiene) before committing the updated `plan.md`?
-- `agents/gh-workflows-runner.yaml` — can it be delegated to for post-push remote checks (PR status,
+- `agent_personas/gh-workflows-runner.yaml` — can it be delegated to for post-push remote checks (PR status,
   workflow run health) after committing the updated `plan.md`?
 
 A secondary question is whether a new dedicated `sdd-plan-next-phase-drafter` persona would add
@@ -2034,12 +2034,12 @@ The three-criterion framework from DEC-017 is applied to each candidate:
 2. **Context size savings** — does offloading save meaningful context tokens?
 3. **Idempotency** — is re-running the delegated operation safe?
 
-The verdict determines whether T20-15 (author `agents/sdd-plan-next-phase-drafter.yaml`) is
+The verdict determines whether T20-15 (author `agent_personas/sdd-plan-next-phase-drafter.yaml`) is
 executed or marked N/A.
 
 ### Evaluation
 
-#### `agents/git-workflows-runner.yaml`
+#### `agent_personas/git-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -2054,7 +2054,7 @@ with `scope: pre-merge` before committing the updated plan section.
 
 ---
 
-#### `agents/gh-workflows-runner.yaml`
+#### `agent_personas/gh-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -2106,14 +2106,14 @@ delegates the pre-commit gate to `git-workflows-runner`, and delegates post-push
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/git-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from
+1. **`agent_personas/git-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from
    `sdd-plan-next-phase` pre-commit gate for commit message linting and branch hygiene;
    returns a 5-field structured JSON report.
-2. **`agents/gh-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from
+2. **`agent_personas/gh-workflows-runner.yaml`** — ✅ **Reuse (Go).** Direct delegation from
    `sdd-plan-next-phase` post-push step for PR status and CI workflow health checks;
    returns a 6-field structured JSON report.
 
-**New persona verdict:** ❌ **No-go for `agents/sdd-plan-next-phase-drafter.yaml`.** The
+**New persona verdict:** ❌ **No-go for `agent_personas/sdd-plan-next-phase-drafter.yaml`.** The
 `sdd-plan-next-phase` skill drafts the plan section directly in the main context and delegates
 Git/GitHub operations to the two existing runner personas, without requiring an intermediate
 drafter subagent.
@@ -2135,7 +2135,7 @@ drafter subagent.
 
 ### Consequences
 
-- Task T20-15 (`agents/sdd-plan-next-phase-drafter.yaml`) is **N/A** — no new drafter persona
+- Task T20-15 (`agent_personas/sdd-plan-next-phase-drafter.yaml`) is **N/A** — no new drafter persona
   will be created.
 - `sdd-plan-next-phase/SKILL.md` (T20-01) must document `spawn_subagent` delegation to
   `git-workflows-runner` (pre-commit gate) and `gh-workflows-runner` (post-push check).
@@ -2148,7 +2148,7 @@ drafter subagent.
 ### Context
 
 The `sdd-populate-tasks` skill translates a `plan.md` phase section into a fully populated `tasks.md` file. It enforces task ordering rules (such as dependency-order tiering) and handles file writing.
-This decision evaluates whether a dedicated agent persona (e.g. `agents/sdd-populate-tasks-populator.yaml`) is required to perform the population workflow, or if we can reuse the existing local Git workflows runner (`agents/git-workflows-runner.yaml`) and remote GitHub workflows runner (`agents/gh-workflows-runner.yaml`).
+This decision evaluates whether a dedicated agent persona (e.g. `agent_personas/sdd-populate-tasks-populator.yaml`) is required to perform the population workflow, or if we can reuse the existing local Git workflows runner (`agent_personas/git-workflows-runner.yaml`) and remote GitHub workflows runner (`agent_personas/gh-workflows-runner.yaml`).
 Specifically, we assess:
 1. Whether a dedicated populator persona adds value under the DEC-017 three-criterion framework (distinct role, distinct toolset, distinct output schema).
 2. Whether the existing runners can be reused to handle git and GitHub checks for commit, push, and PR processes during task population.
@@ -2157,19 +2157,19 @@ Specifically, we assess:
 
 We apply the DEC-017 three-criterion framework to assess potential candidate personas for the `sdd-populate-tasks` workflow:
 
-#### Existing Persona: `agents/git-workflows-runner.yaml`
+#### Existing Persona: `agent_personas/git-workflows-runner.yaml`
 - **Distinct Role:** Local Git checks and linting (commit message verification, branch audits). It is designed to validate repository state headless. It does not write files, create commits, or modify source code.
 - **Distinct Toolset:** local Git operations checks via CLI tools (`git`, custom shell scripts).
 - **Distinct Output Schema:** Returns a five-field JSON report.
 - **Applicability to `sdd-populate-tasks`:** This runner is read-only and explicitly barred from editing or committing source files. It cannot be used to write the populated `tasks.md`. However, it can be reused for local pre-commit checks (e.g. linting the commit message) to ensure branch hygiene.
 
-#### Existing Persona: `agents/gh-workflows-runner.yaml`
+#### Existing Persona: `agent_personas/gh-workflows-runner.yaml`
 - **Distinct Role:** Remote GitHub operations runner (PR status, remote workflow health, issue audits).
 - **Distinct Toolset:** GitHub CLI (`gh`).
 - **Distinct Output Schema:** Returns a six-field JSON report.
 - **Applicability to `sdd-populate-tasks`:** This runner is also read-only and cannot write or commit files. It cannot perform the task population itself. However, it can be reused to perform post-push CI and PR health checks once the tasks are pushed.
 
-#### Proposed Persona: `agents/sdd-populate-tasks-populator.yaml`
+#### Proposed Persona: `agent_personas/sdd-populate-tasks-populator.yaml`
 - **Distinct Role:** Translating a `plan.md` phase section into a formatted `tasks.md` list and writing it to disk.
 - **Distinct Toolset:** File operations, text formatting.
 - **Distinct Output Schema:** A populated `tasks.md` markdown file or list of tasks.
@@ -2183,10 +2183,10 @@ We apply the DEC-017 three-criterion framework to assess potential candidate per
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/git-workflows-runner.yaml`** — ✅ **Reuse.** Direct delegation from `sdd-populate-tasks` pre-commit gate for commit message validation and branch health.
-2. **`agents/gh-workflows-runner.yaml`** — ✅ **Reuse.** Direct delegation from `sdd-populate-tasks` post-push stage for CI workflow health and PR status checking.
+1. **`agent_personas/git-workflows-runner.yaml`** — ✅ **Reuse.** Direct delegation from `sdd-populate-tasks` pre-commit gate for commit message validation and branch health.
+2. **`agent_personas/gh-workflows-runner.yaml`** — ✅ **Reuse.** Direct delegation from `sdd-populate-tasks` post-push stage for CI workflow health and PR status checking.
 
-**New persona verdict:** ❌ **No-go for `agents/sdd-populate-tasks-populator.yaml`.** The `sdd-populate-tasks` skill will execute task parsing and formatting directly within the parent context, and delegate local and remote Git/GitHub check operations to the existing runners.
+**New persona verdict:** ❌ **No-go for `agent_personas/sdd-populate-tasks-populator.yaml`.** The `sdd-populate-tasks` skill will execute task parsing and formatting directly within the parent context, and delegate local and remote Git/GitHub check operations to the existing runners.
 
 **Verdict for T21-15:** **No-go.** Task T21-15 is **marked N/A** and no dedicated persona file will be created.
 
@@ -2198,7 +2198,7 @@ We apply the DEC-017 three-criterion framework to assess potential candidate per
 
 ### Consequences
 
-- Task T21-15 (`agents/sdd-populate-tasks-populator.yaml`) is **N/A** — no new populator persona will be created.
+- Task T21-15 (`agent_personas/sdd-populate-tasks-populator.yaml`) is **N/A** — no new populator persona will be created.
 - `sdd-populate-tasks/SKILL.md` (T21-13) will document `spawn_subagent` delegation to `git-workflows-runner` (pre-commit gate) and `gh-workflows-runner` (post-push check).
 - `sdd-populate-tasks/references/companion-skills.md` (T21-02) will document both runner personas, their delegation scopes, and example patterns.
 - No new agent persona files are created as part of this decision.
@@ -2217,23 +2217,23 @@ We apply the DEC-017 three-criterion framework to assess potential candidate per
 The `sdd-validate` skill reads `specs/` documents, runs structural checks against `specs/constitution.md`,
 and reports gaps and policy violations in a structured checklist. As Phase 22 enriches the skill with
 supporting files, eval infrastructure, and a potential fix-commit step, the question arises whether a
-dedicated agent persona (`agents/sdd-validate-reporter.yaml`) is needed to report validation findings
-or to commit doc fixes after a validation run — or whether the existing `agents/git-workflows-runner.yaml`
-and `agents/gh-workflows-runner.yaml` personas already cover the delegation need.
+dedicated agent persona (`agent_personas/sdd-validate-reporter.yaml`) is needed to report validation findings
+or to commit doc fixes after a validation run — or whether the existing `agent_personas/git-workflows-runner.yaml`
+and `agent_personas/gh-workflows-runner.yaml` personas already cover the delegation need.
 
 Specifically, this decision assesses:
 
-1. Whether `agents/git-workflows-runner.yaml` could commit doc fixes after a `sdd-validate` run
+1. Whether `agent_personas/git-workflows-runner.yaml` could commit doc fixes after a `sdd-validate` run
    without a dedicated validation-reporter persona.
 2. Whether any other existing persona can cover the reporting or commit-after-validation step.
-3. Whether a new `agents/sdd-validate-reporter.yaml` persona adds meaningful value under the
+3. Whether a new `agent_personas/sdd-validate-reporter.yaml` persona adds meaningful value under the
    DEC-017 three-criterion framework (distinct role, distinct toolset, distinct output schema).
 
 ### Evaluation
 
 We apply the DEC-017 three-criterion framework to each candidate persona:
 
-#### Existing Persona: `agents/git-workflows-runner.yaml`
+#### Existing Persona: `agent_personas/git-workflows-runner.yaml`
 
 - **Distinct Role:** Local Git hygiene checks — commit message validation (`validate_commit.sh`),
   stale branch cleanup audits (`clean_branches.sh`), and pre-merge state inspection. Explicitly
@@ -2253,7 +2253,7 @@ We apply the DEC-017 three-criterion framework to each candidate persona:
 - **Verdict: No-go for doc-fix committing.** `git-workflows-runner` cannot write or commit file
   content. It cannot serve as a validation-reporter delegate.
 
-#### Existing Persona: `agents/gh-workflows-runner.yaml`
+#### Existing Persona: `agent_personas/gh-workflows-runner.yaml`
 
 - **Distinct Role:** Remote GitHub operations — PR status, CI workflow health, issue audits.
 - **Distinct Toolset:** GitHub CLI (`gh`).
@@ -2263,7 +2263,7 @@ We apply the DEC-017 three-criterion framework to each candidate persona:
   monitor during a validation-only run.
 - **Verdict: No-go.** Entirely out of scope for a report-only validation skill.
 
-#### Proposed Persona: `agents/sdd-validate-reporter.yaml`
+#### Proposed Persona: `agent_personas/sdd-validate-reporter.yaml`
 
 A dedicated validation-reporter persona would be responsible for presenting the structured
 validation findings to the user (or writing them to disk), potentially triggering downstream
@@ -2290,12 +2290,12 @@ would add unnecessary subagent round-trip latency and token overhead with zero a
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and branch-audit
+1. **`agent_personas/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and branch-audit
    scope does not apply to a report-only validation skill. Cannot write or commit doc fixes.
-2. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Remote GitHub operations are out of
+2. **`agent_personas/gh-workflows-runner.yaml`** — ❌ **No reuse.** Remote GitHub operations are out of
    scope for a local-only, report-only validation workflow.
 
-**New persona verdict:** ❌ **No-go for `agents/sdd-validate-reporter.yaml`.** The `sdd-validate`
+**New persona verdict:** ❌ **No-go for `agent_personas/sdd-validate-reporter.yaml`.** The `sdd-validate`
 skill will execute validation checks and report findings directly in the parent context. No
 subagent delegation is warranted for the reporting step.
 
@@ -2317,7 +2317,7 @@ validation-reporter persona file will be created.
 
 ### Consequences
 
-- Task T22-15 (`agents/sdd-validate-reporter.yaml`) is **N/A** — no new validation-reporter persona
+- Task T22-15 (`agent_personas/sdd-validate-reporter.yaml`) is **N/A** — no new validation-reporter persona
   will be created.
 - `sdd-validate/SKILL.md` (T22-13) documents that all validation and reporting runs inline in the
   parent context with no subagent delegation.
@@ -2426,8 +2426,8 @@ in-progress checkpoints — not full-task-complete verification.
 
 Candidate personas evaluated (as specified in T23-03):
 
-- `agents/git-workflows-runner.yaml` — headless local Git hygiene
-- `agents/gh-workflows-runner.yaml` — headless GitHub remote operations
+- `agent_personas/git-workflows-runner.yaml` — headless local Git hygiene
+- `agent_personas/gh-workflows-runner.yaml` — headless GitHub remote operations
 
 The DEC-017 three-criterion framework is applied to each candidate:
 
@@ -2435,14 +2435,14 @@ The DEC-017 three-criterion framework is applied to each candidate:
 2. **Context size savings** — does offloading save meaningful context tokens?
 3. **Idempotency** — is re-running the delegated operation safe?
 
-Additionally, a new `agents/status-commit-agent.yaml` persona is evaluated against the
+Additionally, a new `agent_personas/status-commit-agent.yaml` persona is evaluated against the
 DEC-017 prerequisite criteria: **distinct role, distinct tool set, and distinct output schema**.
 
 ---
 
 ### Evaluation
 
-#### `agents/git-workflows-runner.yaml`
+#### `agent_personas/git-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -2459,7 +2459,7 @@ same verdict reached in DEC-030, DEC-033, DEC-034, DEC-035, and DEC-036 for this
 
 ---
 
-#### `agents/gh-workflows-runner.yaml`
+#### `agent_personas/gh-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -2473,7 +2473,7 @@ pipeline. It monitors the remote repository state but cannot perform any write o
 
 ---
 
-#### Proposed `agents/status-commit-agent.yaml`
+#### Proposed `agent_personas/status-commit-agent.yaml`
 
 A new persona would be responsible for accepting a staged file list, a commit message (or summary
 for generation), and a branch name, then performing the `git add` + `git commit` + `git push`
@@ -2515,7 +2515,7 @@ fields are needed for a status-commit context; the same four fields suffice.
 | Idempotency | ✅ Pass — the same atomic commit-then-push pattern applies. Push failures leave the commit in a recoverable local state; re-running is safe. `quick-commit-agent`'s non-fast-forward guard already handles this correctly. |
 
 **Verdict: No-go.** A `status-commit-agent` persona fails the three DEC-017 preconditions
-(distinct role, distinct tool set, distinct output schema) because `agents/quick-commit-agent.yaml`
+(distinct role, distinct tool set, distinct output schema) because `agent_personas/quick-commit-agent.yaml`
 already covers the identical operation. Creating a second persona for the same job would produce
 an unmaintainable duplicate. If `sdd-status` chooses to delegate Steps 3.1–3.4 to a subagent,
 it SHOULD reuse `quick-commit-agent` directly (following the DEC-017 delegation conditions) rather
@@ -2527,23 +2527,23 @@ than introducing a new persona. Task T23-16 is **marked N/A**.
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and
+1. **`agent_personas/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and
    branch-audit scope does not overlap with any write step in the `sdd-status` commit pipeline.
    Adding it as a pre-commit lint gate is redundant and adds subagent overhead with no benefit.
 
-2. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Remote GitHub monitoring operations
+2. **`agent_personas/gh-workflows-runner.yaml`** — ❌ **No reuse.** Remote GitHub monitoring operations
    are entirely out of scope for a local status-commit workflow.
 
-**Reuse verdict for `agents/quick-commit-agent.yaml`:**
+**Reuse verdict for `agent_personas/quick-commit-agent.yaml`:**
 
-3. **`agents/quick-commit-agent.yaml`** — ✅ **Optional reuse for Steps 3.1–3.4 (stage + commit
+3. **`agent_personas/quick-commit-agent.yaml`** — ✅ **Optional reuse for Steps 3.1–3.4 (stage + commit
    + push).** The `sdd-status` skill MAY delegate these steps to `quick-commit-agent` via
    `spawn_subagent` when: (a) the commit message has been determined (generated or user-supplied),
    and (b) the staged files are known. This delegation is **optional**: the three git commands are
    short enough to execute inline without meaningful context inflation. Skill authors implementing
    `sdd-status/SKILL.md` (T23-14) may document this as an optional optimization.
 
-**New persona verdict:** ❌ **No-go for `agents/status-commit-agent.yaml`.** The persona fails
+**New persona verdict:** ❌ **No-go for `agent_personas/status-commit-agent.yaml`.** The persona fails
 all three DEC-017 preconditions. `quick-commit-agent` already covers the role, tool set, and
 output schema without modification. Task T23-16 is **marked N/A**.
 
@@ -2565,10 +2565,10 @@ output schema without modification. Task T23-16 is **marked N/A**.
 
 ### Consequences
 
-- Task T23-16 (`agents/status-commit-agent.yaml`) is **N/A** — no new status-commit persona will
+- Task T23-16 (`agent_personas/status-commit-agent.yaml`) is **N/A** — no new status-commit persona will
   be created.
 - `sdd-status/SKILL.md` (T23-14) MAY document an optional subagent delegation of Steps 3.1–3.4
-  to `agents/quick-commit-agent.yaml`, following DEC-017 delegation conditions and DEC-030's
+  to `agent_personas/quick-commit-agent.yaml`, following DEC-017 delegation conditions and DEC-030's
   established precedent for `task-commit`.
 - `sdd-status/references/companion-skills.md` (T23-06) SHOULD document `quick-commit-agent` as
   an optional delegation target for the commit sub-steps, alongside the rationale for why
@@ -2674,13 +2674,13 @@ a **four-step sequence** that follows snapshot creation (Step 3) and root-file r
 4. **Step 5.4** — Push: `git push origin <branch>`; optionally open a phase-completion PR via
    `github-cli`.
 
-The snapshot file writes in Step 3 are already delegated to `agents/sdd-snapshot-agent.yaml`.
+The snapshot file writes in Step 3 are already delegated to `agent_personas/sdd-snapshot-agent.yaml`.
 The evaluation here is scoped to the **Step 5 commit, push, and optional PR operations only**.
 
 Candidate personas evaluated (as specified in T24-03):
 
-- `agents/git-workflows-runner.yaml` — headless local Git hygiene checker
-- `agents/gh-workflows-runner.yaml` — headless GitHub remote operations reporter
+- `agent_personas/git-workflows-runner.yaml` — headless local Git hygiene checker
+- `agent_personas/gh-workflows-runner.yaml` — headless GitHub remote operations reporter
 
 The DEC-017 three-criterion framework is applied to each candidate:
 
@@ -2688,14 +2688,14 @@ The DEC-017 three-criterion framework is applied to each candidate:
 2. **Context size savings** — does offloading save meaningful context tokens?
 3. **Idempotency** — is re-running the delegated operation safe?
 
-Additionally, a new `agents/sdd-rotate-phase-agent.yaml` persona is evaluated against the
+Additionally, a new `agent_personas/sdd-rotate-phase-agent.yaml` persona is evaluated against the
 DEC-017 prerequisite criteria: **distinct role, distinct tool set, and distinct output schema**.
 
 ---
 
 ### Evaluation
 
-#### `agents/git-workflows-runner.yaml`
+#### `agent_personas/git-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -2710,7 +2710,7 @@ same finding reached in DEC-030, DEC-033, DEC-034, DEC-035, DEC-036, and DEC-038
 
 ---
 
-#### `agents/gh-workflows-runner.yaml`
+#### `agent_personas/gh-workflows-runner.yaml`
 
 | Criterion | Assessment |
 |-----------|-----------|
@@ -2724,7 +2724,7 @@ Step 5 requires. This verdict is consistent with DEC-033, DEC-034, DEC-035, DEC-
 
 ---
 
-#### Proposed `agents/sdd-rotate-phase-agent.yaml`
+#### Proposed `agent_personas/sdd-rotate-phase-agent.yaml`
 
 A new persona would be responsible for accepting a phase number, commit message, optional version
 tag, and branch name, then performing `git add specs/ CHANGELOG.md`, `git commit`, optional
@@ -2780,7 +2780,7 @@ does not satisfy the "distinct output schema" criterion.
 | Idempotency | ✅ Pass — the same atomic commit-then-push pattern applies. The optional tag push is also idempotent if the tag does not yet exist. `quick-commit-agent`'s non-fast-forward guard handles push failures correctly. |
 
 **Verdict: No-go.** A `sdd-rotate-phase-agent` persona fails all three DEC-017 preconditions
-(distinct role, distinct tool set, distinct output schema). `agents/quick-commit-agent.yaml`
+(distinct role, distinct tool set, distinct output schema). `agent_personas/quick-commit-agent.yaml`
 already covers the stage + commit + push role, tool set, and output schema without modification.
 The optional tag and PR steps are thin conditional additions that do not justify a new persona.
 Creating a second persona for substantively the same job would produce an unmaintainable duplicate,
@@ -2793,16 +2793,16 @@ consistent with the same verdict reached in DEC-038 for `status-commit-agent`. T
 
 **Reuse verdict for existing personas:**
 
-1. **`agents/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and
+1. **`agent_personas/git-workflows-runner.yaml`** — ❌ **No reuse.** Read-only commit-lint and
    branch-audit scope does not overlap with any write operation in the `sdd-rotate-phase` Step 5
    pipeline. Adding it as a pre-commit lint gate is redundant overhead with no benefit.
 
-2. **`agents/gh-workflows-runner.yaml`** — ❌ **No reuse.** Remote GitHub monitoring operations
+2. **`agent_personas/gh-workflows-runner.yaml`** — ❌ **No reuse.** Remote GitHub monitoring operations
    are entirely out of scope for a phase-rotation commit workflow.
 
-**Reuse verdict for `agents/quick-commit-agent.yaml`:**
+**Reuse verdict for `agent_personas/quick-commit-agent.yaml`:**
 
-3. **`agents/quick-commit-agent.yaml`** — ✅ **Optional reuse for Steps 5.1–5.2–5.4 (stage +
+3. **`agent_personas/quick-commit-agent.yaml`** — ✅ **Optional reuse for Steps 5.1–5.2–5.4 (stage +
    commit + push).** The `sdd-rotate-phase` skill MAY delegate these steps to `quick-commit-agent`
    via `spawn_subagent` when: (a) the commit message has been determined (typically the fixed
    `chore(phase-XX): ...` format), and (b) the staged files are known (`specs/` and `CHANGELOG.md`).
@@ -2811,7 +2811,7 @@ consistent with the same verdict reached in DEC-038 for `status-commit-agent`. T
    executed inline by the parent skill before or after the `quick-commit-agent` subagent call,
    since `quick-commit-agent` does not support `git tag` operations.
 
-**New persona verdict:** ❌ **No-go for `agents/sdd-rotate-phase-agent.yaml`.** The persona fails
+**New persona verdict:** ❌ **No-go for `agent_personas/sdd-rotate-phase-agent.yaml`.** The persona fails
 all three DEC-017 preconditions. `quick-commit-agent` already covers the role, tool set, and
 output schema for the core commit-and-push steps. The optional tag and PR-creation steps are
 handled inline by the parent skill without requiring a dedicated persona. Task T24-18 is
@@ -2837,10 +2837,10 @@ handled inline by the parent skill without requiring a dedicated persona. Task T
 
 ### Consequences
 
-- Task T24-18 (`agents/sdd-rotate-phase-agent.yaml` or equivalent) is **N/A** — no new
+- Task T24-18 (`agent_personas/sdd-rotate-phase-agent.yaml` or equivalent) is **N/A** — no new
   phase-rotation persona will be created.
 - `sdd-rotate-phase/SKILL.md` (T24-05) MAY document an optional subagent delegation of
-  Steps 5.1–5.2–5.4 to `agents/quick-commit-agent.yaml`, following DEC-017 delegation conditions
+  Steps 5.1–5.2–5.4 to `agent_personas/quick-commit-agent.yaml`, following DEC-017 delegation conditions
   and DEC-030/DEC-038's established precedent.
 - When a version tag is required, the parent skill handles the `git tag` + `git push origin <tag>`
   commands inline, before or after delegating the main commit-and-push to `quick-commit-agent`.
@@ -2903,7 +2903,7 @@ Rename the GitHub remote repository from `sdd-workflow` to `sdd-workflower-agent
 
 ---
 
-## DEC-042: Source directory rename — `agents/` → `agent_personas/`
+## DEC-042: Source directory rename — `agent_personas/` → `agent_personas/`
 
 - **Date:** Phase 25
 - **Status:** Accepted
@@ -2912,19 +2912,19 @@ Rename the GitHub remote repository from `sdd-workflow` to `sdd-workflower-agent
 
 ### Context
 
-The repository contains a top-level `agents/` directory that stores agent persona YAML definitions.
-The directory name `agents/` is ambiguous and easily conflated with executable agents, autonomous
+The repository contains a top-level `agent_personas/` directory that stores agent persona YAML definitions.
+The directory name `agent_personas/` is ambiguous and easily conflated with executable agents, autonomous
 processes, or subagent runners. In reality, the files in this directory are declarative persona
 specifications (YAML metadata, system instructions, and tool restrictions) designed to be loaded by Bob.
 
-Renaming `agents/` to `agent_personas/` establishes clear terminology across the codebase, distinguishing
+Renaming `agent_personas/` to `agent_personas/` establishes clear terminology across the codebase, distinguishing
 declarative persona definitions from actual agent runtime execution.
 
 ### Decision
 
-Rename the top-level repository source directory from `agents/` to `agent_personas/`.
+Rename the top-level repository source directory from `agent_personas/` to `agent_personas/`.
 
-- **Old path:** `agents/`
+- **Old path:** `agent_personas/`
 - **New path:** `agent_personas/`
 - **Scope of change:**
   - Git rename of directory and all persona YAML files (`git mv agents agent_personas`)
@@ -2941,7 +2941,7 @@ Rename the top-level repository source directory from `agents/` to `agent_person
    definitions and conflicts with standard terminology distinguishing agents from personas.
 2. **Rename to `personas/`** — Rejected. Less explicit than `agent_personas/` and diverges from the
    established convention used in skills (`persona-creator`).
-3. **Change the install target path as well (`~/.bob/agent_personas/`)** — Rejected. Bob expects
+3. **Change the install target path as well (`~/.bob/agents/`)** — Rejected. Bob expects
    agent definitions in `~/.bob/agents/`. Changing the target path would break user configurations
    and Bob platform expectations.
 
