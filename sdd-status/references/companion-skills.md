@@ -60,7 +60,7 @@ gh run list --limit 5
 ## `git-workflows-runner`
 
 **Type:** Persona / Subagent (Delegatable)  
-**Agent file:** `agents/git-workflows-runner.yaml`
+**Agent file:** `agent_personas/git-workflows-runner.yaml`
 
 ### When Relevant to `sdd-status` Workflows
 
@@ -78,7 +78,7 @@ Spawn `git-workflows-runner` when you need an autonomous delegate to perform loc
 spawn_subagent:
   name: "general"
   description: |
-    Use agents/git-workflows-runner.yaml to audit the proposed status commit message.
+    Use agent_personas/git-workflows-runner.yaml to audit the proposed status commit message.
     Scope: commit-lint
     Commit message: "docs(status): checkpoint Phase 23 reference documentation"
 ```
@@ -88,7 +88,7 @@ spawn_subagent:
 ## `gh-workflows-runner`
 
 **Type:** Persona / Subagent (Delegatable)  
-**Agent file:** `agents/gh-workflows-runner.yaml`
+**Agent file:** `agent_personas/gh-workflows-runner.yaml`
 
 ### When Relevant to `sdd-status` Workflows
 
@@ -106,7 +106,7 @@ Spawn `gh-workflows-runner` when remote repository operations or PR monitoring n
 spawn_subagent:
   name: "general"
   description: |
-    Use agents/gh-workflows-runner.yaml to monitor PR status and verify CI checks.
+    Use agent_personas/gh-workflows-runner.yaml to monitor PR status and verify CI checks.
     Repository: "owner/sdd-workflower-agent"
     Scope: "pr-status"
 ```
@@ -116,11 +116,11 @@ spawn_subagent:
 ## Optional Commit Delegate: `quick-commit-agent`
 
 **Type:** Persona / Subagent (Optional Delegation)  
-**Agent file:** `agents/quick-commit-agent.yaml`
+**Agent file:** `agent_personas/quick-commit-agent.yaml`
 
 Per **DEC-031**, `sdd-status` does not define a dedicated `status-commit-agent`. Instead:
 - In standard flows, `sdd-status` executes Steps 3.1–3.4 (`git add`, `git commit`, `git push`) inline.
-- When delegating commit execution to a subagent (e.g. for context isolation or automated handling of multi-file status checkpoints), `agents/quick-commit-agent.yaml` is the designated delegation target.
+- When delegating commit execution to a subagent (e.g. for context isolation or automated handling of multi-file status checkpoints), `agent_personas/quick-commit-agent.yaml` is the designated delegation target.
 
 ### Invocation Pattern
 

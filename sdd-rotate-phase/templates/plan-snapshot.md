@@ -138,7 +138,7 @@ sdd-workflower-agent/
 ├── SKILL.md files          # One per skill directory; frontmatter = metadata contract
 ├── VERSION                 # Single source of version truth ("1.0.0", no v prefix)
 ├── CHANGELOG.md            # Keep a Changelog format; updated per release
-├── agents/                 # Agent persona YAML files for subagent-enhanced skills
+├── agent_personas/                 # Agent persona YAML files for subagent-enhanced skills
 │                           # (use persona-creator skill before authoring — see §7.6)
 ├── scripts/
 │   ├── sync-skill-versions.sh   # [Phase 1] Updates metadata.version in all SKILL.md files
@@ -169,7 +169,7 @@ sdd-workflower-agent/
 | `release-prepare` skill | Analyzes git log, proposes version bump, writes RELEASE_NOTES.md |
 | `release-publish` skill | Tags the repo, runs build/release scripts |
 | `release-run` skill | Orchestrates prepare → review → publish end-to-end |
-| `agents/` directory | Holds persona YAML files for skills that use subagents; governed by DEC-008 |
+| `agent_personas/` directory | Holds persona YAML files for skills that use subagents; governed by DEC-008 |
 
 ### Data Flow
 
@@ -203,7 +203,7 @@ Clones repository at that tag (or downloads source tarball)
      │
      ▼
 Copies skill dirs  →  ~/.bob/skills/<skill-name>/
-Copies agents/     →  ~/.bob/agents/
+Copies agent_personas/     →  ~/.bob/agents/
      │
      ▼
 Prints confirmation + list of installed skills

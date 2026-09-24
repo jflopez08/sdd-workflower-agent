@@ -69,7 +69,7 @@ or after the plan-next-phase workflow:
 ## git-workflows-runner
 
 **Type:** Persona / subagent  
-**Agent file:** `agents/git-workflows-runner.yaml`
+**Agent file:** `agent_personas/git-workflows-runner.yaml`
 
 ### When it is relevant
 
@@ -108,7 +108,7 @@ spawn git-workflows-runner with:
 ## gh-workflows-runner
 
 **Type:** Persona / subagent  
-**Agent file:** `agents/gh-workflows-runner.yaml`
+**Agent file:** `agent_personas/gh-workflows-runner.yaml`
 
 ### When it is relevant
 

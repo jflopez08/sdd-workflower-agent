@@ -132,7 +132,7 @@ The agent enforces the same advisory guard as the interactive `quick-commit` ski
 Parent skills that need to extend beyond what `quick-commit` covers can delegate to two
 dedicated agent personas. Understanding their boundaries prevents incorrect tool usage.
 
-### E1 — `agents/git-workflows-runner.yaml`
+### E1 — `agent_personas/git-workflows-runner.yaml`
 
 Handles **local Git operations only**: commit-message linting, branch hygiene audits, and
 pre-merge readiness checks. It never invokes `gh` or any GitHub remote commands.
@@ -153,7 +153,7 @@ pre-merge readiness checks. It never invokes `gh` or any GitHub remote commands.
 | `repository_path` | string | Absolute or relative path to the local git repository |
 | `scope` | string | One of the scope values above |
 
-### E2 — `agents/gh-workflows-runner.yaml`
+### E2 — `agent_personas/gh-workflows-runner.yaml`
 
 Handles **post-push GitHub operations** only: pull request status, CI workflow run results,
 issue backlog health, and release readiness. It never invokes raw `git` commands.
@@ -197,8 +197,8 @@ Use this table to decide which component handles a given user intent:
 
 | User intent | Delegate to | Scope |
 |---|---|---|
-| Stage + commit + push on a feature branch | `quick-commit` skill or E1 (`agents/git-workflows-runner.yaml`) | `pre-merge` |
+| Stage + commit + push on a feature branch | `quick-commit` skill or E1 (`agent_personas/git-workflows-runner.yaml`) | `pre-merge` |
 | Validate commit message only | `git-workflows/scripts/validate_commit.sh` (D2) or `validate_commit.py` | — |
-| Check branch hygiene before committing | E1 (`agents/git-workflows-runner.yaml`) | `branch-audit` |
-| Open a PR after push | E2 (`agents/gh-workflows-runner.yaml`) | `pr-status` |
-| Check CI status after push | E2 (`agents/gh-workflows-runner.yaml`) | `workflow-run` |
+| Check branch hygiene before committing | E1 (`agent_personas/git-workflows-runner.yaml`) | `branch-audit` |
+| Open a PR after push | E2 (`agent_personas/gh-workflows-runner.yaml`) | `pr-status` |
+| Check CI status after push | E2 (`agent_personas/gh-workflows-runner.yaml`) | `workflow-run` |

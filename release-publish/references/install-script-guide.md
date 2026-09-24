@@ -90,7 +90,7 @@ binary is involved.
 4. **Install skill directories** — Iterates a hardcoded list of directory names (`SKILL_DIRS`).
    For each entry found in the cloned source, removes the existing destination and copies fresh
    (idempotent overwrite).
-5. **Install agent files** — Copies any files found in the `agents/` directory of the source to
+5. **Install agent files** — Copies any files found in the `agent_personas/` directory of the source to
    `AGENTS_DIR`. Skips gracefully if the directory is absent or empty.
 6. **Print summary** — Lists installed skills and confirms the target paths.
 
