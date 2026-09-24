@@ -228,7 +228,7 @@ bash install.sh
 
 ### Agents (`~/.bob/agents/`)
 
-Agent persona YAML files in the repository's `agents/` directory are copied to
+Agent persona YAML files in the repository's `agent_personas/` directory are copied to
 `~/.bob/agents/`. These are used by skills that spawn specialist subagents.
 
 ---
