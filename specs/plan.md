@@ -180,7 +180,7 @@ sdd-workflower-agent/
 | `release-prepare` skill | Analyzes git log, proposes version bump, writes RELEASE_NOTES.md |
 | `release-publish` skill | Tags the repo, runs build/release scripts |
 | `release-run` skill | Orchestrates prepare → review → publish end-to-end |
-| `agents/` directory | Holds persona YAML files for skills that use subagents; governed by DEC-008 |
+| `agent_personas/` directory | Holds persona YAML files for skills that use subagents; governed by DEC-008 |
 
 ### Data Flow
 
