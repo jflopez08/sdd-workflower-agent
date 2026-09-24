@@ -121,7 +121,7 @@ to sibling skills) are allowed.
 | `*/SKILL.md` | Each SKILL.md is self-contained. |
 | `*/README.md` | Human-facing documentation for the skill directory. |
 | `release-notes/` | Release notes only (`RELEASE_NOTES.md`). Not committed permanently. |
-| `agents/` | Agent persona YAML files only. One YAML file per agent. See §7.6. |
+| `agent_personas/` | Agent persona YAML files only. One YAML file per agent. See §7.6. |
 | `install.sh` | Repository-root installer for macOS/Linux. See §1.4. |
 | `install.ps1` | Repository-root installer for Windows. See §1.4. |
 | `docs/` | User-facing documentation (e.g. `INSTALL.md`). No SDD specs here. |
@@ -343,7 +343,7 @@ checks that Workstream A established.
 
 ### 7.6 Persona-Creator Consultation (Agent Personas Directory)
 
-When any agent persona YAML file inside `agents/` is **created or modified**, the agent
+When any agent persona YAML file inside `agent_personas/` is **created or modified**, the agent
 **must** activate the `persona-creator` skill before applying changes.
 
 **Why:** The `persona-creator` skill enforces correct identity design, system prompt
@@ -351,7 +351,7 @@ structure, tool selection, canonical output schema, and behavior constraint conv
 for agent persona YAML files. Activating it ensures that any subagent persona added to
 support enhanced skills is well-defined, purposeful, and consistent.
 
-**Scope:** All files in `agents/`. This directory is the canonical location for agent
+**Scope:** All files in `agent_personas/`. This directory is the canonical location for agent
 persona YAML files used by skills in this repository that leverage subagents.
 
 **Consultation procedure:**
@@ -363,7 +363,7 @@ persona YAML files used by skills in this repository that leverage subagents.
 
 **Versioning:** New or modified agent personas are a `MINOR` version bump (see §8.1).
 
-**This rule applies to ALL agents and humans adding or editing files in `agents/`.**
+**This rule applies to ALL agents and humans adding or editing files in `agent_personas/`.**
 
 ### 7.3 Diff Size Limits
 
@@ -428,6 +428,6 @@ This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
 |---------|------|--------|
 | 1.0 | Phase 1 baseline | Initial constitution |
 | 1.1 | Phase 1 amendment | Added §7.5 (skill-creator consultation for managed skill directories) and updated §6.2 review checklist |
-| 1.2 | Phase 1 amendment | Added §7.6 (persona-creator consultation for `agents/`) and updated §2.3 module boundaries |
+| 1.2 | Phase 1 amendment | Added §7.6 (persona-creator consultation for `agent_personas/`) and updated §2.3 module boundaries |
 | 1.3 | Post-Phase 1 | Removed `gh-workflows/` from the §7.5 managed directories list following deletion of the directory |
 | 1.4 | Phase 3 baseline | Added §1.3 SKILL.md 500-line limit rule (DEC-013) |
