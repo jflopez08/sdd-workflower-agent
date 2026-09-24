@@ -815,7 +815,7 @@ number of internal dependencies.
 - **Dependencies:** T25-38
 - **Files:** `modes/sdd-workflower.yaml` (new file)
 - **Goal:** Create the `sdd-workflower` Bob mode YAML incorporating the `task-run` and
-  `release-run` pipeline workflows.
+  `release-run` pipeline workflows, including explicit `ask_followup_question` gates.
 
 **Context & requirements:**
 - Required fields: `slug: sdd-workflower`, `name` with icon prefix, `roleDefinition` (expert
@@ -823,12 +823,20 @@ number of internal dependencies.
   `task-run` and `release-run`), `description`.
 - The `whenToUse` field must explicitly describe handling of: "implement task", "run task",
   "task-run", "start the next task", "release", "run release", "release-run", "cut a release".
+- The `roleDefinition` must explicitly state that the agent **must call `ask_followup_question`**
+  to obtain user confirmation before any destructive or irreversible action. The enumerated gates are:
+  - Before committing changes (presenting the proposed commit message for approval).
+  - Before opening a pull request (presenting the PR title and description for approval).
+  - Before merging a PR (presenting the merge plan for approval).
+  - Before tagging a release or running the release pipeline (presenting the version and release notes for approval).
+  - Before pushing to a remote branch.
 
 **Verification:**
 - `test -f modes/sdd-workflower.yaml` passes.
 - `grep -q "sdd-workflower" modes/sdd-workflower.yaml` passes.
 - `grep -q "roleDefinition" modes/sdd-workflower.yaml` passes.
 - `grep -q "whenToUse" modes/sdd-workflower.yaml` passes.
+- `grep -q "ask_followup_question" modes/sdd-workflower.yaml` passes.
 
 ---
 
@@ -858,19 +866,27 @@ number of internal dependencies.
 
 ---
 
-#### T25-42 — Commit `modes/sdd-workflower.yaml`
+#### T25-42 — Confirm and commit `modes/sdd-workflower.yaml`
 
 - **Task ID:** `T25-42`
 - **Workstream:** E (`sdd-workflower` Mode)
 - **Dependencies:** T25-41
 - **Files:** Git commit
-- **Goal:** Commit the new mode file and README update.
+- **Goal:** Present the final diff and commit message to the user for approval via
+  `ask_followup_question`, then commit the new mode file and README update.
 
 **Steps:**
-1. `git add modes/sdd-workflower.yaml README.md`
-2. `git commit -m "feat: add sdd-workflower mode"`
+1. Use `ask_followup_question` to present:
+   - A summary of all files changed (e.g., `modes/sdd-workflower.yaml`, `README.md`).
+   - The proposed commit message: `feat: add sdd-workflower mode`.
+   - Offer "Proceed with commit" and "Cancel / revise" as answer options.
+2. If the user confirms, run:
+   - `git add modes/sdd-workflower.yaml README.md`
+   - `git commit -m "feat: add sdd-workflower mode"`
+3. If the user requests changes, address them before re-presenting the confirmation.
 
 **Verification:**
+- `ask_followup_question` was called before `git commit` to present the commit message.
 - `git log --oneline -1 | grep -q "sdd-workflower"` passes.
 
 ---

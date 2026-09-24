@@ -715,7 +715,7 @@ The `sdd-workflower` mode must:
 2. Know how to invoke each skill in the correct order, passing appropriate context.
 3. Incorporate the `task-run` pipeline (implement → verify → commit → merge) as an internal workflow step.
 4. Incorporate the `release-run` pipeline (release-prepare → release-publish) as an internal workflow step.
-5. Provide an explicit approval gate before any destructive action (commit, PR, tag, merge, release).
+5. Provide an explicit approval gate — implemented via `ask_followup_question` — before any destructive or irreversible action. This includes, but is not limited to: committing changes, opening a PR, merging a PR, tagging a release, pushing to a remote, and running the release pipeline. The agent must never proceed with these actions until the user has explicitly confirmed via `ask_followup_question`.
 6. Use the globally installed `github-cli` skill for all GitHub-side version control operations: opening pull requests, managing branches, tagging releases, and linking commits to issues.
 7. Surface the companion agent personas from `agent_personas/` as available delegates.
 8. Enforce the constitutional rules in `specs/constitution.md` (minimal diffs, no broad refactors, test updates required).
@@ -783,8 +783,9 @@ The `sdd-workflower` mode YAML must be authored using the `create-mode` skill. T
 2. Activate `create-mode` skill; read `docs/ARCHITECTURE.md`, the schema reference, and the example mode.
 3. Author `modes/sdd-workflower.yaml`.
 4. Validate the YAML with `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))"`.
-5. Commit: `feat: add sdd-workflower mode`.
-6. Update `README.md` to document the new mode.
+5. Use `ask_followup_question` to present the authored YAML to the user and confirm before committing.
+6. Commit: `feat: add sdd-workflower mode`.
+7. Update `README.md` to document the new mode.
 
 #### Acceptance criteria
 
@@ -793,6 +794,7 @@ The `sdd-workflower` mode YAML must be authored using the `create-mode` skill. T
 - Mode YAML contains a `slug` of `sdd-workflower`.
 - Mode YAML contains `roleDefinition` referencing the SDD workflow.
 - Mode YAML contains `whenToUse` documenting the task-run and release-run replacements.
+- Mode `roleDefinition` or system prompt explicitly instructs the agent to call `ask_followup_question` before any destructive action (commit, PR, merge, release, tag).
 - `README.md` documents the mode.
 
 #### Risks
