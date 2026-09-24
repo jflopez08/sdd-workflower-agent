@@ -248,16 +248,16 @@ function Install-Skills {
 # Install agent persona files
 # ---------------------------------------------------------------------------
 function Install-Agents {
-    $agentsSrc = Join-Path $script:RepoDir "agents"
+    $agentsSrc = Join-Path $script:RepoDir "agent_personas"
 
     if (-not (Test-Path $agentsSrc)) {
-        Write-Info "No agents\ directory found in release — skipping agent install."
+        Write-Info "No agent_personas\ directory found in release — skipping agent install."
         return
     }
 
     $agentFiles = Get-ChildItem -Path $agentsSrc -File -ErrorAction SilentlyContinue
     if (-not $agentFiles -or $agentFiles.Count -eq 0) {
-        Write-Info "agents\ directory is empty — no agents to install."
+        Write-Info "agent_personas\ directory is empty — no agents to install."
         return
     }
 

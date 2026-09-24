@@ -56,7 +56,7 @@ number of internal dependencies.
 | T25-05 | Update all active `sdd-workflow` references | A | T25-04 | [x] |
 | T25-09 | Audit all `agents/` references | B | T25-08 | [x] |
 | T25-06 | Run CI lint after Goal A changes | A | T25-05 | [x] |
-| T25-10 | Update `install.sh` and `install.ps1` for `agent_personas/` | B | T25-09 | [ ] |
+| T25-10 | Update `install.sh` and `install.ps1` for `agent_personas/` | B | T25-09 | [x] |
 | T25-11 | Update `specs/plan.md` Architecture Overview for `agent_personas/` | B | T25-09 | [ ] |
 | T25-12 | Update `specs/spec-index.md` SPEC-023 for `agent_personas/` | B | T25-09 | [ ] |
 | T25-13 | Update `specs/decisions.md` DEC-008 for `agent_personas/` | B | T25-09 | [ ] |

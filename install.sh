@@ -210,10 +210,10 @@ install_skills() {
 # Install agent persona files
 # ---------------------------------------------------------------------------
 install_agents() {
-    local agents_src="${REPO_DIR}/agents"
+    local agents_src="${REPO_DIR}/agent_personas"
 
     if [ ! -d "${agents_src}" ]; then
-        log_info "No agents/ directory found in release — skipping agent install."
+        log_info "No agent_personas/ directory found in release — skipping agent install."
         return
     fi
 
@@ -223,7 +223,7 @@ install_agents() {
     done < <(find "${agents_src}" -maxdepth 1 -type f -print0 2>/dev/null || true)
 
     if [ "${#agent_files[@]}" -eq 0 ]; then
-        log_info "agents/ directory is empty — no agents to install."
+        log_info "agent_personas/ directory is empty — no agents to install."
         return
     fi
 
