@@ -58,7 +58,7 @@ Use this file to quickly answer:
 | SPEC-020 | One-command install scripts (`install.sh`, `install.ps1`) | Implemented | Phase 2 (v1.2.0) | [`phases/phase-02/tasks.md`](phases/phase-02/tasks.md) |
 | SPEC-021 | Automated release pipeline (`ci-release.sh`) | Implemented | Phase 2 (v1.2.0) | [`phases/phase-02/tasks.md`](phases/phase-02/tasks.md), [`plan.md`](plan.md) |
 | SPEC-022 | Skill-creator consultation for managed skill directories | Maintained | Phase 1 (v1.1.0) | [`constitution.md §7.5`](constitution.md), [`decisions.md DEC-007`](decisions.md) |
-| SPEC-023 | Persona-creator consultation for `agents/` directory | Maintained | Phase 1 (v1.1.0) | [`constitution.md §7.6`](constitution.md), [`decisions.md DEC-008`](decisions.md) |
+| SPEC-023 | Persona-creator consultation for `agent_personas/` directory | Maintained | Phase 1 (v1.1.0) | [`constitution.md §7.6`](constitution.md), [`decisions.md DEC-008`](decisions.md) |
 | SPEC-024 | Modular script suite (`cleanup.sh`, `ci-validate.sh`) | Implemented | Phase 3 (v1.3.0) | [`phases/phase-03/tasks.md`](phases/phase-03/tasks.md), [`plan.md`](plan.md) |
 | SPEC-025 | SDD skill enhancement (references/, templates/, ≤500 lines) | Implemented | Phase 3 (v1.3.0) | [`phases/phase-03/tasks.md`](phases/phase-03/tasks.md), [`plan.md`](plan.md) |
 | SPEC-026 | Agent persona stubs (`sdd-snapshot-agent`, `sdd-status-analyzer`) | Implemented | Phase 3 (v1.3.0) | [`phases/phase-03/tasks.md`](phases/phase-03/tasks.md), [`agents/`](../agents/) |
@@ -165,7 +165,7 @@ Use this file to quickly answer:
 | SPEC-128 | `sdd-rotate-phase` templates (`rotation-commit-message.md`, `phase-snapshot-manifest.md`, `plan-snapshot.md`) | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream D`](plan.md), [`sdd-rotate-phase/templates/`](../sdd-rotate-phase/templates/) |
 | SPEC-129 | `sdd-rotate-phase` agent persona evaluation, optional new persona (DEC-040), and eval infrastructure | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstreams E+F`](plan.md), [`decisions.md DEC-040`](decisions.md) |
 | SPEC-130 | Repository rename to `sdd-workflower-agent` (DEC-041) | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 1`](plan.md), [`decisions.md DEC-041`](decisions.md) |
-| SPEC-131 | `agents/` → `agent_personas/` directory rename (DEC-042) | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 2`](plan.md), [`decisions.md DEC-042`](decisions.md) |
+| SPEC-131 | `agents/` → `agent_personas/` directory rename (DEC-042) | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 2`](plan.md), [`decisions.md DEC-042`](decisions.md), [`agent_personas/`](../agent_personas/) |
 | SPEC-132 | Skills consolidation under root `skills/` directory; all path references updated | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 3`](plan.md) |
 | SPEC-133 | `docs/ARCHITECTURE.md` — complete workflow and skill/persona inventory | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 4`](plan.md), [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) |
 | SPEC-134 | `modes/sdd-workflower.yaml` — Bob mode orchestrating the full SDD workflow | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 5`](plan.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml) |
@@ -277,18 +277,18 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 
 ---
 
-### SPEC-023: Persona-creator consultation for `agents/` directory
+### SPEC-023: Persona-creator consultation for `agent_personas/` directory
 
 - **Status:** Maintained
 - **Summary:** Any agent or human contributor creating or modifying a persona YAML file in
-  `agents/` must activate the `persona-creator` skill before applying changes. The
-  `agents/` directory is the canonical location for agent persona YAML files used by
+  `agent_personas/` must activate the `persona-creator` skill before applying changes. The
+  `agent_personas/` directory is the canonical location for agent persona YAML files used by
   skills in this repository that leverage subagents. This procedural control ensures
   personas are well-defined, with correct identity design, system prompts, minimal tool
   selection, canonical output schemas, and behavior constraints. Defined by DEC-008 and
   codified in `constitution.md` §7.6.
-- **Current State:** Active procedural rule. Currently `agents/` is empty; the rule
-  applies when any skill is enhanced to leverage subagents and introduces a persona file.
+- **Current State:** Active procedural rule. The `agent_personas/` directory holds all current
+  persona YAML files; the rule applies whenever any skill introduces a new persona file.
 - **Risk coverage:** R-07 in `risk-register.md`.
 
 ---
@@ -432,3 +432,5 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   `skills/`), SPEC-133 (`docs/ARCHITECTURE.md`), SPEC-134 (`modes/sdd-workflower.yaml`),
   and SPEC-135 (deprecation of `task-run` and `release-run`, DEC-043) as Planned Phase 25
   items. Architecture Overview in `plan.md` updated with target post-Phase-25 layout.
+- **v4.0** (Phase 25, T25-12): Updated SPEC-023 description and detail notes to reference
+  `agent_personas/` directory following the rename decision DEC-042.
