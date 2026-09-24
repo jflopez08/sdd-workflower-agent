@@ -70,6 +70,7 @@
 | Mode YAML contains `slug: sdd-workflower` | T25-39 | ✅ Yes | [ ] | `grep -q "slug.*sdd-workflower\|sdd-workflower.*slug" modes/sdd-workflower.yaml && echo pass` |
 | Mode YAML contains `roleDefinition` | T25-39 | ✅ Yes | [ ] | `grep -q "roleDefinition" modes/sdd-workflower.yaml && echo pass` |
 | Mode YAML contains `whenToUse` documenting task pipeline replacement | T25-39 | ✅ Yes | [ ] | `grep -q "whenToUse" modes/sdd-workflower.yaml && echo pass` |
+| Mode YAML documents `spawn_subagent` (general type) and `start_subtask` usage | T25-39 | ✅ Yes | [ ] | `grep -q "spawn_subagent" modes/sdd-workflower.yaml && grep -q "start_subtask" modes/sdd-workflower.yaml && echo pass` |
 | `README.md` documents the `sdd-workflower` mode | T25-41 | ✅ Yes | [ ] | `grep -q "sdd-workflower" README.md && echo pass` |
 
 ### Goal 6 — `task-run` and `release-run` Deprecation

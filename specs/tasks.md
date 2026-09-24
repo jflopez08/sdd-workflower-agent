@@ -55,7 +55,7 @@ number of internal dependencies.
 | T25-03 | Update local git remote URL | A | T25-02 | [x] |
 | T25-05 | Update all active `sdd-workflow` references | A | T25-04 | [x] |
 | T25-09 | Audit all `agents/` references | B | T25-08 | [x] |
-| T25-06 | Run CI lint after Goal A changes | A | T25-05 | [ ] |
+| T25-06 | Run CI lint after Goal A changes | A | T25-05 | [x] |
 | T25-10 | Update `install.sh` and `install.ps1` for `agent_personas/` | B | T25-09 | [ ] |
 | T25-11 | Update `specs/plan.md` Architecture Overview for `agent_personas/` | B | T25-09 | [ ] |
 | T25-12 | Update `specs/spec-index.md` SPEC-023 for `agent_personas/` | B | T25-09 | [ ] |
@@ -815,7 +815,7 @@ number of internal dependencies.
 - **Dependencies:** T25-38
 - **Files:** `modes/sdd-workflower.yaml` (new file)
 - **Goal:** Create the `sdd-workflower` Bob mode YAML incorporating the `task-run` and
-  `release-run` pipeline workflows, including explicit `ask_followup_question` gates.
+  `release-run` pipeline workflows, including explicit `ask_followup_question` gates, as well as guidance on using `spawn_subagent` (strictly of type `general`) and `start_subtask` when needed.
 
 **Context & requirements:**
 - Required fields: `slug: sdd-workflower`, `name` with icon prefix, `roleDefinition` (expert
@@ -830,6 +830,9 @@ number of internal dependencies.
   - Before merging a PR (presenting the merge plan for approval).
   - Before tagging a release or running the release pipeline (presenting the version and release notes for approval).
   - Before pushing to a remote branch.
+- The `roleDefinition` must document when and how to use `spawn_subagent` and `start_subtask`:
+  - When delegating focused, self-contained subtasks or running isolated helper routines, use `spawn_subagent` and ensure the spawned subagents are always configured with `name: "general"`.
+  - When tracking complex, multi-step subtasks with dedicated instructions and UI breadcrumbs, use `start_subtask`.
 
 **Verification:**
 - `test -f modes/sdd-workflower.yaml` passes.
@@ -837,6 +840,8 @@ number of internal dependencies.
 - `grep -q "roleDefinition" modes/sdd-workflower.yaml` passes.
 - `grep -q "whenToUse" modes/sdd-workflower.yaml` passes.
 - `grep -q "ask_followup_question" modes/sdd-workflower.yaml` passes.
+- `grep -q "spawn_subagent" modes/sdd-workflower.yaml` passes.
+- `grep -q "start_subtask" modes/sdd-workflower.yaml` passes.
 
 ---
 

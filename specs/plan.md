@@ -718,7 +718,8 @@ The `sdd-workflower` mode must:
 5. Provide an explicit approval gate — implemented via `ask_followup_question` — before any destructive or irreversible action. This includes, but is not limited to: committing changes, opening a PR, merging a PR, tagging a release, pushing to a remote, and running the release pipeline. The agent must never proceed with these actions until the user has explicitly confirmed via `ask_followup_question`.
 6. Use the globally installed `github-cli` skill for all GitHub-side version control operations: opening pull requests, managing branches, tagging releases, and linking commits to issues.
 7. Surface the companion agent personas from `agent_personas/` as available delegates.
-8. Enforce the constitutional rules in `specs/constitution.md` (minimal diffs, no broad refactors, test updates required).
+8. Utilize `spawn_subagent` and `start_subtask` tools when needed to isolate focused subtasks, execute specialized helper routines, or manage task context cleanly. When dispatching subagents via `spawn_subagent`, the spawned subagents must always be of `general` type (`name: "general"`).
+9. Enforce the constitutional rules in `specs/constitution.md` (minimal diffs, no broad refactors, test updates required).
 
 #### How the mode coordinates skills and personas
 
@@ -768,6 +769,8 @@ Agent personas available as delegates:
 - `release-qa-reviewer` (used by `release-prepare`/`release-publish`)
 - `release-changelog-validator` (used by `release-prepare`/`release-publish`)
 
+When delegating tasks or running self-contained side work, the mode uses `spawn_subagent` (configured always with `name: "general"`) to run isolated tasks and return summaries, and `start_subtask` when a dedicated task instance with structured instructions and breadcrumb tracking is required.
+
 #### Implementation process
 
 The `sdd-workflower` mode YAML must be authored using the `create-mode` skill. The author must:
@@ -795,6 +798,7 @@ The `sdd-workflower` mode YAML must be authored using the `create-mode` skill. T
 - Mode YAML contains `roleDefinition` referencing the SDD workflow.
 - Mode YAML contains `whenToUse` documenting the task-run and release-run replacements.
 - Mode `roleDefinition` or system prompt explicitly instructs the agent to call `ask_followup_question` before any destructive action (commit, PR, merge, release, tag).
+- Mode `roleDefinition` or system prompt documents the use of `spawn_subagent` and `start_subtask` when needed, specifying that spawned subagents must always use `name: "general"`.
 - `README.md` documents the mode.
 
 #### Risks
