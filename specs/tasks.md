@@ -54,7 +54,7 @@ number of internal dependencies.
 | T25-08 | `git mv agents agent_personas` | B | T25-07 | [x] |
 | T25-03 | Update local git remote URL | A | T25-02 | [x] |
 | T25-05 | Update all active `sdd-workflow` references | A | T25-04 | [x] |
-| T25-09 | Audit all `agents/` references | B | T25-08 | [ ] |
+| T25-09 | Audit all `agents/` references | B | T25-08 | [x] |
 | T25-06 | Run CI lint after Goal A changes | A | T25-05 | [ ] |
 | T25-10 | Update `install.sh` and `install.ps1` for `agent_personas/` | B | T25-09 | [ ] |
 | T25-11 | Update `specs/plan.md` Architecture Overview for `agent_personas/` | B | T25-09 | [ ] |
