@@ -91,11 +91,11 @@ main() {
     log_info "Virtual environment ready."
     echo ""
 
-    # Find all SKILL.md files (excluding .git/)
+    # Find all SKILL.md files under skills/ (excluding .git/)
     local skill_files=()
     while IFS= read -r -d '' f; do
         skill_files+=("${f}")
-    done < <(find . -name 'SKILL.md' -not -path './.git/*' -print0 | sort -z)
+    done < <(find skills -name 'SKILL.md' -not -path './.git/*' -print0 | sort -z)
 
     if [ "${#skill_files[@]}" -eq 0 ]; then
         log_warn "No SKILL.md files found in ${PROJECT_ROOT}"
@@ -214,7 +214,7 @@ PYEOF
     echo ""
 
     local struct_failed=0
-    local sdd_skills=("sdd-docs" "sdd-rotate-phase" "sdd-status" "release-prepare" "release-publish" "release-run" "quick-commit" "go-qa" "rust-qa" "python-qa" "git-workflows" "task-run" "task-merge" "task-commit" "task-implement" "task-verify" "sdd-plan-next-phase" "sdd-populate-tasks" "sdd-validate")
+    local sdd_skills=("skills/sdd-docs" "skills/sdd-rotate-phase" "skills/sdd-status" "skills/release-prepare" "skills/release-publish" "skills/release-run" "skills/quick-commit" "skills/go-qa" "skills/rust-qa" "skills/python-qa" "skills/git-workflows" "skills/task-run" "skills/task-merge" "skills/task-commit" "skills/task-implement" "skills/task-verify" "skills/sdd-plan-next-phase" "skills/sdd-populate-tasks" "skills/sdd-validate")
 
     for skill_dir in "${sdd_skills[@]}"; do
         local struct_result

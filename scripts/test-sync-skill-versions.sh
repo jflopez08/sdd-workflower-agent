@@ -79,8 +79,8 @@ make_fixture() {
   echo "${version}" > "${tmp}/VERSION"
 
   # Skill A — version needs updating
-  mkdir -p "${tmp}/skill-a"
-  cat > "${tmp}/skill-a/SKILL.md" <<'EOF'
+  mkdir -p "${tmp}/skills/skill-a"
+  cat > "${tmp}/skills/skill-a/SKILL.md" <<'EOF'
 ---
 name: skill-a
 metadata:
@@ -92,8 +92,8 @@ Body text.
 EOF
 
   # Skill B — version already matches (should be skipped in live run)
-  mkdir -p "${tmp}/skill-b"
-  cat > "${tmp}/skill-b/SKILL.md" <<EOF
+  mkdir -p "${tmp}/skills/skill-b"
+  cat > "${tmp}/skills/skill-b/SKILL.md" <<EOF
 ---
 name: skill-b
 metadata:
@@ -105,8 +105,8 @@ Body text.
 EOF
 
   # Skill C — no version field (should be treated as missing / empty current)
-  mkdir -p "${tmp}/skill-c"
-  cat > "${tmp}/skill-c/SKILL.md" <<'EOF'
+  mkdir -p "${tmp}/skills/skill-c"
+  cat > "${tmp}/skills/skill-c/SKILL.md" <<'EOF'
 ---
 name: skill-c
 metadata:
@@ -145,14 +145,14 @@ OUT="$(run_sync "${FIXTURE}" --dry-run 2>&1)"
 EXIT=$?
 
 assert_exit        "T1 exit code is 0"                              "0" "${EXIT}"
-assert_contains    "T1 skill-a listed"                              "skill-a/SKILL.md" "${OUT}"
-assert_contains    "T1 skill-b listed or skipped"                   "skill-b/SKILL.md" "${OUT}"
+assert_contains    "T1 skill-a listed"                              "skills/skill-a/SKILL.md" "${OUT}"
+assert_contains    "T1 skill-b listed or skipped"                   "skills/skill-b/SKILL.md" "${OUT}"
 assert_contains    "T1 dry-run message present"                     "dry-run" "${OUT}"
 assert_contains    "T1 skill-a shows would-update"                  "Would update" "${OUT}"
 assert_contains    "T1 skill-b shows skipped"                       "Skipped" "${OUT}"
 # No files modified
-AFTER="$(cat "${FIXTURE}/skill-a/SKILL.md")"
-assert_file_contains  "T1 skill-a unchanged after dry-run"         'version: "0.9"' "${FIXTURE}/skill-a/SKILL.md"
+AFTER="$(cat "${FIXTURE}/skills/skill-a/SKILL.md")"
+assert_file_contains  "T1 skill-a unchanged after dry-run"         'version: "0.9"' "${FIXTURE}/skills/skill-a/SKILL.md"
 rm -rf "${FIXTURE}"
 echo ""
 
@@ -164,8 +164,8 @@ EXIT=$?
 
 assert_exit           "T2 exit code is 0"                          "0" "${EXIT}"
 assert_contains       "T2 skill-a reported Updated"                "Updated" "${OUT}"
-assert_file_contains  "T2 skill-a version patched to 2.0.0"       'version: "2.0.0"' "${FIXTURE}/skill-a/SKILL.md"
-assert_file_not_contains "T2 skill-a old version gone"             'version: "0.9"'   "${FIXTURE}/skill-a/SKILL.md"
+assert_file_contains  "T2 skill-a version patched to 2.0.0"       'version: "2.0.0"' "${FIXTURE}/skills/skill-a/SKILL.md"
+assert_file_not_contains "T2 skill-a old version gone"             'version: "0.9"'   "${FIXTURE}/skills/skill-a/SKILL.md"
 rm -rf "${FIXTURE}"
 echo ""
 
@@ -177,7 +177,7 @@ EXIT=$?
 
 assert_exit        "T3 exit code is 0"                             "0" "${EXIT}"
 assert_contains    "T3 skill-b reported Skipped"                   "Skipped (already 2.0.0)" "${OUT}"
-assert_not_contains "T3 skill-b not in Updated list"               "Updated: ${FIXTURE}/skill-b" "${OUT}"
+assert_not_contains "T3 skill-b not in Updated list"               "Updated: ${FIXTURE}/skills/skill-b" "${OUT}"
 rm -rf "${FIXTURE}"
 echo ""
 

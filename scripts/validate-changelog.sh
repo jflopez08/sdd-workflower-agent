@@ -18,7 +18,7 @@
 
 set -uo pipefail
 
-FORMAT_REF="release-prepare/references/changelog-format.md"
+FORMAT_REF="skills/release-prepare/references/changelog-format.md"
 ALLOWED_SECTIONS="Added|Changed|Deprecated|Removed|Fixed|Security"
 
 # ---------------------------------------------------------------------------

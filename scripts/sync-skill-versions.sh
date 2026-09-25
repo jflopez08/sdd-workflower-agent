@@ -47,7 +47,7 @@ echo ""
 
 YAML_ERROR=false
 
-# Find all SKILL.md files, excluding .git/
+# Find all SKILL.md files under skills/, excluding .git/
 while IFS= read -r -d '' skill_file; do
   # Read current version from frontmatter
   current_version="$(python3 - "${skill_file}" <<'PYEOF'
@@ -107,7 +107,7 @@ PYEOF
     YAML_ERROR=true
   fi
 
-done < <(find "${REPO_ROOT}" -name "SKILL.md" -not -path "*/.git/*" -print0 | sort -z)
+done < <(find "${REPO_ROOT}/skills" -name "SKILL.md" -not -path "*/.git/*" -print0 | sort -z)
 
 if "${YAML_ERROR}"; then
   exit 2

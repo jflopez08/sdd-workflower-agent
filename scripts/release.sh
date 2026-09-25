@@ -131,14 +131,14 @@ commit_sync() {
     log_step "Step 3 / 5 — Commit version sync"
 
     if "${DRY_RUN}"; then
-        log_warn "[DRY_RUN] would run: git add '*/SKILL.md' VERSION && git commit -m 'chore: sync skill versions to ${TAG}'"
+        log_warn "[DRY_RUN] would run: git add 'skills/*/SKILL.md' VERSION && git commit -m 'chore: sync skill versions to ${TAG}'"
         return
     fi
 
     cd "${PROJECT_ROOT}"
 
     # Only stage SKILL.md files and VERSION — nothing else
-    git add $(find . -name 'SKILL.md' -not -path './.git/*' | sort) VERSION
+    git add $(find skills -name 'SKILL.md' -not -path './.git/*' | sort) VERSION
 
     # Check if there is anything to commit (sync may be a no-op if already at this version)
     if git diff --cached --quiet; then

@@ -94,11 +94,11 @@ main() {
     log_info "Virtual environment ready."
     echo ""
 
-    # Find all SKILL.md files (excluding .git/)
+    # Find all SKILL.md files under skills/ (excluding .git/)
     local skill_files=()
     while IFS= read -r -d '' f; do
         skill_files+=("${f}")
-    done < <(find . -name 'SKILL.md' -not -path './.git/*' -print0 | sort -z)
+    done < <(find skills -name 'SKILL.md' -not -path './.git/*' -print0 | sort -z)
 
     if [ "${#skill_files[@]}" -eq 0 ]; then
         log_warn "No SKILL.md files found in ${PROJECT_ROOT}"

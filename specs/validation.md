@@ -41,9 +41,9 @@
 | No skill directories remain at repository root | T25-18 | ✅ Yes | [ ] | `for s in git-workflows go-qa python-qa quick-commit release-prepare release-publish sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-rotate-phase sdd-status sdd-validate rust-qa task-commit task-implement task-merge task-verify; do test ! -d "$s" \|\| exit 1; done && echo pass` |
 | `install.sh` sources skill dirs from `skills/` prefix | T25-20 | ✅ Yes | [ ] | `grep -q "skills/" install.sh && echo pass` |
 | `install.ps1` sources skill dirs from `skills/` prefix | T25-21 | ✅ Yes | [ ] | `grep -q "skills/" install.ps1 && echo pass` |
-| `scripts/sync-skill-versions.sh` discovers SKILL.md under `skills/` | T25-22 | ✅ Yes | [ ] | `grep -q "skills/" scripts/sync-skill-versions.sh && echo pass` |
-| `scripts/ci-lint.sh` discovers SKILL.md under `skills/` | T25-22 | ✅ Yes | [ ] | `grep -q "skills/" scripts/ci-lint.sh && echo pass` |
-| `scripts/ci-validate.sh` references `skills/` paths | T25-22 | ✅ Yes | [ ] | `grep -q "skills/" scripts/ci-validate.sh && echo pass` |
+| `scripts/sync-skill-versions.sh` discovers SKILL.md under `skills/` | T25-22 | ✅ Yes | [x] | `grep -q "skills/" scripts/sync-skill-versions.sh && echo pass` |
+| `scripts/ci-lint.sh` discovers SKILL.md under `skills/` | T25-22 | ✅ Yes | [x] | `grep -q "skills/" scripts/ci-lint.sh && echo pass` |
+| `scripts/ci-validate.sh` references `skills/` paths | T25-22 | ✅ Yes | [x] | `grep -q "skills/" scripts/ci-validate.sh && echo pass` |
 | `bash scripts/ci-lint.sh` passes with no new warnings | T25-30 | ✅ Yes | [ ] | `bash scripts/ci-lint.sh` |
 | `bash scripts/ci-validate.sh` passes with no new warnings | T25-30 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh` |
 
