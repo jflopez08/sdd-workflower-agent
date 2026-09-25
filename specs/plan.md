@@ -719,7 +719,8 @@ The `sdd-workflower` mode must:
 6. Use the globally installed `github-cli` skill for all GitHub-side version control operations: opening pull requests, managing branches, tagging releases, and linking commits to issues.
 7. Surface the companion agent personas from `agent_personas/` as available delegates.
 8. Utilize `spawn_subagent` and `start_subtask` tools when needed to isolate focused subtasks, execute specialized helper routines, or manage task context cleanly. When dispatching subagents via `spawn_subagent`, the spawned subagents must always be of `general` type (`name: "general"`).
-9. Enforce the constitutional rules in `specs/constitution.md` (minimal diffs, no broad refactors, test updates required).
+9. Always take into account the use of the `date` command whenever new content associated with a timestamp or date must be added to a file (such as `RELEASE_NOTES.md` entries, release date headings in `CHANGELOG.md`, snapshot notes, etc.) to ensure accurate real-time timestamps instead of guessing or hardcoding dates.
+10. Enforce the constitutional rules in `specs/constitution.md` (minimal diffs, no broad refactors, test updates required).
 
 #### How the mode coordinates skills and personas
 
@@ -799,6 +800,7 @@ The `sdd-workflower` mode YAML must be authored using the `create-mode` skill. T
 - Mode YAML contains `whenToUse` documenting the task-run and release-run replacements.
 - Mode `roleDefinition` or system prompt explicitly instructs the agent to call `ask_followup_question` before any destructive action (commit, PR, merge, release, tag).
 - Mode `roleDefinition` or system prompt documents the use of `spawn_subagent` and `start_subtask` when needed, specifying that spawned subagents must always use `name: "general"`.
+- Mode `roleDefinition` or system prompt explicitly mandates executing the `date` command whenever new content associated with a timestamp is added to a file (e.g., `RELEASE_NOTES.md`, `CHANGELOG.md` release headers).
 - `README.md` documents the mode.
 
 #### Risks

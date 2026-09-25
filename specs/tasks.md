@@ -833,6 +833,7 @@ number of internal dependencies.
 - The `roleDefinition` must document when and how to use `spawn_subagent` and `start_subtask`:
   - When delegating focused, self-contained subtasks or running isolated helper routines, use `spawn_subagent` and ensure the spawned subagents are always configured with `name: "general"`.
   - When tracking complex, multi-step subtasks with dedicated instructions and UI breadcrumbs, use `start_subtask`.
+- The `roleDefinition` or system prompt must explicitly instruct the agent to always use the `date` command whenever new content associated with a timestamp is added to a file (e.g. `RELEASE_NOTES.md` entries, release tag dates in `CHANGELOG.md`, snapshot notes).
 
 **Verification:**
 - `test -f modes/sdd-workflower.yaml` passes.
@@ -842,6 +843,7 @@ number of internal dependencies.
 - `grep -q "ask_followup_question" modes/sdd-workflower.yaml` passes.
 - `grep -q "spawn_subagent" modes/sdd-workflower.yaml` passes.
 - `grep -q "start_subtask" modes/sdd-workflower.yaml` passes.
+- `grep -q "date" modes/sdd-workflower.yaml` passes.
 
 ---
 
