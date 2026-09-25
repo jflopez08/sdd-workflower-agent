@@ -225,7 +225,7 @@ function Install-Skills {
     $skipped   = 0
 
     foreach ($skill in $SkillDirs) {
-        $src = Join-Path $script:RepoDir $skill
+        $src = Join-Path $script:RepoDir "skills/$skill"
         $dst = Join-Path $SkillsDir $skill
 
         if (-not (Test-Path $src)) {
