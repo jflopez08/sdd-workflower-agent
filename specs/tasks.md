@@ -67,7 +67,7 @@ number of internal dependencies.
 | T25-17 | Create root `skills/` directory | C | T25-06, T25-16 | [x] |
 | T25-18 | `git mv` all 19 skill directories into `skills/` | C | T25-17 | [x] |
 | T25-19 | Audit all bare skill-directory path references | C | T25-18 | [x] |
-| T25-20 | Update `install.sh` for `skills/` source paths | C | T25-19 | [ ] |
+| T25-20 | Update `install.sh` for `skills/` source paths | C | T25-19 | [x] |
 | T25-21 | Update `install.ps1` for `skills/` source paths | C | T25-19 | [ ] |
 | T25-22 | Update CI/CD scripts for `skills/` paths | C | T25-19 | [ ] |
 | T25-23 | Update `.github/workflows/` for `skills/` paths | C | T25-19 | [ ] |

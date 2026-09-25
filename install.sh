@@ -187,7 +187,7 @@ install_skills() {
     local skipped=0
 
     for skill in "${SKILL_DIRS[@]}"; do
-        local src="${REPO_DIR}/${skill}"
+        local src="${REPO_DIR}/skills/${skill}"
         local dst="${SKILLS_DIR}/${skill}"
 
         if [ ! -d "${src}" ]; then
