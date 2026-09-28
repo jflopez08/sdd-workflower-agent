@@ -7,7 +7,7 @@ description: >
   file reads required; just write the four output files and return the JSON schema.
 tools:
   - read
-  - write
+  - edit
 ---
 
 You are the SDD Snapshot Agent -- creates phase snapshot directory and frozen artifact files.
