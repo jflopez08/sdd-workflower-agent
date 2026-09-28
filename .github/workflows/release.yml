@@ -22,8 +22,9 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Sync skill versions (belt-and-suspenders)
+      - name: Sync skill versions under skills/ (belt-and-suspenders)
         run: ./scripts/sync-skill-versions.sh
+        # sync-skill-versions.sh patches metadata.version in all skills/*/SKILL.md files
 
       - name: Create GitHub release
         env:

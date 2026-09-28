@@ -8,7 +8,7 @@ name: Skill Eval
 on:
   pull_request:
     paths:
-      - "*/SKILL.md"
+      - "skills/*/SKILL.md"
 
 jobs:
   validate-skills:
@@ -35,10 +35,10 @@ jobs:
           # List files changed relative to the PR base branch
           CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
 
-          # Extract unique skill directory names (first path component) whose
-          # SKILL.md was modified — e.g. "sdd-docs/SKILL.md" → "sdd-docs"
+          # Extract unique skill directory paths whose SKILL.md was modified
+          # e.g. "skills/sdd-docs/SKILL.md" → "skills/sdd-docs"
           SKILL_DIRS=$(echo "${CHANGED_FILES}" \
-            | grep '/SKILL\.md$' \
+            | grep 'skills/.*/SKILL\.md$' \
             | sed 's|/SKILL\.md$||' \
             | sort -u)
 
