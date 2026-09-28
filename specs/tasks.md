@@ -71,7 +71,7 @@ number of internal dependencies.
 | T25-21 | Update `install.ps1` for `skills/` source paths | C | T25-19 | [x] |
 | T25-22 | Update CI/CD scripts for `skills/` paths | C | T25-19 | [x] |
 | T25-23 | Update `.github/workflows/` for `skills/` paths | C | T25-19 | [x] |
-| T25-24 | Update `specs/plan.md` Architecture Overview for `skills/` | C | T25-19 | [ ] |
+| T25-24 | Update `specs/plan.md` Architecture Overview for `skills/` | C | T25-19 | [x] |
 | T25-25 | Update `specs/spec-index.md` Primary Docs links for `skills/` | C | T25-19 | [ ] |
 | T25-26 | Update `specs/constitution.md` managed-directories list | C | T25-19 | [ ] |
 | T25-27 | Update `specs/decisions.md` skill-dir path references | C | T25-19 | [ ] |

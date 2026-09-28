@@ -177,9 +177,9 @@ sdd-workflower-agent/
 | `ci-release.sh` | Full release pipeline: preflight → sync → tag → push → GitHub release |
 | `install.sh` | Installs all skills into `~/.bob/skills/` and agents into `~/.bob/agents/` |
 | `install.ps1` | Windows equivalent of `install.sh` |
-| `release-prepare` skill | Analyzes git log, proposes version bump, writes RELEASE_NOTES.md |
-| `release-publish` skill | Tags the repo, runs build/release scripts |
-| `release-run` skill | Orchestrates prepare → review → publish end-to-end |
+| `skills/release-prepare` | Analyzes git log, proposes version bump, writes RELEASE_NOTES.md |
+| `skills/release-publish` | Tags the repo, runs build/release scripts |
+| `skills/release-run` | Orchestrates prepare → review → publish end-to-end |
 | `agent_personas/` directory | Holds persona YAML files for skills that use subagents; governed by DEC-008 |
 
 ### Data Flow
@@ -214,7 +214,7 @@ Clones repository at that tag (or downloads source tarball)
      │
      ▼
 Copies skill dirs  →  ~/.bob/skills/<skill-name>/
-Copies agents/     →  ~/.bob/agents/
+Copies agent_personas/  →  ~/.bob/agents/
      │
      ▼
 Prints confirmation + list of installed skills
