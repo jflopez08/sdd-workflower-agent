@@ -141,7 +141,7 @@ without the macOS/Linux `sed -i` flag difference.
 - **Date:** Phase 1 baseline
 - **Status:** Accepted
 - **Scope:** Architecture
-- **Related Docs:** [`sdd-docs/SKILL.md`](../sdd-docs/SKILL.md)
+- **Related Docs:** [`sdd-docs/SKILL.md`](../skills/sdd-docs/SKILL.md)
 
 ### Context
 
@@ -1286,7 +1286,7 @@ Create two dedicated agent personas with a hard boundary:
 - **Date:** Phase 13
 - **Status:** Accepted
 - **Scope:** Architecture — skill-to-agent delegation
-- **Related Docs:** [`tasks.md T13-11`](tasks.md), [`DEC-022`](#dec-022-quick-commit-agent-persona-headless-commit-delegate), [`quick-commit/SKILL.md`](../quick-commit/SKILL.md)
+- **Related Docs:** [`tasks.md T13-11`](tasks.md), [`DEC-022`](#dec-022-quick-commit-agent-persona-headless-commit-delegate), [`quick-commit/SKILL.md`](../skills/quick-commit/SKILL.md)
 
 ### Context
 
