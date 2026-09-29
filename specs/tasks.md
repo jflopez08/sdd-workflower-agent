@@ -73,7 +73,7 @@ number of internal dependencies.
 | T25-23 | Update `.github/workflows/` for `skills/` paths | C | T25-19 | [x] |
 | T25-24 | Update `specs/plan.md` Architecture Overview for `skills/` | C | T25-19 | [x] |
 | T25-25 | Update `specs/spec-index.md` Primary Docs links for `skills/` | C | T25-19 | [x] |
-| T25-26 | Update `specs/constitution.md` managed-directories list | C | T25-19 | [ ] |
+| T25-26 | Update `specs/constitution.md` managed-directories list | C | T25-19 | [x] |
 | T25-27 | Update `specs/decisions.md` skill-dir path references | C | T25-19 | [ ] |
 | T25-28 | Update `README.md` repository layout for `skills/` | C | T25-19 | [ ] |
 | T25-29 | Update `docs/INSTALL.md` for `skills/` layout | C | T25-19 | [ ] |

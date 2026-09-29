@@ -316,12 +316,12 @@ When any file inside the following skill directories is **created, modified, or 
 the agent **must** activate the `skill-creator` skill before applying changes:
 
 ```
-git-workflows/      go-qa/              python-qa/
-quick-commit/       release-notes/      release-prepare/
-release-publish/    release-run/        sdd-rotate-phase/
-rust-qa/            sdd-docs/           sdd-status/
-task-commit/        task-implement/     task-merge/
-task-run/           task-verify/
+skills/git-workflows/      skills/go-qa/              skills/python-qa/
+skills/quick-commit/       skills/release-notes/      skills/release-prepare/
+skills/release-publish/    skills/release-run/        skills/sdd-rotate-phase/
+skills/rust-qa/            skills/sdd-docs/           skills/sdd-status/
+skills/task-commit/        skills/task-implement/     skills/task-merge/
+skills/task-run/           skills/task-verify/
 ```
 
 > **Note:** `gh-workflows/` was removed from the repository and is no longer a managed
