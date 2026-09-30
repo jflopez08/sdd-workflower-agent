@@ -78,9 +78,9 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| DEC-043 recorded in `specs/decisions.md` | T25-43 | ✅ Yes | [ ] | `grep -q "DEC-043" specs/decisions.md && echo pass` |
-| `skills/task-run/` does not exist | T25-44 | ✅ Yes | [ ] | `test ! -d skills/task-run && echo pass` |
-| `skills/release-run/` does not exist | T25-44 | ✅ Yes | [ ] | `test ! -d skills/release-run && echo pass` |
+| DEC-043 recorded in `specs/decisions.md` | T25-43 | ✅ Yes | [x] | `grep -q "DEC-043" specs/decisions.md && echo pass` |
+| `skills/task-run/` does not exist | T25-44 | ✅ Yes | [x] | `test ! -d skills/task-run && echo pass` |
+| `skills/release-run/` does not exist | T25-44 | ✅ Yes | [x] | `test ! -d skills/release-run && echo pass` |
 | `task-run` removed from `install.sh` `SKILL_DIRS` | T25-45 | ✅ Yes | [ ] | `grep -v "task-run" install.sh \| grep -q "SKILL_DIRS" && echo pass` |
 | `release-run` removed from `install.sh` `SKILL_DIRS` | T25-45 | ✅ Yes | [ ] | `grep -v "release-run" install.sh \| grep -q "SKILL_DIRS" && echo pass` |
 | SPEC-008 in `specs/spec-index.md` shows status Removed | T25-49 | ✅ Yes | [ ] | `grep "SPEC-008" specs/spec-index.md \| grep -q "Removed" && echo pass` |
