@@ -35,7 +35,7 @@ How should I branch for task T19-02 — should I use a feature branch or commit 
 - Opening a pull request after a task commit or phase-close commit is pushed to its feature
   branch.
 - Checking CI / Actions status to confirm the branch is green before merging or tagging.
-- Managing GitHub releases when `release-publish` or `release-run` delegates remote operations.
+- Managing GitHub releases when `release-publish` or the `sdd-workflower` mode release pipeline delegates remote operations.
 
 **Trigger phrases:** `"open PR"`, `"create pull request"`, `"gh cli"`, `"check CI"`,
 `"create GitHub release"`, `"merge via gh"`
@@ -81,7 +81,7 @@ management, release creation, CI status polling) on behalf of the main agent.
   agent's workflow.
 - Polling GitHub Actions CI results and reporting pass/fail back to the orchestrating agent.
 - Publishing GitHub releases (tagging, uploading release notes, setting pre-release flags)
-  as a delegated step inside `release-publish` or `release-run`.
+  as a delegated step inside `release-publish` or the `sdd-workflower` mode release pipeline.
 
 **Trigger phrases:** `"delegate github ops"`, `"gh subagent"`, `"remote github delegate"`,
 `"use gh-workflows-runner"`, `"poll CI"`, `"publish release remotely"`

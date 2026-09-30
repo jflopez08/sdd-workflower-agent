@@ -97,7 +97,7 @@ number of internal dependencies.
 | T25-48 | Update `specs/plan.md` Architecture Overview (remove deprecated skills) | F | T25-44 | [x] |
 | T25-49 | Update `specs/spec-index.md` SPEC-008 and SPEC-011 to Removed | F | T25-44 | [x] |
 | T25-50 | Update `specs/constitution.md` managed-directories list | F | T25-44 | [x] |
-| T25-51 | Update `companion-skills.md` files referencing `task-run` or `release-run` | F | T25-44 | [ ] |
+| T25-51 | Update `companion-skills.md` files referencing `task-run` or `release-run` | F | T25-44 | [x] |
 | T25-55 | Remove `task-run` and `release-run` sections from `README.md` and `docs/INSTALL.md` | F | T25-44 | [ ] |
 | T25-52 | Run CI lint and validate after Goal F changes | F | T25-45 – T25-51, T25-55 | [ ] |
 | T25-53 | Snapshot Phase 25 and cut `v1.19.0` release | G | T25-01 – T25-52 | [ ] |
