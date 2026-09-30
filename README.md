@@ -53,6 +53,14 @@ A curated set of Bob skills for spec-driven development (SDD) — from project i
 | [`python-qa`](skills/python-qa/SKILL.md) | "write pytest tests", "set up ruff" | Python: `pytest`, `ruff`, `mypy`/`pyright`, fixtures |
 | [`rust-qa`](skills/rust-qa/SKILL.md) | "write Rust tests", "run clippy" | Rust: `cargo test`, `clippy`, `rustfmt`, `criterion` |
 
+## Bob Modes
+
+The repository provides custom Bob modes located in `modes/`:
+
+| Mode | File | Purpose |
+|------|------|---------|
+| **`sdd-workflower`** | [`modes/sdd-workflower.yaml`](modes/sdd-workflower.yaml) | Expert SDD orchestrator covering the entire lifecycle: specification setup, task execution pipelines (`task-run`), QA validation, phase rotation, and release automation (`release-run`) with mandatory confirmation gates. |
+
 ## Project Layout Conventions
 
 These skills enforce a canonical project layout. See `specs/` for full documentation.
@@ -63,6 +71,8 @@ These skills enforce a canonical project layout. See `specs/` for full documenta
 ├── CONTRIBUTING.md          # Version policy and release checklist
 ├── VERSION                  # Single source of truth (e.g. "1.0.0")
 ├── CHANGELOG.md             # Keep a Changelog format
+├── modes/                   # Custom Bob mode definitions
+│   └── sdd-workflower.yaml  # SDD Workflower orchestrator mode
 ├── specs/                   # SDD specification documents
 │   ├── requirements.md
 │   ├── plan.md
@@ -75,7 +85,7 @@ These skills enforce a canonical project layout. See `specs/` for full documenta
 │   └── phases/
 ├── docs/                    # User-facing reference docs
 │   ├── INSTALL.md
-│   ├── USAGE.md
+│   ├── ARCHITECTURE.md
 │   └── ...
 ├── skills/                  # Bob skill definitions
 │   ├── sdd-docs/
