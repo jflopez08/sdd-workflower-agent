@@ -88,7 +88,7 @@ number of internal dependencies.
 | T25-39 | Author `modes/sdd-workflower.yaml` | E | T25-38 | [x] |
 | T25-40 | Validate `modes/sdd-workflower.yaml` YAML syntax | E | T25-39 | [x] |
 | T25-41 | Update `README.md` to document `sdd-workflower` mode | E | T25-40 | [x] |
-| T25-42 | Commit `modes/sdd-workflower.yaml` | E | T25-41 | [ ] |
+| T25-42 | Commit `modes/sdd-workflower.yaml` | E | T25-41 | [x] |
 | T25-43 | Record DEC-043 (task-run and release-run deprecation) | F | T25-42 | [ ] |
 | T25-44 | `git rm -r skills/task-run skills/release-run` | F | T25-43 | [ ] |
 | T25-45 | Remove `task-run` and `release-run` from `install.sh` | F | T25-44 | [ ] |
