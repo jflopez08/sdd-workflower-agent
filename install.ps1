@@ -50,7 +50,6 @@ $SkillDirs = @(
     "quick-commit"
     "release-prepare"
     "release-publish"
-    "release-run"
     "sdd-rotate-phase"
     "rust-qa"
     "sdd-docs"
@@ -61,7 +60,6 @@ $SkillDirs = @(
     "task-commit"
     "task-implement"
     "task-merge"
-    "task-run"
     "task-verify"
 )
 
