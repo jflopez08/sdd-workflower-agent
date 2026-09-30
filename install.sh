@@ -40,7 +40,6 @@ SKILL_DIRS=(
     "quick-commit"
     "release-prepare"
     "release-publish"
-    "release-run"
     "sdd-rotate-phase"
     "rust-qa"
     "sdd-docs"
@@ -51,7 +50,6 @@ SKILL_DIRS=(
     "task-commit"
     "task-implement"
     "task-merge"
-    "task-run"
     "task-verify"
 )
 

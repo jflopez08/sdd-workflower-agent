@@ -91,7 +91,7 @@ number of internal dependencies.
 | T25-42 | Commit `modes/sdd-workflower.yaml` | E | T25-41 | [x] |
 | T25-43 | Record DEC-043 (task-run and release-run deprecation) | F | T25-42 | [x] |
 | T25-44 | `git rm -r skills/task-run skills/release-run` | F | T25-43 | [x] |
-| T25-45 | Remove `task-run` and `release-run` from `install.sh` | F | T25-44 | [ ] |
+| T25-45 | Remove `task-run` and `release-run` from `install.sh` | F | T25-44 | [x] |
 | T25-46 | Remove from `install.ps1` | F | T25-44 | [ ] |
 | T25-47 | Remove from `scripts/ci-validate.sh` | F | T25-44 | [ ] |
 | T25-48 | Update `specs/plan.md` Architecture Overview (remove deprecated skills) | F | T25-44 | [ ] |
