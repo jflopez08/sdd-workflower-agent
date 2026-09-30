@@ -2951,3 +2951,69 @@ Rename the top-level repository source directory from `agent_personas/` to `agen
 - Installation scripts (`install.sh`, `install.ps1`) copy from `agent_personas/` to `~/.bob/agents/`.
 - All active repository documentation and path references are updated to reference `agent_personas/`.
 - Historical snapshot records under `specs/phases/` remain untouched.
+
+---
+
+## DEC-043: Deprecate `task-run` and `release-run` skills — coverage by `sdd-workflower` mode
+
+- **Date:** Phase 25
+- **Status:** Accepted
+- **Scope:** Skill Deprecation / Architecture
+- **Related Docs:** [`plan.md §Phase 25`](plan.md), [`tasks.md T25-43–T25-44`](tasks.md), [`specs/validation.md §Goal 6`](validation.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml)
+
+### Context
+
+The `task-run` and `release-run` skills were originally written as standalone orchestration
+pipelines — `task-run` for the implement → verify → confirm → commit + PR workflow, and
+`release-run` for the prepare → review pause → publish workflow. Over the course of Phase 25,
+the `sdd-workflower` agent mode was introduced and explicitly covers both pipelines.
+
+Before removing the skill directories, the following coverage proof checks must pass:
+
+| Coverage Gate | Evidence Command |
+|---------------|-----------------|
+| Mode YAML contains explicit `task-run` pipeline steps | `grep -q "task-run" modes/sdd-workflower.yaml && echo pass` |
+| Mode YAML contains `task-run` trigger phrases | `grep -q "task-run" modes/sdd-workflower.yaml && echo pass` |
+| Mode YAML contains explicit `release-run` pipeline steps | `grep -q "release-run" modes/sdd-workflower.yaml && echo pass` |
+| Mode YAML contains `release-run` trigger phrases | `grep -q "release-run" modes/sdd-workflower.yaml && echo pass` |
+
+All four gates are confirmed passing as of the Phase 25 workstream (see `specs/validation.md`
+Goal 6 for the full gate set).
+
+### Decision
+
+Remove `skills/task-run/` and `skills/release-run/` from the repository. The `sdd-workflower`
+mode (`modes/sdd-workflower.yaml`) provides full functional coverage for both pipelines:
+
+- **`task-run` replacement:** The mode's `whenToUse` section documents the full
+  implement → verify → confirm → commit + PR pipeline. Trigger phrases `"task-run"`,
+  `"run task T-01 end to end"`, `"implement T-01"` and equivalent phrases are preserved verbatim
+  in `modes/sdd-workflower.yaml` for backward compatibility.
+
+- **`release-run` replacement:** The mode's `whenToUse` section documents the full
+  prepare → review pause → publish pipeline. Trigger phrases `"release-run"`, `"cut a release"`,
+  `"do the full release"`, `"/release-run"` and equivalent phrases are preserved verbatim
+  in `modes/sdd-workflower.yaml` for backward compatibility.
+
+Migration path: users who previously invoked `/task-run` or `/release-run` as skills should
+activate the `sdd-workflower` mode instead. The mode's trigger phrases are a superset of the
+skill trigger phrases.
+
+### Alternatives Considered
+
+- **Retain the skills as thin wrappers that activate the mode** — Rejected. Maintaining two
+  separate SKILL.md files whose sole purpose is to redirect to the mode adds maintenance
+  surface without adding value. The mode's `whenToUse` and trigger phrases are sufficient
+  discovery and migration signals.
+- **Keep both skills indefinitely** — Rejected. Retaining deprecated skills alongside their
+  mode replacements creates ambiguity about which to use, inflates `install.sh` SKILL_DIRS,
+  and adds unnecessary files to every user's `~/.bob/skills/` directory.
+
+### Consequences
+
+- `skills/task-run/` and `skills/release-run/` are deleted via `git rm -r` in T25-44.
+- `install.sh` SKILL_DIRS list is updated to remove both entries (T25-45).
+- SPEC-008 (`task-run`) and SPEC-011 (`release-run`) in `specs/spec-index.md` are updated to
+  status `Removed` (T25-49).
+- The `CHANGELOG.md` migration note for Phase 25 documents the deprecation and migration path.
+- All four Goal 6 coverage gates in `specs/validation.md` must pass before T25-44 executes.
