@@ -16,42 +16,42 @@ A curated set of Bob skills for spec-driven development (SDD) — from project i
 
 | Skill | Trigger | Purpose |
 |-------|---------|---------|
-| [`sdd-docs`](sdd-docs/SKILL.md) | "set up SDD docs", "create plan.md" | Bootstrap the `specs/` folder with all 5 core documents and optional governance docs |
-| [`sdd-rotate-phase`](sdd-rotate-phase/SKILL.md) | `/sdd-rotate-phase` | Complete a phase, snapshot to `specs/phases/`, clear for next phase |
-| [`sdd-status`](sdd-status/SKILL.md) | `/sdd-status` | Sync `specs/tasks.md`, update `CHANGELOG.md`, commit progress |
+| [`sdd-docs`](skills/sdd-docs/SKILL.md) | "set up SDD docs", "create plan.md" | Bootstrap the `specs/` folder with all 5 core documents and optional governance docs |
+| [`sdd-rotate-phase`](skills/sdd-rotate-phase/SKILL.md) | `/sdd-rotate-phase` | Complete a phase, snapshot to `specs/phases/`, clear for next phase |
+| [`sdd-status`](skills/sdd-status/SKILL.md) | `/sdd-status` | Sync `specs/tasks.md`, update `CHANGELOG.md`, commit progress |
 
 ### Core SDD Cycle — Task Execution
 
 | Skill | Trigger | Purpose |
 |-------|---------|---------|
-| [`task-implement`](task-implement/SKILL.md) | "implement T-01", "work on this task" | Read task from `specs/tasks.md`, execute step-by-step |
-| [`task-verify`](task-verify/SKILL.md) | "verify T-01", "run tests for task" | Run task verification block + full test suite |
-| [`task-commit`](task-commit/SKILL.md) | "commit the task", "push and open PR" | Stage, conventional commit, push, open PR |
-| [`task-merge`](task-merge/SKILL.md) | "merge the PR", "review and merge" | Code review across 5 dimensions, rebase merge |
-| [`task-run`](task-run/SKILL.md) | "run task T-01 end to end" | Orchestrates implement → verify → confirm → commit + PR |
+| [`task-implement`](skills/task-implement/SKILL.md) | "implement T-01", "work on this task" | Read task from `specs/tasks.md`, execute step-by-step |
+| [`task-verify`](skills/task-verify/SKILL.md) | "verify T-01", "run tests for task" | Run task verification block + full test suite |
+| [`task-commit`](skills/task-commit/SKILL.md) | "commit the task", "push and open PR" | Stage, conventional commit, push, open PR |
+| [`task-merge`](skills/task-merge/SKILL.md) | "merge the PR", "review and merge" | Code review across 5 dimensions, rebase merge |
+| [`task-run`](skills/task-run/SKILL.md) | "run task T-01 end to end" | Orchestrates implement → verify → confirm → commit + PR |
 
 ### Core SDD Cycle — Release
 
 | Skill | Trigger | Purpose |
 |-------|---------|---------|
-| [`release-prepare`](release-prepare/SKILL.md) | "prepare a release", "draft release notes" | Analyze git log, propose version bump, write `release-notes/RELEASE_NOTES.md` |
-| [`release-publish`](release-publish/SKILL.md) | `/release-publish v1.9.0` | Run `build-release.sh` or manual pipeline: tag → build → package → GitHub release → cleanup |
-| [`release-run`](release-run/SKILL.md) | `/release-run` | Full end-to-end: prepare → review pause → publish |
+| [`release-prepare`](skills/release-prepare/SKILL.md) | "prepare a release", "draft release notes" | Analyze git log, propose version bump, write `release-notes/RELEASE_NOTES.md` |
+| [`release-publish`](skills/release-publish/SKILL.md) | `/release-publish v1.9.0` | Run `build-release.sh` or manual pipeline: tag → build → package → GitHub release → cleanup |
+| [`release-run`](skills/release-run/SKILL.md) | `/release-run` | Full end-to-end: prepare → review pause → publish |
 
 ### Complementary — Version Control
 
 | Skill | Trigger | Purpose |
 |-------|---------|---------|
-| [`git-workflows`](git-workflows/SKILL.md) | "create branch", "rebase", "resolve conflict" | Git operations with safe defaults |
-| [`gh-workflows`](gh-workflows/SKILL.md) | "create PR", "create GitHub release" | GitHub CLI operations for PRs, issues, releases |
+| [`git-workflows`](skills/git-workflows/SKILL.md) | "create branch", "rebase", "resolve conflict" | Git operations with safe defaults |
+| [`gh-workflows`](skills/gh-workflows/SKILL.md) | "create PR", "create GitHub release" | GitHub CLI operations for PRs, issues, releases |
 
 ### Complementary — Language QA
 
 | Skill | Trigger | Purpose |
 |-------|---------|---------|
-| [`go-qa`](go-qa/SKILL.md) | "write Go tests", "set up golangci-lint" | Go: `go test`, `golangci-lint`, `gofmt`, benchmarks |
-| [`python-qa`](python-qa/SKILL.md) | "write pytest tests", "set up ruff" | Python: `pytest`, `ruff`, `mypy`/`pyright`, fixtures |
-| [`rust-qa`](rust-qa/SKILL.md) | "write Rust tests", "run clippy" | Rust: `cargo test`, `clippy`, `rustfmt`, `criterion` |
+| [`go-qa`](skills/go-qa/SKILL.md) | "write Go tests", "set up golangci-lint" | Go: `go test`, `golangci-lint`, `gofmt`, benchmarks |
+| [`python-qa`](skills/python-qa/SKILL.md) | "write pytest tests", "set up ruff" | Python: `pytest`, `ruff`, `mypy`/`pyright`, fixtures |
+| [`rust-qa`](skills/rust-qa/SKILL.md) | "write Rust tests", "run clippy" | Rust: `cargo test`, `clippy`, `rustfmt`, `criterion` |
 
 ## Project Layout Conventions
 
@@ -77,6 +77,22 @@ These skills enforce a canonical project layout. See `specs/` for full documenta
 │   ├── INSTALL.md
 │   ├── USAGE.md
 │   └── ...
+├── skills/                  # Bob skill definitions
+│   ├── sdd-docs/
+│   ├── sdd-rotate-phase/
+│   ├── sdd-status/
+│   ├── task-implement/
+│   ├── task-verify/
+│   ├── task-commit/
+│   ├── task-merge/
+│   ├── task-run/
+│   ├── release-prepare/
+│   ├── release-publish/
+│   ├── release-run/
+│   ├── git-workflows/
+│   ├── go-qa/
+│   ├── python-qa/
+│   └── rust-qa/
 ├── scripts/                 # Release automation
 │   ├── build.sh
 │   ├── release.sh
