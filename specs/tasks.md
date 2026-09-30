@@ -86,7 +86,7 @@ number of internal dependencies.
 | T25-37 | Activate `create-mode` skill and read reference materials | E | T25-36 | [x] |
 | T25-38 | Read `docs/ARCHITECTURE.md`, schema, and example mode | E | T25-37 | [x] |
 | T25-39 | Author `modes/sdd-workflower.yaml` | E | T25-38 | [x] |
-| T25-40 | Validate `modes/sdd-workflower.yaml` YAML syntax | E | T25-39 | [ ] |
+| T25-40 | Validate `modes/sdd-workflower.yaml` YAML syntax | E | T25-39 | [x] |
 | T25-41 | Update `README.md` to document `sdd-workflower` mode | E | T25-40 | [ ] |
 | T25-42 | Commit `modes/sdd-workflower.yaml` | E | T25-41 | [ ] |
 | T25-43 | Record DEC-043 (task-run and release-run deprecation) | F | T25-42 | [ ] |
