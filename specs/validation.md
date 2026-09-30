@@ -44,8 +44,8 @@
 | `scripts/sync-skill-versions.sh` discovers SKILL.md under `skills/` | T25-22 | ✅ Yes | [x] | `grep -q "skills/" scripts/sync-skill-versions.sh && echo pass` |
 | `scripts/ci-lint.sh` discovers SKILL.md under `skills/` | T25-22 | ✅ Yes | [x] | `grep -q "skills/" scripts/ci-lint.sh && echo pass` |
 | `scripts/ci-validate.sh` references `skills/` paths | T25-22 | ✅ Yes | [x] | `grep -q "skills/" scripts/ci-validate.sh && echo pass` |
-| `bash scripts/ci-lint.sh` passes with no new warnings | T25-30 | ✅ Yes | [ ] | `bash scripts/ci-lint.sh` |
-| `bash scripts/ci-validate.sh` passes with no new warnings | T25-30 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh` |
+| `bash scripts/ci-lint.sh` passes with no new warnings | T25-30 | ✅ Yes | [x] | `bash scripts/ci-lint.sh` |
+| `bash scripts/ci-validate.sh` passes with no new warnings | T25-30 | ✅ Yes | [x] | `bash scripts/ci-validate.sh` |
 
 ### Goal 4 — Architecture Documentation
 
