@@ -105,7 +105,6 @@ Rules:
 
 ```
 release-publish/SKILL.md  →  scripts/sync-skill-versions.sh  →  VERSION
-release-run/SKILL.md      →  release-publish (via skill orchestration)
 sdd-rotate-phase/SKILL.md →  sdd-docs convention (docs only)
 ```
 
@@ -318,14 +317,13 @@ the agent **must** activate the `skill-creator` skill before applying changes:
 ```
 skills/git-workflows/      skills/go-qa/              skills/python-qa/
 skills/quick-commit/       skills/release-notes/      skills/release-prepare/
-skills/release-publish/    skills/release-run/        skills/sdd-rotate-phase/
-skills/rust-qa/            skills/sdd-docs/           skills/sdd-status/
-skills/task-commit/        skills/task-implement/     skills/task-merge/
-skills/task-run/           skills/task-verify/
+skills/release-publish/    skills/sdd-rotate-phase/   skills/rust-qa/
+skills/sdd-docs/           skills/sdd-status/         skills/task-commit/
+skills/task-implement/     skills/task-merge/         skills/task-verify/
 ```
 
-> **Note:** `gh-workflows/` was removed from the repository and is no longer a managed
-> directory.
+> **Note:** `gh-workflows/`, `task-run/`, and `release-run/` skill directories were removed from
+> the repository and are no longer managed directories.
 
 **Why:** The `skill-creator` skill enforces the frontmatter schema, description quality,
 `example_prompts` standards, and `iconName` conventions defined in §1.1. Activating it
@@ -431,3 +429,4 @@ This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
 | 1.2 | Phase 1 amendment | Added §7.6 (persona-creator consultation for `agent_personas/`) and updated §2.3 module boundaries |
 | 1.3 | Post-Phase 1 | Removed `gh-workflows/` from the §7.5 managed directories list following deletion of the directory |
 | 1.4 | Phase 3 baseline | Added §1.3 SKILL.md 500-line limit rule (DEC-013) |
+| 1.5 | Phase 25 | Removed `task-run/` and `release-run/` from §2.2 dependency diagram and §7.5 managed directories list (T25-50) |
