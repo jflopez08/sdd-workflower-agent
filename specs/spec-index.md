@@ -43,10 +43,10 @@ Use this file to quickly answer:
 | SPEC-005 | Task verification workflow | Maintained | Phase 1 (v1.0.0) | [`task-verify/SKILL.md`](../skills/task-verify/SKILL.md) |
 | SPEC-006 | Task commit and PR creation | Maintained | Phase 1 (v1.0.0) | [`task-commit/SKILL.md`](../skills/task-commit/SKILL.md) |
 | SPEC-007 | Task merge workflow | Maintained | Phase 1 (v1.0.0) | [`task-merge/SKILL.md`](../skills/task-merge/SKILL.md) |
-| SPEC-008 | Full end-to-end task pipeline | Maintained | Phase 1 (v1.0.0) | [`task-run/SKILL.md`](../skills/task-run/SKILL.md) |
+| SPEC-008 | Full end-to-end task pipeline | Removed | Phase 1 (v1.0.0) | [`decisions.md DEC-043`](decisions.md) |
 | SPEC-009 | Release preparation and version proposal | Maintained | Phase 1 (v1.0.0) | [`release-prepare/SKILL.md`](../skills/release-prepare/SKILL.md) |
 | SPEC-010 | Release publishing and git tagging | Maintained | Phase 1 (v1.0.0) | [`release-publish/SKILL.md`](../skills/release-publish/SKILL.md) |
-| SPEC-011 | Full end-to-end release pipeline | Maintained | Phase 1 (v1.0.0) | [`release-run/SKILL.md`](../skills/release-run/SKILL.md) |
+| SPEC-011 | Full end-to-end release pipeline | Removed | Phase 1 (v1.0.0) | [`decisions.md DEC-043`](decisions.md) |
 | SPEC-012 | GitHub CLI workflow guidance | Removed | Phase 1 (v1.0.0) | ~~`gh-workflows/`~~ (directory deleted) |
 | SPEC-013 | Git workflow guidance | Maintained | Phase 1 (v1.0.0) | [`git-workflows/SKILL.md`](../skills/git-workflows/SKILL.md) |
 | SPEC-014 | Go quality assurance | Maintained | Phase 1 (v1.0.0) | [`go-qa/SKILL.md`](../skills/go-qa/SKILL.md) |
