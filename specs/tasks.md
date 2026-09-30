@@ -78,7 +78,7 @@ number of internal dependencies.
 | T25-28 | Update `README.md` repository layout for `skills/` | C | T25-19 | [x] |
 | T25-29 | Update `docs/INSTALL.md` for `skills/` layout | C | T25-19 | [x] |
 | T25-30 | Run CI lint and validate after Goal C changes | C | T25-20 – T25-29 | [x] |
-| T25-31 | Read all SKILL.md files in `skills/` | D | T25-30 | [ ] |
+| T25-31 | Read all SKILL.md files in `skills/` | D | T25-30 | [x] |
 | T25-32 | Read all persona YAML files in `agent_personas/` | D | T25-30 | [ ] |
 | T25-34 | Author `docs/ARCHITECTURE.md` | D | T25-31, T25-32 | [ ] |
 | T25-35 | Verify all skills and personas mentioned in `docs/ARCHITECTURE.md` | D | T25-34 | [ ] |
