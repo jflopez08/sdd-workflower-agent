@@ -82,7 +82,7 @@ number of internal dependencies.
 | T25-32 | Read all persona YAML files in `agent_personas/` | D | T25-30 | [x] |
 | T25-34 | Author `docs/ARCHITECTURE.md` | D | T25-31, T25-32 | [x] |
 | T25-35 | Verify all skills and personas mentioned in `docs/ARCHITECTURE.md` | D | T25-34 | [x] |
-| T25-36 | Create `modes/` directory | E | T25-35 | [ ] |
+| T25-36 | Create `modes/` directory | E | T25-35 | [x] |
 | T25-37 | Activate `create-mode` skill and read reference materials | E | T25-36 | [ ] |
 | T25-38 | Read `docs/ARCHITECTURE.md`, schema, and example mode | E | T25-37 | [ ] |
 | T25-39 | Author `modes/sdd-workflower.yaml` | E | T25-38 | [ ] |
