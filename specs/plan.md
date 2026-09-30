@@ -179,8 +179,10 @@ sdd-workflower-agent/
 | `install.ps1` | Windows equivalent of `install.sh` |
 | `skills/release-prepare` | Analyzes git log, proposes version bump, writes RELEASE_NOTES.md |
 | `skills/release-publish` | Tags the repo, runs build/release scripts |
-| `skills/release-run` | Orchestrates prepare → review → publish end-to-end |
+| `modes/sdd-workflower.yaml` | Bob mode that orchestrates the end-to-end SDD task and release pipelines (replaces deprecated `task-run` and `release-run` skills) |
 | `agent_personas/` directory | Holds persona YAML files for skills that use subagents; governed by DEC-008 |
+
+> **Note:** `skills/task-run` and `skills/release-run` have been deprecated and removed in Phase 25 (DEC-043); their orchestrations are superseded by the `sdd-workflower` mode (`modes/sdd-workflower.yaml`).
 
 ### Data Flow
 

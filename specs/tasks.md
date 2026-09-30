@@ -94,7 +94,7 @@ number of internal dependencies.
 | T25-45 | Remove `task-run` and `release-run` from `install.sh` | F | T25-44 | [x] |
 | T25-46 | Remove from `install.ps1` | F | T25-44 | [x] |
 | T25-47 | Remove from `scripts/ci-validate.sh` | F | T25-44 | [x] |
-| T25-48 | Update `specs/plan.md` Architecture Overview (remove deprecated skills) | F | T25-44 | [ ] |
+| T25-48 | Update `specs/plan.md` Architecture Overview (remove deprecated skills) | F | T25-44 | [x] |
 | T25-49 | Update `specs/spec-index.md` SPEC-008 and SPEC-011 to Removed | F | T25-44 | [ ] |
 | T25-50 | Update `specs/constitution.md` managed-directories list | F | T25-44 | [ ] |
 | T25-51 | Update `companion-skills.md` files referencing `task-run` or `release-run` | F | T25-44 | [ ] |
