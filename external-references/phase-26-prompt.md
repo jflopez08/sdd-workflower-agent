@@ -121,6 +121,16 @@ The plan must require evidence before classifying a skill as obsolete. A missing
 
 References to implementation locations outside `@specs/` describe future implementation work only.
 
+As part of this work, inspect `@specs/constitution.md` for an explicit maintenance rule requiring `@docs/ARCHITECTURE.md` to remain synchronized with the skills and architecture actually present in the repository.
+
+- If an equivalent maintenance rule already exists, verify that it is specific, actionable, and sufficient to prevent stale architecture references.
+- If the rule exists but is vague, incomplete, or not objectively verifiable, plan its clarification in `@specs/constitution.md`.
+- If no equivalent rule exists, plan the addition of a specific and actionable maintenance rule to `@specs/constitution.md`.
+- Do not create a duplicate rule when an equivalent requirement is already present.
+- Treat `@specs/constitution.md` as the authoritative location for this repository-level maintenance requirement unless repository evidence establishes a different source of authority.
+- Ensure the planned rule requires `@docs/ARCHITECTURE.md` to be reviewed and updated whenever skills are added, removed, renamed, moved, consolidated, or replaced, or when their architectural responsibilities change.
+- Ensure the planned rule requires references to absent skills to be removed or updated only after verifying whether those skills were renamed, moved, consolidated, generated, aliased, or replaced.
+
 #### 4. Analyze the External Mode Reference and Enhance the SDD Workflower Mode
 
 Plan a detailed, whole-file comparison of:
@@ -158,7 +168,7 @@ Based on the comparison, plan future enhancements to `@modes/sdd-workflower.yaml
 
 The plan must specify how the future implementation will preserve valid existing behavior while incorporating applicable improvements.
 
-#### 5. Extract and Categorize Reusable Rules
+#### 5. Extract, Categorize, and Format Specific and Actionable Rules
 
 Plan the future creation or update of a root-level directory:
 
@@ -172,39 +182,76 @@ Plan an inventory of rules that are:
 - Implied by repeated workflow instructions
 - Cross-cutting rather than specific to a single workflow step
 - Suitable for reuse across the mode, skills, personas, or subagents
-- Enforceable and testable
+- Specific, actionable, enforceable, and testable
 - Duplicated or inconsistently expressed
+
+##### Rule Quality Requirements
+
+Every extracted rule must be **specific and actionable**.
+
+A rule is specific and actionable only when it:
+
+- States exactly what an agent, subagent, skill, or workflow must or must not do
+- Identifies the condition or context in which the instruction applies when the rule is not universal
+- Uses direct and unambiguous language
+- Describes an observable action, constraint, or expected outcome
+- Can be followed without requiring the reader to infer the intended behavior
+- Can be objectively reviewed or validated
+- Avoids vague guidance such as “use best practices,” “write good code,” “be careful,” or “ensure quality” unless it also defines the required behavior
+- Avoids combining multiple unrelated requirements into one rule
+- Uses mandatory language such as “must,” “must not,” “always,” or “never” only when the requirement is genuinely mandatory
+- Uses conditional language when a rule applies only under specified circumstances
+- Retains enough context to remain understandable after being extracted from `@modes/sdd-workflower.yaml`
+
+When an existing or implied instruction is too vague to become an actionable rule, the plan must require one of the following:
+
+1. Rewrite it as a concrete and verifiable instruction.
+2. Split it into multiple independently actionable rules.
+3. Keep it in the mode file if extracting it would remove essential workflow context.
+4. Record it as an unresolved planning question if the intended behavior cannot be determined from repository evidence.
+
+The plan must not allow speculative rules to be invented from weak implications. An implied rule may be extracted only when its intended behavior is supported by repeated instructions, workflow constraints, acceptance criteria, tests, repository conventions, or other concrete repository evidence.
+
+##### Topic-Based Organization
+
+Rules must be organized by topic. Each rule file must address one clearly defined concern and must not become a miscellaneous collection of unrelated instructions.
 
 Categorize extracted rules by purpose and enforcement level. Expected categories should include, where applicable:
 
 - `@rules/critical.md` for mandatory rules that must always be followed
 - `@rules/code-style.md` for implementation and code-quality conventions
-- `@rules/testing.md` for test expectations, validation, and regression requirements
+- `@rules/testing.md` for testing expectations, validation, and regression requirements
 - `@rules/documentation.md` for documentation standards and synchronization requirements
-- Additional focused files discovered as necessary, such as:
-  - `@rules/workflows.md`
-  - `@rules/specifications.md`
-  - `@rules/subagents.md`
-  - `@rules/tools.md`
-  - `@rules/security.md`
 
-Use repository-compatible, portable filenames. Prefer `code-style.md` over a filename containing spaces unless existing repository conventions explicitly require otherwise.
+Additional focused rule files may be planned when supported by the extracted rule inventory, such as:
 
-The plan must define:
+- `@rules/workflows.md`
+- `@rules/specifications.md`
+- `@rules/subagents.md`
+- `@rules/tools.md`
+- `@rules/security.md`
 
-- The responsibility and scope of each proposed rule file
-- Criteria for assigning a rule to a category
-- How conflicts between rules will be resolved
-- Rule precedence, especially for critical rules
-- How `@modes/sdd-workflower.yaml` will reference or load the rules
-- Which instructions must remain inline because they are mode-specific
-- How to avoid weakening mandatory behavior during extraction
-- How to remove duplication without losing context
-- How rule references will be validated
-- How skills, personas, and subagents may consume the rules, if supported
-- Compatibility behavior if external rule loading is not supported by the mode schema
+Additional rule files must not be created merely to match this example list. Each proposed file must have a distinct topic, contain at least one supported rule, and avoid unnecessary overlap with other files.
 
-Do not create the `rules/` directory or any rule files during this planning phase.
+Use repository-compatible, portable filenames. File names must:
+
+- Use lowercase letters
+- Use hyphens between words
+- End in `.md`
+- Clearly identify the topic of the rules
+- Avoid spaces and ambiguous abbreviations
+
+For example, use `code-style.md` rather than `code style.md`.
+
+##### Required Rule File Format
+
+Every rule file must use exactly this structural format:
+
+```markdown
+# <Name of the file>
+- Rule #1
+- Rule #2
+- Rule #3
 
 #### 6. Add the Required Tool-Groups List
 
