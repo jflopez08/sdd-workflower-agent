@@ -24,8 +24,8 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| Project-neutral statement updated in `modes/sdd-workflower.yaml` | T26-06 | ✅ Yes | [ ] | `grep -q "You are Bob, an expert spec-driven development (SDD) orchestrator for software development projects" modes/sdd-workflower.yaml && echo pass` |
-| No active constraints limiting Bob to `sdd-workflower-agent` project exist in mode YAML instructions | T26-07 | ✅ Yes | [ ] | `grep -q "sdd-workflower-agent" modes/sdd-workflower.yaml \| wc -l \| awk '{exit ($1>2)}' && echo pass` (Only mode package self-references remain) |
+| Project-neutral statement updated in `modes/sdd-workflower.yaml` | T26-06 | ✅ Yes | [x] | `grep -q "You are Bob, an expert spec-driven development (SDD) orchestrator for software development projects" modes/sdd-workflower.yaml && echo pass` |
+| No active constraints limiting Bob to `sdd-workflower-agent` project exist in mode YAML instructions | T26-07 | ✅ Yes | [x] | `grep -q "sdd-workflower-agent" modes/sdd-workflower.yaml \| wc -l \| awk '{exit ($1>2)}' && echo pass` (Only mode package self-references remain) |
 | Instructions do not contain hard-coded assumptions of target repository layouts or programming languages | T26-07 | ✅ Yes | [ ] | `grep -qi "assum.*language\|assum.*layout" modes/sdd-workflower.yaml \| wc -l \| awk '{exit ($1==0)}' && echo pass` |
 
 ### Goal 3 — Update Repository Status and Version Information
