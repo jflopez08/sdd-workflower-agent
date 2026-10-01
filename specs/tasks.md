@@ -55,7 +55,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T26-12 | Skill Inventory & Evidence Verification | D | — | [x] |
 | T26-13 | Remove absent skills and update pipelines in architecture doc | D | T26-12 | [x] |
 | T26-14 | Clarify `docs/ARCHITECTURE.md` maintenance rule in specs | D | T26-12 | [x] |
-| T26-15 | Conduct whole-file comparison of custom modes | E | — | [ ] |
+| T26-15 | Conduct whole-file comparison of custom modes | E | — | [x] |
 | T26-16 | Extract non-SRE workflow patterns from reference | E | T26-15 | [ ] |
 | T26-17 | Add structured SDD workflow definitions to mode YAML | E | T26-16 | [ ] |
 | T26-18 | Inventory rules across mode YAML and specs | F | T26-17 | [ ] |
