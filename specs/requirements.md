@@ -1,8 +1,9 @@
-# SDD Workflow Skills — Requirements
+# sdd-workflower Agent for Bob — Requirements
 
 ## Problem Statement
 
-The `sdd-workflower-agent` repository ships a suite of Bob skills (SKILL.md files) that guide
+The `sdd-workflower-agent` repository ships the **sdd-workflower agent for Bob** — a coherent
+bundle of a custom mode, a skills collection, and agent personas for subagents — that guides
 spec-driven development workflows. Phase 1 addressed metadata completeness and version
 synchronization. Phase 2 addresses two new problems:
 

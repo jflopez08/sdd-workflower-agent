@@ -45,7 +45,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T26-02 | Record DEC-044 (Repository Identity decision) | A | — | [x] |
 | T26-03 | Update `README.md` with standardized identity statement | A | T26-01, T26-02 | [x] |
 | T26-04 | Update installation files with identity terminology | A | T26-01, T26-02 | [x] |
-| T26-05 | Specification Terminology Standardization | A | T26-01, T26-02 | [ ] |
+| T26-05 | Specification Terminology Standardization | A | T26-01, T26-02 | [x] |
 | T26-06 | Mode Scope & Assumption Audit | B | — | [ ] |
 | T26-07 | Generalize identity statement in mode YAML | B | T26-06 | [ ] |
 | T26-08 | Generalize target-project assumptions in mode YAML | B | T26-06 | [ ] |

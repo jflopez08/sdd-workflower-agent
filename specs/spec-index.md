@@ -1,7 +1,8 @@
-# SDD Workflow Skills — Specification Index
+# sdd-workflower Agent for Bob — Specification Index
 
 This document is the top-level index of implemented and planned capability areas for the
-sdd-workflower agent for Bob.
+**sdd-workflower agent for Bob** — a coherent bundle of a custom mode, a skills collection,
+and agent personas for subagents.
 
 It provides a durable map between:
 - project goals in [`requirements.md`](requirements.md)
@@ -441,3 +442,4 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 - **v4.0** (Phase 25, T25-12): Updated SPEC-023 description and detail notes to reference
   `agent_personas/` directory following the rename decision DEC-042.
 - **v4.1** (Phase 26 baseline): Promoted SPEC-130–SPEC-135 (Phase 25 deliverables) to `Implemented`. Added SPEC-136–SPEC-141 (Phase 26 deliverables) as `Planned`.
+- **v4.2** (Phase 26, T26-05): Updated document title and introductory description to canonical "sdd-workflower agent for Bob" bundle identity (DEC-044).

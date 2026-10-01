@@ -1,4 +1,4 @@
-# SDD Workflow Skills — Project Constitution
+# sdd-workflower Agent for Bob — Project Constitution
 
 **Version:** 1.6 (Phase 26)
 **Applies to:** All contributors, agents, and automated tooling working in this repository.
