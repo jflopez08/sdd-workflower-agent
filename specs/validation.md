@@ -85,8 +85,8 @@
 | `release-run` removed from `install.sh` `SKILL_DIRS` | T25-45 | ✅ Yes | [ ] | `grep -v "release-run" install.sh \| grep -q "SKILL_DIRS" && echo pass` |
 | SPEC-008 in `specs/spec-index.md` shows status Removed | T25-49 | ✅ Yes | [ ] | `grep "SPEC-008" specs/spec-index.md \| grep -q "Removed" && echo pass` |
 | SPEC-011 in `specs/spec-index.md` shows status Removed | T25-49 | ✅ Yes | [ ] | `grep "SPEC-011" specs/spec-index.md \| grep -q "Removed" && echo pass` |
-| `bash scripts/ci-lint.sh` passes after removal | T25-52 | ✅ Yes | [ ] | `bash scripts/ci-lint.sh` |
-| `bash scripts/ci-validate.sh` passes after removal | T25-52 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh` |
+| `bash scripts/ci-lint.sh` passes after removal | T25-52 | ✅ Yes | [x] | `bash scripts/ci-lint.sh` |
+| `bash scripts/ci-validate.sh` passes after removal | T25-52 | ✅ Yes | [x] | `bash scripts/ci-validate.sh` |
 
 ### Phase Governance
 
