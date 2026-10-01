@@ -205,7 +205,7 @@ bash install.sh
 ### Skills (`~/.bob/skills/`)
 
 Each skill corresponds to a subdirectory under `skills/` in the repository
-(e.g. `skills/task-run/SKILL.md`).
+(e.g. `skills/task-implement/SKILL.md`).
 
 | Skill                  | Description                                                              |
 |------------------------|--------------------------------------------------------------------------|
@@ -215,7 +215,6 @@ Each skill corresponds to a subdirectory under `skills/` in the repository
 | `quick-commit`         | Commit and push miscellaneous changes directly to main                   |
 | `release-prepare`      | Analyze git log, propose version bump, and write release notes           |
 | `release-publish`      | Tag the repo, run sync script, create GitHub release                     |
-| `release-run`          | Orchestrate full prepare → review → publish pipeline end-to-end          |
 | `rust-qa`              | Rust code quality: `cargo test`, `clippy`, `rustfmt`, and `cargo audit`  |
 | `sdd-docs`             | Create and maintain spec-driven development documents                    |
 | `sdd-plan-next-phase`  | Draft the next phase section in `specs/plan.md` from current exit status  |
@@ -225,8 +224,7 @@ Each skill corresponds to a subdirectory under `skills/` in the repository
 | `sdd-validate`         | Validate `specs/` documents against structural rules in `constitution.md` |
 | `task-commit`          | Commit and push a completed `tasks.md` task, open a PR                   |
 | `task-implement`       | Implement a task from `tasks.md` step by step                            |
-| `task-merge`           | Review and merge a PR created by `task-run` or `task-commit`             |
-| `task-run`             | Run a full task end-to-end: implement → verify → commit → PR             |
+| `task-merge`           | Review and merge a PR created by `task-commit`                           |
 | `task-verify`          | Verify and test that a completed task is working correctly                |
 
 ### Agents (`~/.bob/agents/`)
@@ -265,10 +263,10 @@ To remove all installed skills and agents:
 ```bash
 # Remove all sdd-workflower-agent skills
 for skill in git-workflows go-qa python-qa quick-commit \
-             release-prepare release-publish release-run \
+             release-prepare release-publish \
              rust-qa sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-rotate-phase \
              sdd-status sdd-validate \
-             task-commit task-implement task-merge task-run task-verify; do
+             task-commit task-implement task-merge task-verify; do
   rm -rf "${HOME}/.bob/skills/${skill}"
   echo "Removed: ${skill}"
 done
@@ -283,10 +281,10 @@ done
 ```powershell
 $skills = @(
     "git-workflows", "go-qa", "python-qa", "quick-commit",
-    "release-prepare", "release-publish", "release-run",
+    "release-prepare", "release-publish",
     "rust-qa", "sdd-docs", "sdd-plan-next-phase", "sdd-populate-tasks", "sdd-rotate-phase",
     "sdd-status", "sdd-validate",
-    "task-commit", "task-implement", "task-merge", "task-run", "task-verify"
+    "task-commit", "task-implement", "task-merge", "task-verify"
 )
 foreach ($skill in $skills) {
     $path = Join-Path $HOME ".bob\skills\$skill"

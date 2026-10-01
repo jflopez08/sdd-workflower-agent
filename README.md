@@ -28,7 +28,6 @@ A curated set of Bob skills for spec-driven development (SDD) — from project i
 | [`task-verify`](skills/task-verify/SKILL.md) | "verify T-01", "run tests for task" | Run task verification block + full test suite |
 | [`task-commit`](skills/task-commit/SKILL.md) | "commit the task", "push and open PR" | Stage, conventional commit, push, open PR |
 | [`task-merge`](skills/task-merge/SKILL.md) | "merge the PR", "review and merge" | Code review across 5 dimensions, rebase merge |
-| [`task-run`](skills/task-run/SKILL.md) | "run task T-01 end to end" | Orchestrates implement → verify → confirm → commit + PR |
 
 ### Core SDD Cycle — Release
 
@@ -36,7 +35,6 @@ A curated set of Bob skills for spec-driven development (SDD) — from project i
 |-------|---------|---------|
 | [`release-prepare`](skills/release-prepare/SKILL.md) | "prepare a release", "draft release notes" | Analyze git log, propose version bump, write `release-notes/RELEASE_NOTES.md` |
 | [`release-publish`](skills/release-publish/SKILL.md) | `/release-publish v1.9.0` | Run `build-release.sh` or manual pipeline: tag → build → package → GitHub release → cleanup |
-| [`release-run`](skills/release-run/SKILL.md) | `/release-run` | Full end-to-end: prepare → review pause → publish |
 
 ### Complementary — Version Control
 
@@ -59,7 +57,7 @@ The repository provides custom Bob modes located in `modes/`:
 
 | Mode | File | Purpose |
 |------|------|---------|
-| **`sdd-workflower`** | [`modes/sdd-workflower.yaml`](modes/sdd-workflower.yaml) | Expert SDD orchestrator covering the entire lifecycle: specification setup, task execution pipelines (`task-run`), QA validation, phase rotation, and release automation (`release-run`) with mandatory confirmation gates. |
+| **`sdd-workflower`** | [`modes/sdd-workflower.yaml`](modes/sdd-workflower.yaml) | Expert SDD orchestrator covering the entire lifecycle: specification setup, task execution pipelines, QA validation, phase rotation, and release automation with mandatory confirmation gates. |
 
 ## Project Layout Conventions
 
@@ -95,10 +93,8 @@ These skills enforce a canonical project layout. See `specs/` for full documenta
 │   ├── task-verify/
 │   ├── task-commit/
 │   ├── task-merge/
-│   ├── task-run/
 │   ├── release-prepare/
 │   ├── release-publish/
-│   ├── release-run/
 │   ├── git-workflows/
 │   ├── go-qa/
 │   ├── python-qa/
