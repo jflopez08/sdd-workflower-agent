@@ -3017,3 +3017,87 @@ skill trigger phrases.
   status `Removed` (T25-49).
 - The `CHANGELOG.md` migration note for Phase 25 documents the deprecation and migration path.
 - All four Goal 6 coverage gates in `specs/validation.md` must pass before T25-44 executes.
+
+---
+
+## DEC-044: Repository identity standardization — "sdd-workflower agent for Bob"
+
+- **Date:** Phase 26
+- **Status:** Accepted
+- **Scope:** Repository Identity / Terminology
+- **Related Docs:** [`plan.md §Phase 26 Workstream A`](plan.md), [`tasks.md T26-01–T26-05`](tasks.md), [`audit-t26-01.md`](audit-t26-01.md), [`spec-index.md SPEC-136`](spec-index.md)
+
+### Context
+
+Following the Phase 25 repository rename (`sdd-workflow` → `sdd-workflower-agent`, DEC-041) and the
+introduction of the `sdd-workflower` agent mode, the repository contains three distinct layers:
+
+1. **Custom mode** — `modes/sdd-workflower.yaml` — the Bob mode definition that activates SDD
+   orchestration behaviours.
+2. **Skills collection** — `skills/` — twenty-plus SKILL.md files that Bob loads on demand.
+3. **Agent personas** — `agent_personas/` — declarative YAML persona specs for subagents.
+
+Despite this three-layer structure, active files and documentation inconsistently describe the
+repository as a "skill set", an "isolated mode", a "workflow library", or a mixture of the above.
+The T26-01 audit confirmed that all 168 active-file occurrences of the identity string are
+technically correct (`sdd-workflower`, `sdd-workflower-agent`) but that descriptive prose does not
+consistently communicate the full bundle identity.
+
+A single, precise identity statement is needed to anchor all downstream terminology work (T26-03
+through T26-05) and to give readers a consistent mental model when installing, configuring, or
+extending the repository.
+
+### Decision
+
+Standardize the repository identity across all active files as:
+
+> **"the sdd-workflower agent for Bob"** — a coherent bundle of a custom mode, a skills
+> collection, and agent personas for subagents.
+
+The three sub-components are always listed in this order (mode → skills → personas) and always
+described in project-neutral terms. No file shall introduce a competing characterization (e.g.,
+"skill set only", "isolated mode", "workflow library") unless it is a historical snapshot or
+explicitly cited as a prior name.
+
+Scope of the standardization:
+
+| Layer | Canonical description |
+|-------|-----------------------|
+| Whole repository | "the sdd-workflower agent for Bob" |
+| Mode component | "custom mode (`modes/sdd-workflower.yaml`)" |
+| Skills component | "skills collection (`skills/`)" |
+| Personas component | "agent personas for subagents (`agent_personas/`)" |
+
+Files to be updated by downstream tasks: `README.md` (T26-03), `docs/INSTALL.md`, `install.sh`,
+`install.ps1`, `skills/release-publish/references/install-script-guide.md` (T26-04),
+`specs/spec-index.md`, `specs/requirements.md`, `CHANGELOG.md`, `docs/ARCHITECTURE.md`,
+`release-notes/RELEASE_NOTES.md`, and referenced skill companion docs (T26-05).
+
+Historical occurrences of `sdd-workflow` inside DEC-041 decision text are intentionally preserved
+as accurate records of the prior repository name and are not subject to this decision.
+
+### Alternatives Considered
+
+1. **Describe the repository as "a skill set"** — Rejected. This omits the custom mode and agent
+   personas, which are first-class deliverables. Users who only look at `skills/` will
+   misunderstand the scope and miss the full installation.
+2. **Describe the repository as "a custom Bob mode"** — Rejected. This omits the skills collection
+   and agent personas, causing confusion about what `install.sh` actually deploys.
+3. **Use the GitHub repository name (`sdd-workflower-agent`) as the primary identity** — Rejected.
+   The GitHub name is a technical identifier; the human-readable description "sdd-workflower agent
+   for Bob" is friendlier and matches the mode's display name and purpose.
+4. **Allow each document to describe the repository independently** — Rejected. Inconsistency across
+   active files (confirmed by T26-01 audit) is the root cause of the alignment workstream; leaving
+   each author to choose their own description perpetuates the problem.
+
+### Consequences
+
+- All active non-frozen files updated by T26-03 through T26-05 must comply with the canonical
+  description above. Non-compliance is a gate failure for T26-24 (repository-wide consistency check).
+- The `README.md` introduction becomes the canonical "source of truth" prose for the identity
+  statement; other files may paraphrase but must not contradict it.
+- `specs/spec-index.md` SPEC-136 references this decision as the authority for identity alignment.
+- Frozen phase snapshots under `specs/phases/` are exempt; they retain whatever language was
+  current at the time they were written.
+- The validation gate `grep -q "DEC-044" specs/decisions.md && echo pass` (see `specs/validation.md`)
+  must pass as part of T26-24 and T26-25.

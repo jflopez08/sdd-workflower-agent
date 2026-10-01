@@ -42,7 +42,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
 | T26-01 | Audit active files for `sdd-workflow` legacy names | A | — | [x] |
-| T26-02 | Record DEC-044 (Repository Identity decision) | A | — | [ ] |
+| T26-02 | Record DEC-044 (Repository Identity decision) | A | — | [x] |
 | T26-03 | Update `README.md` with standardized identity statement | A | T26-01, T26-02 | [ ] |
 | T26-04 | Update installation files with identity terminology | A | T26-01, T26-02 | [ ] |
 | T26-05 | Specification Terminology Standardization | A | T26-01, T26-02 | [ ] |
