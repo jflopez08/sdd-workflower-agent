@@ -8,7 +8,7 @@
 #     https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 #
 #   # Install a specific version
-#   VERSION=v1.2.0 bash install.sh
+#   VERSION=v1.20.0 bash install.sh
 #
 # Environment variables (export before piping to bash):
 #   GH_TOKEN     — personal access token for SAML-protected GHE (required)

@@ -7,7 +7,7 @@
 #     https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
 #
 #   # Install a specific version
-#   $env:VERSION = "v1.2.0"; .\install.ps1
+#   $env:VERSION = "v1.20.0"; .\install.ps1
 #
 # Environment variables (set before running):
 #   GH_TOKEN     — personal access token for SAML-protected GHE (required)

@@ -125,7 +125,7 @@ This installs into:
 ```bash
 # Inline version pin — no separate export needed
 GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
-  VERSION=v1.2.0 \
+  VERSION=v1.20.0 \
   curl -fsSL -H "Authorization: token $GH_TOKEN" \
   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 ```
@@ -135,14 +135,14 @@ Or download and run directly:
 ```bash
 curl -fsSL -H "Authorization: token $GH_TOKEN" \
   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh -o install.sh
-VERSION=v1.2.0 bash install.sh
+VERSION=v1.20.0 bash install.sh
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
 $env:GH_TOKEN = op read "op://Tools/GHES-PAT/credential"
-$env:VERSION  = "v1.2.0"
+$env:VERSION  = "v1.20.0"
 $headers      = @{ Authorization = "token $env:GH_TOKEN" }
 
 irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
@@ -248,7 +248,7 @@ GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
 
 # Upgrade to a specific version
 GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
-  VERSION=v1.3.0 \
+  VERSION=v1.20.0 \
   curl -fsSL -H "Authorization: token $GH_TOKEN" \
   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 ```
@@ -315,7 +315,7 @@ The installer queries the GitHub API to find the latest tag. Set `VERSION` expli
 workaround:
 
 ```bash
-VERSION=v1.2.0 bash install.sh
+VERSION=v1.20.0 bash install.sh
 ```
 
 **Permission denied**
@@ -350,7 +350,7 @@ Then retry the install command.
 | Variable          | Platform   | Default           | Description                                        |
 |-------------------|------------|-------------------|----------------------------------------------------|
 | `GH_TOKEN`        | Both       | _(required)_      | Personal access token for `github.ibm.com`         |
-| `VERSION`         | Both       | latest release    | Release tag to install (e.g. `v1.2.0`)             |
+| `VERSION`         | Both       | latest release    | Release tag to install (e.g. `v1.20.0`)            |
 | `SKILLS_DIR`      | bash       | `~/.bob/skills`   | Skills install directory                            |
 | `AGENTS_DIR`      | bash       | `~/.bob/agents`   | Agents install directory                            |
 | `GH_HOST`         | Both       | `github.ibm.com`  | GitHub host (use `github.com` for public GitHub)    |
