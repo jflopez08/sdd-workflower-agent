@@ -135,7 +135,7 @@ Order the planned tasks according to their dependencies, beginning with the task
 
 - **DO NOT IMPLEMENT THESE CHANGES.**
 - **ONLY UPDATE @specs/plan.md and any other files within @specs/ that require corresponding updates.**
-- Do not rename the rep[118;1:3uository.
+- Do not rename the repository.
 - Do not rename or move directories.
 - Do not modify @docs, @scripts, installation scripts, skills, agent personas, modes, or implementation files.
 - Do not create @docs/ARCHITECTURE.md during this planning phase.
