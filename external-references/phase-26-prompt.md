@@ -3,6 +3,7 @@
 Plan **Phase 26**, targeting Git tag **1.20.0**, by updating only:
 
 - `@specs/plan.md`
+- `@specs/constitution.md`
 - Any other files within `@specs/` that must be updated to remain consistent with the plan
 
 This request is for **planning only**. Do not implement any of the changes described below.
@@ -32,6 +33,7 @@ Verify rather than assume:
 - Whether a root-level `rules/` directory already exists
 - Whether `@modes/sdd-workflower.yaml` currently references external rule files
 - Whether the target mode schema supports rule-file references and a tool-groups list
+- Whether the current mode incorrectly limits Bob to the `sdd-workflower-agent` project or another specific technology stack
 - The exact tool-group syntax used by `@external-references/custom_modes.yaml`
 
 Record all assumptions, uncertainties, and repository-state discrepancies in the plan. Do not silently convert assumptions into implementation requirements.
@@ -67,7 +69,52 @@ Identify:
 
 The plan must ensure that references to the repository do not incorrectly present it as only a mode, only a skill collection, or an unrelated workflow system.
 
-#### 2. Update Repository Status and Version Information
+#### 2. Generalize the SDD Workflower Agent Scope
+
+Plan an update to the identity statement in `@modes/sdd-workflower.yaml`.
+
+The current statement:
+
+> You are Bob, an expert spec-driven development (SDD) orchestrator for the sdd-workflower-agent project.
+
+incorrectly limits the agent to work performed on the `sdd-workflower-agent` repository.
+
+Plan to replace it with this project-neutral statement:
+
+> You are Bob, an expert spec-driven development (SDD) orchestrator for software development projects.
+
+The updated statement and the rest of the mode definition must make clear that:
+
+- Bob can be used with any coding or software development project.
+- Bob is not limited to the `sdd-workflower-agent` project or repository.
+- Bob must derive project-specific context from the active repository, its specifications, its documentation, and the instructions provided for the current task.
+- Bob must not assume a particular programming language, framework, architecture, platform, repository layout, deployment model, build system, test system, package manager, or software-development domain.
+- Bob must preserve the spec-driven development role and orchestration responsibilities defined by the mode.
+- References to the sdd-workflower agent may remain where they describe the mode package itself, its distribution, its implementation, or its documentation.
+- References that incorrectly constrain Bob's operating scope to the `sdd-workflower-agent` repository must be generalized.
+- Project-neutral wording must not weaken existing workflow requirements, specification gates, validation requirements, or orchestration responsibilities.
+
+Inspect the complete contents of `@modes/sdd-workflower.yaml` for other statements that explicitly or implicitly restrict Bob to:
+
+- The `sdd-workflower-agent` repository
+- A particular repository structure
+- A particular programming language or framework
+- A particular architecture or platform
+- A particular build, test, packaging, or deployment system
+- A particular software-development domain
+- Repository-specific paths presented as universal requirements
+- Project-specific terminology that should instead be derived from the active project
+
+Classify each discovered reference as one of the following:
+
+- **Mode-package-specific:** It describes the sdd-workflower mode package itself and may remain project-specific.
+- **Target-project-specific:** It describes the software project on which Bob is operating and must be generalized or dynamically derived.
+- **Example-specific:** It is clearly identified as an example and may remain if it does not imply a universal constraint.
+- **Ambiguous:** Its intended scope cannot be established without additional repository evidence and must be recorded as a planning question.
+
+Do not replace valid references to the mode package merely because they contain `sdd-workflower`. The goal is to generalize the projects on which Bob can operate, not to remove the identity or name of the sdd-workflower mode.
+
+#### 3. Update Repository Status and Version Information
 
 Plan the future update of `README.md` so that it accurately reflects:
 
@@ -99,7 +146,7 @@ The plan must distinguish between:
 
 Do not create the Git tag or perform release operations during this planning phase.
 
-#### 3. Reconcile Architecture Documentation with Existing Skills
+#### 4. Reconcile Architecture Documentation with Existing Skills
 
 Plan a complete comparison between:
 
@@ -131,7 +178,7 @@ As part of this work, inspect `@specs/constitution.md` for an explicit maintenan
 - Ensure the planned rule requires `@docs/ARCHITECTURE.md` to be reviewed and updated whenever skills are added, removed, renamed, moved, consolidated, or replaced, or when their architectural responsibilities change.
 - Ensure the planned rule requires references to absent skills to be removed or updated only after verifying whether those skills were renamed, moved, consolidated, generated, aliased, or replaced.
 
-#### 4. Analyze the External Mode Reference and Enhance the SDD Workflower Mode
+#### 5. Analyze the External Mode Reference and Enhance the SDD Workflower Mode
 
 Plan a detailed, whole-file comparison of:
 
@@ -146,6 +193,7 @@ The analysis must:
 - Avoid importing SRE-specific responsibilities, incident-response behavior, production-operations assumptions, reliability ownership, observability duties, on-call processes, or infrastructure-management language
 - Focus especially on the level of detail, structure, clarity, sequencing, and completeness used to describe workflow sections
 - Preserve the identity and responsibilities of the sdd-workflower agent
+- Preserve Bob's general applicability to any coding or software development project
 - Avoid copying external-reference content mechanically when it is not applicable
 - Treat `@external-references/custom_modes.yaml` as a reference for patterns and insights, not as an implementation source of truth
 - Identify schema constraints and compatibility concerns before planning structural changes
@@ -168,7 +216,7 @@ Based on the comparison, plan future enhancements to `@modes/sdd-workflower.yaml
 
 The plan must specify how the future implementation will preserve valid existing behavior while incorporating applicable improvements.
 
-#### 5. Extract, Categorize, and Format Specific and Actionable Rules
+#### 6. Extract, Categorize, and Format Specific and Actionable Rules
 
 Plan the future creation or update of a root-level directory:
 
@@ -252,8 +300,91 @@ Every rule file must use exactly this structural format:
 - Rule #1
 - Rule #2
 - Rule #3
+```
 
-#### 6. Add the Required Tool-Groups List
+Apply the format as follows:
+
+- The file must begin with exactly one level-one Markdown heading.
+- The heading must contain the human-readable name of the file's topic.
+- The heading must correspond to the filename.
+- Every rule must appear as an unordered Markdown list item beginning with `- `.
+- Each list item must contain one specific and actionable rule.
+- Do not add introductory paragraphs before the heading.
+- Do not add descriptive paragraphs between rules.
+- Do not use tables.
+- Do not use multiple heading levels to create subsections within a rule file.
+- Do not use nested lists unless the active Bob rules format explicitly supports them and they are necessary to make a rule actionable.
+- Do not add general commentary, rationale, examples, or implementation notes unless they are part of a concrete rule and are necessary to make that rule unambiguous.
+- Do not include placeholder text such as `Rule #1` in implemented files. Replace every placeholder with an actual rule.
+- Keep each rule focused on one behavior or constraint.
+
+For example, the planned content structure for `@rules/testing.md` should be:
+
+```markdown
+# Testing
+- Run the tests affected by a code change before marking the implementation task complete.
+- Add or update regression tests when a change corrects a reproducible defect.
+- Do not mark a validation task complete when its required test command fails.
+```
+
+The example illustrates the required structure only. The implementation must derive the actual rules from repository evidence rather than automatically copying these example rules.
+
+##### Rule Categorization and Conflict Handling
+
+The plan must define:
+
+- The responsibility and scope of each proposed rule file
+- The repository evidence supporting every extracted or implied rule
+- Criteria for assigning a rule to a topic
+- Criteria for deciding whether a rule belongs in `critical.md`
+- How rules relevant to multiple topics will be assigned to one primary file
+- How unnecessary duplication across rule files will be avoided
+- How conflicts between rules will be identified and resolved
+- Rule precedence, especially for critical rules
+- How `@modes/sdd-workflower.yaml` will reference or load the rule files
+- Which instructions must remain inline because they are mode-specific
+- How to avoid weakening mandatory behavior during extraction
+- How to remove duplication without losing essential context
+- How rule references will be validated
+- How skills, personas, and subagents may consume the rules, if supported
+- Compatibility behavior if external rule loading is not supported by the mode schema
+
+When the same requirement appears in multiple locations, the plan must identify a single authoritative rule and update future references to avoid maintaining conflicting copies.
+
+A rule must be placed in `critical.md` only when violating it would:
+
+- Break a mandatory workflow invariant
+- Violate a non-negotiable repository constraint
+- Permit an explicitly prohibited action
+- Bypass a required safety, validation, or completion gate
+- Cause the mode to operate outside its defined responsibilities
+
+Do not place ordinary preferences or topic-specific practices in `critical.md` merely to emphasize them.
+
+##### Rule Validation
+
+The plan must require future validation proving that:
+
+- Every file under `@rules/` has exactly one level-one heading.
+- Every rule is represented as a top-level unordered Markdown list item.
+- The heading corresponds to the file's topic and filename.
+- Every rule is specific and actionable.
+- Each rule describes an observable action, prohibition, condition, or result.
+- No rule depends on vague or undefined language.
+- No rule combines unrelated requirements.
+- Rules are organized by topic.
+- No rule file serves as an uncategorized miscellaneous collection.
+- Rules are not unnecessarily duplicated across files.
+- Mandatory instructions retain their original strength after extraction.
+- Implied rules are supported by concrete repository evidence.
+- Mode-specific workflow instructions remain inline when extraction would remove required context.
+- `@modes/sdd-workflower.yaml` references every applicable rule file using valid paths and supported syntax.
+- No rule file is orphaned, empty, or referenced through a stale path.
+- Markdown linting and any Bob-specific rule validation succeed.
+
+Do not create the `rules/` directory or any rule files during this planning phase.
+
+#### 7. Add the Required Tool-Groups List
 
 Plan an update to the end of `@modes/sdd-workflower.yaml` that provides a tool-groups list using the same applicable structure demonstrated by `@external-references/custom_modes.yaml`.
 
@@ -283,7 +414,7 @@ The plan must require verification of:
 
 The plan must use the external file as a structural reference while avoiding unrelated SRE-specific content.
 
-#### 7. Preserve Specification, Documentation, and Configuration Consistency
+#### 8. Preserve Specification, Documentation, and Configuration Consistency
 
 Plan a repository-wide consistency pass covering:
 
@@ -306,6 +437,8 @@ The consistency plan must verify:
 
 - Repository naming
 - The description of the sdd-workflower agent and its components
+- The distinction between the sdd-workflower mode package and Bob's target software project
+- Bob's project-neutral operating scope
 - Current status and version
 - Skill inventory
 - Mode-to-skill relationships
@@ -324,6 +457,10 @@ References to these locations describe future implementation work only. Do not m
 Before defining the final task sequence, plan repository-wide searches for:
 
 - `sdd-workflower`
+- `sdd-workflower-agent`
+- The exact phrase `for the sdd-workflower-agent project`
+- Statements that define Bob's operating scope
+- Hard-coded language, framework, architecture, build, test, packaging, or deployment assumptions
 - Historical or alternative repository names discovered during inspection
 - Existing repository-purpose descriptions
 - Current and obsolete version strings
@@ -382,19 +519,20 @@ The sequence should generally follow this dependency model:
 1. Inspect repository conventions, existing Phase 26 planning state, and prior-phase dependencies.
 2. Inventory relevant files, current version references, skills, personas, modes, rules, and documentation.
 3. Establish the authoritative repository identity, terminology, current status, and intended `1.20.0` release wording.
-4. Compare the skill inventory with `@docs/ARCHITECTURE.md` and classify stale references.
-5. Analyze the complete `@modes/sdd-workflower.yaml` and `@external-references/custom_modes.yaml` files.
-6. Separate applicable workflow-description insights from excluded SRE-specific content.
-7. Define the intended enhanced mode structure.
-8. Inventory and classify explicit and implied rules.
-9. Define the `@rules/` structure, file responsibilities, precedence, and mode integration.
-10. Define the required tool-groups list and validate its expected schema.
-11. Plan mode and rule changes before dependent documentation updates.
-12. Plan updates to `README.md`, `@docs/`, and applicable specifications after the intended architecture is established.
-13. Plan repository-wide validation, stale-reference checks, schema checks, and workflow regression tests.
-14. Plan version and release-readiness updates for Git tag `1.20.0`.
-15. Place cleanup of obsolete wording, duplicated inline rules, and stale references last.
-16. Require validation before any destructive removal or release operation.
+4. Distinguish the sdd-workflower mode package from the target project and identify project-specific assumptions in the mode.
+5. Compare the skill inventory with `@docs/ARCHITECTURE.md` and classify stale references.
+6. Analyze the complete `@modes/sdd-workflower.yaml` and `@external-references/custom_modes.yaml` files.
+7. Separate applicable workflow-description insights from excluded SRE-specific content.
+8. Define the intended enhanced mode structure.
+9. Inventory and classify explicit and implied rules.
+10. Define the `@rules/` structure, file responsibilities, precedence, and mode integration.
+11. Define the required tool-groups list and validate its expected schema.
+12. Plan mode and rule changes before dependent documentation updates.
+13. Plan updates to `README.md`, `@docs/`, and applicable specifications after the intended architecture is established.
+14. Plan repository-wide validation, stale-reference checks, schema checks, and workflow regression tests.
+15. Plan version and release-readiness updates for Git tag `1.20.0`.
+16. Place cleanup of obsolete wording, duplicated inline rules, and stale references last.
+17. Require validation before any destructive removal or release operation.
 
 For every task, identify:
 
@@ -452,6 +590,8 @@ List the artifacts that a future implementation should create or update, includi
 - Updated `@docs/` files
 - Corrected `@docs/ARCHITECTURE.md`
 - Enhanced `@modes/sdd-workflower.yaml`
+- Project-neutral identity and operating-scope wording for Bob
+- Updated `@specs/constitution.md` if its architecture maintenance rule is absent or insufficient
 - New categorized files under `@rules/`
 - Validation fixtures or tests
 - Updated release or version metadata
@@ -463,6 +603,10 @@ List the artifacts that a future implementation should create or update, includi
 Use objective, testable criteria. At minimum, plan criteria proving that:
 
 - The repository is consistently described as the sdd-workflower agent for Bob.
+- The mode identifies Bob as an expert spec-driven development orchestrator for software development projects.
+- The mode does not state or imply that Bob can operate only on the `sdd-workflower-agent` project.
+- Bob derives project-specific context from the active repository and task rather than assuming a language, framework, architecture, platform, repository layout, or toolchain.
+- Valid references to the sdd-workflower mode package remain intact.
 - The agent is accurately described as comprising an agent mode, skills, and personas for subagents.
 - `README.md` reflects the verified status and appropriate version.
 - Version references are consistent with the `1.20.0` release plan.
@@ -497,6 +641,10 @@ Include, where relevant:
 - Release-readiness checks for `1.20.0`
 - Confirmation that external reference files were not modified
 - Final confirmation that obsolete references were removed only after their status was verified
+- Search the entire mode for `sdd-workflower-agent` and classify each occurrence as mode-package-specific, target-project-specific, example-specific, or ambiguous
+- Review the resulting mode from the perspective of unrelated projects using different languages, frameworks, layouts, test systems, and deployment models
+- Validate that each rule file has one level-one heading followed only by top-level unordered list rules
+- Review every rule for specificity, actionability, objective verifiability, duplication, conflict, and repository evidence
 
 #### Documentation Updates
 
@@ -539,6 +687,10 @@ Address:
 - Premature presentation of `1.20.0` as released
 - Rollback or recovery if the enhanced mode fails validation
 - Risk of creating Git tag `1.20.0` before all acceptance gates pass
+- Over-generalizing the mode and weakening useful SDD responsibilities or workflow constraints
+- Retaining repository-specific wording that causes Bob to treat unrelated projects as the `sdd-workflower-agent` repository
+- Removing valid references to the sdd-workflower mode package while generalizing target-project language
+- Leaving hard-coded path, technology, or toolchain assumptions elsewhere in the mode
 
 #### Expected Affected Files or File Groups
 
@@ -585,11 +737,13 @@ The updated specification must provide:
 - A dependency-ordered task sequence
 - Traceability from every goal to tasks, deliverables, validation steps, and acceptance criteria
 - A repository identity and terminology alignment strategy
+- A project-neutral identity and operating-scope strategy for Bob
+- A constitution-check strategy that codifies a specific and actionable `@docs/ARCHITECTURE.md` maintenance rule when absent or insufficient
 - A version and release-status synchronization strategy
 - A verified skill-to-architecture reconciliation strategy
 - A whole-file mode comparison and enhancement strategy
 - Explicit criteria for excluding SRE-oriented content
-- A rule extraction, categorization, precedence, and integration strategy
+- A rule extraction, evidence, topic-based categorization, formatting, precedence, integration, and validation strategy
 - A plan for the complete tool-groups list
 - A list of expected implementation artifacts
 - A repository-wide cross-reference and impact-analysis strategy
@@ -610,10 +764,15 @@ The planning work is complete when:
 - The plan prevents `1.20.0` from being presented as released before validation and release completion.
 - The repository identity is consistently defined as the sdd-workflower agent for Bob.
 - The mode, skills, and personas-for-subagents composition is explicitly covered.
+- The planned mode describes Bob as an SDD orchestrator for software development projects and does not limit Bob to the `sdd-workflower-agent` repository.
+- The plan distinguishes valid mode-package references from target-project assumptions.
+- The plan checks `@specs/constitution.md` and avoids duplicating an equivalent architecture maintenance rule.
 - Skill references in `@docs/ARCHITECTURE.md` are planned for evidence-based reconciliation.
 - The comparison of both YAML files is explicitly whole-file and not sample-based.
 - Applicable workflow-description patterns are separated from excluded SRE content.
-- Rule extraction preserves meaning, priority, and enforceability.
+- Rule extraction preserves meaning, priority, context, and enforceability.
+- Every planned rule is specific, actionable, supported by repository evidence, and organized by topic.
+- Every rule file uses exactly one level-one heading followed by top-level unordered list items, with one independently actionable rule per item.
 - The expected `rules/` categories and integration mechanism are defined.
 - The tool-groups plan includes `read`, `edit`, `browser`, `execute`, `mcp`, `skill`, `todo`, `subtask`, `subagent`, and `mode`.
 - Schema, syntax, reference, documentation, and regression validation are planned.
@@ -633,6 +792,13 @@ The planning work is complete when:
 - Do not modify `@external-references/custom_modes.yaml`.
 - Treat `@external-references/custom_modes.yaml` as a read-only source of structural insights.
 - Do not copy SRE-oriented content into the planned mode enhancements.
+- Do not describe Bob as operating exclusively on the `sdd-workflower-agent` project.
+- Keep Bob's target-project scope general and applicable to any coding or software development project.
+- Do not remove valid references that describe the sdd-workflower mode package itself.
+- Do not weaken SDD workflows, specification gates, validation requirements, or orchestration responsibilities while generalizing the mode.
+- Check `@specs/constitution.md` before planning a new `@docs/ARCHITECTURE.md` maintenance rule, and do not duplicate an equivalent rule.
+- Do not plan vague, subjective, non-verifiable, unsupported, or duplicative rules.
+- Organize rules by topic and require exactly one level-one heading followed by top-level unordered list items in every rule file.
 - Do not perform repository or remote operations.
 - Do not create Git tag `1.20.0`.
 - Do not execute the planned migration.
