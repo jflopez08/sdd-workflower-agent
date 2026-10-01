@@ -64,7 +64,7 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| YAML is syntactically valid | T26-22 | ✅ Yes | [ ] | `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))" && echo pass` |
+| YAML is syntactically valid | T26-22 | ✅ Yes | [x] | `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))" && echo pass` |
 | Mode YAML contains all 10 required groups in a `groups:` array | T26-22 | ✅ Yes | [ ] | `python3 -c "import yaml; g=yaml.safe_load(open('modes/sdd-workflower.yaml'))['customModes'][0]['groups']; req=['read','edit','browser','execute','mcp','skill','todo','subtask','subagent','mode']; missing=[x for x in req if x not in g]; exit(len(missing))" && echo pass` |
 
 ### Goal 8 — Preserve Specification, Documentation, and Configuration Consistency

@@ -62,7 +62,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T26-19 | Create root `rules/` and extract topic-based rules | F | T26-18 | [x] |
 | T26-20 | Format rule files with strict formatting rules | F | T26-19 | [x] |
 | T26-21 | Integrate rule-reading instructions in mode YAML | F | T26-20 | [x] |
-| T26-22 | Verify Bob's custom mode schema permissions | T | — | [ ] |
+| T26-22 | Verify Bob's custom mode schema permissions | T | — | [x] |
 | T26-23 | Append complete 10 tool-groups list to mode YAML | T | T26-22 | [ ] |
 | T26-24 | Run repository-wide consistency and reference checks | T | T26-03, T26-04, T26-05, T26-07, T26-08, T26-10, T26-11, T26-13, T26-14, T26-17, T26-21, T26-23 | [ ] |
 | T26-25 | Run `ci-lint.sh` and `ci-validate.sh` validation checks | T | T26-24 | [ ] |
