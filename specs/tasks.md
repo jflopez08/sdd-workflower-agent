@@ -60,7 +60,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T26-17 | Add structured SDD workflow definitions to mode YAML | E | T26-16 | [x] |
 | T26-18 | Inventory rules across mode YAML and specs | F | T26-17 | [x] |
 | T26-19 | Create root `rules/` and extract topic-based rules | F | T26-18 | [x] |
-| T26-20 | Format rule files with strict formatting rules | F | T26-19 | [ ] |
+| T26-20 | Format rule files with strict formatting rules | F | T26-19 | [x] |
 | T26-21 | Integrate rule-reading instructions in mode YAML | F | T26-20 | [ ] |
 | T26-22 | Verify Bob's custom mode schema permissions | T | — | [ ] |
 | T26-23 | Append complete 10 tool-groups list to mode YAML | T | T26-22 | [ ] |

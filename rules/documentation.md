@@ -1,8 +1,5 @@
 # Documentation Rules
 
-Rules governing spec documents, architecture docs, PR bodies, review checklists, agent
-operational documentation, and knowledge capture.
-
 - `docs/ARCHITECTURE.md` must be kept fully synchronized with the actual skills, personas, modes, and folder layouts present in the active repository. (D-01)
 - Whenever skills are added, removed, renamed, moved, consolidated, or replaced, `docs/ARCHITECTURE.md` must be reviewed and updated. (D-02)
 - Every PR to `main` must reference the task ID (e.g. `T2-01`) in the PR description. (D-03)

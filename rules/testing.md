@@ -1,7 +1,5 @@
 # Testing Rules
 
-Rules for script validation, YAML validity, regression prevention, and CI gates.
-
 - Every script in `scripts/` must have `--dry-run` mode verified to make no file changes before merging. (T-01)
 - Every script must be validated for idempotency: running twice produces no second change. (T-02)
 - Every script must be tested against a SKILL.md with an unquoted `version:` value as an edge case. (T-03)

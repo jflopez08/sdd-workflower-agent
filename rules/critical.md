@@ -1,9 +1,6 @@
 # Critical Rules
 
-Rules in this file override all topic-file rules on conflict. When any rule in
-`code-style.md`, `testing.md`, or `documentation.md` contradicts a rule listed here,
-the rule here takes precedence.
-
+- Rules in this file override all topic-file rules on conflict: when any rule in code-style.md, testing.md, or documentation.md contradicts a rule listed here, the rule in critical.md takes precedence. (C-00)
 - Never commit directly to `main` without a PR unless the user explicitly approves a direct push. (C-01)
 - Never force-push. If `git push` fails due to non-fast-forward, stop and report to the user. (C-02)
 - Gate every irreversible or destructive action behind explicit user confirmation (`ask_followup_question`) before proceeding. (C-03)

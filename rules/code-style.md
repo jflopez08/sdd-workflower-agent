@@ -1,8 +1,5 @@
 # Code Style Rules
 
-Coding conventions covering YAML frontmatter, shell scripts, markdown formatting, and
-version / naming conventions.
-
 - SKILL.md frontmatter must contain all required fields in order: `name`, `description`, `metadata` (with `author`, `version`, `display_name`, `short_description`, `iconName`, `example_prompts`). (S-01)
 - `name` field: kebab-case; must match the containing directory name exactly. (S-02)
 - `metadata.author` must always be `"Product Excellence Office"`. (S-03)
