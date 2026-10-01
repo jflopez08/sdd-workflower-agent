@@ -88,7 +88,7 @@ If you need to push directly to an advisory-warned branch and have already confi
    This bypasses the skill's advisory prompt but not the remote's protection rules.
 
 4. **Recurring bypass need** — if your team regularly commits directly to `main` and the prompt
-   is disruptive, consider adjusting your workflow to use `task-commit` / `task-run` for
+   is disruptive, consider adjusting your workflow to use `task-commit` / the `sdd-workflower` mode for
    structured work and reserving `quick-commit` for feature branches.
 
 ---
@@ -103,7 +103,7 @@ confirmation step rather than blocking the workflow. Recommended approach:
 - Leave remote branch protection **disabled** or use a lightweight "require signed commits" rule.
 - Respond **yes** to the advisory when pushing small fixes, version bumps, or documentation
   updates directly.
-- Use `quick-commit` freely on any branch; reserve `task-run` / `task-commit` for tracked
+- Use `quick-commit` freely on any branch; reserve the `sdd-workflower` mode / `task-commit` for tracked
   feature work.
 
 ### Medium Teams (3–10 Contributors)
@@ -113,7 +113,7 @@ Direct pushes to `main` should be rare. Recommended approach:
 - Enable branch protection requiring at least one PR approval.
 - Use `quick-commit` only on feature or fix branches; push to `main` only for emergency
   hotfixes with verbal team acknowledgement.
-- Use `task-run` for all tracked task work.
+- Use the `sdd-workflower` mode for all tracked task work.
 
 ### Large Teams (10+ Contributors)
 

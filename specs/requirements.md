@@ -35,9 +35,10 @@ synchronization. Phase 2 addresses two new problems:
    They need a clear metadata contract to follow and an automated version-sync mechanism so
    they do not have to manually update version fields in every SKILL.md on each release.
 
-3. **Automated release tooling** — The `release-prepare`, `release-publish`, and `release-run`
-   skills (and any CI/CD scripts) that produce new git tags. These need a reliable hook to
-   propagate the new version into all SKILL.md metadata blocks.
+3. **Automated release tooling** — The `release-prepare` and `release-publish` skills (and any
+   CI/CD scripts) that produce new git tags. These need a reliable hook to propagate the new
+   version into all SKILL.md metadata blocks. The end-to-end release pipeline is orchestrated
+   by the `sdd-workflower` mode.
 
 ## Goals
 
@@ -117,7 +118,7 @@ synchronization. Phase 2 addresses two new problems:
 
 ### Flow 2: Tag-triggered version update (Phase 1 — complete)
 
-1. A maintainer creates a new git tag (e.g. `v1.1.0`) via `release-publish` or `release-run`.
+1. A maintainer creates a new git tag (e.g. `v1.1.0`) via `release-publish` or the `sdd-workflower` mode release pipeline.
 2. The version-sync script reads the VERSION file (or the new tag) to determine the new version.
 3. The script updates `metadata.version` in every SKILL.md to the new version string.
 4. The updated files are staged and committed as part of the release commit.

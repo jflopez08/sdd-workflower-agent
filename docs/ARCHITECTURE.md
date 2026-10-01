@@ -12,7 +12,7 @@ workflow diagrams, and governance references for the **SDD Workflow Skills** pro
 spec-driven development (SDD) lifecycle — from project initialization and phase management,
 through structured task execution, quality assurance, and automated release publishing.
 
-The repository ships **19 skills** and **10 agent personas**. Skills provide natural-language
+The repository ships **17 skills** and **10 agent personas**. Skills provide natural-language
 instructions that Bob follows when a user triggers them. Agent personas are headless subagents
 that skills delegate to via `spawn_subagent` for parallel, isolated workloads (e.g., running
 QA checks concurrently, snapshotting phase artifacts).
@@ -24,7 +24,7 @@ QA checks concurrently, snapshotting phase artifacts).
   task list.
 - **Phase cadence**: Work is organized into numbered phases. Each phase ends with a snapshot
   into `specs/phases/phase-XX/` before root documents are rotated.
-- **Skill-per-command**: Each Bob skill owns one well-bounded workflow (e.g., `task-run`,
+- **Skill-per-command**: Each Bob skill owns one well-bounded workflow (e.g., `task-implement`,
   `release-publish`). Skills compose by calling each other sequentially; they do not share state.
 - **Persona delegation**: Long-running or parallel subtasks are delegated to agent personas via
   `spawn_subagent`. Personas are read-only or write-only by contract and return structured JSON.
@@ -42,7 +42,7 @@ sdd-workflower-agent/
 ├── VERSION                          # Single source of truth for the current version (e.g. "1.19.0")
 ├── CHANGELOG.md                     # Keep a Changelog format; updated on every release
 │
-├── skills/                          # All 19 Bob skill directories
+├── skills/                          # All 17 Bob skill directories
 │   ├── sdd-docs/
 │   ├── sdd-plan-next-phase/
 │   ├── sdd-populate-tasks/
@@ -53,10 +53,8 @@ sdd-workflower-agent/
 │   ├── task-verify/
 │   ├── task-commit/
 │   ├── task-merge/
-│   ├── task-run/
 │   ├── release-prepare/
 │   ├── release-publish/
-│   ├── release-run/
 │   ├── git-workflows/
 │   ├── go-qa/
 │   ├── python-qa/
@@ -115,7 +113,7 @@ sdd-workflower-agent/
 
 ## Skill Inventory
 
-All 19 skills follow the schema defined in [`specs/skill-metadata-standard.md`](../specs/skill-metadata-standard.md).
+All 17 skills follow the schema defined in [`specs/skill-metadata-standard.md`](../specs/skill-metadata-standard.md).
 Each skill lives under `skills/<dir-name>/SKILL.md`.
 
 ### Core SDD Cycle — Documentation & Phase Management
@@ -137,7 +135,8 @@ Each skill lives under `skills/<dir-name>/SKILL.md`.
 | `task-verify` | Task Verify | "verify T-01", "run tests for task", "validate my implementation" | Runs the task's Verification block and the full test suite to confirm correctness and no regressions. |
 | `task-commit` | Task Commit | "commit the task", "push and open a PR", "create a pull request for T-01" | Stages, commits, pushes, and opens a PR for a completed and verified task. |
 | `task-merge` | Task Merge | "merge the PR", "review and merge", "approve and merge T-01" | Reviews a feature branch PR across five quality dimensions and merges it into `main` via rebase. |
-| `task-run` | Task Run | "run task T-01 end to end", "task-run T-05", "complete this task from tasks.md" | Full end-to-end pipeline orchestrator: implement → verify → confirmation pause → commit + PR. |
+
+> **Note:** For the full end-to-end task pipeline (implement → verify → confirm → commit + PR), use the `sdd-workflower` mode (`modes/sdd-workflower.yaml`). See DEC-043.
 
 ### Core SDD Cycle — Release
 
@@ -145,7 +144,8 @@ Each skill lives under `skills/<dir-name>/SKILL.md`.
 |---|---|---|---|
 | `release-prepare` | Release Prepare | "prepare a release", "draft release notes", "what should the next version be" | Analyzes git history since the last tag, proposes the next version bump, and drafts `release-notes/RELEASE_NOTES.md`. |
 | `release-publish` | Release Publish | "/release-publish v1.9.0", "cut the release", "tag and publish" | Executes the full release pipeline: git tag, build, package, GitHub release, and changelog update. |
-| `release-run` | Release Run | "/release-run", "do the full release", "tag, build, and publish" | Runs the end-to-end release workflow — prepare, review pause, then publish — as a single orchestrated flow. |
+
+> **Note:** For the full end-to-end release pipeline (prepare → review pause → publish), use the `sdd-workflower` mode (`modes/sdd-workflower.yaml`). See DEC-043.
 
 ### Complementary — Version Control
 
@@ -187,7 +187,9 @@ write, never both, and always return a structured JSON result.
 
 ## Workflow Diagrams
 
-### Task Execution Pipeline (`task-run`)
+### Task Execution Pipeline
+
+The `sdd-workflower` mode orchestrates the full task execution pipeline end-to-end.
 
 ```
 User: "run task T25-34"
@@ -227,10 +229,10 @@ User: "run task T25-34"
   └─────────────────┘
 ```
 
-### Release Pipeline (`release-run`)
+### Release Pipeline (orchestrated by `sdd-workflower` mode)
 
 ```
-User: "/release-run"
+User: "do the full release" (via `sdd-workflower` mode)
          │
          ▼
   ┌─────────────────────┐
@@ -329,10 +331,10 @@ User: "run all Go checks"
 
 The following summarizes how skills call each other and delegate to personas:
 
-| Orchestrating Skill | Calls / Delegates To | When |
+| Orchestrating Skill / Mode | Calls / Delegates To | When |
 |---|---|---|
-| `task-run` | `task-implement`, `task-verify`, `task-commit` | Full task pipeline (Phase 1, 2, 3) |
-| `release-run` | `release-prepare`, `release-publish` | Full release pipeline |
+| `sdd-workflower` mode | `task-implement`, `task-verify`, `task-commit` | Full task pipeline (Phase 1, 2, 3) |
+| `sdd-workflower` mode | `release-prepare`, `release-publish` | Full release pipeline |
 | `release-prepare` | `release-changelog-validator` (persona) | Validate RELEASE_NOTES.md format |
 | `release-publish` | `release-qa-reviewer` (persona) | Post-publish QA check |
 | `sdd-rotate-phase` | `sdd-validate`, `sdd-snapshot-agent` (persona) | Phase exit validation + snapshot |

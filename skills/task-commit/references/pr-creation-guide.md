@@ -115,7 +115,7 @@ Before opening a PR, verify:
 3. **Title** matches the commit subject line
 4. **Body** includes task ID, goal, change summary, and verification status
 5. **`create_pull_request` available** — use it; otherwise output the `gh pr create` command
-6. **PR URL recorded** — include in the final task-run report
+6. **PR URL recorded** — include in the final task completion report
 
 ---
 

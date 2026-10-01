@@ -22,8 +22,9 @@ to invoke each relative to the SDD lifecycle.
 | [`task-implement`](../../task-implement/SKILL.md) | "implement T-XX", "work on this task", "start task" | Implement a single task from `specs/tasks.md` step-by-step |
 | [`task-verify`](../../task-verify/SKILL.md) | "verify T-XX", "run tests for this task", "validate task" | Run the task's Verification block after implementation |
 | [`task-commit`](../../task-commit/SKILL.md) | "commit the task", "stage and commit" | Stage and commit a completed task with a conventional commit message |
-| [`task-run`](../../task-run/SKILL.md) | "run T-XX end to end", "task-run T-XX" | Full pipeline — implement → verify → commit → PR in one pass |
 | [`task-merge`](../../task-merge/SKILL.md) | "merge the PR", "review and merge" | Review and merge a task PR back into `main` |
+
+> **Note:** For the full end-to-end task pipeline (implement → verify → confirm → commit + PR), use the `sdd-workflower` mode (supersedes the deprecated `task-run` skill).
 
 ---
 
@@ -33,7 +34,8 @@ to invoke each relative to the SDD lifecycle.
 |-------|-------------------|---------------|
 | [`release-prepare`](../../release-prepare/SKILL.md) | "prepare release", "what's changed since the last tag", "draft release notes" | Before tagging — decide the next version and draft `RELEASE_NOTES.md` |
 | [`release-publish`](../../release-publish/SKILL.md) | "cut the release", "tag and publish", "run the release pipeline" | Tag a commit, push the version tag, and publish the release |
-| [`release-run`](../../release-run/SKILL.md) | "full release", "do the full release pipeline", "/release-run" | End-to-end release — prepare → publish → cleanup in one pass |
+
+> **Note:** For the full end-to-end release pipeline (prepare → review pause → publish), use the `sdd-workflower` mode (supersedes the deprecated `release-run` skill).
 
 ---
 
@@ -54,7 +56,7 @@ Project start
   └─► sdd-docs                     create specs/ layout and core documents
 
 Active phase
-  ├─► task-run                      implement + verify + commit a task end-to-end
+  ├─► sdd-workflower (mode)         implement + verify + commit a task end-to-end
   │     or
   ├─► task-implement                implement only
   ├─► task-verify                   verify only
@@ -66,7 +68,7 @@ Phase close
   └─► sdd-rotate-phase             snapshot + rotate + optional release
         ├─► release-prepare         decide next version
         ├─► release-publish         tag + publish
-        └─► release-run             all of the above
+        └─► sdd-workflower (mode)   full release pipeline end-to-end
 
 Miscellaneous
   ├─► quick-commit                  one-off doc/config changes to main
@@ -81,11 +83,11 @@ Miscellaneous
 | Situation | Use this skill |
 |-----------|---------------|
 | Starting a new SDD project from scratch | `sdd-docs` |
-| Working on a specific task | `task-run` (full pipeline) or `task-implement` (code only) |
+| Working on a specific task | `sdd-workflower` mode (full pipeline) or `task-implement` (code only) |
 | Just want to run tests after coding | `task-verify` |
 | Committing without running tests first | `task-commit` |
 | Merging a feature branch | `task-merge` |
 | Saving mid-phase progress without closing the phase | `sdd-status` |
 | Closing a phase and starting the next | `sdd-rotate-phase` |
-| Tagging and publishing a version | `release-publish` or `release-run` |
+| Tagging and publishing a version | `release-publish` (step only) or `sdd-workflower` mode (full pipeline) |
 | Ad-hoc doc fix, no PR needed | `quick-commit` |

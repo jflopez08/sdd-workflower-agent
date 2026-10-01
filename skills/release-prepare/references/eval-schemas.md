@@ -129,9 +129,9 @@ SKILL.md frontmatter.
 
 **Non-trigger examples (should not activate the skill):**
 
-- `"cut a release"` — maps to `release-publish` or `release-run`
+- `"cut a release"` — maps to `release-publish` or the `sdd-workflower` mode
 - `"Tag and publish the release"` — maps to `release-publish`
-- `"/release-run"` — maps to `release-run`
+- `"/release-run"` — handled by the `sdd-workflower` mode (full release pipeline)
 - `"Push the git tag and create the GitHub release"` — maps to `release-publish`
 - `"Create a Jira ticket for the upcoming release"` — unrelated
 - `"Write a PR description for the feature branch"` — unrelated

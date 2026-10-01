@@ -272,7 +272,6 @@ Use these skills and agent personas alongside `sdd-populate-tasks`. For complete
 | [`git-workflows`](../git-workflows/SKILL.md) | Branching strategy and conventional commit hygiene for `tasks.md` changes |
 | [`github-cli`](../github-cli/SKILL.md) | Opening PRs, checking CI, and managing GitHub reviews for task specifications |
 | [`task-implement`](../task-implement/SKILL.md) | Implement a single task from the generated list |
-| [`task-run`](../task-run/SKILL.md) | Full pipeline for a task — implement → verify → commit → PR |
 
 ### Delegatable Agent Personas
 

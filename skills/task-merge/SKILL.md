@@ -1,7 +1,7 @@
 ---
 name: task-merge
 description: >
-  Use when the user wants to review and merge a PR that was created by task-run or task-commit
+  Use when the user wants to review and merge a PR that was created by the sdd-workflower mode or task-commit
   (e.g. "merge the PR", "review and merge", "task-merge", "merge the feature branch into main",
   "approve and merge T3A-01"). Reviews the diff thoroughly for quality, security, and architectural
   alignment, then merges via rebase onto main if approved.
@@ -21,7 +21,7 @@ metadata:
 
 # Task Merge
 
-Reviews the open PR produced by `task-run` / `task-commit`, gates on an explicit approval step,
+Reviews the open PR produced by the `sdd-workflower` mode / `task-commit`, gates on an explicit approval step,
 then merges the feature branch into `main` using **`gh pr merge --rebase`** so that GitHub
 Enterprise records the PR as **Merged** (not just closed).
 

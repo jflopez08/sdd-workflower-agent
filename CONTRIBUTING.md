@@ -51,7 +51,7 @@ When cutting a new release:
     ```
     (or manually prepend `release-notes/RELEASE_NOTES.md` into `CHANGELOG.md`)
 
-The `/release-prepare` and `/release-publish` (or `/release-run`) skills automate steps 1–10.
+The `/release-prepare` and `/release-publish` skills automate steps 1–10. For the full end-to-end release pipeline, use the `sdd-workflower` mode.
 
 ---
 

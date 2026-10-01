@@ -100,7 +100,7 @@ twice, once per scope.
 |-----------|-------------|
 | Task is **in progress** — saving checkpoint | `sdd-status` |
 | Task is **fully complete** — ready to commit | `task-commit` |
-| Task is complete + needs PR review | `task-run` (full pipeline) |
+| Task is complete + needs PR review | `sdd-workflower` mode (full pipeline) |
 
 Use `sdd-status` for incremental progress. Switch to `task-commit` once the task passes all
 verification gates.

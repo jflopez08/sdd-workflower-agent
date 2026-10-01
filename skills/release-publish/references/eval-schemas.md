@@ -127,8 +127,8 @@ SKILL.md frontmatter.
 
 - `"Prepare a release"` — maps to `release-prepare`
 - `"What should the next version be?"` — maps to `release-prepare`
-- `"/release-run"` — maps to `release-run`
-- `"Run the full release workflow end-to-end"` — maps to `release-run`
+- `"/release-run"` — handled by the `sdd-workflower` mode (full release pipeline)
+- `"Run the full release workflow end-to-end"` — handled by the `sdd-workflower` mode
 - `"Draft release notes for v2.0.0"` — maps to `release-prepare`
 - `"Create a Jira ticket for the upcoming release"` — unrelated
 

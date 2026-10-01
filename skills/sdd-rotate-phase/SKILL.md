@@ -240,10 +240,8 @@ Next steps:
 | [`sdd-docs`](../sdd-docs/SKILL.md) | Skill | `use_skill sdd-docs` | Understand or set up the full SDD document layout |
 | [`sdd-status`](../sdd-status/SKILL.md) | Skill | `use_skill sdd-status` | Commit in-progress state mid-phase without rotating |
 | [`task-implement`](../task-implement/SKILL.md) | Skill | `use_skill task-implement` | Implement remaining tasks before rotation |
-| [`task-run`](../task-run/SKILL.md) | Skill | `use_skill task-run` | Full pipeline (implement → verify → commit → PR) for a task |
 | [`release-prepare`](../release-prepare/SKILL.md) | Skill | `use_skill release-prepare` | Draft `RELEASE_NOTES.md` before tagging at rotation |
 | [`release-publish`](../release-publish/SKILL.md) | Skill | `use_skill release-publish` | Tag + publish a version when the phase carries a release |
-| [`release-run`](../release-run/SKILL.md) | Skill | `use_skill release-run` | Full release pipeline end-to-end (prepare → publish → cleanup) |
 | [`release-notes`](../release-notes/SKILL.md) | Skill | `use_skill release-notes` | Draft human-readable changelogs before the version tag |
 | [`git-workflows`](../git-workflows/SKILL.md) | Skill | `use_skill git-workflows` | Commit message format and tag conventions at phase boundaries |
 | [`github-cli`](../github-cli/SKILL.md) | Skill | `use_skill github-cli` | Create a phase-completion PR or GitHub Release after the tag |
