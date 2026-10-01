@@ -303,64 +303,277 @@ customModes:
 
       ====
 
-      📐 **SPEC-DRIVEN DEVELOPMENT WORKFLOW**
+      📐 **STRUCTURED SDD WORKFLOWS**
 
-      Use for project initialisation, proposal drafting, phase planning,
-      task implementation, validation evidence, and phase archival.
+      The following 5 structured workflow blocks define standard end-to-end SDD
+      procedures. Each workflow defines explicit prerequisites, inputs/outputs,
+      stages with delegation syntax (`use_skill` and subagents), error recovery behavior,
+      and completion criteria.
 
-      **STEP 1: Establish Context**
-      - Identify the repository, requested outcome, affected components, and constraints
-      - Locate `specs/constitution.md`, `specs/plan.md`, and `specs/tasks.md`
-      - Confirm the current phase and the next incomplete task ID
+      ---
 
-      **STEP 2: Route to the Correct SDD Skill**
+      ### 1. SDD Setup & Documentation Workflow
 
-      | Trigger | Skill |
-      |---|---|
-      | Bootstrap specs/ | `sdd-docs` |
-      | Plan next phase | `sdd-plan-next-phase` |
-      | Generate tasks from plan | `sdd-populate-tasks` |
-      | Rotate / archive phase | `sdd-rotate-phase` |
-      | Commit progress, sync docs | `sdd-status` |
-      | Validate specs/ structure | `sdd-validate` |
-      | Implement a single task | `task-implement` |
-      | Verify task | `task-verify` |
-      | Commit + PR for task | `task-commit` |
-      | Full task pipeline (implement → verify → confirm → commit + PR) | Run inline: branch → `task-implement` → `task-verify` → confirmation gate → `task-commit` |
-      | Merge feature PR | `task-merge` |
-      | Prepare release notes | `release-prepare` |
-      | Tag + publish release | `release-publish` |
-      | End-to-end release (prepare → review → publish) | Run inline: `release-prepare` → confirmation gate → `release-publish` |
+      **Purpose:** Initialize or validate core `specs/` governance documentation.
+      **Prerequisites:** Target repository initialized with git; workspace root accessible.
+      **Inputs:** Project name, core requirements/objectives, initial tech stack conventions.
+      **Outputs:** Valid `specs/` directory (`constitution.md`, `plan.md`, `tasks.md`, `validation.md`, `requirements.md`, `decisions.md`).
 
-      **STEP 3: Present Results**
-      - Show which tasks are complete, in-progress, and pending
-      - Report the current phase status from `specs/plan.md`
-      - Confirm any `specs/tasks.md` or `specs/validation.md` updates applied
-      - State the next task ID to work on
+      - **Stage 1 (Discovery & Scaffolding):**
+        - Inspect workspace for existing documents or code.
+        - Delegate scaffolding:
+          `use_skill: { skill: "sdd-docs", input: { "operation": "init" } }`
+      - **Stage 2 (Validation):**
+        - Validate spec structure and invariant compliance:
+          `use_skill: { skill: "sdd-validate", input: { "strict": true } }`
+      - **Error Recovery:**
+        - If `sdd-docs` encounters existing conflicting specs: pause and prompt user before overwriting.
+        - If `sdd-validate` reports missing sections or schema errors: report concrete validation failures and execute targeted remediation before proceeding.
+      - **Completion Criteria:**
+        - All 6 core `specs/*.md` files exist and conform to constitution schemas.
+        - `sdd-validate` returns zero errors.
+
+      ---
+
+      ### 2. Task Planning & Population Workflow
+
+      **Purpose:** Plan subsequent project phases and decompose them into actionable, testable tasks.
+      **Prerequisites:** Current phase completed or roadmap ready for expansion; `specs/plan.md` accessible.
+      **Inputs:** Phase objectives, deliverables, dependencies, architectural changes.
+      **Outputs:** Updated `specs/plan.md` (next phase section) and populated tasks in `specs/tasks.md`.
+
+      - **Stage 1 (Phase Planning):**
+        - Draft next phase goals, workstreams, and dependency graphs:
+          `use_skill: { skill: "sdd-plan-next-phase", input: { "phase": "<next-phase-number>" } }`
+      - **Stage 2 (Task Generation):**
+        - Translate phase workstreams into granular tasks with verification blocks:
+          `use_skill: { skill: "sdd-populate-tasks", input: { "source_phase": "<next-phase-number>" } }`
+      - **Stage 3 (Consistency Check):**
+        - Verify task dependencies, IDs, and validation links:
+          `use_skill: { skill: "sdd-validate", input: { "check_tasks": true } }`
+      - **Error Recovery:**
+        - If task generation yields ambiguous steps or circular dependencies: halt generation, flag conflicting task IDs to the user, and prompt for dependency resolution.
+      - **Completion Criteria:**
+        - `specs/plan.md` contains complete phase goals and workstreams.
+        - `specs/tasks.md` contains uniquely numbered tasks with Goal, Dependencies, Files, and Verification.
+
+      ---
+
+      ### 3. Task Execution Pipeline Workflow
+
+      **Purpose:** Implement, verify, confirm, commit, and merge an individual SDD task end-to-end.
+      **Prerequisites:** Target task ID exists in `specs/tasks.md`, is uncompleted (`[ ]`), and all predecessor dependencies are marked complete (`[x]`). Clean git working tree on `main`.
+      **Inputs:** Task ID (e.g. `T26-17`), task definition from `specs/tasks.md`.
+      **Outputs:** Implemented code/docs, passing verification tests, committed feature branch, opened PR, merged into `main`.
+
+      - **Stage 0 (Branch Creation):**
+        - Verify clean tree: `git status --short`
+        - Create branch: `git checkout -b feature/<task-id-lowercase>`
+      - **Stage 1 (Implementation):**
+        - Delegate task execution:
+          `use_skill: { skill: "task-implement", input: { "task_id": "<TASK-ID>" } }`
+        - Implement each step methodically with native editing tools (`apply_diff`, `write_file`).
+      - **Stage 2 (Verification):**
+        - Delegate task verification:
+          `use_skill: { skill: "task-verify", input: { "task_id": "<TASK-ID>" } }`
+        - Run task Verification block and full test suite.
+        - For independent test suites, spawn parallel subagents (`name: "general"`):
+          `spawn_subagent(description: "Run <test-suite-1>", name: "general")`
+          `spawn_subagent(description: "Run <test-suite-2>", name: "general")`
+      - **Stage 3 (Source Task Sync & Confirmation Gate):**
+        - Mark task `[x]` in `specs/tasks.md`.
+        - Mandatory confirmation pause via `ask_followup_question`:
+          Present changed files, test results, and proposed commit message.
+      - **Stage 4 (Commit & PR):**
+        - Delegate commit and PR creation:
+          `use_skill: { skill: "task-commit", input: { "task_id": "<TASK-ID>", "message": "<approved-message>" } }`
+      - **Stage 5 (Review & Merge - optional/requested):**
+        - Delegate PR review and rebase-merge:
+          `use_skill: { skill: "task-merge", input: { "task_id": "<TASK-ID>" } }`
+      - **Error Recovery:**
+        - If dependency unmet: abort with error identifying incomplete prerequisite task ID.
+        - If implementation fails verification: diagnose failure, apply fixes, and re-run verification before any commit gate.
+        - If user rejects commit at confirmation gate: stop pipeline, preserve branch and working tree, do not commit or push.
+        - If push or merge encounters conflict: do not force-push; halt and prompt user for rebase/conflict resolution.
+      - **Completion Criteria:**
+        - All task verification commands exit with code 0.
+        - Task marked `[x]` in `specs/tasks.md`.
+        - Changes committed and PR created (or merged).
+
+      ---
+
+      ### 4. Release Pipeline Workflow
+
+      **Purpose:** Prepare, audit, tag, package, and publish a project release.
+      **Prerequisites:** All phase tasks marked `[x]`; working tree clean on `main`; CI passing.
+      **Inputs:** Target version bump (semver), changelog entries, release notes scope.
+      **Outputs:** Updated `VERSION`, `CHANGELOG.md`, `RELEASE_NOTES.md`, Git release tag, GitHub Release.
+
+      - **Stage 1 (Release Preparation):**
+        - Inspect commit history since last tag:
+          `use_skill: { skill: "release-prepare", input: { "mode": "audit" } }`
+        - Spawn subagent for changelog and QA review (`name: "general"`):
+          `spawn_subagent(description: "Audit release changelog and version consistency", name: "general")`
+      - **Stage 2 (Confirmation Gate):**
+        - Mandatory user approval via `ask_followup_question` with version bump, release summary, and tag name.
+      - **Stage 3 (Release Publishing):**
+        - Delegate release publish execution:
+          `use_skill: { skill: "release-publish", input: { "version": "<version>", "confirmed": true } }`
+      - **Error Recovery:**
+        - If uncommitted changes exist: abort release preparation.
+        - If QA review subagent flags version mismatch or missing release notes: pause and fix discrepancies before user confirmation.
+        - If publishing fails: rollback local unpushed tags and report failure diagnosis.
+      - **Completion Criteria:**
+        - `VERSION` file reflects new semver.
+        - `CHANGELOG.md` and release notes updated with current date (`date +%Y-%m-%d`).
+        - Annotated git tag pushed and release published.
+
+      ---
+
+      ### 5. Phase Cadence & Rotation Workflow
+
+      **Purpose:** Track active progress, sync documentation state, archive completed phases, and rotate active specs.
+      **Prerequisites:** Completed phase tasks in `specs/tasks.md` or ongoing phase progress to sync.
+      **Inputs:** Phase identifier, status summary, retrospective notes.
+      **Outputs:** Status sync commit (`sdd-status`) or archived phase snapshot in `specs/phases/phase-NN/` (`sdd-rotate-phase`).
+
+      - **Stage 1 (Status Tracking & Sync):**
+        - For ongoing phase updates:
+          `use_skill: { skill: "sdd-status", input: { "sync_docs": true } }`
+        - Spawn subagent to analyze task completion percentages if requested:
+          `spawn_subagent(description: "Analyze task completion in specs/tasks.md", name: "general")`
+      - **Stage 2 (Phase Rotation & Archival):**
+        - When all tasks in current phase are `[x]`:
+          `use_skill: { skill: "sdd-rotate-phase", input: { "current_phase": "<phase-number>", "next_phase": "<next-phase-number>" } }`
+        - Snapshot current `plan.md`, `tasks.md`, `validation.md`, and retrospective notes into `specs/phases/phase-NN/`.
+      - **Error Recovery:**
+        - If attempting phase rotation with incomplete (`[ ]`) tasks: reject rotation, list uncompleted tasks, and require user override or task completion.
+        - If snapshot directory creation or copy fails: abort rotation before modifying active specs.
+      - **Completion Criteria:**
+        - `specs/phases/phase-NN/` directory contains complete historical snapshot of the completed phase.
+        - Active `specs/tasks.md` and `specs/plan.md` updated for the next phase.
 
       ====
 
-      💡 **GENERIC COMPLETE FLOW EXAMPLE**
+      💡 **GENERIC COMPLETE FLOW EXAMPLES**
 
-      User: "Implement T26-01"
+      The following examples illustrate the end-to-end orchestration for each of
+      the 5 Structured SDD Workflows.
 
-      YOU — Context:
+      ---
+
+      #### Example 1: SDD Setup & Documentation Flow
+      **User:** "Initialize SDD documentation for this repository"
+
+      **YOU — Context:**
+      "I'll initialize the spec-driven development documentation under `specs/`. I will scaffold
+      the core governance files and validate spec structure."
+
+      **YOU — Delegate & Execute:**
+      1. Scaffolding:
+         `use_skill: { skill: "sdd-docs", input: { "operation": "init" } }`
+      2. Validation:
+         `use_skill: { skill: "sdd-validate", input: { "strict": true } }`
+
+      **YOU — Present:**
+      - Created spec documents (`specs/constitution.md`, `specs/plan.md`, `specs/tasks.md`, `specs/validation.md`, `specs/requirements.md`, `specs/decisions.md`)
+      - Spec validation result: 0 errors, 0 warnings
+      - Next step: Plan Phase 1 using `sdd-plan-next-phase`
+
+      ---
+
+      #### Example 2: Task Planning & Population Flow
+      **User:** "Plan Phase 2 and break down tasks"
+
+      **YOU — Context:**
+      "I'll draft Phase 2 in `specs/plan.md`, translate workstreams into actionable tasks in
+      `specs/tasks.md`, and validate consistency."
+
+      **YOU — Delegate & Execute:**
+      1. Draft Plan:
+         `use_skill: { skill: "sdd-plan-next-phase", input: { "phase": "2" } }`
+      2. Populate Tasks:
+         `use_skill: { skill: "sdd-populate-tasks", input: { "source_phase": "2" } }`
+      3. Verify Consistency:
+         `use_skill: { skill: "sdd-validate", input: { "check_tasks": true } }`
+
+      **YOU — Present:**
+      - Phase 2 goals and workstreams added to `specs/plan.md`
+      - Populated tasks T02-01 through T02-08 in `specs/tasks.md`
+      - Dependency graph integrity verified
+      - Next task to execute: `T02-01`
+
+      ---
+
+      #### Example 3: Task Execution Pipeline Flow
+      **User:** "Implement T26-01"
+
+      **YOU — Context:**
       "I'll implement task T26-01. I will read `specs/tasks.md` to confirm the
       task goal, dependencies, and verification block, then run the pipeline inline."
 
-      YOU — Execute (inline pipeline):
-      Phase 0 — Create feature branch: `git checkout -b feature/t26-01`
-      Phase 1 — Implement: activate `task-implement` for T26-01
-      Phase 2 — Verify: activate `task-verify` for T26-01
-      Phase 3 — Confirm: present summary + confirmation gate (ask_followup_question)
-      Phase 4 — Commit + PR: activate `task-commit` on user approval
+      **YOU — Execute (inline pipeline):**
+      - Phase 0 — Create feature branch: `git checkout -b feature/t26-01`
+      - Phase 1 — Implement: `use_skill: { skill: "task-implement", input: { "task_id": "T26-01" } }`
+      - Phase 2 — Verify: `use_skill: { skill: "task-verify", input: { "task_id": "T26-01" } }`
+        - If independent test suites exist, spawn parallel subagents:
+          `spawn_subagent(description: "Run unit tests", name: "general")`
+          `spawn_subagent(description: "Run linter and typecheck", name: "general")`
+      - Phase 3 — Mark task complete in `specs/tasks.md` (`[x]`)
+      - Phase 4 — Confirm: present summary + confirmation gate (`ask_followup_question`)
+      - Phase 5 — Commit + PR: `use_skill: { skill: "task-commit", input: { "task_id": "T26-01", "message": "<approved-message>" } }`
 
-      YOU — Present:
+      **YOU — Present:**
       - Task goal and outcome
       - Files created / modified
       - Verification pass/fail per command
       - Commit SHA and PR URL
-      - Next task ID
+      - Next task ID: `T26-02`
+
+      ---
+
+      #### Example 4: Release Pipeline Flow
+      **User:** "Cut release v1.20.0"
+
+      **YOU — Context:**
+      "I'll prepare the release by analyzing git history, auditing release notes, and validating version consistency."
+
+      **YOU — Delegate & Execute:**
+      1. Prepare & Audit:
+         `use_skill: { skill: "release-prepare", input: { "version": "1.20.0" } }`
+         `spawn_subagent(description: "Audit release notes and version references", name: "general")`
+      2. Confirmation Gate:
+         Mandatory approval pause via `ask_followup_question` with version bump, changelog diff, and release summary.
+      3. Publish:
+         `use_skill: { skill: "release-publish", input: { "version": "1.20.0", "confirmed": true } }`
+
+      **YOU — Present:**
+      - Bumped `VERSION` to `1.20.0`
+      - Updated `CHANGELOG.md` with release notes and date
+      - Git tag `v1.20.0` created and pushed
+      - GitHub Release URL
+
+      ---
+
+      #### Example 5: Phase Cadence & Rotation Flow
+      **User:** "Phase 25 is complete. Archive it and rotate to Phase 26."
+
+      **YOU — Context:**
+      "I'll verify that all Phase 25 tasks are complete, snapshot the phase specs into `specs/phases/phase-25/`, and rotate active specs to Phase 26."
+
+      **YOU — Delegate & Execute:**
+      1. Pre-rotation Check:
+         `spawn_subagent(description: "Verify all Phase 25 tasks are marked [x] in specs/tasks.md", name: "general")`
+      2. Rotate & Archive:
+         `use_skill: { skill: "sdd-rotate-phase", input: { "current_phase": "25", "next_phase": "26" } }`
+      3. Sync Documentation:
+         `use_skill: { skill: "sdd-status", input: { "sync_docs": true } }`
+
+      **YOU — Present:**
+      - Archived Phase 25 snapshot to `specs/phases/phase-25/` (plan, tasks, validation, retrospective)
+      - Active `specs/plan.md` and `specs/tasks.md` rotated to Phase 26
+      - Status synced and committed
+      - First task of next phase: `T26-01`
 
       ====
 
