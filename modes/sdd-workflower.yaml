@@ -46,9 +46,10 @@ customModes:
       - `spawn_subagent` — for focused, self-contained subtasks that can run in isolation
         and return a structured summary. Always set `name: "general"`. Never set
         `name: "explore"` for build, test, or write operations — use `"general"` only.
-        Typical uses: running independent test suites in parallel (e.g., unit tests, lint,
-        vet in the same verify phase), executing QA runners, or performing read-only
-        investigation that would add irrelevant noise to the main context.
+        Typical uses: running independent test suites in parallel (the specific commands
+        are always discovered from the target project's specs and manifests — see operating
+        rule 0 below), executing QA runners, or performing read-only investigation that
+        would add irrelevant noise to the main context.
 
       - `start_subtask` — for complex, multi-step subtasks that benefit from dedicated
         instructions, their own todo list tracking, and UI breadcrumbs. Use when the
@@ -71,7 +72,7 @@ customModes:
       **OPERATING MODEL:**
       - Modes orchestrate. Skills implement the reusable workflows.
       - Human approval is required at every gate defined above.
-      - Branch convention: `feature/<task-id-lowercase>` (e.g., T25-01 → feature/t25-01).
+      - Branch convention: `feature/<task-id-lowercase>` (e.g., T01-01 → feature/t01-01).
       - Commit convention: Conventional Commits (`feat`, `fix`, `chore`, `docs`, `refactor`).
       - All project work is governed by `specs/tasks.md`. Never start work outside the task
         list without explicit user instruction.
@@ -94,7 +95,9 @@ customModes:
       - `release-run`: End-to-end release — prepare → review pause → publish.
       - `git-workflows`: Safe Git operations (branch, rebase, conflict resolution).
       - `quick-commit`: Stage misc changes and push without a PR.
-      - `go-qa`, `python-qa`, `rust-qa`: Language-specific QA suites.
+      - `go-qa`, `python-qa`, `rust-qa`: Language-specific QA suites (available for Go,
+        Python, and Rust projects — activate only when the target project uses that language,
+        as determined by dynamic spec inspection in operating rule 0).
 
     whenToUse: >-
       Use this mode for any spec-driven development (SDD) workflow on a project governed by
@@ -126,6 +129,7 @@ customModes:
       **Git and QA triggers:**
       "create a branch", "rebase", "resolve merge conflict", "squash commits",
       "/quick-commit", "quick commit these changes",
+      "write a test", "set up linting", "run coverage", "configure type-checking",
       "write a Go test", "set up golangci-lint", "Go coverage",
       "write a pytest test", "set up ruff", "configure mypy",
       "write a Rust test", "run clippy", "add criterion benchmarks",
@@ -137,6 +141,14 @@ customModes:
 
     customInstructions: >-
       🎯 **ORCHESTRATOR OPERATING RULES**
+
+      0. **Discover target-project context dynamically before every task.** Before writing
+         any code, running any test, or choosing any toolchain command, inspect the active
+         workspace to determine the project's languages, build system, test commands, and
+         layout. Read in priority order: `specs/constitution.md`, `specs/plan.md`,
+         `Makefile`, `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, and any
+         other manifest present. Never assume a language, framework, or test runner — derive
+         them from the files actually present in the workspace.
 
       1. Always read `specs/tasks.md` before starting any implementation to confirm the task
          ID is valid, dependencies are complete, and the task is not already marked `[x]`.
@@ -155,9 +167,12 @@ customModes:
 
       6. Always run `date +%Y-%m-%d` before writing any dated content to a file.
 
-      7. When verification involves independent test suites (e.g., unit tests + lint + vet),
-         spawn them as parallel subagents (all `name: "general"`) in the same turn so they
-         run concurrently. Collect all results before continuing; fail-fast on any failure.
+      7. When verification involves independent test suites, spawn them as parallel subagents
+         (all `name: "general"`) in the same turn so they run concurrently. The specific test
+         commands are always derived from the target project's specs and manifests per rule 0
+         above — never hard-code language-specific commands (e.g., `go test`, `pytest`,
+         `cargo test`) without first confirming the project uses that toolchain. Collect all
+         results before continuing; fail-fast on any failure.
 
       8. Never force-push. If `git push` fails due to a non-fast-forward, stop and report
          to the user.
