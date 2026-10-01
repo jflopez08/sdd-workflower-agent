@@ -1,16 +1,17 @@
-# Installing sdd-workflower-agent Skills
+# Installing the sdd-workflower agent for Bob
 
-This guide covers installing all skills and agent personas from the `sdd-workflower-agent` repository
-into your local Bob environment. For usage after installation see the [README](../README.md).
+This guide covers installing the **sdd-workflower agent for Bob** — a coherent bundle of a custom
+mode, a skills collection, and agent personas for subagents — into your local Bob environment.
+For usage after installation see the [README](../README.md).
 
 ---
 
 ## Overview
 
-The `sdd-workflower-agent` repository ships 19 Bob skills that guide spec-driven development,
-release automation, code quality workflows, and more. Skills are stored under the repository's
-`skills/` directory; the install scripts copy each `skills/<name>` subdirectory into
-`~/.bob/skills/` and any agent persona YAML files into `~/.bob/agents/`.
+The `sdd-workflower-agent` repository is the **sdd-workflower agent for Bob**: a bundle of a
+custom mode, skills, and agent personas that deliver a complete spec-driven development (SDD)
+workflow. The install scripts copy each `skills/<name>` subdirectory from the repository into
+`~/.bob/skills/` and any agent persona files into `~/.bob/agents/`.
 
 No compiled binaries are installed — the installer copies `SKILL.md` files and supporting
 content that Bob reads directly.

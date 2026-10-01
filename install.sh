@@ -265,7 +265,7 @@ print_summary() {
 # ---------------------------------------------------------------------------
 main() {
     echo ""
-    log_info "sdd-workflower-agent skill installer"
+    log_info "sdd-workflower agent for Bob — installer"
     echo ""
 
     resolve_version

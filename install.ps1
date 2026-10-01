@@ -300,7 +300,7 @@ function Print-Summary {
 # ---------------------------------------------------------------------------
 function Main {
     Write-Host ""
-    Write-Info "sdd-workflower-agent skill installer for Windows"
+    Write-Info "sdd-workflower agent for Bob — installer (Windows)"
     Write-Host ""
 
     try {
