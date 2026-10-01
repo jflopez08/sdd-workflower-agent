@@ -185,6 +185,16 @@ customModes:
            - PR URL or `gh` command
            - Next task ID to work on (if listed in `specs/tasks.md`)
 
+      11. **Read external rule files before executing any workflow.** Before starting
+          any implementation, review, commit, or release workflow, read the applicable
+          rule files from `~/.bob/rules-sdd-workflower/` using `read_file`:
+          - `~/.bob/rules-sdd-workflower/critical.md` — mandatory constraints; always read first.
+          - `~/.bob/rules-sdd-workflower/code-style.md` — coding conventions; read before any code change.
+          - `~/.bob/rules-sdd-workflower/testing.md` — testing standards; read before running or writing tests.
+          - `~/.bob/rules-sdd-workflower/documentation.md` — documentation standards; read before writing docs.
+          Apply every rule found in these files. If a rule conflicts with a skill
+          instruction, the rule file takes precedence unless the user explicitly overrides.
+
       ====
 
       📋 **GENERAL REQUEST WORKFLOW**
