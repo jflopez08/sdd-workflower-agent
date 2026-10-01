@@ -6,7 +6,7 @@
 
 **Target Release:** `v1.19.0`
 
-**Status:** 🔵 Planned
+**Status:** ✅ Complete
 
 ---
 
@@ -100,7 +100,7 @@ number of internal dependencies.
 | T25-51 | Update `companion-skills.md` files referencing `task-run` or `release-run` | F | T25-44 | [x] |
 | T25-55 | Remove `task-run` and `release-run` sections from `README.md` and `docs/INSTALL.md` | F | T25-44 | [x] |
 | T25-52 | Run CI lint and validate after Goal F changes | F | T25-45 – T25-51, T25-55 | [x] |
-| T25-53 | Snapshot Phase 25 and cut `v1.19.0` release | G | T25-01 – T25-52 | [ ] |
+| T25-53 | Snapshot Phase 25 and cut `v1.19.0` release | G | T25-01 – T25-52 | [x] |
 
 ---
 

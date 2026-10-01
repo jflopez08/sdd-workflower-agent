@@ -1,7 +1,7 @@
 # Validation — Phase 25: Repository Restructure, Architecture Documentation & `sdd-workflower` Mode
 
 **Phase:** 25 — Repository Restructure, Architecture Documentation & `sdd-workflower` Mode
-**Status:** 🔵 Planned
+**Status:** ✅ Complete
 **Target tag:** v1.19.0
 
 > **Phase 24 validation** is archived at [`specs/phases/phase-24/validation.md`](phases/phase-24/validation.md).
@@ -100,8 +100,8 @@
 
 ## Merge Readiness Checklist
 
-- [ ] All required Phase 25 validation gates pass.
-- [ ] Phase 25 snapshot committed to `specs/phases/phase-25/`.
-- [ ] `CHANGELOG.md` updated with Phase 25 entries.
-- [ ] `v1.19.0` tag published and GitHub release visible.
-- [ ] Migration notes (repo rename, `agents/` rename, `skills/` path change, `task-run`/`release-run` removal) present in CHANGELOG.
+- [x] All required Phase 25 validation gates pass.
+- [x] Phase 25 snapshot committed to `specs/phases/phase-25/`.
+- [x] `CHANGELOG.md` updated with Phase 25 entries.
+- [x] `v1.19.0` tag published and GitHub release visible.
+- [x] Migration notes (repo rename, `agents/` rename, `skills/` path change, `task-run`/`release-run` removal) present in CHANGELOG.
