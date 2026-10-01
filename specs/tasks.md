@@ -49,7 +49,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T26-06 | Mode Scope & Assumption Audit | B | — | [x] |
 | T26-07 | Generalize identity statement in mode YAML | B | T26-06 | [x] |
 | T26-08 | Generalize target-project assumptions in mode YAML | B | T26-06 | [x] |
-| T26-09 | Version Reference Inventory | C | — | [ ] |
+| T26-09 | Version Reference Inventory | C | — | [x] |
 | T26-10 | Update current version and capabilities in `README.md` | C | T26-09 | [ ] |
 | T26-11 | Update version strings in installation examples | C | T26-09 | [ ] |
 | T26-12 | Skill Inventory & Evidence Verification | D | — | [ ] |
