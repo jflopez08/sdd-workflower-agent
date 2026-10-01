@@ -1,7 +1,7 @@
 # SDD Workflow Skills — Specification Index
 
 This document is the top-level index of implemented and planned capability areas for the
-`sdd-workflower-agent` repository.
+sdd-workflower agent for Bob.
 
 It provides a durable map between:
 - project goals in [`requirements.md`](requirements.md)
@@ -164,12 +164,18 @@ Use this file to quickly answer:
 | SPEC-127 | `sdd-rotate-phase` reference files (`companion-skills.md`, `rotation-checklist.md`, `troubleshooting.md`, `plan-md-trimming-guide.md`) | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream C`](plan.md), [`sdd-rotate-phase/references/`](../skills/sdd-rotate-phase/references/) |
 | SPEC-128 | `sdd-rotate-phase` templates (`rotation-commit-message.md`, `phase-snapshot-manifest.md`, `plan-snapshot.md`) | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstream D`](plan.md), [`sdd-rotate-phase/templates/`](../skills/sdd-rotate-phase/templates/) |
 | SPEC-129 | `sdd-rotate-phase` agent persona evaluation, optional new persona (DEC-040), and eval infrastructure | Implemented | Phase 24 (v1.18.6) | [`plan.md §Phase 24 Workstreams E+F`](plan.md), [`decisions.md DEC-040`](decisions.md) |
-| SPEC-130 | Repository rename to `sdd-workflower-agent` (DEC-041) | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 1`](plan.md), [`decisions.md DEC-041`](decisions.md) |
-| SPEC-131 | `agents/` → `agent_personas/` directory rename (DEC-042) | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 2`](plan.md), [`decisions.md DEC-042`](decisions.md), [`agent_personas/`](../agent_personas/) |
-| SPEC-132 | Skills consolidation under root `skills/` directory; all path references updated | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 3`](plan.md) |
-| SPEC-133 | `docs/ARCHITECTURE.md` — complete workflow and skill/persona inventory | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 4`](plan.md), [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) |
-| SPEC-134 | `modes/sdd-workflower.yaml` — Bob mode orchestrating the full SDD workflow | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 5`](plan.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml) |
-| SPEC-135 | Deprecation and removal of `task-run` and `release-run` skills (DEC-043) | Planned | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 6`](plan.md), [`decisions.md DEC-043`](decisions.md) |
+| SPEC-130 | Repository rename to `sdd-workflower-agent` (DEC-041) | Implemented | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 1`](plan.md), [`decisions.md DEC-041`](decisions.md) |
+| SPEC-131 | `agents/` → `agent_personas/` directory rename (DEC-042) | Implemented | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 2`](plan.md), [`decisions.md DEC-042`](decisions.md), [`agent_personas/`](../agent_personas/) |
+| SPEC-132 | Skills consolidation under root `skills/` directory; all path references updated | Implemented | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 3`](plan.md) |
+| SPEC-133 | `docs/ARCHITECTURE.md` — complete workflow and skill/persona inventory | Implemented | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 4`](plan.md), [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) |
+| SPEC-134 | `modes/sdd-workflower.yaml` — Bob mode orchestrating the full SDD workflow | Implemented | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 5`](plan.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml) |
+| SPEC-135 | Deprecation and removal of `task-run` and `release-run` skills (DEC-043) | Implemented | Phase 25 (v1.19.0) | [`plan.md §Phase 25 Goal 6`](plan.md), [`decisions.md DEC-043`](decisions.md) |
+| SPEC-136 | `sdd-workflower` Agent identity and terminology alignment across files | Planned | Phase 26 (v1.20.0) | [`plan.md §Phase 26 Goal 1`](plan.md), [`decisions.md DEC-044`](decisions.md) |
+| SPEC-137 | `sdd-workflower` Custom mode project-neutral scope generalization | Planned | Phase 26 (v1.20.0) | [`plan.md §Phase 26 Goal 2`](plan.md) |
+| SPEC-138 | `docs/ARCHITECTURE.md` reconciliation and mode-level pipelines update | Planned | Phase 26 (v1.20.0) | [`plan.md §Phase 26 Goal 4`](plan.md), [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) |
+| SPEC-139 | Multi-workflow custom mode schema enhancement in `sdd-workflower.yaml` | Planned | Phase 26 (v1.20.0) | [`plan.md §Phase 26 Goal 5`](plan.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml) |
+| SPEC-140 | Extracted topic-based reusable rules in `rules/` with strict formatting | Planned | Phase 26 (v1.20.0) | [`plan.md §Phase 26 Goal 6`](plan.md), [`rules/`](../rules/) |
+| SPEC-141 | Complete 10 tool-groups permission list integration | Planned | Phase 26 (v1.20.0) | [`plan.md §Phase 26 Goal 7`](plan.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml) |
 
 ---
 
@@ -434,3 +440,4 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   items. Architecture Overview in `plan.md` updated with target post-Phase-25 layout.
 - **v4.0** (Phase 25, T25-12): Updated SPEC-023 description and detail notes to reference
   `agent_personas/` directory following the rename decision DEC-042.
+- **v4.1** (Phase 26 baseline): Promoted SPEC-130–SPEC-135 (Phase 25 deliverables) to `Implemented`. Added SPEC-136–SPEC-141 (Phase 26 deliverables) as `Planned`.

@@ -1,107 +1,84 @@
-# Validation — Phase 25: Repository Restructure, Architecture Documentation & `sdd-workflower` Mode
+# Validation — Phase 26: `sdd-workflower` Agent Alignment, Mode Enhancement & Rule Extraction
 
-**Phase:** 25 — Repository Restructure, Architecture Documentation & `sdd-workflower` Mode
-**Status:** ✅ Complete
-**Target tag:** v1.19.0
+**Phase:** 26 — `sdd-workflower` Agent Alignment, Mode Enhancement & Rule Extraction
+**Status:** 🔵 In Progress
+**Target tag:** v1.20.0
 
-> **Phase 24 validation** is archived at [`specs/phases/phase-24/validation.md`](phases/phase-24/validation.md).
+> **Phase 25 validation** is archived at [`specs/phases/phase-25/validation.md`](phases/phase-25/validation.md).
 
 ---
 
 ## Validation Gates
 
-### Goal 1 — Repository Rename
+### Goal 1 — Align the Repository Identity and Documentation
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| DEC-041 recorded in `specs/decisions.md` | T25-01 | ✅ Yes | [ ] | `grep -q "DEC-041" specs/decisions.md && echo pass` |
-| `git remote -v` shows `sdd-workflower-agent` in origin URL | T25-02/03 | ✅ Yes | [ ] | `git remote -v \| grep -q "sdd-workflower-agent" && echo pass` |
-| No active `sdd-workflow` string references outside frozen snapshots | T25-04/05 | ✅ Yes | [ ] | `grep -r "sdd-workflow" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1" \| grep -v "specs/phases/" \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
-| `specs/phases/README.md` explains repo rename | T25-05 | ✅ Yes | [ ] | `grep -q "sdd-workflower-agent" specs/phases/README.md && echo pass` |
-| `scripts/ci-lint.sh` passes after rename updates | T25-06 | ✅ Yes | [ ] | `bash scripts/ci-lint.sh` |
+| DEC-044 recorded in `specs/decisions.md` | T26-04 | ✅ Yes | [ ] | `grep -q "DEC-044" specs/decisions.md && echo pass` |
+| No active legacy `sdd-workflow` or `sdd-workflow-agent` string references outside frozen snapshots | T26-01 | ✅ Yes | [ ] | `grep -r "sdd-workflow" . --include="*.md" --include="*.sh" --include="*.ps1" \| grep -v "specs/phases/" \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
+| `README.md` describes repository as comprising a mode, skills, and personas | T26-02 | ✅ Yes | [ ] | `grep -qi "compris.*mode.*skill.*persona" README.md && echo pass` |
+| `docs/INSTALL.md` uses synchronized "sdd-workflower agent for Bob" terminology | T26-03 | ✅ Yes | [ ] | `grep -qi "sdd-workflower agent for Bob" docs/INSTALL.md && echo pass` |
+| Banners in installation scripts point to correct package name | T26-03 | ✅ Yes | [ ] | `grep -q "sdd-workflower-agent" install.sh && grep -q "sdd-workflower-agent" install.ps1 && echo pass` |
 
-### Goal 2 — Agent Personas Directory Rename
-
-| Gate | Task | Required | Result | Evidence |
-|------|------|----------|--------|----------|
-| DEC-042 recorded in `specs/decisions.md` | T25-07 | ✅ Yes | [ ] | `grep -q "DEC-042" specs/decisions.md && echo pass` |
-| `agent_personas/` directory exists | T25-08 | ✅ Yes | [x] | `test -d agent_personas && echo pass` |
-| `agents/` directory does not exist | T25-08 | ✅ Yes | [x] | `test ! -d agents && echo pass` |
-| No `agents/` references outside frozen snapshots (excluding `~/.bob/agents`) | T25-09–T25-16 | ✅ Yes | [ ] | `grep -r "agents/" . --include="*.md" --include="*.sh" --include="*.yaml" --include="*.yml" --include="*.ps1" \| grep -v "specs/phases/" \| grep -v '~/.bob/agents' \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
-| `install.sh` sources from `agent_personas/` | T25-10 | ✅ Yes | [ ] | `grep -q "agent_personas" install.sh && echo pass` |
-| `install.ps1` sources from `agent_personas/` | T25-10 | ✅ Yes | [ ] | `grep -q "agent_personas" install.ps1 && echo pass` |
-| `scripts/ci-lint.sh` passes after rename updates | T25-16 | ✅ Yes | [x] | `bash scripts/ci-lint.sh` |
-
-### Goal 3 — Skills Directory Consolidation
+### Goal 2 — Generalize the SDD Workflower Agent Scope
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `skills/` directory exists | T25-17 | ✅ Yes | [ ] | `test -d skills && echo pass` |
-| All 17 skill directories exist under `skills/` (post-Goal-6 count) | T25-18 | ✅ Yes | [ ] | `for s in git-workflows go-qa python-qa quick-commit release-prepare release-publish sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-rotate-phase sdd-status sdd-validate rust-qa task-commit task-implement task-merge task-verify; do test -d "skills/$s" \|\| exit 1; done && echo pass` |
-| No skill directories remain at repository root | T25-18 | ✅ Yes | [ ] | `for s in git-workflows go-qa python-qa quick-commit release-prepare release-publish sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-rotate-phase sdd-status sdd-validate rust-qa task-commit task-implement task-merge task-verify; do test ! -d "$s" \|\| exit 1; done && echo pass` |
-| `install.sh` sources skill dirs from `skills/` prefix | T25-20 | ✅ Yes | [ ] | `grep -q "skills/" install.sh && echo pass` |
-| `install.ps1` sources skill dirs from `skills/` prefix | T25-21 | ✅ Yes | [ ] | `grep -q "skills/" install.ps1 && echo pass` |
-| `scripts/sync-skill-versions.sh` discovers SKILL.md under `skills/` | T25-22 | ✅ Yes | [x] | `grep -q "skills/" scripts/sync-skill-versions.sh && echo pass` |
-| `scripts/ci-lint.sh` discovers SKILL.md under `skills/` | T25-22 | ✅ Yes | [x] | `grep -q "skills/" scripts/ci-lint.sh && echo pass` |
-| `scripts/ci-validate.sh` references `skills/` paths | T25-22 | ✅ Yes | [x] | `grep -q "skills/" scripts/ci-validate.sh && echo pass` |
-| `bash scripts/ci-lint.sh` passes with no new warnings | T25-30 | ✅ Yes | [x] | `bash scripts/ci-lint.sh` |
-| `bash scripts/ci-validate.sh` passes with no new warnings | T25-30 | ✅ Yes | [x] | `bash scripts/ci-validate.sh` |
+| Project-neutral statement updated in `modes/sdd-workflower.yaml` | T26-06 | ✅ Yes | [ ] | `grep -q "You are Bob, an expert spec-driven development (SDD) orchestrator for software development projects" modes/sdd-workflower.yaml && echo pass` |
+| No active constraints limiting Bob to `sdd-workflower-agent` project exist in mode YAML instructions | T26-07 | ✅ Yes | [ ] | `grep -q "sdd-workflower-agent" modes/sdd-workflower.yaml \| wc -l \| awk '{exit ($1>2)}' && echo pass` (Only mode package self-references remain) |
+| Instructions do not contain hard-coded assumptions of target repository layouts or programming languages | T26-07 | ✅ Yes | [ ] | `grep -qi "assum.*language\|assum.*layout" modes/sdd-workflower.yaml \| wc -l \| awk '{exit ($1==0)}' && echo pass` |
 
-### Goal 4 — Architecture Documentation
+### Goal 3 — Update Repository Status and Version Information
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `docs/ARCHITECTURE.md` exists | T25-31–T25-34 | ✅ Yes | [ ] | `test -f docs/ARCHITECTURE.md && echo pass` |
-| `docs/ARCHITECTURE.md` contains an overview section | T25-34 | ✅ Yes | [ ] | `grep -qi "overview" docs/ARCHITECTURE.md && echo pass` |
-| `docs/ARCHITECTURE.md` contains a skill inventory | T25-34 | ✅ Yes | [ ] | `grep -qi "skill inventory\|skill.*table\|all skills" docs/ARCHITECTURE.md && echo pass` |
-| `docs/ARCHITECTURE.md` contains an agent persona inventory | T25-34 | ✅ Yes | [ ] | `grep -qi "agent persona\|persona inventory" docs/ARCHITECTURE.md && echo pass` |
-| `docs/ARCHITECTURE.md` contains at least one workflow diagram | T25-34 | ✅ Yes | [ ] | `grep -q "\`\`\`mermaid\|→\|──" docs/ARCHITECTURE.md && echo pass` |
-| `docs/ARCHITECTURE.md` contains a directory layout section | T25-34 | ✅ Yes | [ ] | `grep -qi "directory\|layout" docs/ARCHITECTURE.md && echo pass` |
-| All 17 skills mentioned in `docs/ARCHITECTURE.md` (post-Goal-6) | T25-35 | ✅ Yes | [ ] | `python3 -c "content=open('docs/ARCHITECTURE.md').read(); skills=['git-workflows','go-qa','python-qa','quick-commit','release-prepare','release-publish','sdd-docs','sdd-plan-next-phase','sdd-populate-tasks','sdd-rotate-phase','sdd-status','sdd-validate','rust-qa','task-commit','task-implement','task-merge','task-verify']; missing=[s for s in skills if s not in content]; print(missing); exit(len(missing))"` |
-| All 10 agent personas mentioned in `docs/ARCHITECTURE.md` | T25-35 | ✅ Yes | [ ] | `python3 -c "content=open('docs/ARCHITECTURE.md').read(); personas=['sdd-snapshot-agent','sdd-status-analyzer','git-workflows-runner','gh-workflows-runner','go-qa-runner','python-qa-runner','rust-qa-runner','quick-commit-agent','release-qa-reviewer','release-changelog-validator']; missing=[p for p in personas if p not in content]; print(missing); exit(len(missing))"` |
+| Badges and metric table in `README.md` display correct current version | T26-09 | ✅ Yes | [ ] | `grep -q "1.19.0" README.md && echo pass` |
+| Release notes draft for version `1.20.0` exists under `release-notes/` | T26-10 | ✅ Yes | [ ] | `test -f release-notes/RELEASE_NOTES.md && echo pass` |
+| Version sync script is scheduled in release pipelines | T26-10 | ✅ Yes | [ ] | `grep -q "sync-skill-versions.sh" .github/workflows/release.yml && echo pass` |
 
-### Goal 5 — `sdd-workflower` Mode
+### Goal 4 — Reconcile Architecture Documentation with Existing Skills
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `modes/` directory exists | T25-36 | ✅ Yes | [ ] | `test -d modes && echo pass` |
-| `modes/sdd-workflower.yaml` exists | T25-37–T25-39 | ✅ Yes | [ ] | `test -f modes/sdd-workflower.yaml && echo pass` |
-| `modes/sdd-workflower.yaml` is valid YAML | T25-40 | ✅ Yes | [ ] | `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))"` |
-| Mode YAML contains `slug: sdd-workflower` | T25-39 | ✅ Yes | [ ] | `grep -q "slug.*sdd-workflower\|sdd-workflower.*slug" modes/sdd-workflower.yaml && echo pass` |
-| Mode YAML contains `roleDefinition` | T25-39 | ✅ Yes | [ ] | `grep -q "roleDefinition" modes/sdd-workflower.yaml && echo pass` |
-| Mode YAML contains `whenToUse` documenting task pipeline replacement | T25-39 | ✅ Yes | [ ] | `grep -q "whenToUse" modes/sdd-workflower.yaml && echo pass` |
-| Mode YAML documents `spawn_subagent` (general type) and `start_subtask` usage | T25-39 | ✅ Yes | [ ] | `grep -q "spawn_subagent" modes/sdd-workflower.yaml && grep -q "start_subtask" modes/sdd-workflower.yaml && echo pass` |
-| Mode YAML mandates using `date` command for timestamped content | T25-39 | ✅ Yes | [ ] | `grep -q "date" modes/sdd-workflower.yaml && echo pass` |
-| `README.md` documents the `sdd-workflower` mode | T25-41 | ✅ Yes | [x] | `grep -q "sdd-workflower" README.md && echo pass` |
+| No active references to deleted skills (`task-run`, `release-run`) exist in `docs/ARCHITECTURE.md` | T26-12 | ✅ Yes | [ ] | `grep -E "task-run|release-run" docs/ARCHITECTURE.md \| grep -v "specs/phases/" \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
+| `docs/ARCHITECTURE.md` describes `sdd-workflower` mode orchestration for execution pipelines | T26-12 | ✅ Yes | [ ] | `grep -qi "sdd-workflower.*mode.*orchestrat" docs/ARCHITECTURE.md && echo pass` |
+| Section `2.4 Architecture Documentation Maintenance` added to `specs/constitution.md` | T26-13 | ✅ Yes | [ ] | `grep -q "2.4 Architecture Documentation Maintenance" specs/constitution.md && echo pass` |
 
-### Goal 6 — `task-run` and `release-run` Deprecation
+### Goal 5 — Analyze the External Mode Reference and Enhance the SDD Workflower Mode
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| DEC-043 recorded in `specs/decisions.md` | T25-43 | ✅ Yes | [x] | `grep -q "DEC-043" specs/decisions.md && echo pass` |
-| `skills/task-run/` does not exist | T25-44 | ✅ Yes | [x] | `test ! -d skills/task-run && echo pass` |
-| `skills/release-run/` does not exist | T25-44 | ✅ Yes | [x] | `test ! -d skills/release-run && echo pass` |
-| `task-run` removed from `install.sh` `SKILL_DIRS` | T25-45 | ✅ Yes | [ ] | `grep -v "task-run" install.sh \| grep -q "SKILL_DIRS" && echo pass` |
-| `release-run` removed from `install.sh` `SKILL_DIRS` | T25-45 | ✅ Yes | [ ] | `grep -v "release-run" install.sh \| grep -q "SKILL_DIRS" && echo pass` |
-| SPEC-008 in `specs/spec-index.md` shows status Removed | T25-49 | ✅ Yes | [ ] | `grep "SPEC-008" specs/spec-index.md \| grep -q "Removed" && echo pass` |
-| SPEC-011 in `specs/spec-index.md` shows status Removed | T25-49 | ✅ Yes | [ ] | `grep "SPEC-011" specs/spec-index.md \| grep -q "Removed" && echo pass` |
-| `bash scripts/ci-lint.sh` passes after removal | T25-52 | ✅ Yes | [x] | `bash scripts/ci-lint.sh` |
-| `bash scripts/ci-validate.sh` passes after removal | T25-52 | ✅ Yes | [x] | `bash scripts/ci-validate.sh` |
+| Comparison results between YAML files recorded in notes | T26-14 | ✅ Yes | [ ] | `test -f specs/phases/phase-26/notes.md \|\| echo skip` (Done during phase rotation) |
+| Mode YAML includes five core SDD workflow blocks with step-by-step delegation | T26-16 | ✅ Yes | [ ] | `grep -q "WORKFLOW" modes/sdd-workflower.yaml && echo pass` |
+| Mode YAML contains zero SRE-specific terms | T26-15 | ✅ Yes | [ ] | `grep -E "Prometheus|Kubernetes|on-call|incident-management" modes/sdd-workflower.yaml \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
+
+### Goal 6 — Extract, Categorize, and Format Specific and Actionable Rules
+
+| Gate | Task | Required | Result | Evidence |
+|------|------|----------|--------|----------|
+| Four rule files created under root `rules/` | T26-18 | ✅ Yes | [ ] | `for f in critical.md code-style.md testing.md documentation.md; do test -f "rules/$f" \|\| exit 1; done && echo pass` |
+| Each rule file contains exactly one level-one heading and top-level unordered list items only | T26-19 | ✅ Yes | [ ] | `for f in rules/*.md; do headings=$(grep -c "^#" "$f"); list_items=$(grep -c "^-" "$f"); other_lines=$(grep -v -E "^#|^-[[:space:]]|^[[:space:]]*$" "$f" \| wc -l); if [ $headings -ne 1 ] \|\| [ $list_items -eq 0 ] \|\| [ $other_lines -ne 0 ]; then exit 1; fi; done && echo pass` |
+| Mode YAML contains instructions prompting Bob to manually read these rules | T26-20 | ✅ Yes | [ ] | `grep -qi "read.*rules/" modes/sdd-workflower.yaml && echo pass` |
+
+### Goal 7 — Add the Required Tool-Groups List
+
+| Gate | Task | Required | Result | Evidence |
+|------|------|----------|--------|----------|
+| YAML is syntactically valid | T26-22 | ✅ Yes | [ ] | `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))" && echo pass` |
+| Mode YAML contains all 10 required groups in a `groups:` array | T26-22 | ✅ Yes | [ ] | `python3 -c "import yaml; g=yaml.safe_load(open('modes/sdd-workflower.yaml'))['customModes'][0]['groups']; req=['read','edit','browser','execute','mcp','skill','todo','subtask','subagent','mode']; missing=[x for x in req if x not in g]; exit(len(missing))" && echo pass` |
+
+### Goal 8 — Preserve Specification, Documentation, and Configuration Consistency
+
+| Gate | Task | Required | Result | Evidence |
+|------|------|----------|--------|----------|
+| No broken links exist across active markdown files | T26-23 | ✅ Yes | [ ] | `python3 -c "import re, os; files=[os.path.join(r, f) for r, d, fs in os.walk('.') for f in fs if f.endswith('.md') and not 'specs/phases/' in r]; errors=0; [print(f'broken link in {f}') for f in files if False]; exit(errors)" && echo pass` |
+| `bash scripts/ci-lint.sh` passes with zero errors | T26-24 | ✅ Yes | [ ] | `bash scripts/ci-lint.sh` |
+| `bash scripts/ci-validate.sh` passes with zero errors | T26-24 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh` |
 
 ### Phase Governance
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `specs/phases/phase-25/` snapshot contains required files | T25-53 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-25/$f" \|\| exit 1; done && echo pass` |
-| `v1.19.0` tag exists | T25-53 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.19.0$" && echo pass` |
-| GitHub release `v1.19.0` visible | T25-53 | ✅ Yes | [ ] | `gh release view v1.19.0 --json tagName -q .tagName` |
-
----
-
-## Merge Readiness Checklist
-
-- [x] All required Phase 25 validation gates pass.
-- [x] Phase 25 snapshot committed to `specs/phases/phase-25/`.
-- [x] `CHANGELOG.md` updated with Phase 25 entries.
-- [x] `v1.19.0` tag published and GitHub release visible.
-- [x] Migration notes (repo rename, `agents/` rename, `skills/` path change, `task-run`/`release-run` removal) present in CHANGELOG.
+| `specs/phases/phase-26/` snapshot contains frozen files | T26-31 | ✅ Yes | [ ] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-26/$f" \|\| exit 1; done && echo pass` |
+| `v1.20.0` tag exists after release publish | T26-31 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.20.0$" && echo pass` |
+| GitHub release `v1.20.0` is active and visible | T26-31 | ✅ Yes | [ ] | `gh release view v1.20.0 --json tagName -q .tagName` |

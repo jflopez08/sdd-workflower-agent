@@ -1,6 +1,6 @@
 # SDD Workflow Skills — Project Constitution
 
-**Version:** 1.0 (Phase 1 baseline)
+**Version:** 1.6 (Phase 26)
 **Applies to:** All contributors, agents, and automated tooling working in this repository.
 
 ---
@@ -125,6 +125,14 @@ to sibling skills) are allowed.
 | `install.ps1` | Repository-root installer for Windows. See §1.4. |
 | `docs/` | User-facing documentation (e.g. `INSTALL.md`). No SDD specs here. |
 | `.github/workflows/` | GitHub Actions workflow YAML files only. |
+
+### 2.4 Architecture Documentation Maintenance
+
+The user-facing system architecture document `docs/ARCHITECTURE.md` is a critical resource for both developers and orchestrator agents. To prevent documentation from becoming stale as the repository evolves, the following rules apply:
+
+- `docs/ARCHITECTURE.md` must be kept fully synchronized with the actual skills, personas, modes, and folder layouts present in the active repository.
+- Whenever skills are added, removed, renamed, moved, consolidated, or replaced, or when their architectural responsibilities change, `docs/ARCHITECTURE.md` must be reviewed and updated.
+- References to absent skills must be removed or updated only after verifying whether those skills were renamed, moved, consolidated, generated, aliased, or replaced.
 
 ---
 
@@ -430,3 +438,4 @@ This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
 | 1.3 | Post-Phase 1 | Removed `gh-workflows/` from the §7.5 managed directories list following deletion of the directory |
 | 1.4 | Phase 3 baseline | Added §1.3 SKILL.md 500-line limit rule (DEC-013) |
 | 1.5 | Phase 25 | Removed `task-run/` and `release-run/` from §2.2 dependency diagram and §7.5 managed directories list (T25-50) |
+| 1.6 | Phase 26 | Added §2.4 (Architecture Documentation Maintenance) rule requiring `docs/ARCHITECTURE.md` to remain synchronized with current skills |
