@@ -1,6 +1,6 @@
-# SDD Workflow Skills
+# sdd-workflower agent for Bob
 
-A curated set of Bob skills for spec-driven development (SDD) — from project initialization and phase management through task execution, quality assurance, and release automation.
+The **sdd-workflower agent for Bob** is a coherent bundle of a custom mode, a skills collection, and agent personas for subagents — delivering a complete spec-driven development (SDD) workflow from project initialization and phase management through task execution, quality assurance, and release automation.
 
 ## Quick Reference
 
@@ -9,6 +9,7 @@ A curated set of Bob skills for spec-driven development (SDD) — from project i
 | **Current Version** | v1.0.0 |
 | **Status** | Production Ready |
 | **Skills** | 16 |
+| **Agent Personas** | 10 |
 
 ## Skill Inventory
 
@@ -51,17 +52,34 @@ A curated set of Bob skills for spec-driven development (SDD) — from project i
 | [`python-qa`](skills/python-qa/SKILL.md) | "write pytest tests", "set up ruff" | Python: `pytest`, `ruff`, `mypy`/`pyright`, fixtures |
 | [`rust-qa`](skills/rust-qa/SKILL.md) | "write Rust tests", "run clippy" | Rust: `cargo test`, `clippy`, `rustfmt`, `criterion` |
 
-## Bob Modes
+## Custom Mode
 
-The repository provides custom Bob modes located in `modes/`:
+The bundle includes a custom Bob mode (`modes/sdd-workflower.yaml`) that activates SDD orchestration behaviours:
 
 | Mode | File | Purpose |
 |------|------|---------|
 | **`sdd-workflower`** | [`modes/sdd-workflower.yaml`](modes/sdd-workflower.yaml) | Expert SDD orchestrator covering the entire lifecycle: specification setup, task execution pipelines, QA validation, phase rotation, and release automation with mandatory confirmation gates. |
 
+## Agent Personas
+
+The bundle includes agent personas for subagents (`agent_personas/`) — declarative YAML persona specs that Bob spawns to handle focused sub-tasks:
+
+| Persona | Purpose |
+|---------|---------|
+| [`gh-workflows-runner`](agent_personas/gh-workflows-runner.yaml) | GitHub CLI operations subagent |
+| [`git-workflows-runner`](agent_personas/git-workflows-runner.yaml) | Git operations subagent |
+| [`go-qa-runner`](agent_personas/go-qa-runner.yaml) | Go test, vet, and lint subagent |
+| [`python-qa-runner`](agent_personas/python-qa-runner.yaml) | Python pytest, ruff, and type-check subagent |
+| [`rust-qa-runner`](agent_personas/rust-qa-runner.yaml) | Rust cargo test, clippy, and fmt subagent |
+| [`quick-commit-agent`](agent_personas/quick-commit-agent.yaml) | Miscellaneous quick-commit subagent |
+| [`release-changelog-validator`](agent_personas/release-changelog-validator.yaml) | CHANGELOG format validation subagent |
+| [`release-qa-reviewer`](agent_personas/release-qa-reviewer.yaml) | Release QA review subagent |
+| [`sdd-snapshot-agent`](agent_personas/sdd-snapshot-agent.yaml) | Phase snapshot subagent |
+| [`sdd-status-analyzer`](agent_personas/sdd-status-analyzer.yaml) | Project status analysis subagent |
+
 ## Project Layout Conventions
 
-These skills enforce a canonical project layout. See `specs/` for full documentation.
+The sdd-workflower agent enforces a canonical project layout. See `specs/` for full documentation.
 
 ```text
 .
@@ -85,7 +103,7 @@ These skills enforce a canonical project layout. See `specs/` for full documenta
 │   ├── INSTALL.md
 │   ├── ARCHITECTURE.md
 │   └── ...
-├── skills/                  # Bob skill definitions
+├── skills/                  # Skills collection (Bob skill definitions)
 │   ├── sdd-docs/
 │   ├── sdd-rotate-phase/
 │   ├── sdd-status/
@@ -99,6 +117,7 @@ These skills enforce a canonical project layout. See `specs/` for full documenta
 │   ├── go-qa/
 │   ├── python-qa/
 │   └── rust-qa/
+├── agent_personas/          # Agent personas for subagents
 ├── scripts/                 # Release automation
 │   ├── build.sh
 │   ├── release.sh
