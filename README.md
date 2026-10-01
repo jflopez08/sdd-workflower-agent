@@ -6,9 +6,9 @@ The **sdd-workflower agent for Bob** is a coherent bundle of a custom mode, a sk
 
 | Metric | Value |
 |--------|-------|
-| **Current Version** | v1.0.0 |
-| **Status** | Production Ready |
-| **Skills** | 16 |
+| **Current Version** | 1.19.0 (targeting 1.20.0) |
+| **Status** | In Progress (Phase 26) |
+| **Skills** | 17 |
 | **Agent Personas** | 10 |
 
 ## Skill Inventory
@@ -18,8 +18,11 @@ The **sdd-workflower agent for Bob** is a coherent bundle of a custom mode, a sk
 | Skill | Trigger | Purpose |
 |-------|---------|---------|
 | [`sdd-docs`](skills/sdd-docs/SKILL.md) | "set up SDD docs", "create plan.md" | Bootstrap the `specs/` folder with all 5 core documents and optional governance docs |
+| [`sdd-plan-next-phase`](skills/sdd-plan-next-phase/SKILL.md) | "plan the next phase", "draft phase N+1 in plan.md" | Guided workflow for drafting the next phase section in `specs/plan.md` |
+| [`sdd-populate-tasks`](skills/sdd-populate-tasks/SKILL.md) | "populate tasks from plan", "generate tasks.md from plan" | Translates a completed `plan.md` phase section into a fully populated `specs/tasks.md` |
 | [`sdd-rotate-phase`](skills/sdd-rotate-phase/SKILL.md) | `/sdd-rotate-phase` | Complete a phase, snapshot to `specs/phases/`, clear for next phase |
 | [`sdd-status`](skills/sdd-status/SKILL.md) | `/sdd-status` | Sync `specs/tasks.md`, update `CHANGELOG.md`, commit progress |
+| [`sdd-validate`](skills/sdd-validate/SKILL.md) | "sdd-validate", "validate my SDD docs" | Validate all SDD documents in `specs/` against `constitution.md` |
 
 ### Core SDD Cycle — Task Execution
 
@@ -42,7 +45,7 @@ The **sdd-workflower agent for Bob** is a coherent bundle of a custom mode, a sk
 | Skill | Trigger | Purpose |
 |-------|---------|---------|
 | [`git-workflows`](skills/git-workflows/SKILL.md) | "create branch", "rebase", "resolve conflict" | Git operations with safe defaults |
-| [`gh-workflows`](skills/gh-workflows/SKILL.md) | "create PR", "create GitHub release" | GitHub CLI operations for PRs, issues, releases |
+| [`quick-commit`](skills/quick-commit/SKILL.md) | "/quick-commit", "quick commit these changes" | Stages miscellaneous changes, writes a conventional commit message, and pushes on any branch |
 
 ### Complementary — Language QA
 
@@ -105,8 +108,11 @@ The sdd-workflower agent enforces a canonical project layout. See `specs/` for f
 │   └── ...
 ├── skills/                  # Skills collection (Bob skill definitions)
 │   ├── sdd-docs/
+│   ├── sdd-plan-next-phase/
+│   ├── sdd-populate-tasks/
 │   ├── sdd-rotate-phase/
 │   ├── sdd-status/
+│   ├── sdd-validate/
 │   ├── task-implement/
 │   ├── task-verify/
 │   ├── task-commit/
@@ -116,7 +122,8 @@ The sdd-workflower agent enforces a canonical project layout. See `specs/` for f
 │   ├── git-workflows/
 │   ├── go-qa/
 │   ├── python-qa/
-│   └── rust-qa/
+│   ├── rust-qa/
+│   └── quick-commit/
 ├── agent_personas/          # Agent personas for subagents
 ├── scripts/                 # Release automation
 │   ├── build.sh
