@@ -52,7 +52,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T26-09 | Version Reference Inventory | C | — | [x] |
 | T26-10 | Update current version and capabilities in `README.md` | C | T26-09 | [x] |
 | T26-11 | Update version strings in installation examples | C | T26-09 | [x] |
-| T26-12 | Skill Inventory & Evidence Verification | D | — | [ ] |
+| T26-12 | Skill Inventory & Evidence Verification | D | — | [x] |
 | T26-13 | Remove absent skills and update pipelines in architecture doc | D | T26-12 | [ ] |
 | T26-14 | Clarify `docs/ARCHITECTURE.md` maintenance rule in specs | D | T26-12 | [ ] |
 | T26-15 | Conduct whole-file comparison of custom modes | E | — | [ ] |
