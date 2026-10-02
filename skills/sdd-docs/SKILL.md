@@ -253,7 +253,7 @@ Starter templates for SDD documents are in the `templates/` folder:
 
 ---
 
-## Companion Skills
+## Companion Skills and Agent Personas
 
 Use these skills and agent personas alongside `sdd-docs` throughout the SDD lifecycle. For comprehensive details, see [`references/companion-skills.md`](references/companion-skills.md) and [`references/cross-skill-map.md`](references/cross-skill-map.md).
 
