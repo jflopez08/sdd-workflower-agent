@@ -132,26 +132,9 @@ Same as Step A1.
 
 ### Step B2 — Preflight Checks (Parallel Execution)
 
-Spawn three subagents simultaneously:
+Spawn three subagents simultaneously to check: (1) clean working tree (`git status --short`), (2) tag does not already exist (`git tag --list "<VERSION>"`), and (3) test suite passes (`./scripts/ci-test.sh all` or `go test ./...`).
 
-**Subagent 1 — Working tree check:**
-```
-Run: git status --short
-Expected: Empty output (clean working tree)
-```
-
-**Subagent 2 — Tag existence check:**
-```
-Run: git tag --list "<VERSION>"
-Expected: Empty output (tag does not exist)
-```
-
-**Subagent 3 — Test suite:**
-```
-If scripts/ci-test.sh exists: Run ./scripts/ci-test.sh all
-Otherwise: Run go test ./... 2>&1 | tail -20
-Expected: All tests pass
-```
+For the full subagent call patterns, expected outputs, and failure handling, see [`references/subagent-guide.md`](references/subagent-guide.md).
 
 Collect results. If any fail, stop and report the reason.
 

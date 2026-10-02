@@ -276,24 +276,10 @@ Use these skills and agent personas alongside `sdd-docs` throughout the SDD life
 
 ### Delegatable Agent Personas
 
-The following four agent personas can be spawned via `spawn_subagent` to offload work and conserve main context (per DEC-033):
+Four agent personas can be spawned via `spawn_subagent` to offload work and conserve main context (per DEC-033): `sdd-snapshot-agent`, `sdd-status-analyzer`, `git-workflows-runner`, and `gh-workflows-runner`.
 
-| Persona | Purpose & Delegation Scope |
-|---------|---------------------------|
-| `sdd-snapshot-agent` | Delegates writing frozen artifact files (`plan.md`, `tasks.md`, `validation.md`, `notes.md`) inside `specs/phases/phase-xx/` during phase snapshots |
-| `sdd-status-analyzer` | Analyzes large `tasks.md` files (>30 tasks) to calculate completion counts and surface blockers for status reports |
-| `git-workflows-runner` | Executes local Git commands (branching, staging, committing, tagging) during phase-close and task runs |
-| `gh-workflows-runner` | Executes remote GitHub operations (PR creation, CI polling, GitHub release publishing) |
+For detailed call patterns, output schemas, variable tables, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).
 
----
+### Subagent Usage Patterns
 
-## Subagent Usage Patterns
-
-Spawning subagents in SDD workflows isolates verbose tool execution and keeps the parent agent focused on orchestration:
-
-1. **Phase snapshot creation:** `sdd-rotate-phase` delegates frozen artifact generation to `sdd-snapshot-agent`.
-2. **Large task-list analysis:** For complex roadmaps, `sdd-status-analyzer` digests task status without consuming parent context.
-3. **Local git automation:** Offload Git staging, commit, and branch management to `git-workflows-runner`.
-4. **Remote operations & CI checks:** Delegate PR creation and CI polling to `gh-workflows-runner`.
-
-For detailed subagent schemas and invocation examples, see [`references/subagent-guide.md`](references/subagent-guide.md) and [`references/companion-skills.md`](references/companion-skills.md).
+For invocation examples and delegation instructions covering phase snapshots, large task-list analysis, local git automation, and remote CI operations, see [`references/subagent-guide.md`](references/subagent-guide.md) and [`references/companion-skills.md`](references/companion-skills.md).

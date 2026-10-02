@@ -275,9 +275,6 @@ Use these skills and agent personas alongside `sdd-populate-tasks`. For complete
 
 ### Delegatable Agent Personas
 
-Spawn these headless runners via `spawn_subagent` to offload work and conserve main context (per DEC-035):
+Spawn `git-workflows-runner` (local Git operations) and `gh-workflows-runner` (remote PR/CI operations) via `spawn_subagent` to offload work and conserve main context (per DEC-035).
 
-| Persona | Purpose & Delegation Scope |
-|---------|---------------------------|
-| `git-workflows-runner` | Headless local Git delegate for pre-commit linting (`commit-lint`), branch audit, and pre-merge hygiene |
-| `gh-workflows-runner` | Headless GitHub delegate for post-push remote operations, PR creation, and CI status polling (`pr-status`) |
+For detailed call patterns, output schemas, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).

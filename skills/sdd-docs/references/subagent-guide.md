@@ -1,195 +1,227 @@
-# Subagent Usage Guide — `sdd-docs`
+# Subagent Guide — `sdd-docs`
 
-When to use `spawn_subagent` in SDD workflows, which tasks benefit from delegation,
-and how to pass SDD context to a subagent.
-
----
-
-## When to Use a Subagent
-
-Subagents add overhead. Use them only when the benefit (context savings, parallelism) outweighs
-the setup cost. The general rule:
-
-> **Spawn a subagent when the work is clearly self-contained, the result can be summarised back
-> in a few lines, and doing the work inline would significantly inflate the main context.**
-
-| Scenario | Spawn? | Reason |
-|----------|--------|--------|
-| `specs/tasks.md` has ≤ 30 tasks | ❌ No | Read inline — overhead not worth it |
-| `specs/tasks.md` has > 30 tasks and you need a status summary | ✅ Yes | Avoids loading the full file into main context |
-| Phase snapshot requires 3–4 new files | ✅ Yes | Parallel writes; keeps main context free for rotation steps |
-| Only 1–2 snapshot files to write | ❌ No | Write inline — subagent adds latency for little benefit |
-| Running independent test suites (unit, lint, integration) | ✅ Yes | All suites run concurrently; collect results before continuing |
-| Sequential steps that share state (build then test) | ❌ No | Dependencies prevent parallelism |
+Full call patterns, variable tables, output schemas, verification scripts, and failure modes for all four agent personas delegatable from `sdd-docs` workflows.
 
 ---
 
-## Subagent Types Available
+## `sdd-snapshot-agent`
 
-| Name | Model | Best for |
-|------|-------|----------|
-| `"explore"` | Explorer (fast) | Read-only analysis — scanning files, counting tasks, producing summaries |
-| `"general"` | Default (capable) | Multi-file writes, synthesis, anything requiring generation |
+Delegates writing frozen artifact files (`plan.md`, `tasks.md`, `validation.md`, `notes.md`) inside `specs/phases/phase-XX/` during phase snapshots. Invoked during `sdd-rotate-phase` Step 3 so the main context stays free for CHANGELOG updates, root file clearing, and git operations.
 
-Use `"explore"` for read-only work; it is faster and cheaper.
-Use `"general"` for any task that writes files.
+### When to Spawn
 
----
+Spawn when all four snapshot files need to be written at once. If only one or two files are missing, write them inline — subagent overhead is not worth it.
 
-## Task Patterns That Benefit From Subagents
-
-### 1. Large Task-List Analysis
-
-When `specs/tasks.md` exceeds ~30 tasks, spawn `sdd-status-analyzer` to count completions,
-surface blocked items, and return a structured summary.
-
-```javascript
-spawn_subagent({
-  name: "explore",
-  description: `
-Read specs/tasks.md. For each task extract:
-  - Task ID (e.g. T3-01)
-  - Short title
-  - Status: [ ] pending | [-] in-progress | [x] complete
-  - Workstream (letter suffix or "—" if none)
-
-Return a JSON array:
-[
-  { "id": "T3-01", "title": "...", "status": "complete", "workstream": "A" },
-  ...
-]
-
-Then append a plain-text summary:
-  Phase N: X complete, Y in-progress, Z pending
-  In-progress: T3-XX, T3-YY
-  Next pending: T3-ZZ
-
-No file modifications. Read-only.
-  `
-})
-```
-
-**Integrating the output:** Use the JSON array to drive task status updates in `specs/tasks.md`.
-Use the plain-text summary as the `Phase:` line in the status commit report.
-
----
-
-### 2. Phase Snapshot File Creation
-
-When `sdd-rotate-phase` closes a phase, it must write four frozen artifact files. Delegate to
-`sdd-snapshot-agent` when all four files are needed and the main context should stay clean.
+### Call Pattern
 
 ```javascript
 spawn_subagent({
   name: "general",
   description: `
-You are sdd-snapshot-agent. Write exactly four snapshot files for Phase XX into
-specs/phases/phase-XX/. Do not write any other files.
+    You are sdd-snapshot-agent. Write exactly four snapshot files for Phase ${PHASE_NUM} into
+    specs/phases/phase-${PHASE_NUM}/. Do not write any other files and do not modify any file
+    outside that directory.
 
-Source content to snapshot:
-- specs/plan.md excerpt for Phase XX (provided below)
-- specs/tasks.md (full content provided below)
-- specs/validation.md (full content provided below)
+    Source content to snapshot:
 
-Files to create:
-1. specs/phases/phase-XX/plan.md  — copy the Phase XX section from specs/plan.md
-2. specs/phases/phase-XX/tasks.md — copy specs/tasks.md verbatim
-3. specs/phases/phase-XX/validation.md — copy specs/validation.md verbatim
-4. specs/phases/phase-XX/notes.md — synthesize from the fields below
+    PLAN_EXCERPT (Phase ${PHASE_NUM} section from specs/plan.md):
+    ${planExcerpt}
 
-notes.md fields:
-- Summary: <brief description of what was delivered>
-- Deviations: <list any tasks that deviated from the plan>
-- Lessons learned: <observations worth noting>
-- Risks discovered: <any new risks surfaced during the phase>
-- Carryover items: <incomplete tasks carried to next phase>
+    TASKS (full content of specs/tasks.md):
+    ${tasksContent}
 
-<PASTE SOURCE CONTENT HERE>
+    VALIDATION (full content of specs/validation.md):
+    ${validationContent}
 
-Return JSON:
-{
-  "files_written": ["specs/phases/phase-XX/plan.md", ...],
-  "notes_summary": "<one sentence summary>",
-  "warnings": []
-}
+    Files to create:
+    1. specs/phases/phase-${PHASE_NUM}/plan.md      — the Phase ${PHASE_NUM} section above
+    2. specs/phases/phase-${PHASE_NUM}/tasks.md     — tasks content above, verbatim
+    3. specs/phases/phase-${PHASE_NUM}/validation.md — validation content above, verbatim
+    4. specs/phases/phase-${PHASE_NUM}/notes.md     — synthesize from:
+         Summary: ${summary}
+         Deviations: ${deviations}
+         Lessons learned: ${lessonsLearned}
+         Risks discovered: ${risksDiscovered}
+         Carryover items: ${carryoverItems}
+
+    Constraints:
+    - Write ONLY inside specs/phases/phase-${PHASE_NUM}/ — no other paths.
+    - Do NOT modify specs/tasks.md, specs/validation.md, specs/plan.md, or any root file.
+    - Do NOT run git commands.
+
+    Return a JSON object exactly matching this schema (no extra keys):
+    {
+      "files_written": ["specs/phases/phase-${PHASE_NUM}/plan.md",
+                        "specs/phases/phase-${PHASE_NUM}/tasks.md",
+                        "specs/phases/phase-${PHASE_NUM}/validation.md",
+                        "specs/phases/phase-${PHASE_NUM}/notes.md"],
+      "notes_summary": "<one-sentence summary used in specs/phases/README.md>",
+      "warnings": []
+    }
   `
 })
 ```
 
----
+### Variables to Populate Before Calling
 
-### 3. Parallel Test Suite Runs
+| Variable | Source |
+|----------|--------|
+| `PHASE_NUM` | Zero-padded current phase number (e.g. `"04"`) |
+| `planExcerpt` | The Phase XX section read from `specs/plan.md` |
+| `tasksContent` | Full content of `specs/tasks.md` |
+| `validationContent` | Full content of `specs/validation.md` |
+| `summary` | One-paragraph summary of what was delivered |
+| `deviations` | Any tasks that deviated from the plan, or `"None"` |
+| `lessonsLearned` | Observations worth noting, or `"None"` |
+| `risksDiscovered` | New risks surfaced during the phase, or `"None"` |
+| `carryoverItems` | Incomplete tasks carried to next phase, or `"None"` |
 
-When verifying a task, independent test targets (unit tests, lint, vet, integration tests) can
-run concurrently. Spawn one subagent per target in the same turn.
-
-```javascript
-// Spawn all three in one turn — they run concurrently
-spawn_subagent({ name: "general", description: "Run: go test ./... in /path/to/project. Report exit code and any failures." })
-spawn_subagent({ name: "general", description: "Run: go vet ./... in /path/to/project. Report exit code and any warnings." })
-spawn_subagent({ name: "general", description: "Run: golangci-lint run ./... in /path/to/project. Report exit code and any issues." })
-```
-
-Collect all three results before continuing. Fail-fast if any returns a non-zero exit code.
-
----
-
-## Passing SDD Context to a Subagent
-
-By default, subagents run in a fresh context. Pass relevant content explicitly in the `description`:
-
-```javascript
-spawn_subagent({
-  name: "general",
-  fork_context: false,           // keep subagent context clean
-  description: `
-Project: <project name>
-Phase: Phase 3
-Relevant constraint: all SDD spec files must live inside specs/
-
-<paste the relevant content inline>
-
-Task: ...
-  `
-})
-```
-
-**Use `fork_context: true`** only when the subagent needs decisions made earlier in the
-conversation — for example, if the user confirmed a non-standard path earlier in the session.
-Forking is expensive (passes the full parent context); use it sparingly.
-
----
-
-## Constraints for Subagents Writing SDD Files
-
-Always instruct write-capable subagents to:
-
-- Write **only** to the paths explicitly listed in the description.
-- **Not** modify `specs/tasks.md`, `specs/plan.md`, `specs/validation.md`, or root files
-  unless that is the explicit purpose.
-- **Not** run git commands.
-- Return a structured JSON result so the parent agent can verify the output.
-
----
-
-## Verifying Subagent Output
-
-After any subagent that writes files, the parent agent must verify:
+### Verification After Return
 
 ```bash
-for f in <list of expected files>; do
+for f in specs/phases/phase-${PHASE_NUM}/plan.md \
+          specs/phases/phase-${PHASE_NUM}/tasks.md \
+          specs/phases/phase-${PHASE_NUM}/validation.md \
+          specs/phases/phase-${PHASE_NUM}/notes.md; do
   [ -s "$f" ] && echo "OK: $f" || echo "FAIL: $f"
 done
 ```
 
-If a file is missing or empty:
-1. Check the subagent's `warnings` field.
-2. Write the missing file inline — do not re-spawn for a single missing file.
+### Failure Modes
+
+If any file is missing or empty: check `warnings` in the returned JSON, then write the missing file inline — do not re-spawn the subagent for a single missing file.
 
 ---
 
-## Avoiding Unnecessary Subagents
+## `sdd-status-analyzer`
 
-- If `git diff --name-only` shows only 2–3 changed files, a subagent adds overhead without benefit.
-- If the user explicitly lists which tasks are complete, trust that input — no task-analysis subagent needed.
-- Subagents cannot see the parent agent's in-memory state — everything they need must be in the description.
+Analyzes large `tasks.md` files (> 30 tasks) to calculate completion counts and surface blockers for status reports. Invoked during `sdd-status` Step 1 when the task list is too large to read inline without inflating the main context.
+
+### When to Spawn
+
+Spawn when `specs/tasks.md` has **> 30 tasks**. For ≤ 30 tasks, read inline — the overhead is not worth it.
+
+### Call Pattern
+
+```javascript
+spawn_subagent({
+  name: "general",
+  description: `
+    You are sdd-status-analyzer. Read specs/tasks.md and return a structured progress summary.
+
+    For each task, extract:
+    - Task ID (e.g. T5-01)
+    - Short title
+    - Status: [ ] pending | [-] in-progress | [x] complete | [!] blocked
+    - Workstream
+
+    Return a JSON array followed by a plain-text summary block:
+
+    JSON array:
+    [
+      { "id": "T5-01", "title": "...", "status": "complete", "workstream": "A" },
+      ...
+    ]
+
+    Plain-text summary:
+      Phase X: N complete, M in-progress, P pending
+      In-progress: T5-XX, T5-YY
+      Next pending: T5-ZZ
+
+    Constraints:
+    - Read-only. Do NOT write or modify any file.
+    - Derive all statuses exclusively from checkbox characters in the file.
+    - Never infer status from surrounding prose.
+  `
+})
+```
+
+### Merging the Result
+
+Use the JSON array to determine which tasks to mark `[-]` or `[x]` in `specs/tasks.md`. Use the plain-text summary as the `Phase:` line in the Step 4 status report.
+
+---
+
+## `git-workflows-runner`
+
+Executes local Git operations (staging, committing, tagging, pushing) in an isolated context, keeping Git output out of the main rotation context. Invoked during `sdd-rotate-phase` Step 5 or after any task that writes files and needs to commit them.
+
+### When to Spawn
+
+Spawn when the parent context is already large and the local git sequence (stage → commit → tag → push) should be delegated to a focused runner.
+
+### Call Pattern
+
+```javascript
+spawn_subagent({
+  name: "general",
+  description: `
+    You are git-workflows-runner. Execute these Git steps exactly:
+
+    1. git add ${filesToStage}
+    2. git commit -m "${commitSubject}" -m "${commitBody}"
+    3. ${tagCommand}
+    4. git push origin ${branch} --follow-tags
+
+    Return the commit SHA and push confirmation. Stop on any error and report it clearly.
+    Do not modify any files other than what git operations touch.
+  `
+})
+```
+
+### Variables to Populate Before Calling
+
+| Variable | Source |
+|----------|--------|
+| `filesToStage` | Space-separated list of paths to stage (e.g. `specs/phases/phase-04/ specs/plan.md specs/tasks.md`) |
+| `commitSubject` | Conventional commit subject line (e.g. `chore(sdd): rotate to phase 5`) |
+| `commitBody` | Multi-line body describing what was done |
+| `tagCommand` | Tag command if applicable (e.g. `git tag -a phase-04-snapshot -m "Phase 4 snapshot"`), or omit line if no tag |
+| `branch` | Current feature branch name |
+
+### Expected Return
+
+The subagent returns the commit SHA and a push confirmation. Verify by running `git log --oneline -1` if needed.
+
+---
+
+## `gh-workflows-runner`
+
+Executes remote GitHub operations (PR creation, CI polling, merge) using the `gh` CLI. Invoked after `git-workflows-runner` confirms a successful push so the parent context stays free.
+
+### When to Spawn
+
+Spawn immediately after a successful push when a PR needs to be opened and/or CI status needs to be polled.
+
+### Call Pattern
+
+```javascript
+spawn_subagent({
+  name: "general",
+  description: `
+    You are gh-workflows-runner. Perform these GitHub steps:
+
+    1. gh pr create \
+         --base main \
+         --head ${branch} \
+         --title "${prTitle}" \
+         --body "${prBody}"
+    2. gh run watch --exit-status
+    3. Return the PR URL and CI outcome (pass / fail).
+
+    Stop on any error and report it clearly.
+  `
+})
+```
+
+### Variables to Populate Before Calling
+
+| Variable | Source |
+|----------|--------|
+| `branch` | Current feature branch name |
+| `prTitle` | PR title — typically the commit subject line |
+| `prBody` | PR body — task ID, goal, summary of changes, verification status |
+
+### Expected Return
+
+The subagent returns the PR URL and CI outcome. If CI fails, it reports the failing check names and error summaries.

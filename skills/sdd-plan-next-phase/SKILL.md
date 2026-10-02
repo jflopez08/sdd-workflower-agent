@@ -257,8 +257,10 @@ and example invocation patterns.
 |-----------|------|-------------|
 | `git-workflows` | Skill | Branching, conventional commit messages, rebasing, and merge-conflict resolution for `plan.md` changes. |
 | `github-cli` | Skill | Opening PRs, checking CI status, and listing open PRs for `plan.md` phase addition branches. |
-| `git-workflows-runner` | Subagent persona | Headless local Git delegate — commit-lint, branch-audit, pre-merge checks without manual intervention. |
-| `gh-workflows-runner` | Subagent persona | Headless GitHub remote delegate — PR CI status, release readiness checks, remote health audits. |
+| `git-workflows-runner` | Subagent persona | Headless local Git delegate for commit-lint, branch-audit, and pre-merge checks. |
+| `gh-workflows-runner` | Subagent persona | Headless GitHub remote delegate for PR CI status, release readiness checks, and remote health audits. |
+
+For detailed subagent call patterns and delegation instructions, see [`references/subagent-guide.md`](references/subagent-guide.md).
 
 ---
 

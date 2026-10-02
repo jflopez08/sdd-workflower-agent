@@ -205,22 +205,6 @@ rules, conforming/non-conforming examples, and the quick-validation checklist.
 subagent.** See [`references/subagent-guide.md`](references/subagent-guide.md) for the full
 call pattern, output schema, and failure modes.
 
-```javascript
-// Spawn the validator after writing release-notes/RELEASE_NOTES.md
-spawn_subagent({
-  name: "general",
-  description: `
-    You are release-changelog-validator. Validate the release notes file for format compliance.
-
-    File to validate: release-notes/RELEASE_NOTES.md
-    Format reference: release-prepare/references/changelog-format.md
-    Also check that the version heading does not already appear in CHANGELOG.md.
-
-    Target version being prepared: ${VERSION}
-  `
-})
-```
-
 If the subagent returns **PASS**: continue to Step 6.
 If the subagent returns **FAIL**: fix each reported error, then re-spawn to confirm before
 proceeding. Do not advance to Step 6 with unresolved format errors.
