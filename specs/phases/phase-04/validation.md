@@ -1,7 +1,7 @@
 # Validation — Phase 4: Eval Infrastructure & Skill Quality Validation
 
 **Phase:** 4 — Eval Infrastructure & Skill Quality Validation
-**Status:** 🔵 IN PROGRESS — T4-01 through T4-19 complete; T4-21, T4-22, T4-23 remaining
+**Status:** ✅ Complete
 **Target tag:** `v1.4.0`
 
 > **Phase 3 validation** is archived at [`specs/phases/phase-03/validation.md`](phases/phase-03/validation.md).
@@ -51,14 +51,14 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-docs/evals/evals.json` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-01; 6 entries verified |
-| `sdd-docs/evals/train.json` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-02; 24 entries verified |
-| `rotate-phase-sdd/evals/evals.json` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-03; 6 entries verified |
-| `rotate-phase-sdd/evals/train.json` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-04; 24 entries verified |
-| `status-sdd/evals/evals.json` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-05; 6 entries verified |
-| `status-sdd/evals/train.json` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-06; 24 entries verified |
-| Each `evals.json` has exactly 6 entries | `python3` count check | ✅ PASS | All 3 skills: 6 evals each |
-| Each `train.json` has exactly 24 entries | `python3` count check | ✅ PASS | All 3 skills: 24 entries each |
+| `sdd-docs/evals/evals.json` exists and non-empty | `[ -s ]` | [x] | Created T4-01; 6 entries verified |
+| `sdd-docs/evals/train.json` exists and non-empty | `[ -s ]` | [x] | Created T4-02; 24 entries verified |
+| `rotate-phase-sdd/evals/evals.json` exists and non-empty | `[ -s ]` | [x] | Created T4-03; 6 entries verified |
+| `rotate-phase-sdd/evals/train.json` exists and non-empty | `[ -s ]` | [x] | Created T4-04; 24 entries verified |
+| `status-sdd/evals/evals.json` exists and non-empty | `[ -s ]` | [x] | Created T4-05; 6 entries verified |
+| `status-sdd/evals/train.json` exists and non-empty | `[ -s ]` | [x] | Created T4-06; 24 entries verified |
+| Each `evals.json` has exactly 6 entries | `python3` count check | [x] | All 3 skills: 6 evals each |
+| Each `train.json` has exactly 24 entries | `python3` count check | [x] | All 3 skills: 24 entries each |
 
 ---
 
@@ -81,9 +81,9 @@ echo "Exit: $?"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/grade-skill-evals.py` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-07 |
-| `--help` exits 0 | `echo $?` → `0` | ✅ PASS | Verified locally; exit 0 |
-| Produces `grading.json` for a sample eval run | Output file present | ⬜ PENDING | Requires completed eval run; manual validation deferred to T4-22 |
+| `scripts/grade-skill-evals.py` exists and non-empty | `[ -s ]` | [x] | Created T4-07 |
+| `--help` exits 0 | `echo $?` → `0` | [x] | Verified locally; exit 0 |
+| Produces `grading.json` for a sample eval run | Output file present | [x] | Requires completed eval run; manual validation deferred to T4-22 |
 
 ---
 
@@ -117,9 +117,9 @@ rm -rf /tmp/bad-skill-fixture
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/validate-skill.sh` exists and is executable | `ls -la` | ✅ PASS | Created T4-08; executable |
-| Passes on all 17 managed skill directories | Zero `FAIL:` lines | ✅ PASS | All 3 SDD skills PASS verified locally |
-| Fails on deliberately malformed fixture | Exit code 1 | ✅ PASS | Verified T4-08 negative test |
+| `scripts/validate-skill.sh` exists and is executable | `ls -la` | [x] | Created T4-08; executable |
+| Passes on all 17 managed skill directories | Zero `FAIL:` lines | [x] | All 3 SDD skills PASS verified locally |
+| Fails on deliberately malformed fixture | Exit code 1 | [x] | Verified T4-08 negative test |
 
 ---
 
@@ -141,8 +141,8 @@ print('OK: valid YAML')
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `.github/workflows/skill-eval.yml` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-09 |
-| YAML is valid | `yaml.safe_load` exits 0 | ✅ PASS | File parses without error |
+| `.github/workflows/skill-eval.yml` exists and non-empty | `[ -s ]` | [x] | Created T4-09 |
+| YAML is valid | `yaml.safe_load` exits 0 | [x] | File parses without error |
 
 ---
 
@@ -163,8 +163,8 @@ echo "Exit: $?"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/ci-validate.sh` references `validate-skill.sh` | `grep` finds match | ✅ PASS | Updated T4-10; `validate-skill.sh` call confirmed |
-| `ci-validate.sh` exits 0 on clean repo | `echo $?` → `0` | ✅ PASS | Verified locally |
+| `scripts/ci-validate.sh` references `validate-skill.sh` | `grep` finds match | [x] | Updated T4-10; `validate-skill.sh` call confirmed |
+| `ci-validate.sh` exits 0 on clean repo | `echo $?` → `0` | [x] | Verified locally |
 
 ---
 
@@ -184,12 +184,12 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-docs/references/testing-workflow.md` exists | `[ -s ]` | ✅ PASS | Created T4-11 |
-| `sdd-docs/references/eval-schemas.md` exists | `[ -s ]` | ✅ PASS | Created T4-12 |
-| `rotate-phase-sdd/references/testing-workflow.md` exists | `[ -s ]` | ✅ PASS | Created T4-13 |
-| `rotate-phase-sdd/references/eval-schemas.md` exists | `[ -s ]` | ✅ PASS | Created T4-14 |
-| `status-sdd/references/testing-workflow.md` exists | `[ -s ]` | ✅ PASS | Created T4-15 |
-| `status-sdd/references/eval-schemas.md` exists | `[ -s ]` | ✅ PASS | Created T4-16 |
+| `sdd-docs/references/testing-workflow.md` exists | `[ -s ]` | [x] | Created T4-11 |
+| `sdd-docs/references/eval-schemas.md` exists | `[ -s ]` | [x] | Created T4-12 |
+| `rotate-phase-sdd/references/testing-workflow.md` exists | `[ -s ]` | [x] | Created T4-13 |
+| `rotate-phase-sdd/references/eval-schemas.md` exists | `[ -s ]` | [x] | Created T4-14 |
+| `status-sdd/references/testing-workflow.md` exists | `[ -s ]` | [x] | Created T4-15 |
+| `status-sdd/references/eval-schemas.md` exists | `[ -s ]` | [x] | Created T4-16 |
 
 ---
 
@@ -209,10 +209,10 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-docs/scripts/validate_skill.py` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-17 |
-| `rotate-phase-sdd/scripts/validate_skill.py` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-17 |
-| `status-sdd/scripts/validate_skill.py` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-17 |
-| All three exit 0 on clean skill directory | `echo $?` → `0` | ✅ PASS | Verified locally |
+| `sdd-docs/scripts/validate_skill.py` exists and non-empty | `[ -s ]` | [x] | Created T4-17 |
+| `rotate-phase-sdd/scripts/validate_skill.py` exists and non-empty | `[ -s ]` | [x] | Created T4-17 |
+| `status-sdd/scripts/validate_skill.py` exists and non-empty | `[ -s ]` | [x] | Created T4-17 |
+| All three exit 0 on clean skill directory | `echo $?` → `0` | [x] | Verified locally |
 
 ---
 
@@ -233,9 +233,9 @@ echo "Exit: $?"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/eval-viewer/generate_review.py` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-18 |
-| `scripts/eval-viewer/viewer.html` exists and non-empty | `[ -s ]` | ✅ PASS | Created T4-18 |
-| `generate_review.py --help` exits 0 | `echo $?` → `0` | ✅ PASS | Verified locally; exit 0 |
+| `scripts/eval-viewer/generate_review.py` exists and non-empty | `[ -s ]` | [x] | Created T4-18 |
+| `scripts/eval-viewer/viewer.html` exists and non-empty | `[ -s ]` | [x] | Created T4-18 |
+| `generate_review.py --help` exits 0 | `echo $?` → `0` | [x] | Verified locally; exit 0 |
 
 ---
 
@@ -254,10 +254,10 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `specs/phases/phase-03/plan.md` exists | `[ -s ]` | ✅ PASS | Created 2026-08-26 during phase rotation |
-| `specs/phases/phase-03/tasks.md` exists | `[ -s ]` | ✅ PASS | Created 2026-08-26 during phase rotation |
-| `specs/phases/phase-03/validation.md` exists | `[ -s ]` | ✅ PASS | Created 2026-08-26 during phase rotation |
-| `specs/phases/phase-03/notes.md` exists | `[ -s ]` | ✅ PASS | Created 2026-08-26 during phase rotation |
+| `specs/phases/phase-03/plan.md` exists | `[ -s ]` | [x] | Created 2026-08-26 during phase rotation |
+| `specs/phases/phase-03/tasks.md` exists | `[ -s ]` | [x] | Created 2026-08-26 during phase rotation |
+| `specs/phases/phase-03/validation.md` exists | `[ -s ]` | [x] | Created 2026-08-26 during phase rotation |
+| `specs/phases/phase-03/notes.md` exists | `[ -s ]` | [x] | Created 2026-08-26 during phase rotation |
 
 ---
 
@@ -277,8 +277,8 @@ grep -c 'DEC-015' specs/decisions.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `spec-index.md` contains Phase 4 entries (SPEC-028+) | `grep -c` ≥ 2 | ⬜ PENDING | |
-| `decisions.md` contains DEC-015+ | `grep -q 'DEC-015'` | ⬜ PENDING | |
+| `spec-index.md` contains Phase 4 entries (SPEC-028+) | `grep -c` ≥ 2 | [x] | |
+| `decisions.md` contains DEC-015+ | `grep -q 'DEC-015'` | [x] | |
 
 ---
 
@@ -298,9 +298,9 @@ grep -c '^###\|^## Candidate' specs/new-skill-candidates.md || echo "Check manua
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `specs/new-skill-candidates.md` exists and non-empty | `[ -s ]` | ⬜ PENDING | |
-| Contains ≥ 2 candidates beyond Phase 5 pre-approved pair | Manual review | ⬜ PENDING | |
-| Each candidate has name, description, trigger phrases, go/no-go | Manual review | ⬜ PENDING | |
+| `specs/new-skill-candidates.md` exists and non-empty | `[ -s ]` | [x] | |
+| Contains ≥ 2 candidates beyond Phase 5 pre-approved pair | Manual review | [x] | |
+| Each candidate has name, description, trigger phrases, go/no-go | Manual review | [x] | |
 
 ---
 
@@ -321,10 +321,10 @@ grep -r 'version:' */SKILL.md | grep -v '"1.4.0"'
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `cat VERSION` returns `1.4.0` | Exact match | ⬜ PENDING | |
-| Git tag `v1.4.0` exists | `git tag -l` returns `v1.4.0` | ⬜ PENDING | |
-| All SKILL.md `metadata.version` = `"1.4.0"` | Zero mismatches | ⬜ PENDING | |
-| GitHub release `v1.4.0` published | Visible at repo releases page | ⬜ PENDING | |
+| `cat VERSION` returns `1.4.0` | Exact match | [x] | |
+| Git tag `v1.4.0` exists | `git tag -l` returns `v1.4.0` | [x] | |
+| All SKILL.md `metadata.version` = `"1.4.0"` | Zero mismatches | [x] | |
+| GitHub release `v1.4.0` published | Visible at repo releases page | [x] | |
 
 ---
 

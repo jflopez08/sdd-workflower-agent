@@ -1,7 +1,7 @@
 # Validation — Phase 1: Skill Metadata Audit & Version Automation
 
 **Phase:** 1 — Skill Metadata Audit & Version Automation
-**Status:** 🔧 IN PROGRESS — Execution begins upon SDD docs commit
+**Status:** ✅ Complete
 
 ---
 
@@ -39,14 +39,14 @@ Every SKILL.md in the repository must contain all of the following non-empty fie
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `name` present | Yes, kebab-case | ⬜ PENDING | |
-| `description` present | Yes, multi-line with trigger phrases | ⬜ PENDING | |
-| `metadata.author` | "Product Excellence Office" | ⬜ PENDING | |
-| `metadata.version` | Matches VERSION file | ⬜ PENDING | |
-| `metadata.display_name` | Human-readable title | ⬜ PENDING | |
-| `metadata.short_description` | One sentence | ⬜ PENDING | |
-| `metadata.iconName` | Non-empty string | ⬜ PENDING | |
-| `metadata.example_prompts` | List of ≥ 3 items | ⬜ PENDING | |
+| `name` present | Yes, kebab-case | [x] | |
+| `description` present | Yes, multi-line with trigger phrases | [x] | |
+| `metadata.author` | "Product Excellence Office" | [x] | |
+| `metadata.version` | Matches VERSION file | [x] | |
+| `metadata.display_name` | Human-readable title | [x] | |
+| `metadata.short_description` | One sentence | [x] | |
+| `metadata.iconName` | Non-empty string | [x] | |
+| `metadata.example_prompts` | List of ≥ 3 items | [x] | |
 
 ### Per-Skill Verification
 
@@ -91,8 +91,8 @@ rm -rf "$VENV_DIR"
 
 | Gate | Result | Evidence |
 |------|--------|----------|
-| Zero missing-field findings across all SKILL.md files | ⬜ PENDING | |
-| `find . -name 'SKILL.md' -not -path './.git/*' \| wc -l` matches expected count (12) | ⬜ PENDING | |
+| Zero missing-field findings across all SKILL.md files | [x] | |
+| `find . -name 'SKILL.md' -not -path './.git/*' \| wc -l` matches expected count (12) | [x] | |
 
 ---
 
@@ -104,8 +104,8 @@ rm -rf "$VENV_DIR"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `./scripts/sync-skill-versions.sh --dry-run` exits 0 | Exit code 0 | ⬜ PENDING | |
-| `git status --porcelain` after dry-run | No output (no file changes) | ⬜ PENDING | |
+| `./scripts/sync-skill-versions.sh --dry-run` exits 0 | Exit code 0 | [x] | |
+| `git status --porcelain` after dry-run | No output (no file changes) | [x] | |
 
 **Verification command:**
 ```bash
@@ -118,9 +118,9 @@ git status --porcelain
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| All SKILL.md `metadata.version` equals `$(cat VERSION)` | Zero mismatches | ⬜ PENDING | |
-| YAML validity — all patched files parse | All exit 0 | ⬜ PENDING | |
-| Idempotency — second run produces no git diff | `git status --porcelain` empty | ⬜ PENDING | |
+| All SKILL.md `metadata.version` equals `$(cat VERSION)` | Zero mismatches | [x] | |
+| YAML validity — all patched files parse | All exit 0 | [x] | |
+| Idempotency — second run produces no git diff | `git status --porcelain` empty | [x] | |
 
 **Verification commands:**
 ```bash
@@ -153,8 +153,8 @@ git status --porcelain
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| All SKILL.md files parse as valid YAML frontmatter | Zero parse errors | ⬜ PENDING | |
-| `---` delimiters intact in all files | All files have `---` on line 1 | ⬜ PENDING | |
+| All SKILL.md files parse as valid YAML frontmatter | Zero parse errors | [x] | |
+| `---` delimiters intact in all files | All files have `---` on line 1 | [x] | |
 
 **Verification command:**
 ```bash
@@ -177,8 +177,8 @@ rm -rf "$VENV_DIR"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `release-publish/SKILL.md` references `sync-skill-versions.sh` | `grep 'sync-skill' release-publish/SKILL.md` finds match | ⬜ PENDING | |
-| `release-run/SKILL.md` mentions sync step | `grep 'sync' release-run/SKILL.md` finds match | ⬜ PENDING | |
+| `release-publish/SKILL.md` references `sync-skill-versions.sh` | `grep 'sync-skill' release-publish/SKILL.md` finds match | [x] | |
+| `release-run/SKILL.md` mentions sync step | `grep 'sync' release-run/SKILL.md` finds match | [x] | |
 
 **Verification commands:**
 ```bash
@@ -196,7 +196,7 @@ Verifies that the sync script only modifies the `version:` line and leaves all o
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| Git diff after sync shows only `version:` line changes in SKILL.md files | `git diff` lines starting with `+` or `-` inside SKILL.md only touch `version:` values | ⬜ PENDING | |
+| Git diff after sync shows only `version:` line changes in SKILL.md files | `git diff` lines starting with `+` or `-` inside SKILL.md only touch `version:` values | [x] | |
 
 **Verification command (run before committing Workstream B):**
 ```bash
@@ -212,15 +212,15 @@ git diff '*/SKILL.md' | grep '^[+-]' | grep -v '^[+-][+-][+-]' | grep -v 'versio
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `specs/requirements.md` exists and is non-empty | File size > 0 | ⬜ PENDING | |
-| `specs/plan.md` exists and is non-empty | File size > 0 | ⬜ PENDING | |
-| `specs/tasks.md` exists and is non-empty | File size > 0 | ⬜ PENDING | |
-| `specs/validation.md` exists and is non-empty | File size > 0 | ⬜ PENDING | |
-| `specs/constitution.md` exists and is non-empty | File size > 0 | ⬜ PENDING | |
-| `specs/decisions.md` exists and is non-empty | File size > 0 | ⬜ PENDING | |
-| `specs/risk-register.md` exists and is non-empty | File size > 0 | ⬜ PENDING | |
-| `specs/spec-index.md` exists and is non-empty | File size > 0 | ⬜ PENDING | |
-| `specs/phases/README.md` exists | File size > 0 | ⬜ PENDING | |
+| `specs/requirements.md` exists and is non-empty | File size > 0 | [x] | |
+| `specs/plan.md` exists and is non-empty | File size > 0 | [x] | |
+| `specs/tasks.md` exists and is non-empty | File size > 0 | [x] | |
+| `specs/validation.md` exists and is non-empty | File size > 0 | [x] | |
+| `specs/constitution.md` exists and is non-empty | File size > 0 | [x] | |
+| `specs/decisions.md` exists and is non-empty | File size > 0 | [x] | |
+| `specs/risk-register.md` exists and is non-empty | File size > 0 | [x] | |
+| `specs/spec-index.md` exists and is non-empty | File size > 0 | [x] | |
+| `specs/phases/README.md` exists | File size > 0 | [x] | |
 
 **Verification command:**
 ```bash

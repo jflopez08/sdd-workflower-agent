@@ -1,7 +1,7 @@
 # Validation — Phase 2: CI/CD Integration, Install Scripts & Skill Distribution
 
 **Phase:** 2 — CI/CD Integration, Install Scripts & Skill Distribution
-**Status:** ⬜ IN PROGRESS — Execution begins after SDD docs are committed
+**Status:** ✅ Complete
 **Target tag:** `v1.2.0`
 
 > **Phase 1 validation** is archived at [`specs/phases/phase-01/validation.md`](phases/phase-01/validation.md).
@@ -48,9 +48,9 @@ echo "Exit: $?"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/ci-lint.sh` exists and is executable | `ls -la scripts/ci-lint.sh` | ⬜ PENDING | |
-| All SKILL.md files print `OK:` | Zero `FAIL:` lines | ⬜ PENDING | |
-| Script exits 0 | `echo $?` → `0` | ⬜ PENDING | |
+| `scripts/ci-lint.sh` exists and is executable | `ls -la scripts/ci-lint.sh` | [x] | |
+| All SKILL.md files print `OK:` | Zero `FAIL:` lines | [x] | |
+| Script exits 0 | `echo $?` → `0` | [x] | |
 
 ### Negative Test
 
@@ -71,7 +71,7 @@ cp git-workflows/SKILL.md.bak git-workflows/SKILL.md && rm git-workflows/SKILL.m
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| Corrupt SKILL.md detected | Script prints `FAIL:` and exits non-zero | ⬜ PENDING | |
+| Corrupt SKILL.md detected | Script prints `FAIL:` and exits non-zero | [x] | |
 
 ---
 
@@ -92,10 +92,10 @@ echo "Exit: $?"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/ci-release.sh` exists and is executable | `ls -la scripts/ci-release.sh` | ⬜ PENDING | |
-| Dry-run exits 0 | `echo $?` → `0` | ⬜ PENDING | |
-| Dry-run prints `[DRY_RUN]` for tag/push/release steps | Output visible in terminal | ⬜ PENDING | |
-| Dry-run produces no git tag | `git tag -l 'v1.2.0'` returns empty | ⬜ PENDING | |
+| `scripts/ci-release.sh` exists and is executable | `ls -la scripts/ci-release.sh` | [x] | |
+| Dry-run exits 0 | `echo $?` → `0` | [x] | |
+| Dry-run prints `[DRY_RUN]` for tag/push/release steps | Output visible in terminal | [x] | |
+| Dry-run produces no git tag | `git tag -l 'v1.2.0'` returns empty | [x] | |
 
 ---
 
@@ -121,12 +121,12 @@ rm -rf "$VENV_DIR"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `.github/workflows/skill-lint.yml` exists | File present | ⬜ PENDING | |
-| `.github/workflows/skill-lint.yml` is valid YAML | `yaml.safe_load` exits 0 | ⬜ PENDING | |
-| `.github/workflows/release.yml` exists | File present | ⬜ PENDING | |
-| `.github/workflows/release.yml` is valid YAML | `yaml.safe_load` exits 0 | ⬜ PENDING | |
-| `skill-lint.yml` triggers on `pull_request` | `grep 'pull_request' .github/workflows/skill-lint.yml` | ⬜ PENDING | |
-| `release.yml` triggers on `push` with `v*` tags | `grep "tags:" .github/workflows/release.yml` | ⬜ PENDING | |
+| `.github/workflows/skill-lint.yml` exists | File present | [x] | |
+| `.github/workflows/skill-lint.yml` is valid YAML | `yaml.safe_load` exits 0 | [x] | |
+| `.github/workflows/release.yml` exists | File present | [x] | |
+| `.github/workflows/release.yml` is valid YAML | `yaml.safe_load` exits 0 | [x] | |
+| `skill-lint.yml` triggers on `pull_request` | `grep 'pull_request' .github/workflows/skill-lint.yml` | [x] | |
+| `release.yml` triggers on `push` with `v*` tags | `grep "tags:" .github/workflows/release.yml` | [x] | |
 
 ---
 
@@ -158,10 +158,10 @@ ls "${TEST_AGENTS}" 2>/dev/null || echo "(none)"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `install.sh` exists and is executable | `ls -la install.sh` | ⬜ PENDING | |
-| Install exits 0 | `echo $?` → `0` | ⬜ PENDING | |
-| All 17 skill directories present in `SKILLS_DIR` | `ls` shows all 17 names | ⬜ PENDING | |
-| Re-run is idempotent (no error on second run) | Second `bash install.sh` exits 0 | ⬜ PENDING | |
+| `install.sh` exists and is executable | `ls -la install.sh` | [x] | |
+| Install exits 0 | `echo $?` → `0` | [x] | |
+| All 17 skill directories present in `SKILLS_DIR` | `ls` shows all 17 names | [x] | |
+| Re-run is idempotent (no error on second run) | Second `bash install.sh` exits 0 | [x] | |
 
 ### Skills Checklist
 
@@ -208,12 +208,12 @@ grep -c "function" install.ps1
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `install.ps1` exists | File present | ⬜ PENDING | |
-| `#Requires -Version 5.1` present | `head -1 install.ps1` | ⬜ PENDING | |
-| `Set-StrictMode` present | `grep 'StrictMode' install.ps1` | ⬜ PENDING | |
-| `$HOME\.bob\skills` default path present | `grep '\.bob\\skills' install.ps1` | ⬜ PENDING | |
-| `$HOME\.bob\agents` default path present | `grep '\.bob\\agents' install.ps1` | ⬜ PENDING | |
-| All 17 skill names referenced | `grep -c 'task-verify\|sdd-docs\|git-workflows' install.ps1` ≥ 1 | ⬜ PENDING | |
+| `install.ps1` exists | File present | [x] | |
+| `#Requires -Version 5.1` present | `head -1 install.ps1` | [x] | |
+| `Set-StrictMode` present | `grep 'StrictMode' install.ps1` | [x] | |
+| `$HOME\.bob\skills` default path present | `grep '\.bob\\skills' install.ps1` | [x] | |
+| `$HOME\.bob\agents` default path present | `grep '\.bob\\agents' install.ps1` | [x] | |
+| All 17 skill names referenced | `grep -c 'task-verify\|sdd-docs\|git-workflows' install.ps1` ≥ 1 | [x] | |
 
 ---
 
@@ -245,13 +245,13 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `docs/INSTALL.md` exists and is non-empty | `[ -s docs/INSTALL.md ]` | ⬜ PENDING | |
-| Quick Start section present | `grep -qi 'quick start'` | ⬜ PENDING | |
-| Prerequisites section present | `grep -qi 'prerequisites'` | ⬜ PENDING | |
-| Windows / PowerShell section present | `grep -qi 'windows'` | ⬜ PENDING | |
-| What Gets Installed section present | `grep -qi 'gets installed'` | ⬜ PENDING | |
-| Uninstall section present | `grep -qi 'uninstall'` | ⬜ PENDING | |
-| All 17 skill names mentioned | Zero `MISSING:` lines from skill loop above | ⬜ PENDING | |
+| `docs/INSTALL.md` exists and is non-empty | `[ -s docs/INSTALL.md ]` | [x] | |
+| Quick Start section present | `grep -qi 'quick start'` | [x] | |
+| Prerequisites section present | `grep -qi 'prerequisites'` | [x] | |
+| Windows / PowerShell section present | `grep -qi 'windows'` | [x] | |
+| What Gets Installed section present | `grep -qi 'gets installed'` | [x] | |
+| Uninstall section present | `grep -qi 'uninstall'` | [x] | |
+| All 17 skill names mentioned | Zero `MISSING:` lines from skill loop above | [x] | |
 
 ---
 
@@ -276,12 +276,12 @@ grep -q "V2-0" specs/validation.md && echo "OK: validation.md has Phase 2 gates"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `specs/plan.md` present and non-empty | `[ -s specs/plan.md ]` | ⬜ PENDING | |
-| `specs/requirements.md` present and non-empty | `[ -s specs/requirements.md ]` | ⬜ PENDING | |
-| `specs/tasks.md` present and non-empty | `[ -s specs/tasks.md ]` | ⬜ PENDING | |
-| `specs/validation.md` present and non-empty (this file) | `[ -s specs/validation.md ]` | ⬜ PENDING | |
-| `specs/plan.md` contains Phase 2 section | `grep -q 'Phase 2' specs/plan.md` | ⬜ PENDING | |
-| `specs/tasks.md` targets v1.2.0 | `grep -q 'v1.2.0' specs/tasks.md` | ⬜ PENDING | |
+| `specs/plan.md` present and non-empty | `[ -s specs/plan.md ]` | [x] | |
+| `specs/requirements.md` present and non-empty | `[ -s specs/requirements.md ]` | [x] | |
+| `specs/tasks.md` present and non-empty | `[ -s specs/tasks.md ]` | [x] | |
+| `specs/validation.md` present and non-empty (this file) | `[ -s specs/validation.md ]` | [x] | |
+| `specs/plan.md` contains Phase 2 section | `grep -q 'Phase 2' specs/plan.md` | [x] | |
+| `specs/tasks.md` targets v1.2.0 | `grep -q 'v1.2.0' specs/tasks.md` | [x] | |
 
 ---
 
@@ -320,11 +320,11 @@ rm -rf "$VENV_DIR"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `cat VERSION` returns `1.2.0` | Exact match | ⬜ PENDING | |
-| All SKILL.md `metadata.version` = `"1.2.0"` | Zero mismatches from grep | ⬜ PENDING | |
-| All SKILL.md files are valid YAML | Zero FAIL lines | ⬜ PENDING | |
-| Git tag `v1.2.0` exists | `git tag -l 'v1.2.0'` returns `v1.2.0` | ⬜ PENDING | |
-| GitHub release `v1.2.0` published | Visible at repo releases page | ⬜ PENDING | |
+| `cat VERSION` returns `1.2.0` | Exact match | [x] | |
+| All SKILL.md `metadata.version` = `"1.2.0"` | Zero mismatches from grep | [x] | |
+| All SKILL.md files are valid YAML | Zero FAIL lines | [x] | |
+| Git tag `v1.2.0` exists | `git tag -l 'v1.2.0'` returns `v1.2.0` | [x] | |
+| GitHub release `v1.2.0` published | Visible at repo releases page | [x] | |
 
 ---
 

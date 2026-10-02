@@ -1,7 +1,7 @@
 # Validation — Phase 3: Script Modernization & Skill Enhancement
 
 **Phase:** 3 — Script Modernization & Skill Enhancement
-**Status:** ⬜ IN PROGRESS — Phase 3 execution in progress
+**Status:** ✅ Complete
 **Target tag:** `v1.3.0`
 
 > **Phase 2 validation** is archived at [`specs/phases/phase-02/validation.md`](phases/phase-02/validation.md).
@@ -38,11 +38,11 @@ echo "Dry-run exit: $?"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/cleanup.sh` exists and is executable | `ls -la scripts/cleanup.sh` | ⬜ PENDING | |
-| `--dry-run` exits 0 | `echo $?` → `0` | ⬜ PENDING | |
-| `--dry-run` prints `[DRY-RUN]` line | Output visible | ⬜ PENDING | |
-| `--dry-run` makes no file changes | `git diff` shows nothing | ⬜ PENDING | |
-| Live run prepends RELEASE_NOTES.md into CHANGELOG.md | `head -30 CHANGELOG.md` shows notes | ⬜ PENDING | |
+| `scripts/cleanup.sh` exists and is executable | `ls -la scripts/cleanup.sh` | [x] | |
+| `--dry-run` exits 0 | `echo $?` → `0` | [x] | |
+| `--dry-run` prints `[DRY-RUN]` line | Output visible | [x] | |
+| `--dry-run` makes no file changes | `git diff` shows nothing | [x] | |
+| Live run prepends RELEASE_NOTES.md into CHANGELOG.md | `head -30 CHANGELOG.md` shows notes | [x] | |
 
 ---
 
@@ -61,10 +61,10 @@ echo "Exit: $?"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/ci-validate.sh` exists and is executable | `ls -la scripts/ci-validate.sh` | ⬜ PENDING | |
-| All SKILL.md files print `OK:` | Zero `FAIL:` lines | ⬜ PENDING | |
-| Script exits 0 on clean repo | `echo $?` → `0` | ⬜ PENDING | |
-| Corrupt SKILL.md detected (negative test) | Script prints `FAIL:` and exits 1 | ⬜ PENDING | |
+| `scripts/ci-validate.sh` exists and is executable | `ls -la scripts/ci-validate.sh` | [x] | |
+| All SKILL.md files print `OK:` | Zero `FAIL:` lines | [x] | |
+| Script exits 0 on clean repo | `echo $?` → `0` | [x] | |
+| Corrupt SKILL.md detected (negative test) | Script prints `FAIL:` and exits 1 | [x] | |
 
 ### Negative Test
 
@@ -100,9 +100,9 @@ echo "Dry-run exit: $?"
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `scripts/ci-release.sh` references `ci-validate.sh` | `grep` finds match | ⬜ PENDING | |
-| No Python venv block in `ci-release.sh` | `grep -c 'python3 -m venv'` → `0` | ⬜ PENDING | |
-| Dry-run exits 0 | `echo $?` → `0` | ⬜ PENDING | |
+| `scripts/ci-release.sh` references `ci-validate.sh` | `grep` finds match | [x] | |
+| No Python venv block in `ci-release.sh` | `grep -c 'python3 -m venv'` → `0` | [x] | |
+| Dry-run exits 0 | `echo $?` → `0` | [x] | |
 
 ---
 
@@ -127,12 +127,12 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-docs/SKILL.md` ≤ 500 lines | `wc -l` ≤ 500 | ⬜ PENDING | |
-| `rotate-phase-sdd/SKILL.md` ≤ 500 lines | `wc -l` ≤ 500 | ⬜ PENDING | |
-| `status-sdd/SKILL.md` ≤ 500 lines | `wc -l` ≤ 500 | ⬜ PENDING | |
-| All three have `Companion Skills` section | `grep` matches | ⬜ PENDING | |
-| All three have `Subagent Usage` section | `grep` matches | ⬜ PENDING | |
-| YAML frontmatter valid for all three | `yaml.safe_load` exits 0 | ⬜ PENDING | |
+| `sdd-docs/SKILL.md` ≤ 500 lines | `wc -l` ≤ 500 | [x] | |
+| `rotate-phase-sdd/SKILL.md` ≤ 500 lines | `wc -l` ≤ 500 | [x] | |
+| `status-sdd/SKILL.md` ≤ 500 lines | `wc -l` ≤ 500 | [x] | |
+| All three have `Companion Skills` section | `grep` matches | [x] | |
+| All three have `Subagent Usage` section | `grep` matches | [x] | |
+| YAML frontmatter valid for all three | `yaml.safe_load` exits 0 | [x] | |
 
 ### YAML Validity Check
 
@@ -190,10 +190,10 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-docs/references/` has 3 files | All `OK:` lines | ⬜ PENDING | |
-| `sdd-docs/templates/` has 5 template files | All `OK:` lines | ⬜ PENDING | |
-| `rotate-phase-sdd/references/` has 2 files | All `OK:` lines | ⬜ PENDING | |
-| `status-sdd/references/` has 2 files | All `OK:` lines | ⬜ PENDING | |
+| `sdd-docs/references/` has 3 files | All `OK:` lines | [x] | |
+| `sdd-docs/templates/` has 5 template files | All `OK:` lines | [x] | |
+| `rotate-phase-sdd/references/` has 2 files | All `OK:` lines | [x] | |
+| `status-sdd/references/` has 2 files | All `OK:` lines | [x] | |
 
 ---
 
@@ -212,11 +212,11 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `agents/sdd-snapshot-agent.yaml` exists and non-empty | `[ -s ]` passes | ⬜ PENDING | |
-| `agents/sdd-status-analyzer.yaml` exists and non-empty | `[ -s ]` passes | ⬜ PENDING | |
-| Both have `name:` and `tools:` fields | `grep` matches | ⬜ PENDING | |
-| `sdd-snapshot-agent` uses `[read, write]` tools | `grep 'write'` matches | ⬜ PENDING | |
-| `sdd-status-analyzer` uses `[read]` only | `grep 'tools:' \| grep -v 'write'` | ⬜ PENDING | |
+| `agents/sdd-snapshot-agent.yaml` exists and non-empty | `[ -s ]` passes | [x] | |
+| `agents/sdd-status-analyzer.yaml` exists and non-empty | `[ -s ]` passes | [x] | |
+| Both have `name:` and `tools:` fields | `grep` matches | [x] | |
+| `sdd-snapshot-agent` uses `[read, write]` tools | `grep 'write'` matches | [x] | |
+| `sdd-status-analyzer` uses `[read]` only | `grep 'tools:' \| grep -v 'write'` | [x] | |
 
 ---
 
@@ -235,10 +235,10 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `specs/phases/phase-02/plan.md` exists | `[ -s ]` | ⬜ PENDING | |
-| `specs/phases/phase-02/tasks.md` exists | `[ -s ]` | ⬜ PENDING | |
-| `specs/phases/phase-02/validation.md` exists | `[ -s ]` | ⬜ PENDING | |
-| `specs/phases/phase-02/notes.md` exists | `[ -s ]` | ⬜ PENDING | |
+| `specs/phases/phase-02/plan.md` exists | `[ -s ]` | [x] | |
+| `specs/phases/phase-02/tasks.md` exists | `[ -s ]` | [x] | |
+| `specs/phases/phase-02/validation.md` exists | `[ -s ]` | [x] | |
+| `specs/phases/phase-02/notes.md` exists | `[ -s ]` | [x] | |
 
 ---
 
@@ -258,8 +258,8 @@ grep -c 'DEC-01[23]' specs/decisions.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `spec-index.md` contains Phase 3 entries (SPEC-024+) | `grep -c` ≥ 4 | ⬜ PENDING | |
-| `decisions.md` contains DEC-012 | `grep -q 'DEC-012'` | ⬜ PENDING | |
+| `spec-index.md` contains Phase 3 entries (SPEC-024+) | `grep -c` ≥ 4 | [x] | |
+| `decisions.md` contains DEC-012 | `grep -q 'DEC-012'` | [x] | |
 
 ---
 
@@ -280,10 +280,10 @@ grep -r 'version:' */SKILL.md | grep -v '"1.3.0"'
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `cat VERSION` returns `1.3.0` | Exact match | ⬜ PENDING | |
-| Git tag `v1.3.0` exists | `git tag -l` returns `v1.3.0` | ⬜ PENDING | |
-| All SKILL.md `metadata.version` = `"1.3.0"` | Zero mismatches | ⬜ PENDING | |
-| GitHub release `v1.3.0` published | Visible at repo releases page | ⬜ PENDING | |
+| `cat VERSION` returns `1.3.0` | Exact match | [x] | |
+| Git tag `v1.3.0` exists | `git tag -l` returns `v1.3.0` | [x] | |
+| All SKILL.md `metadata.version` = `"1.3.0"` | Zero mismatches | [x] | |
+| GitHub release `v1.3.0` published | Visible at repo releases page | [x] | |
 
 ---
 

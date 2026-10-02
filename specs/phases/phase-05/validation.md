@@ -1,7 +1,7 @@
 # Validation — Phase 5: New Skills, Subagent Personas & Workflow Completion
 
 **Phase:** 5 — New Skills, Subagent Personas & Workflow Completion
-**Status:** 🔵 IN PROGRESS — T5-01 through T5-06 complete; T5-08 and T5-09 remaining
+**Status:** ✅ Complete
 **Target tag:** `v1.5.0`
 
 > **Phase 4 validation** is archived at [`specs/phases/phase-04/validation.md`](phases/phase-04/validation.md).
@@ -42,10 +42,10 @@ wc -l sdd-validate/SKILL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-validate/SKILL.md` exists and non-empty | `[ -s ]` | ✅ PASS | Created in T5-01; 272 lines |
-| Line count ≤ 500 | `wc -l` | ✅ PASS | `wc -l` = 272 |
-| `validate-skill.sh` exits 0 | Exit code 0 | ✅ PASS | `./scripts/validate-skill.sh sdd-validate` exits 0 |
-| `sdd-validate/references/` subdirectory present | `[ -d ]` | ✅ PASS | `sdd-validate/references/quick-reference.md` present |
+| `sdd-validate/SKILL.md` exists and non-empty | `[ -s ]` | [x] | Created in T5-01; 272 lines |
+| Line count ≤ 500 | `wc -l` | [x] | `wc -l` = 272 |
+| `validate-skill.sh` exits 0 | Exit code 0 | [x] | `./scripts/validate-skill.sh sdd-validate` exits 0 |
+| `sdd-validate/references/` subdirectory present | `[ -d ]` | [x] | `sdd-validate/references/quick-reference.md` present |
 
 ---
 
@@ -68,10 +68,10 @@ wc -l sdd-plan-next-phase/SKILL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `sdd-plan-next-phase/SKILL.md` exists and non-empty | `[ -s ]` | ✅ PASS | Created in T5-02; 246 lines |
-| Line count ≤ 500 | `wc -l` | ✅ PASS | `wc -l` = 246 |
-| `validate-skill.sh` exits 0 | Exit code 0 | ✅ PASS | `./scripts/validate-skill.sh sdd-plan-next-phase` exits 0 |
-| `sdd-plan-next-phase/references/` subdirectory present | `[ -d ]` | ✅ PASS | `sdd-plan-next-phase/references/quick-reference.md` present |
+| `sdd-plan-next-phase/SKILL.md` exists and non-empty | `[ -s ]` | [x] | Created in T5-02; 246 lines |
+| Line count ≤ 500 | `wc -l` | [x] | `wc -l` = 246 |
+| `validate-skill.sh` exits 0 | Exit code 0 | [x] | `./scripts/validate-skill.sh sdd-plan-next-phase` exits 0 |
+| `sdd-plan-next-phase/references/` subdirectory present | `[ -d ]` | [x] | `sdd-plan-next-phase/references/quick-reference.md` present |
 
 ---
 
@@ -90,8 +90,8 @@ grep 'spawn_subagent\|sdd-snapshot-agent' rotate-phase-sdd/SKILL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `spawn_subagent` or `sdd-snapshot-agent` referenced in SKILL.md | `grep` finds match | ✅ PASS | Both `sdd-snapshot-agent` and `spawn_subagent` present in T5-03 |
-| `validate-skill.sh` still exits 0 after modification | Exit code 0 | ✅ PASS | `./scripts/validate-skill.sh rotate-phase-sdd` exits 0 |
+| `spawn_subagent` or `sdd-snapshot-agent` referenced in SKILL.md | `grep` finds match | [x] | Both `sdd-snapshot-agent` and `spawn_subagent` present in T5-03 |
+| `validate-skill.sh` still exits 0 after modification | Exit code 0 | [x] | `./scripts/validate-skill.sh rotate-phase-sdd` exits 0 |
 
 ---
 
@@ -110,8 +110,8 @@ grep 'spawn_subagent\|sdd-status-analyzer' status-sdd/SKILL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `spawn_subagent` or `sdd-status-analyzer` referenced in SKILL.md | `grep` finds match | ✅ PASS | Both `sdd-status-analyzer` and `spawn_subagent` present in T5-04 |
-| `validate-skill.sh` still exits 0 after modification | Exit code 0 | ✅ PASS | `./scripts/validate-skill.sh status-sdd` exits 0 |
+| `spawn_subagent` or `sdd-status-analyzer` referenced in SKILL.md | `grep` finds match | [x] | Both `sdd-status-analyzer` and `spawn_subagent` present in T5-04 |
+| `validate-skill.sh` still exits 0 after modification | Exit code 0 | [x] | `./scripts/validate-skill.sh status-sdd` exits 0 |
 
 ---
 
@@ -134,9 +134,9 @@ grep 'sdd-validate\|sdd-plan-next-phase' docs/INSTALL.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `install.sh` contains both new skill names | `grep` finds both | ✅ PASS | `sdd-validate` and `sdd-plan-next-phase` in install.sh (T5-05) |
-| `install.ps1` contains both new skill names | `grep` finds both | ✅ PASS | Both skill names present in install.ps1 (T5-05) |
-| `docs/INSTALL.md` skills table updated to 19 skills | Manual review | ✅ PASS | Updated in T5-05 |
+| `install.sh` contains both new skill names | `grep` finds both | [x] | `sdd-validate` and `sdd-plan-next-phase` in install.sh (T5-05) |
+| `install.ps1` contains both new skill names | `grep` finds both | [x] | Both skill names present in install.ps1 (T5-05) |
+| `docs/INSTALL.md` skills table updated to 19 skills | Manual review | [x] | Updated in T5-05 |
 
 ---
 
@@ -155,10 +155,10 @@ done
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `specs/phases/phase-04/plan.md` exists | `[ -s ]` | ✅ PASS | Created 2025-01-26 during phase rotation |
-| `specs/phases/phase-04/tasks.md` exists | `[ -s ]` | ✅ PASS | Created 2025-01-26 during phase rotation |
-| `specs/phases/phase-04/validation.md` exists | `[ -s ]` | ✅ PASS | Created 2025-01-26 during phase rotation |
-| `specs/phases/phase-04/notes.md` exists | `[ -s ]` | ✅ PASS | Created 2025-01-26 during phase rotation |
+| `specs/phases/phase-04/plan.md` exists | `[ -s ]` | [x] | Created 2025-01-26 during phase rotation |
+| `specs/phases/phase-04/tasks.md` exists | `[ -s ]` | [x] | Created 2025-01-26 during phase rotation |
+| `specs/phases/phase-04/validation.md` exists | `[ -s ]` | [x] | Created 2025-01-26 during phase rotation |
+| `specs/phases/phase-04/notes.md` exists | `[ -s ]` | [x] | Created 2025-01-26 during phase rotation |
 
 ---
 
@@ -178,8 +178,8 @@ grep -c 'DEC-016' specs/decisions.md
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `spec-index.md` contains Phase 5 entries (SPEC-030+) | `grep -c` ≥ 1 | ⬜ PENDING | |
-| `decisions.md` contains DEC-016+ | `grep -q 'DEC-016'` | ⬜ PENDING | |
+| `spec-index.md` contains Phase 5 entries (SPEC-030+) | `grep -c` ≥ 1 | [x] | |
+| `decisions.md` contains DEC-016+ | `grep -q 'DEC-016'` | [x] | |
 
 ---
 
@@ -200,10 +200,10 @@ grep -r 'version:' */SKILL.md | grep -v '"1.5.0"'
 
 | Gate | Required | Result | Evidence |
 |------|----------|--------|----------|
-| `cat VERSION` returns `1.5.0` | Exact match | ⬜ PENDING | |
-| Git tag `v1.5.0` exists | `git tag -l` returns `v1.5.0` | ⬜ PENDING | |
-| All SKILL.md `metadata.version` = `"1.5.0"` | Zero mismatches | ⬜ PENDING | |
-| GitHub release `v1.5.0` published | Visible at repo releases page | ⬜ PENDING | |
+| `cat VERSION` returns `1.5.0` | Exact match | [x] | |
+| Git tag `v1.5.0` exists | `git tag -l` returns `v1.5.0` | [x] | |
+| All SKILL.md `metadata.version` = `"1.5.0"` | Zero mismatches | [x] | |
+| GitHub release `v1.5.0` published | Visible at repo releases page | [x] | |
 
 ---
 

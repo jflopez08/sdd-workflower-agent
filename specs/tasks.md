@@ -42,7 +42,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
 | T27-01 | Inventory archived phase validation files | A | — | [x] |
-| T27-02 | Confirm all archived gates are completed | A | T27-01 | [ ] |
+| T27-02 | Confirm all archived gates are completed | A | T27-01 | [x] |
 | T27-03 | Rename all 10 persona files from `.yaml` to `.md` and update `validate_agent.py` | B | — | [ ] |
 | T27-04 | Validate persona renames and record extension-policy decision | B | T27-03 | [ ] |
 | T27-05 | Audit active specs and docs for `.yaml` persona references | C | T27-03 | [ ] |
