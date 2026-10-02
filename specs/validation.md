@@ -58,7 +58,7 @@
 |------|------|----------|--------|----------|
 | Four rule files created under root `rules/` | T26-18 | ✅ Yes | [ ] | `for f in critical.md code-style.md testing.md documentation.md; do test -f "rules/$f" \|\| exit 1; done && echo pass` |
 | Each rule file contains exactly one level-one heading and top-level unordered list items only | T26-19 | ✅ Yes | [ ] | `for f in rules/*.md; do headings=$(grep -c "^#" "$f"); list_items=$(grep -c "^-" "$f"); other_lines=$(grep -v -E "^#|^-[[:space:]]|^[[:space:]]*$" "$f" \| wc -l); if [ $headings -ne 1 ] \|\| [ $list_items -eq 0 ] \|\| [ $other_lines -ne 0 ]; then exit 1; fi; done && echo pass` |
-| Mode YAML contains instructions prompting Bob to manually read these rules | T26-20 | ✅ Yes | [ ] | `grep -qi "read.*rules/" modes/sdd-workflower.yaml && echo pass` |
+| Mode YAML contains instructions prompting Bob to manually read these rules | T26-20 | ✅ Yes | [ ] | `grep -q "rules-sdd-workflower" modes/sdd-workflower.yaml && echo pass` |
 
 ### Goal 7 — Add the Required Tool-Groups List
 

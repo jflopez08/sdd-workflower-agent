@@ -27,6 +27,7 @@ GH_HOST="${GH_HOST:-github.ibm.com}"
 REPO="${REPO:-jfls/sdd-workflower-agent}"
 SKILLS_DIR="${SKILLS_DIR:-${HOME}/.bob/skills}"
 AGENTS_DIR="${AGENTS_DIR:-${HOME}/.bob/agents}"
+RULES_DIR="${RULES_DIR:-${HOME}/.bob/rules-sdd-workflower}"
 VERSION="${VERSION:-}"
 GH_TOKEN="${GH_TOKEN:-}"
 
@@ -239,6 +240,40 @@ install_agents() {
 }
 
 # ---------------------------------------------------------------------------
+# Install rule files to ~/.bob/rules-sdd-workflower/
+# ---------------------------------------------------------------------------
+install_rules() {
+    local rules_src="${REPO_DIR}/rules"
+
+    if [ ! -d "${rules_src}" ]; then
+        log_info "No rules/ directory found in release — skipping rules install."
+        return
+    fi
+
+    local rule_files=()
+    while IFS= read -r -d '' f; do
+        rule_files+=("${f}")
+    done < <(find "${rules_src}" -maxdepth 1 -type f -name "*.md" -print0 2>/dev/null || true)
+
+    if [ "${#rule_files[@]}" -eq 0 ]; then
+        log_info "rules/ directory is empty — no rules to install."
+        return
+    fi
+
+    log_info "Installing ${#rule_files[@]} rule file(s) to ${RULES_DIR}..."
+    mkdir -p "${RULES_DIR}"
+
+    for rule_file in "${rule_files[@]}"; do
+        local fname
+        fname=$(basename "${rule_file}")
+        cp "${rule_file}" "${RULES_DIR}/${fname}"
+        log_info "  Installed rule: ${fname} → ${RULES_DIR}/${fname}"
+    done
+
+    log_success "Rules installed: ${#rule_files[@]} file(s)."
+}
+
+# ---------------------------------------------------------------------------
 # Print installation summary
 # ---------------------------------------------------------------------------
 print_summary() {
@@ -248,6 +283,7 @@ print_summary() {
     echo "  Version:    ${VERSION}"
     echo "  Skills dir: ${SKILLS_DIR}"
     echo "  Agents dir: ${AGENTS_DIR}"
+    echo "  Rules dir:  ${RULES_DIR}"
     echo ""
     echo "Installed skills:"
     for skill in "${SKILL_DIRS[@]}"; do
@@ -273,6 +309,7 @@ main() {
     check_bob_installation
     install_skills
     install_agents
+    install_rules
     print_summary
 }
 

@@ -75,10 +75,11 @@ GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
 
 This installs the latest published release into the default directories:
 
-| Type   | Default path     |
-|--------|------------------|
-| Skills | `~/.bob/skills/` |
-| Agents | `~/.bob/agents/` |
+| Type   | Default path                       |
+|--------|------------------------------------|
+| Skills | `~/.bob/skills/`                   |
+| Agents | `~/.bob/agents/`                   |
+| Rules  | `~/.bob/rules-sdd-workflower/`     |
 
 ### Windows (PowerShell)
 
@@ -111,10 +112,11 @@ Remove-Item Env:GH_TOKEN
 
 This installs into:
 
-| Type   | Default path           |
-|--------|------------------------|
-| Skills | `$HOME\.bob\skills\`   |
-| Agents | `$HOME\.bob\agents\`   |
+| Type   | Default path                         |
+|--------|--------------------------------------|
+| Skills | `$HOME\.bob\skills\`                 |
+| Agents | `$HOME\.bob\agents\`                 |
+| Rules  | `$HOME\.bob\rules-sdd-workflower\`   |
 
 ---
 
@@ -154,13 +156,14 @@ Remove-Item Env:GH_TOKEN
 
 ## Override Install Directories
 
-By default the installer uses `~/.bob/skills/` and `~/.bob/agents/`. You can override both:
+By default the installer uses `~/.bob/skills/`, `~/.bob/agents/`, and `~/.bob/rules-sdd-workflower/`. You can override any of them:
 
 ### macOS / Linux
 
 ```bash
 SKILLS_DIR=/custom/path/skills \
 AGENTS_DIR=/custom/path/agents \
+RULES_DIR=/custom/path/rules-sdd-workflower \
 bash install.sh
 ```
 
@@ -169,6 +172,7 @@ bash install.sh
 ```powershell
 $env:SKILLS_DIR = "C:\custom\path\skills"
 $env:AGENTS_DIR = "C:\custom\path\agents"
+$env:RULES_DIR  = "C:\custom\path\rules-sdd-workflower"
 $headers = @{ Authorization = "token $env:GH_TOKEN" }
 irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
 ```
@@ -232,6 +236,19 @@ Each skill corresponds to a subdirectory under `skills/` in the repository
 
 Agent persona YAML files in the repository's `agent_personas/` directory are copied to
 `~/.bob/agents/`. These are used by skills that spawn specialist subagents.
+
+### Rules (`~/.bob/rules-sdd-workflower/`)
+
+Markdown rule files in the repository's `rules/` directory are copied to
+`~/.bob/rules-sdd-workflower/`. The `sdd-workflower` mode reads these files at runtime
+before executing any workflow, applying the rules they define:
+
+| Rule File | Contents |
+|-----------|----------|
+| `critical.md` | Mandatory constraints (C-00 … C-19) — always read first |
+| `code-style.md` | Coding conventions (S-01 … S-33) |
+| `testing.md` | Testing standards (T-01 … T-15) |
+| `documentation.md` | Documentation and process standards (D-01 … D-26) |
 
 ---
 
@@ -347,13 +364,15 @@ Then retry the install command.
 
 ## Environment Variable Reference
 
-| Variable          | Platform   | Default           | Description                                        |
-|-------------------|------------|-------------------|----------------------------------------------------|
-| `GH_TOKEN`        | Both       | _(required)_      | Personal access token for `github.ibm.com`         |
-| `VERSION`         | Both       | latest release    | Release tag to install (e.g. `v1.20.0`)            |
-| `SKILLS_DIR`      | bash       | `~/.bob/skills`   | Skills install directory                            |
-| `AGENTS_DIR`      | bash       | `~/.bob/agents`   | Agents install directory                            |
-| `GH_HOST`         | Both       | `github.ibm.com`  | GitHub host (use `github.com` for public GitHub)    |
-| `REPO`            | Both       | `jfls/sdd-workflower-agent` | Repository path                                  |
-| `$env:SKILLS_DIR` | PowerShell | `$HOME\.bob\skills` | Skills install directory                         |
-| `$env:AGENTS_DIR` | PowerShell | `$HOME\.bob\agents` | Agents install directory                         |
+| Variable          | Platform   | Default                          | Description                                        |
+|-------------------|------------|----------------------------------|----------------------------------------------------|
+| `GH_TOKEN`        | Both       | _(required)_                     | Personal access token for `github.ibm.com`         |
+| `VERSION`         | Both       | latest release                   | Release tag to install (e.g. `v1.20.0`)            |
+| `SKILLS_DIR`      | bash       | `~/.bob/skills`                  | Skills install directory                            |
+| `AGENTS_DIR`      | bash       | `~/.bob/agents`                  | Agents install directory                            |
+| `RULES_DIR`       | bash       | `~/.bob/rules-sdd-workflower`    | Rules install directory                             |
+| `GH_HOST`         | Both       | `github.ibm.com`                 | GitHub host (use `github.com` for public GitHub)    |
+| `REPO`            | Both       | `jfls/sdd-workflower-agent`      | Repository path                                     |
+| `$env:SKILLS_DIR` | PowerShell | `$HOME\.bob\skills`              | Skills install directory                            |
+| `$env:AGENTS_DIR` | PowerShell | `$HOME\.bob\agents`              | Agents install directory                            |
+| `$env:RULES_DIR`  | PowerShell | `$HOME\.bob\rules-sdd-workflower` | Rules install directory                            |

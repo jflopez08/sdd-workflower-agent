@@ -42,6 +42,15 @@ sdd-workflower-agent/
 ├── VERSION                          # Single source of truth for the current version (e.g. "1.19.0")
 ├── CHANGELOG.md                     # Keep a Changelog format; updated on every release
 │
+├── modes/                           # Custom Bob mode definitions
+│   └── sdd-workflower.yaml          # SDD Workflower orchestrator mode
+│
+├── rules/                           # Reusable rule files (installed to ~/.bob/rules-sdd-workflower/)
+│   ├── critical.md                  # Mandatory constraints (C-00 … C-19)
+│   ├── code-style.md                # Coding conventions (S-01 … S-33)
+│   ├── testing.md                   # Testing standards (T-01 … T-15)
+│   └── documentation.md             # Documentation standards (D-01 … D-26)
+│
 ├── skills/                          # All 17 Bob skill directories
 │   ├── sdd-docs/
 │   ├── sdd-plan-next-phase/
@@ -87,10 +96,9 @@ sdd-workflower-agent/
 │   ├── risk-register.md
 │   ├── spec-index.md
 │   ├── new-skill-candidates.md
-│   └── phases/                      # Phase snapshots (phase-01/ … phase-24/)
+│   └── phases/                      # Phase snapshots (phase-01/ … phase-25/)
 │
 ├── scripts/                         # Release automation and CI helpers
-│   ├── build.sh
 │   ├── release.sh
 │   ├── ci-lint.sh
 │   ├── ci-release.sh
@@ -113,7 +121,7 @@ sdd-workflower-agent/
 
 ## Skill Inventory
 
-All 17 skills follow the schema defined in [`specs/skill-metadata-standard.md`](../specs/skill-metadata-standard.md).
+All 17 skills follow the schema defined in [`specs/constitution.md §1.1`](../specs/constitution.md).
 Each skill lives under `skills/<dir-name>/SKILL.md`.
 
 ### Core SDD Cycle — Documentation & Phase Management
@@ -354,14 +362,13 @@ The following normative documents govern the conventions enforced by these skill
 
 | Document | Location | What It Governs |
 |---|---|---|
-| Skill Metadata Standard | [`specs/skill-metadata-standard.md`](../specs/skill-metadata-standard.md) | Required and optional frontmatter fields in every `SKILL.md`; version policy |
-| Specs Folder Conventions | [`specs/specs-folder-conventions.md`](../specs/specs-folder-conventions.md) | Layout of `specs/` — SDD documents and phase snapshot structure |
-| Docs Folder Conventions | [`specs/docs-folder-conventions.md`](../specs/docs-folder-conventions.md) | Layout of `docs/` — user-facing reference documentation |
-| Root Files Conventions | [`specs/root-files-conventions.md`](../specs/root-files-conventions.md) | Standards for README.md, CONTRIBUTING.md, VERSION, and CHANGELOG.md |
-| Release Scripts Conventions | [`specs/release-scripts-conventions.md`](../specs/release-scripts-conventions.md) | Interface contracts for `build.sh`, `release.sh`, `build-release.sh`, `cleanup.sh`, and install scripts |
 | Constitution | [`specs/constitution.md`](../specs/constitution.md) | Overarching project principles, managed directories, and policy constraints |
 | Requirements | [`specs/requirements.md`](../specs/requirements.md) | Functional and non-functional requirements for the skill collection |
 | Decision Register | [`specs/decisions.md`](../specs/decisions.md) | Architectural decisions (DEC-001 onwards) with rationale and alternatives |
 | Risk Register | [`specs/risk-register.md`](../specs/risk-register.md) | Known risks and mitigations |
 | Validation | [`specs/validation.md`](../specs/validation.md) | Per-phase acceptance gates and verification commands |
 | Roadmap | [`specs/plan.md`](../specs/plan.md) | Multi-phase roadmap with status, version ranges, and phase dependencies |
+| Critical Rules | [`rules/critical.md`](../rules/critical.md) | Mandatory constraints for all agents and humans (C-00 … C-19) |
+| Code Style Rules | [`rules/code-style.md`](../rules/code-style.md) | Coding conventions enforced in all skill and script work (S-01 … S-33) |
+| Testing Rules | [`rules/testing.md`](../rules/testing.md) | Testing standards for scripts, SKILL.md changes, and CI (T-01 … T-15) |
+| Documentation Rules | [`rules/documentation.md`](../rules/documentation.md) | Documentation and process standards (D-01 … D-26) |

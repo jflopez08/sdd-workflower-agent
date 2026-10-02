@@ -33,6 +33,7 @@ $GheHost   = if ($env:GH_HOST)    { $env:GH_HOST }    else { "github.ibm.com" }
 $Repo      = if ($env:REPO)       { $env:REPO }       else { "jfls/sdd-workflower-agent" }
 $SkillsDir = if ($env:SKILLS_DIR) { $env:SKILLS_DIR } else { Join-Path $HOME ".bob\skills" }
 $AgentsDir = if ($env:AGENTS_DIR) { $env:AGENTS_DIR } else { Join-Path $HOME ".bob\agents" }
+$RulesDir  = if ($env:RULES_DIR)  { $env:RULES_DIR }  else { Join-Path $HOME ".bob\rules-sdd-workflower" }
 $Version   = if ($env:VERSION)    { $env:VERSION }    else { "" }
 $GhToken   = if ($env:GH_TOKEN)   { $env:GH_TOKEN }   else { "" }
 
@@ -274,6 +275,37 @@ function Install-Agents {
 }
 
 # ---------------------------------------------------------------------------
+# Install rule files to $HOME\.bob\rules-sdd-workflower\
+# ---------------------------------------------------------------------------
+function Install-Rules {
+    $rulesSrc = Join-Path $script:RepoDir "rules"
+
+    if (-not (Test-Path $rulesSrc)) {
+        Write-Info "No rules\ directory found in release — skipping rules install."
+        return
+    }
+
+    $ruleFiles = Get-ChildItem -Path $rulesSrc -Filter "*.md" -File -ErrorAction SilentlyContinue
+    if (-not $ruleFiles -or $ruleFiles.Count -eq 0) {
+        Write-Info "rules\ directory is empty — no rules to install."
+        return
+    }
+
+    Write-Info "Installing $($ruleFiles.Count) rule file(s) to $RulesDir..."
+    if (-not (Test-Path $RulesDir)) {
+        New-Item -ItemType Directory -Path $RulesDir -Force | Out-Null
+    }
+
+    foreach ($ruleFile in $ruleFiles) {
+        $dest = Join-Path $RulesDir $ruleFile.Name
+        Copy-Item -Force -Path $ruleFile.FullName -Destination $dest
+        Write-Info "  Installed rule: $($ruleFile.Name) → $dest"
+    }
+
+    Write-Success "Rules installed: $($ruleFiles.Count) file(s)."
+}
+
+# ---------------------------------------------------------------------------
 # Print installation summary
 # ---------------------------------------------------------------------------
 function Print-Summary {
@@ -283,6 +315,7 @@ function Print-Summary {
     Write-Host "  Version:    $script:Version"
     Write-Host "  Skills dir: $SkillsDir"
     Write-Host "  Agents dir: $AgentsDir"
+    Write-Host "  Rules dir:  $RulesDir"
     Write-Host ""
     Write-Host "Installed skills:"
     foreach ($skill in $SkillDirs) {
@@ -309,6 +342,7 @@ function Main {
         Check-BobInstallation
         Install-Skills
         Install-Agents
+        Install-Rules
         Print-Summary
     } finally {
         # $script:TmpDir is initialised to $null at script scope, so this is always safe

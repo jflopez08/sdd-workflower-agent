@@ -92,6 +92,11 @@ The sdd-workflower agent enforces a canonical project layout. See `specs/` for f
 ├── CHANGELOG.md             # Keep a Changelog format
 ├── modes/                   # Custom Bob mode definitions
 │   └── sdd-workflower.yaml  # SDD Workflower orchestrator mode
+├── rules/                   # Reusable rule files (installed to ~/.bob/rules-sdd-workflower/)
+│   ├── critical.md
+│   ├── code-style.md
+│   ├── testing.md
+│   └── documentation.md
 ├── specs/                   # SDD specification documents
 │   ├── requirements.md
 │   ├── plan.md
@@ -104,8 +109,7 @@ The sdd-workflower agent enforces a canonical project layout. See `specs/` for f
 │   └── phases/
 ├── docs/                    # User-facing reference docs
 │   ├── INSTALL.md
-│   ├── ARCHITECTURE.md
-│   └── ...
+│   └── ARCHITECTURE.md
 ├── skills/                  # Skills collection (Bob skill definitions)
 │   ├── sdd-docs/
 │   ├── sdd-plan-next-phase/
@@ -125,11 +129,14 @@ The sdd-workflower agent enforces a canonical project layout. See `specs/` for f
 │   ├── rust-qa/
 │   └── quick-commit/
 ├── agent_personas/          # Agent personas for subagents
-├── scripts/                 # Release automation
-│   ├── build.sh
+├── scripts/                 # Release automation and CI helpers
 │   ├── release.sh
-│   ├── build-release.sh
-│   └── cleanup.sh
+│   ├── ci-lint.sh
+│   ├── ci-validate.sh
+│   ├── ci-release.sh
+│   ├── ci-test.sh
+│   ├── cleanup.sh
+│   └── sync-skill-versions.sh
 ├── install.sh               # End-user installer (macOS/Linux)
 └── install.ps1              # End-user installer (Windows)
 ```
@@ -140,11 +147,11 @@ See [`specs/`](specs/) for the normative conventions these skills follow:
 
 | Spec | What It Governs |
 |------|----------------|
-| [`specs/skill-metadata-standard.md`](specs/skill-metadata-standard.md) | SKILL.md frontmatter fields and version policy |
-| [`specs/specs-folder-conventions.md`](specs/specs-folder-conventions.md) | `specs/` layout — SDD documents and phase snapshots |
-| [`specs/docs-folder-conventions.md`](specs/docs-folder-conventions.md) | `docs/` layout — user-facing reference documentation |
-| [`specs/root-files-conventions.md`](specs/root-files-conventions.md) | README, CONTRIBUTING, VERSION, CHANGELOG standards |
-| [`specs/release-scripts-conventions.md`](specs/release-scripts-conventions.md) | build.sh, release.sh, build-release.sh, cleanup.sh, install scripts |
+| [`specs/constitution.md`](specs/constitution.md) | Overarching project principles, managed directories, and policy constraints |
+| [`specs/requirements.md`](specs/requirements.md) | Functional and non-functional requirements for the skill collection |
+| [`specs/decisions.md`](specs/decisions.md) | Architectural decisions with rationale and alternatives |
+| [`specs/validation.md`](specs/validation.md) | Per-phase acceptance gates and verification commands |
+| [`specs/plan.md`](specs/plan.md) | Multi-phase roadmap with status and phase dependencies |
 
 ## Version Policy
 
