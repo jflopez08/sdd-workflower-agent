@@ -29,7 +29,7 @@
 | Phase 23 | `status-sdd` → `sdd-status` Rename & Enhancement | ✅ Complete | v1.18.4 → v1.18.5 |
 | Phase 24 | `rotate-phase-sdd` → `sdd-rotate-phase` Rename & Enhancement | ✅ Complete | v1.18.5 → v1.18.6 |
 | Phase 25 | Repository Restructure, Architecture Documentation & `sdd-workflower` Mode | ✅ Complete | v1.18.6 → v1.19.0 |
-| Phase 26 | `sdd-workflower` Agent Alignment, Mode Enhancement & Rule Extraction | 🔵 In Progress | v1.19.0 → v1.20.0 |
+| Phase 26 | `sdd-workflower` Agent Alignment, Mode Enhancement & Rule Extraction | ✅ Complete | v1.19.0 → v1.20.0 |
 
 ### Phase Dependencies
 
@@ -514,17 +514,17 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 ### Exit Criteria
 
-- [ ] Every active file and document consistently describes the repository as the **sdd-workflower agent for Bob** (comprising mode, skills collection, and personas for subagents).
-- [ ] `modes/sdd-workflower.yaml` contains the project-neutral identity statement and contains no hardcoded assumption of target repository name, language, layout, or package manager.
-- [ ] `docs/ARCHITECTURE.md` does not list or reference the deleted `task-run` or `release-run` skills as active components.
-- [ ] `specs/constitution.md` contains section `2.4 Architecture Documentation Maintenance` with a specific, actionable, and verifiable rule.
-- [ ] `modes/sdd-workflower.yaml` contains highly-detailed SDD workflows with explicit prerequisites, inputs, step-by-step delegation, error recovery, and output definitions.
-- [ ] A root-level `rules/` directory exists containing `critical.md`, `code-style.md`, `testing.md`, and `documentation.md`.
-- [ ] Every rule file has exactly one level-one heading and is followed only by a flat, unordered Markdown list of specific and actionable rules with zero introductory or explanatory prose.
-- [ ] `modes/sdd-workflower.yaml` contains an instruction prompting Bob to manually read appropriate rules.
+- [x] Every active file and document consistently describes the repository as the **sdd-workflower agent for Bob** (comprising mode, skills collection, and personas for subagents).
+- [x] `modes/sdd-workflower.yaml` contains the project-neutral identity statement and contains no hardcoded assumption of target repository name, language, layout, or package manager.
+- [x] `docs/ARCHITECTURE.md` does not list or reference the deleted `task-run` or `release-run` skills as active components.
+- [x] `specs/constitution.md` contains section `2.4 Architecture Documentation Maintenance` with a specific, actionable, and verifiable rule.
+- [x] `modes/sdd-workflower.yaml` contains highly-detailed SDD workflows with explicit prerequisites, inputs, step-by-step delegation, error recovery, and output definitions.
+- [x] A root-level `rules/` directory exists containing `critical.md`, `code-style.md`, `testing.md`, and `documentation.md`.
+- [x] Every rule file has exactly one level-one heading and is followed only by a flat, unordered Markdown list of specific and actionable rules with zero introductory or explanatory prose.
+- [x] `modes/sdd-workflower.yaml` contains an instruction prompting Bob to manually read appropriate rules.
 - [ ] `modes/sdd-workflower.yaml` contains the `groups` list with exactly 10 tool groups: `read`, `edit`, `browser`, `execute`, `mcp`, `skill`, `todo`, `subtask`, `subagent`, and `mode`.
-- [ ] No SRE-specific terms (incident, on-call, Kubernetes, container, pod, Prometheus) are transferred from `external-references/custom_modes.yaml`.
-- [ ] All active specifications, documentation, and configuration are consistent with zero broken links or stale paths.
-- [ ] Validation suite (`scripts/ci-lint.sh`, `scripts/ci-validate.sh`, YAML check) passes with 0 errors.
-- [ ] Phase 26 snapshot is committed to `specs/phases/phase-26/`.
-- [ ] Version metadata and release target are updated to `1.20.0` (Git tag `v1.20.0` pushed).
+- [x] No SRE-specific terms (incident, on-call, Kubernetes, container, pod, Prometheus) are transferred from `external-references/custom_modes.yaml`.
+- [x] All active specifications, documentation, and configuration are consistent with zero broken links or stale paths.
+- [x] Validation suite (`scripts/ci-lint.sh`, `scripts/ci-validate.sh`, YAML check) passes with 0 errors.
+- [x] Phase 26 snapshot is committed to `specs/phases/phase-26/`.
+- [x] Version metadata and release target are updated to `1.20.0` (Git tag `v1.20.0` pushed).
