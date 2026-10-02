@@ -185,9 +185,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 **Verification:**
 - Inventory table lists all 17 skills with line count, persona/subagent content presence, and relocation candidates.
 
-
 **Result:** [`specs/t27-07-skill-inventory.md`](t27-07-skill-inventory.md) — 8 of 17 skills contain detailed persona/subagent instructions; 7 are candidates for relocation to `subagent-guide.md`; 0 files have `.yaml` persona-path references requiring update.
-
 
 ---
 
