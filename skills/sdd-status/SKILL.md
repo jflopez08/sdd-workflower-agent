@@ -129,7 +129,11 @@ For multi-scope commits and workstream-specific examples, see
 
 ---
 
-## Companion Skills
+## Companion Skills and Agent Personas
+
+Use these skills and agent personas alongside `sdd-status` throughout the status-commit workflow. For comprehensive details, see [`references/companion-skills.md`](references/companion-skills.md) and [`references/subagent-guide.md`](references/subagent-guide.md).
+
+### Companion Skills
 
 | Skill | When to invoke |
 |-------|---------------|
@@ -140,12 +144,20 @@ For multi-scope commits and workstream-specific examples, see
 | [`quick-commit`](../quick-commit/SKILL.md) | Commit miscellaneous changes directly to `main` without a PR |
 | [`git-workflows`](../git-workflows/SKILL.md) | Branch strategy decisions during active development |
 | [`github-cli`](../github-cli/SKILL.md) | Open a PR after a status commit when working on a feature branch |
-| [`git-workflows-runner`](../git-workflows-runner/SKILL.md) | Headless local Git inspection, commit-message linting, and pre-merge checks via subagent |
-| [`gh-workflows-runner`](../gh-workflows-runner/SKILL.md) | Headless remote PR and CI monitoring via subagent after a status push |
 
 > **sdd-status vs task-commit:** Use `sdd-status` for in-progress checkpoints. Switch to
 > `task-commit` once the task passes all verification gates and is ready for review.
 > `github-cli` is the right follow-up when the commit lands on a feature branch and needs a PR.
+
+### Delegatable Agent Personas
+
+Two agent personas can be spawned via `spawn_subagent` to offload work and conserve main context: `sdd-status-analyzer` (large task-list analysis) and `git-workflows-runner` (local Git inspection, commit-message linting, and pre-merge checks). For remote PR and CI monitoring after a status push, spawn `gh-workflows-runner`.
+
+For detailed call patterns, output schemas, and merge guidance, see [`references/subagent-guide.md`](references/subagent-guide.md).
+
+### Subagent Usage Patterns
+
+For invocation examples covering large task-list analysis, local git automation, and remote CI monitoring, see [`references/subagent-guide.md`](references/subagent-guide.md) and [`references/companion-skills.md`](references/companion-skills.md).
 
 ---
 

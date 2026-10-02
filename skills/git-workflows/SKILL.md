@@ -204,3 +204,27 @@ during rebase, lost stash, and submodule sync — see
 ## Boundaries
 
 Provide guidance and commands, but do not assume destructive Git actions are safe without confirmation. Be explicit before recommending force-push, hard reset, branch deletion, or history rewrite.
+
+---
+
+## Companion Skills and Agent Personas
+
+Use these skills and agent personas alongside `git-workflows` for complete Git and release workflows.
+
+### Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`github-cli`](../github-cli/SKILL.md) | Remote GitHub operations — PR creation, CI status, GitHub Release management |
+| [`task-commit`](../task-commit/SKILL.md) | Commit a completed and verified task from tasks.md with a PR |
+| [`quick-commit`](../quick-commit/SKILL.md) | Commit miscellaneous ad-hoc changes directly on any branch |
+| [`release-prepare`](../release-prepare/SKILL.md) | Conventional commit and tag conventions for version bump commits |
+| [`release-publish`](../release-publish/SKILL.md) | Tag creation and push at release time |
+
+### Delegatable Agent Personas
+
+`git-workflows` does not spawn subagents. Instead, it is the knowledge source for the `git-workflows-runner` agent persona, which is spawned by other skills (such as `sdd-status`, `sdd-rotate-phase`, and `sdd-validate`) to execute local Git operations headlessly.
+
+### Subagent Usage Patterns
+
+N/A — this skill runs entirely in the main context and does not delegate to subagents.

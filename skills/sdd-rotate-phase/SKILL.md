@@ -233,23 +233,32 @@ Next steps:
 
 ---
 
-## Companion Skills
+## Companion Skills and Agent Personas
 
-| Skill / Persona | Type | Activation | When to invoke |
-|-----------------|------|------------|---------------|
-| [`sdd-docs`](../sdd-docs/SKILL.md) | Skill | `use_skill sdd-docs` | Understand or set up the full SDD document layout |
-| [`sdd-status`](../sdd-status/SKILL.md) | Skill | `use_skill sdd-status` | Commit in-progress state mid-phase without rotating |
-| [`task-implement`](../task-implement/SKILL.md) | Skill | `use_skill task-implement` | Implement remaining tasks before rotation |
-| [`release-prepare`](../release-prepare/SKILL.md) | Skill | `use_skill release-prepare` | Draft `RELEASE_NOTES.md` before tagging at rotation |
-| [`release-publish`](../release-publish/SKILL.md) | Skill | `use_skill release-publish` | Tag + publish a version when the phase carries a release |
-| [`release-notes`](../release-notes/SKILL.md) | Skill | `use_skill release-notes` | Draft human-readable changelogs before the version tag |
-| [`git-workflows`](../git-workflows/SKILL.md) | Skill | `use_skill git-workflows` | Commit message format and tag conventions at phase boundaries |
-| [`github-cli`](../github-cli/SKILL.md) | Skill | `use_skill github-cli` | Create a phase-completion PR or GitHub Release after the tag |
-| `git-workflows-runner` | Persona / subagent | `spawn_subagent` | Off-load local stage → commit → tag → push to a focused delegate |
-| `gh-workflows-runner` | Persona / subagent | `spawn_subagent` | Off-load remote PR creation, CI polling, and merge after push |
+Use these skills and agent personas alongside `sdd-rotate-phase` throughout the rotation workflow. For comprehensive details, see [`references/companion-skills.md`](references/companion-skills.md) and [`references/subagent-guide.md`](references/subagent-guide.md).
 
-For detailed usage patterns, invocation examples, and delegation instructions for each companion,
-see [`references/companion-skills.md`](references/companion-skills.md).
+### Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`sdd-docs`](../sdd-docs/SKILL.md) | Understand or set up the full SDD document layout |
+| [`sdd-status`](../sdd-status/SKILL.md) | Commit in-progress state mid-phase without rotating |
+| [`task-implement`](../task-implement/SKILL.md) | Implement remaining tasks before rotation |
+| [`release-prepare`](../release-prepare/SKILL.md) | Draft `RELEASE_NOTES.md` before tagging at rotation |
+| [`release-publish`](../release-publish/SKILL.md) | Tag + publish a version when the phase carries a release |
+| [`release-notes`](../release-notes/SKILL.md) | Draft human-readable changelogs before the version tag |
+| [`git-workflows`](../git-workflows/SKILL.md) | Commit message format and tag conventions at phase boundaries |
+| [`github-cli`](../github-cli/SKILL.md) | Create a phase-completion PR or GitHub Release after the tag |
+
+### Delegatable Agent Personas
+
+Two agent personas can be spawned via `spawn_subagent` to offload work and conserve main context: `git-workflows-runner` (local stage → commit → tag → push) and `gh-workflows-runner` (remote PR creation, CI polling, and merge after push).
+
+For detailed call patterns, output schemas, variable tables, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).
+
+### Subagent Usage Patterns
+
+For invocation examples covering phase snapshot delegation, local git automation, and remote CI operations at rotation time, see [`references/subagent-guide.md`](references/subagent-guide.md) and [`references/companion-skills.md`](references/companion-skills.md).
 
 ---
 

@@ -259,7 +259,7 @@ Objectives section.>
 
 ---
 
-## Companion Skills
+## Companion Skills and Agent Personas
 
 Use these skills and agent personas alongside `sdd-populate-tasks`. For complete guidance, see [`references/companion-skills.md`](references/companion-skills.md).
 
@@ -278,3 +278,7 @@ Use these skills and agent personas alongside `sdd-populate-tasks`. For complete
 Spawn `git-workflows-runner` (local Git operations) and `gh-workflows-runner` (remote PR/CI operations) via `spawn_subagent` to offload work and conserve main context (per DEC-035).
 
 For detailed call patterns, output schemas, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).
+
+### Subagent Usage Patterns
+
+For invocation examples covering pre-commit validation and remote PR/CI checks, see [`references/subagent-guide.md`](references/subagent-guide.md) and [`references/companion-skills.md`](references/companion-skills.md).

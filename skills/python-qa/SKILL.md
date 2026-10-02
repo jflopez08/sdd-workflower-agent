@@ -407,3 +407,27 @@ When setting up QA for a Python project:
 Provide quality assurance guidance and tooling recommendations. Do not invent behaviour not
 supported by the code or requirements. When quality requirements are ambiguous, ask clarifying
 questions before generating configurations or tests.
+
+---
+
+## Companion Skills and Agent Personas
+
+Use these skills and agent personas alongside `python-qa` for comprehensive Python quality assurance. For comprehensive details, see [`references/ci-templates.md`](references/ci-templates.md) and [`references/companion-skills.md`](references/companion-skills.md) if present.
+
+### Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`task-verify`](../task-verify/SKILL.md) | Run the full test suite and task-specific verification commands after implementation |
+| [`git-workflows`](../git-workflows/SKILL.md) | Conventional commit conventions for test-fix commits |
+| [`github-cli`](../github-cli/SKILL.md) | Check CI status for Python test and lint pipelines after pushing |
+
+### Delegatable Agent Personas
+
+When the project has independent test targets, the `python-qa-runner` subagent persona can be spawned via `spawn_subagent` by `task-verify` (and similar orchestrating skills) to run Python quality checks headlessly: `pytest`, `ruff check`, and `mypy` in parallel subagents.
+
+For detailed call patterns, see the subagent delegation guide in the calling skill's `references/` folder.
+
+### Subagent Usage Patterns
+
+N/A — `python-qa` runs inline in the main context. It is the knowledge source activated by the `python-qa-runner` persona, which orchestrating skills spawn as subagents to run QA concurrently.

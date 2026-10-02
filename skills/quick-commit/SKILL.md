@@ -184,3 +184,25 @@ Report:
 - Branch pushed to
 - Files committed
 - Push result
+
+---
+
+## Companion Skills and Agent Personas
+
+Use these skills and agent personas alongside `quick-commit` for ad-hoc commit and push operations. For comprehensive details, see [`references/companion-skills.md`](references/companion-skills.md) if present.
+
+### Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`git-workflows`](../git-workflows/SKILL.md) | Conventional commit message conventions and branch-naming guidance |
+| [`task-commit`](../task-commit/SKILL.md) | When the change belongs to a tracked task and a PR is required |
+| [`github-cli`](../github-cli/SKILL.md) | When the push must also open a PR despite the quick-commit context |
+
+### Delegatable Agent Personas
+
+`quick-commit` does not spawn dedicated subagents. It operates inline. For workflows that require a headless commit agent, the `git-workflows-runner` persona from `git-workflows` can be used as a delegate.
+
+### Subagent Usage Patterns
+
+N/A — this skill runs entirely in the main context. No subagent delegation is performed by `quick-commit`.

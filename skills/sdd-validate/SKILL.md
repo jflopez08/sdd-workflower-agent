@@ -250,14 +250,25 @@ For common failure modes and diagnostic steps, see
 
 ---
 
-## Companion Skills
+## Companion Skills and Agent Personas
 
-The following skills complement `sdd-validate` in typical workflows. Full invocation patterns
-are documented in [`references/companion-skills.md`](references/companion-skills.md).
+Use these skills and agent personas alongside `sdd-validate` in typical workflows. For comprehensive details, see [`references/companion-skills.md`](references/companion-skills.md).
+
+### Companion Skills
 
 | Skill | When to invoke |
 |-------|---------------|
-| `git-workflows` | Commit conventions for doc-fix commits after a validation failure |
-| `github-cli` | Check CI status as part of merge-readiness validation |
-| `git-workflows-runner` | Local Git delegate subagent for committing doc fixes |
-| `gh-workflows-runner` | GitHub remote ops delegate for pushing and opening PRs |
+| [`git-workflows`](../git-workflows/SKILL.md) | Commit conventions for doc-fix commits after a validation failure |
+| [`github-cli`](../github-cli/SKILL.md) | Check CI status as part of merge-readiness validation |
+| [`sdd-docs`](../sdd-docs/SKILL.md) | Re-initialize or repair missing SDD documents identified by the validator |
+| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | Run after all validation failures are resolved and phase rotation is needed |
+
+### Delegatable Agent Personas
+
+Two agent personas can be spawned via `spawn_subagent` to offload work after validation: `git-workflows-runner` (local Git delegate for committing doc fixes) and `gh-workflows-runner` (GitHub remote ops delegate for pushing and opening PRs after fixes are committed).
+
+For detailed call patterns and output schemas, see the subagent guide in [`references/companion-skills.md`](references/companion-skills.md).
+
+### Subagent Usage Patterns
+
+N/A — `sdd-validate` itself reads file content and produces a report; it does not run shell commands or spawn subagents. Delegation applies only in follow-up commit/push steps after remediation.

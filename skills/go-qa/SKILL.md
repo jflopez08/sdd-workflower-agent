@@ -389,3 +389,27 @@ This skill covers Go QA tooling and test-writing patterns. It does not cover:
 - Deployment or containerization
 - Database schema migrations
 - Performance profiling beyond basic benchmarks
+
+---
+
+## Companion Skills and Agent Personas
+
+Use these skills and agent personas alongside `go-qa` for comprehensive Go quality assurance. For comprehensive details, see [`references/ci-templates.md`](references/ci-templates.md) and [`references/companion-skills.md`](references/companion-skills.md) if present.
+
+### Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`task-verify`](../task-verify/SKILL.md) | Run the full test suite and task-specific verification commands after implementation |
+| [`git-workflows`](../git-workflows/SKILL.md) | Conventional commit conventions for test-fix commits |
+| [`github-cli`](../github-cli/SKILL.md) | Check CI status for Go test and lint pipelines after pushing |
+
+### Delegatable Agent Personas
+
+When the project has independent test targets, the `go-qa-runner` subagent persona can be spawned via `spawn_subagent` by `task-verify` (and similar orchestrating skills) to run Go quality checks headlessly: `go test ./...`, `go vet ./...`, and `golangci-lint run` in parallel subagents.
+
+For detailed call patterns, see the subagent delegation guide in the calling skill's `references/` folder.
+
+### Subagent Usage Patterns
+
+N/A — `go-qa` runs inline in the main context. It is the knowledge source activated by the `go-qa-runner` persona, which orchestrating skills spawn as subagents to run QA concurrently.

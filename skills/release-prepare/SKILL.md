@@ -308,3 +308,26 @@ Print the proposed version prominently so it is easy to copy.
 - [Project Detection Guide](references/project-detection.md) — detection algorithm and adaptation table
 - [CHANGELOG Format](references/changelog-format.md) — version heading, section headings, blank-line rules
 - [Subagent Guide](references/subagent-guide.md) — when and how to spawn `release-changelog-validator`; output schema and failure modes
+
+## Companion Skills and Agent Personas
+
+Use these skills and agent personas alongside `release-prepare` throughout the release preparation workflow. For comprehensive details, see [`references/companion-skills.md`](references/companion-skills.md) and [`references/subagent-guide.md`](references/subagent-guide.md).
+
+### Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`release-publish`](../release-publish/SKILL.md) | After `RELEASE_NOTES.md` is approved — tag, build, and publish the release |
+| [`git-workflows`](../git-workflows/SKILL.md) | Version bump commit conventions and tag naming before cutting the release |
+| [`github-cli`](../github-cli/SKILL.md) | Open a pre-release PR or check CI status before tagging |
+| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | When this release concludes an SDD phase boundary |
+
+### Delegatable Agent Personas
+
+One agent persona can be spawned via `spawn_subagent` to offload RELEASE_NOTES.md validation: `release-changelog-validator` (validates the changelog format, checks for conforming version headings and section names, and exits non-zero on any format error).
+
+For detailed call patterns, output schema, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).
+
+### Subagent Usage Patterns
+
+For invocation examples covering parallel `specs/tasks.md` + `specs/plan.md` reads and changelog validation, see [`references/subagent-guide.md`](references/subagent-guide.md).

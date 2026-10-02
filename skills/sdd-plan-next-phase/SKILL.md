@@ -246,21 +246,26 @@ When incomplete tasks or requirements are carried into Phase N+1:
 
 ---
 
-## Companion Skills
+## Companion Skills and Agent Personas
 
-Use the following skills and subagents for Git and GitHub operations that arise during or
-after drafting a new phase section. See
-[`references/companion-skills.md`](references/companion-skills.md) for full usage details
-and example invocation patterns.
+Use these skills and agent personas alongside `sdd-plan-next-phase` for Git and GitHub operations that arise during or after drafting a new phase section. For comprehensive details, see [`references/companion-skills.md`](references/companion-skills.md) and [`references/subagent-guide.md`](references/subagent-guide.md).
 
-| Companion | Type | When to use |
-|-----------|------|-------------|
-| `git-workflows` | Skill | Branching, conventional commit messages, rebasing, and merge-conflict resolution for `plan.md` changes. |
-| `github-cli` | Skill | Opening PRs, checking CI status, and listing open PRs for `plan.md` phase addition branches. |
-| `git-workflows-runner` | Subagent persona | Headless local Git delegate for commit-lint, branch-audit, and pre-merge checks. |
-| `gh-workflows-runner` | Subagent persona | Headless GitHub remote delegate for PR CI status, release readiness checks, and remote health audits. |
+### Companion Skills
 
-For detailed subagent call patterns and delegation instructions, see [`references/subagent-guide.md`](references/subagent-guide.md).
+| Skill | When to invoke |
+|-------|---------------|
+| [`git-workflows`](../git-workflows/SKILL.md) | Branching, conventional commit messages, rebasing, and merge-conflict resolution for `plan.md` changes |
+| [`github-cli`](../github-cli/SKILL.md) | Opening PRs, checking CI status, and listing open PRs for `plan.md` phase addition branches |
+
+### Delegatable Agent Personas
+
+Two agent personas can be spawned via `spawn_subagent` to offload work and conserve main context: `git-workflows-runner` (headless local Git delegate for commit-lint, branch-audit, and pre-merge checks) and `gh-workflows-runner` (headless GitHub remote delegate for PR CI status, release readiness checks, and remote health audits).
+
+For detailed call patterns, output schemas, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).
+
+### Subagent Usage Patterns
+
+For invocation examples covering commit delegation after plan.md changes and remote PR/CI monitoring, see [`references/subagent-guide.md`](references/subagent-guide.md) and [`references/companion-skills.md`](references/companion-skills.md).
 
 ---
 

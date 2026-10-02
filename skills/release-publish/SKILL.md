@@ -312,3 +312,26 @@ Add an `## Installation` heading that includes the release download URL or
   archive naming conventions, configurable variables, and per-project-type adaptation.
 - [`external-references/`](../external-references/) — Reference implementations of `install.sh`
   and `install.ps1` for binary projects.
+
+## Companion Skills and Agent Personas
+
+Use these skills and agent personas alongside `release-publish` throughout the release pipeline. For comprehensive details, see [`references/companion-skills.md`](references/companion-skills.md) and [`references/subagent-guide.md`](references/subagent-guide.md).
+
+### Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`release-prepare`](../release-prepare/SKILL.md) | Prerequisite — must produce `release-notes/RELEASE_NOTES.md` before running this skill |
+| [`git-workflows`](../git-workflows/SKILL.md) | Tag naming conventions and commit message format for the version bump commit |
+| [`github-cli`](../github-cli/SKILL.md) | GitHub Release creation and asset upload when `build-release.sh` is unavailable |
+| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | When this publish concludes an SDD phase boundary requiring a phase snapshot |
+
+### Delegatable Agent Personas
+
+Three subagent personas can be spawned via `spawn_subagent` for the manual Path B preflight checks: one each for clean-tree check, tag-existence check, and test-suite pass. These run in parallel to save time.
+
+For detailed call patterns, expected outputs, and failure handling, see [`references/subagent-guide.md`](references/subagent-guide.md).
+
+### Subagent Usage Patterns
+
+For invocation examples covering parallel preflight checks (clean tree, tag absent, tests pass), see [`references/subagent-guide.md`](references/subagent-guide.md).

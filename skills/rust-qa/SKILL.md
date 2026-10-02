@@ -448,3 +448,27 @@ When generating tests:
 5. add edge-case and error-path coverage
 6. mock external dependencies appropriately
 7. include commands to run and verify the tests
+
+---
+
+## Companion Skills and Agent Personas
+
+Use these skills and agent personas alongside `rust-qa` for comprehensive Rust quality assurance. For comprehensive details, see [`references/ci-templates.md`](references/ci-templates.md) and [`references/companion-skills.md`](references/companion-skills.md) if present.
+
+### Companion Skills
+
+| Skill | When to invoke |
+|-------|---------------|
+| [`task-verify`](../task-verify/SKILL.md) | Run the full test suite and task-specific verification commands after implementation |
+| [`git-workflows`](../git-workflows/SKILL.md) | Conventional commit conventions for test-fix commits |
+| [`github-cli`](../github-cli/SKILL.md) | Check CI status for Rust test and lint pipelines after pushing |
+
+### Delegatable Agent Personas
+
+When the project has independent test targets, the `rust-qa-runner` subagent persona can be spawned via `spawn_subagent` by `task-verify` (and similar orchestrating skills) to run Rust quality checks headlessly: `cargo test`, `cargo clippy -- -D warnings`, and `cargo fmt -- --check` in parallel subagents.
+
+For detailed call patterns, see the subagent delegation guide in the calling skill's `references/` folder.
+
+### Subagent Usage Patterns
+
+N/A — `rust-qa` runs inline in the main context. It is the knowledge source activated by the `rust-qa-runner` persona, which orchestrating skills spawn as subagents to run QA concurrently.

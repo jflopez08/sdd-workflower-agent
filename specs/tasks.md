@@ -50,7 +50,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T27-07 | Inventory all 17 `SKILL.md` files for persona/subagent content | D | T27-06 | [x] |
 | T27-08 | Remove or relocate detailed persona/subagent instructions from `SKILL.md` files | D | T27-07 | [x] |
 | T27-09 | Derive canonical `## Companion Skills and Agent Personas` section structure | E | T27-07 | [x] |
-| T27-10 | Add or normalize the section across all 17 applicable `SKILL.md` files | E | T27-09 | [ ] |
+| T27-10 | Add or normalize the section across all 17 applicable `SKILL.md` files | E | T27-09 | [x] |
 | T27-11 | Derive canonical `subagent-guide.md` structure from reference implementation | F | T27-09 | [ ] |
 | T27-12 | Create or update `subagent-guide.md` for all applicable skills | F | T27-11 | [ ] |
 | T27-13 | Inventory all existing `companion-skills.md` files for mixed subagent content | G | — | [ ] |
