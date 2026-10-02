@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Validate a Bob agent YAML file (~/.bob/agents/<name>.yaml).
+"""Validate a Bob agent persona file (~/.bob/agents/<name>.md).
 
 Checks the unique schema rules for agent files — distinct from SKILL.md
 validation. Catches the most common authoring mistakes before deployment.
 
 Usage:
-    python3 validate_agent.py <path/to/agent.yaml>
+    python3 validate_agent.py <path/to/agent.md>
 
 Exit codes:
     0 — valid
@@ -22,7 +22,13 @@ try:
 except ImportError:
     _HAVE_YAML = False
 
-ALLOWED_TOOLS = {"read", "write", "execute", "mcp"}
+# Valid tool values and their intended capabilities:
+#   read    — read files, grep, symbol lookup
+#   edit    — edit, create, or modify files
+#   execute — shell commands
+#   browser — web browsing and page interaction
+#   mcp     — MCP server tools (Jira, Tavily, product-knowledge, etc.)
+ALLOWED_TOOLS = {"read", "edit", "execute", "browser", "mcp"}
 
 # Headings expected in the body of a well-formed agent.
 # Checked case-insensitively. Missing ones produce warnings, not errors.
@@ -49,8 +55,8 @@ def validate_agent(agent_path: str) -> tuple[bool, list[str], list[str]]:
     if not path.exists():
         return False, [f"File not found: {path}"], []
 
-    if path.suffix not in (".yaml", ".yml"):
-        warnings.append(f"File extension is '{path.suffix}'; convention is '.yaml'")
+    if path.suffix not in (".yaml", ".yml", ".md"):
+        warnings.append(f"File extension is '{path.suffix}'; expected '.md' (or '.yaml'/'.yml')")
 
     content = path.read_text(encoding="utf-8")
 
@@ -123,7 +129,7 @@ def validate_agent(agent_path: str) -> tuple[bool, list[str], list[str]]:
         stem = path.stem  # filename without extension
         if stem != name:
             errors.append(
-                f"'name' field ('{name}') does not match filename ('{stem}.yaml'). "
+                f"'name' field ('{name}') does not match filename ('{stem}{path.suffix}'). "
                 f"Rename the file or change the name field."
             )
 
@@ -192,7 +198,7 @@ def validate_agent(agent_path: str) -> tuple[bool, list[str], list[str]]:
 
 def main():
     if len(sys.argv) != 2:
-        print("Usage: python validate_agent.py <path/to/agent.yaml>")
+        print("Usage: python validate_agent.py <path/to/agent.md>")
         sys.exit(1)
 
     agent_path = sys.argv[1]

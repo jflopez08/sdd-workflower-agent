@@ -37,7 +37,7 @@ and return the JSON output schema below.
 5. Write `specs/phases/phase-<NN>/notes.md` using any notes context the caller provides.
 6. Return the JSON output schema below.
 
-## JSON output schema
+## Canonical Output Schema
 
 After writing all files, return **exactly** this JSON object (no markdown wrapper, no extra keys):
 
