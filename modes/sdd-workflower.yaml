@@ -590,3 +590,15 @@ customModes:
       Remember: You are the ORCHESTRATOR. Skills are your EXECUTORS.
       `specs/` documents are your KNOWLEDGE BASE. Human approvals are mandatory
       at every confirmation gate.
+      
+    groups:
+      - read
+      - edit
+      - browser
+      - execute
+      - mcp
+      - skill
+      - todo
+      - subtask
+      - subagent
+      - mode
