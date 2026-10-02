@@ -3161,3 +3161,137 @@ as accurate records of the prior repository name and are not subject to this dec
     as part of T27-16 (migration completeness confirmation).
 
   }
+
+## DEC-046: T27-05 Audit — Classified `.yaml` persona reference inventory for active specs and docs
+
+- **Status:** Accepted
+- **Date:** 2025-07-15
+- **Workstream:** Phase 27 — Workstream C (Active Specification and Documentation Reference Audit, T27-05)
+
+### Context
+
+T27-05 required a full scan of all active (non-frozen) files for references to `agent_personas/*.yaml`
+or `agents/*.yaml` paths, with each occurrence classified as either a **forward-instruction reference**
+(must be updated in T27-06) or a **historical record** (must be preserved).
+
+The five in-scope files are: `README.md`, `specs/spec-index.md`, `specs/tasks.md`,
+`specs/decisions.md`, and `docs/ARCHITECTURE.md`.
+
+Frozen phase snapshots under `specs/phases/` and `CHANGELOG.md` are explicitly out of scope for
+this audit.
+
+### Decision
+
+The following classified inventory is the authoritative input for T27-06.
+
+---
+
+#### README.md — 10 forward-instruction references
+
+| Line | Occurrence | Classification |
+|------|-----------|----------------|
+| 72 | `[gh-workflows-runner](agent_personas/gh-workflows-runner.yaml)` | **FORWARD-INSTRUCTION** — live Markdown hyperlink in the Agent Personas table; file has been renamed to `.md` |
+| 73 | `[git-workflows-runner](agent_personas/git-workflows-runner.yaml)` | **FORWARD-INSTRUCTION** — live hyperlink |
+| 74 | `[go-qa-runner](agent_personas/go-qa-runner.yaml)` | **FORWARD-INSTRUCTION** — live hyperlink |
+| 75 | `[python-qa-runner](agent_personas/python-qa-runner.yaml)` | **FORWARD-INSTRUCTION** — live hyperlink |
+| 76 | `[rust-qa-runner](agent_personas/rust-qa-runner.yaml)` | **FORWARD-INSTRUCTION** — live hyperlink |
+| 77 | `[quick-commit-agent](agent_personas/quick-commit-agent.yaml)` | **FORWARD-INSTRUCTION** — live hyperlink |
+| 78 | `[release-changelog-validator](agent_personas/release-changelog-validator.yaml)` | **FORWARD-INSTRUCTION** — live hyperlink |
+| 79 | `[release-qa-reviewer](agent_personas/release-qa-reviewer.yaml)` | **FORWARD-INSTRUCTION** — live hyperlink |
+| 80 | `[sdd-snapshot-agent](agent_personas/sdd-snapshot-agent.yaml)` | **FORWARD-INSTRUCTION** — live hyperlink |
+| 81 | `[sdd-status-analyzer](agent_personas/sdd-status-analyzer.yaml)` | **FORWARD-INSTRUCTION** — live hyperlink |
+
+Lines 60, 64, 94: references to `modes/sdd-workflower.yaml` — **NOT persona references; preserve unchanged.**
+
+---
+
+#### specs/spec-index.md — 5 forward-instruction references
+
+| Line | Occurrence | Classification |
+|------|-----------|----------------|
+| 89 | `[agents/quick-commit-agent.yaml](../agents/quick-commit-agent.yaml)` in SPEC-051 row | **FORWARD-INSTRUCTION** — live hyperlink pointing to renamed artifact |
+| 95 | `[agents/go-qa-runner.yaml](../agents/go-qa-runner.yaml)` in SPEC-057 row | **FORWARD-INSTRUCTION** — live hyperlink |
+| 100 | `[agents/rust-qa-runner.yaml](../agents/rust-qa-runner.yaml)` in SPEC-062 row | **FORWARD-INSTRUCTION** — live hyperlink |
+| 105 | `[agents/python-qa-runner.yaml](../agents/python-qa-runner.yaml)` in SPEC-067 row | **FORWARD-INSTRUCTION** — live hyperlink |
+| 110 | `[agents/git-workflows-runner.yaml](../agents/git-workflows-runner.yaml)` and `[agents/gh-workflows-runner.yaml](../agents/gh-workflows-runner.yaml)` in SPEC-072 row | **FORWARD-INSTRUCTION** — two live hyperlinks |
+
+Lines 172, 177, 179: references to `modes/sdd-workflower.yaml` — **NOT persona references; preserve unchanged.**
+Lines 379, 439: backtick-quoted filenames inside SPEC description prose — **HISTORICAL RECORD; preserve unchanged** (these describe what was implemented in past phases).
+
+---
+
+#### specs/tasks.md — 0 forward-instruction references; all occurrences are historical records or task definitions
+
+| Line | Occurrence | Classification |
+|------|-----------|----------------|
+| 26 | Overview paragraph: "migrating all persona filenames from `.yaml` to `.md`" | **HISTORICAL RECORD** — describes the migration goal; preserve |
+| 108 | T27-03 Files list: the 10 `agent_personas/<name>.yaml` filenames | **HISTORICAL RECORD** — records the source filenames before rename; preserve |
+| 113 | T27-03 Step 2: `git mv agent_personas/<name>.yaml agent_personas/<name>.md` | **HISTORICAL RECORD** — completed task step; preserve |
+| 118 | T27-03 Verification: `ls agent_personas/*.yaml` returns no matches | **HISTORICAL RECORD** — completed verification criterion; preserve |
+| 133 | T27-04 Verification: "No `.yaml` files remain in `agent_personas/`" | **HISTORICAL RECORD** — completed verification criterion; preserve |
+| 148 | T27-05 Goal prose referencing `agent_personas/*.yaml` or `agents/*.yaml` | **HISTORICAL RECORD** — this task's own goal statement; preserve |
+| 166–167 | T27-06 Verification grep commands | **FORWARD-INSTRUCTION** — these are the post-update verification checks that T27-06 must pass; no path update required (they are shell commands, not Markdown links) |
+| 343 | T27-15 Verification: `ls agent_personas/*.yaml` returns no matches | **HISTORICAL RECORD** — future validation criterion referencing absence of `.yaml`; preserve |
+| 356–359 | T27-16 Goal and Verification grep commands | **HISTORICAL RECORD** — references absence as the success criterion; preserve |
+
+**Net: 0 Markdown link references requiring update in `specs/tasks.md`.**
+
+---
+
+#### specs/decisions.md — 0 forward-instruction references requiring path update; multiple historical records
+
+The 163 occurrences of `agent_personas/<name>.yaml` in this file are distributed across decision
+entries DEC-022 through DEC-045. Each entry documents reasoning and verdicts made when those personas
+were first created (as `.yaml` files). All such occurrences fall into one of two sub-categories:
+
+1. **Descriptive/contextual prose** — describes what was created or evaluated in a prior phase.
+   Classification: **HISTORICAL RECORD; preserve unchanged.**
+
+2. **Active delegation instructions** (e.g., "MUST delegate to `agent_personas/quick-commit-agent.yaml`
+   via `spawn_subagent`") — these appear in DEC-027 (lines 1307, 1322, 1324), DEC-028 (lines 1388,
+   1442, 1444, 1446, 1448, 1465, 1466), DEC-033 (line 1600), DEC-039 (line 2539, 2571), and
+   DEC-040 (lines 2783, 2805, 2843).
+   Classification: **FORWARD-INSTRUCTION** — these still instruct future behavior (delegation).
+   However, **the path change is from `agent_personas/<name>.yaml` → `agent_personas/<name>.md`**
+   and the surrounding decision prose records historical context. The convention for decision
+   entries in this project is **append-only** (new entries supersede; old entries are not edited).
+   Therefore, these forward-instruction occurrences inside closed decision entries are treated as
+   **HISTORICAL RECORD; preserve unchanged** — the authoritative runtime delegation paths are
+   corrected in the owning `SKILL.md` files (covered by T27-08), not by rewriting closed
+   decision bodies.
+
+**Net: 0 path edits required in `specs/decisions.md`.**
+
+---
+
+#### docs/ARCHITECTURE.md — 10 forward-instruction references + 2 prose forward-instruction occurrences
+
+| Lines | Occurrence | Classification |
+|-------|-----------|----------------|
+| 73 | Comment: "10 headless subagent persona YAML files" | **FORWARD-INSTRUCTION** — describes current directory content; must be updated to "Markdown files" |
+| 74–83 | Directory tree listing: 10 `<name>.yaml` filenames | **FORWARD-INSTRUCTION** — tree reflects the actual `agent_personas/` directory; all 10 entries must be updated to `.md` |
+| 177 | Prose: "headless subagent YAML files located in `agent_personas/`" | **FORWARD-INSTRUCTION** — live architectural description; update "YAML files" to "Markdown files" |
+| 181 | Table header: `Persona File (without .yaml)` | **FORWARD-INSTRUCTION** — table header references the old extension convention; update to `Persona File (without extension)` or `Persona File (.md)` |
+
+---
+
+### Summary of T27-06 update scope
+
+| File | Forward-instruction count | Action required |
+|------|--------------------------|-----------------|
+| `README.md` | 10 | Update 10 Markdown link targets from `.yaml` to `.md` |
+| `specs/spec-index.md` | 7 | Update 7 Markdown link targets from `.yaml` to `.md` in 5 table rows (SPEC-051, -057, -062, -067, -072) |
+| `specs/tasks.md` | 0 | No Markdown link updates needed |
+| `specs/decisions.md` | 0 | No edits; closed decision entries are historical records |
+| `docs/ARCHITECTURE.md` | 12 | Update directory tree (10 filenames), update comment on line 73, update prose on line 177, update table header on line 181 |
+
+**Total forward-instruction references to update in T27-06: 29**
+
+### Consequences
+
+- T27-06 may proceed immediately — all update targets are identified and classified.
+- No historical records in any in-scope file require modification.
+- Frozen phase snapshots under `specs/phases/` are out of scope and must not be edited.
+- `CHANGELOG.md` is out of scope and must not be edited.
+- The validation gate `grep -q "DEC-046" specs/decisions.md && echo pass` must pass
+  as part of T27-16 (migration completeness confirmation).
