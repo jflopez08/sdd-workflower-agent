@@ -96,8 +96,8 @@
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
 | `specs/phases/phase-26/` snapshot contains frozen files | T26-29 | ✅ Yes | [x] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-26/$f" \|\| exit 1; done && echo pass` |
-| `v1.20.0` tag exists after release publish | T26-29 | ✅ Yes | [ ] | `git tag \| grep -q "^v1.20.0$" && echo pass` |
-| GitHub release `v1.20.0` is active and visible | T26-29 | ✅ Yes | [ ] | `gh release view v1.20.0 --json tagName -q .tagName` |
+| `v1.20.0` tag exists after release publish | T26-29 | ✅ Yes | [x] | `git tag \| grep -q "^v1.20.0$" && echo pass` |
+| GitHub release `v1.20.0` is active and visible | T26-29 | ✅ Yes | [x] | `gh release view v1.20.0 --json tagName -q .tagName` |
 
 ---
 
