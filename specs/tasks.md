@@ -69,7 +69,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T26-26 | Update `specs/tasks.md` (this file) | G | — | [x] <!-- self-completing: authoring this file is the task --> |
 | T26-27 | Update `specs/validation.md` with Phase 26 gates | G | T26-26 | [x] |
 | T26-28 | Run spec-driven folder structure validations | G | T26-24 | [x] |
-| T26-29 | Snapshot Phase 26 and release `v1.20.0` | G | T26-25, T26-28 | [ ] |
+| T26-29 | Snapshot Phase 26 and release `v1.20.0` | G | T26-25, T26-28 | [x] |
 
 ---
 

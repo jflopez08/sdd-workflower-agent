@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.20.0] - Unreleased
+## [1.20.0] - 2026-11-01
 
 ### Added
 - **`rules/`** — root rules directory containing 4 topic-based rule files (`critical.md`, `code-style.md`, `testing.md`, `documentation.md`) establishing actionable, objectively testable operational constraints for Bob.
