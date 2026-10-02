@@ -3,6 +3,8 @@
 
 Checks the unique schema rules for agent files — distinct from SKILL.md
 validation. Catches the most common authoring mistakes before deployment.
+Agent persona files must use the `.md` extension; `.yaml`/`.yml` files are
+rejected with an error.
 
 Usage:
     python3 validate_agent.py <path/to/agent.md>
@@ -55,8 +57,14 @@ def validate_agent(agent_path: str) -> tuple[bool, list[str], list[str]]:
     if not path.exists():
         return False, [f"File not found: {path}"], []
 
-    if path.suffix not in (".yaml", ".yml", ".md"):
-        warnings.append(f"File extension is '{path.suffix}'; expected '.md' (or '.yaml'/'.yml')")
+    if path.suffix in (".yaml", ".yml"):
+        errors.append(
+            f"File extension is '{path.suffix}'; agent persona files must use '.md'. "
+            f"Rename the file: mv {path.name} {path.stem}.md"
+        )
+        return False, errors, warnings
+    if path.suffix != ".md":
+        warnings.append(f"File extension is '{path.suffix}'; expected '.md'")
 
     content = path.read_text(encoding="utf-8")
 

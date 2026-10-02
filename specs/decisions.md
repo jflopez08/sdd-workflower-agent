@@ -3101,3 +3101,63 @@ as accurate records of the prior repository name and are not subject to this dec
   current at the time they were written.
 - The validation gate `grep -q "DEC-044" specs/decisions.md && echo pass` (see `specs/validation.md`)
   must pass as part of T26-24 and T26-25.
+
+  ## DEC-045: Agent persona file extension — `.md` required; `.yaml`/`.yml` rejected {
+
+  - **Status:** Accepted
+  - **Date:** 2025-07-14
+  - **Workstream:** Phase 27 — Agent Persona File Extension Migration (T27-03, T27-04)
+
+  ### Context
+
+  All agent persona files in `agent_personas/` were historically authored with a `.yaml`
+  extension, matching the YAML frontmatter they contain. During Phase 27 (T27-03), all
+  10 files were renamed from `.yaml` to `.md` to align with Bob's canonical agent-file
+  convention (`~/.bob/agents/<name>.md`). Prior to T27-04, `scripts/validate_agent.py`
+  accepted `.yaml`, `.yml`, and `.md` extensions, issuing only a soft warning for the
+  first two. With the migration complete and no `.yaml` persona files remaining, the
+  question was whether to tighten enforcement.
+
+  The rationale for the canonical `.md` extension is:
+  - Bob's runtime resolves agent personas by looking for `~/.bob/agents/<name>.md`;
+    a `.yaml` file at that path is not loaded.
+  - `.md` signals to contributors that the body (system prompt) is the primary content,
+    not the frontmatter.
+  - Accepting `.yaml` silently in the validator was a migration convenience that is no
+    longer needed once all files are renamed.
+
+  ### Decision
+
+  **`scripts/validate_agent.py` must reject `.yaml` and `.yml` files with a hard error
+  (exit code 1), not a warning.** The `.md` extension is the sole accepted extension
+  for agent persona files in this repository.
+
+  The error message instructs the author to rename the file:
+  ```
+  ❌ Error: File extension is '.yaml'; agent persona files must use '.md'.
+             Rename the file: mv <name>.yaml <name>.md
+  ```
+
+  Any other non-`.md` extension continues to produce a warning (not an error), as it
+  may represent a test fixture or draft under a temporary name.
+
+  ### Alternatives Considered
+
+  - **Keep `.yaml`/`.yml` as a warning (no code change)** — rejected. The migration is
+    complete; a warning that fires on every old-format file provides no benefit and trains
+    contributors to ignore warnings.
+  - **Accept `.yaml`/`.yml` silently (remove the check entirely)** — rejected. Silent
+    acceptance would allow broken personas (Bob cannot load `.yaml` at runtime) to pass
+    validation undetected.
+
+  ### Consequences
+
+  - Any contributor who accidentally creates `agent_personas/<name>.yaml` will receive an
+    immediate hard validation failure with a clear rename instruction.
+  - Existing CI runs that invoke `validate_agent.py` on `.md` files are unaffected.
+  - Historical references to `agent_personas/*.yaml` in frozen phase snapshots and
+    `CHANGELOG.md` are read-only records and are not validated by this script.
+  - The validation gate `grep -q "DEC-045" specs/decisions.md && echo pass` must pass
+    as part of T27-16 (migration completeness confirmation).
+
+  }
