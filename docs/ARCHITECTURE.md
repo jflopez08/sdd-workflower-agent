@@ -70,17 +70,17 @@ sdd-workflower-agent/
 │   ├── rust-qa/
 │   └── quick-commit/
 │
-├── agent_personas/                  # 10 headless subagent persona YAML files
-│   ├── gh-workflows-runner.yaml
-│   ├── git-workflows-runner.yaml
-│   ├── go-qa-runner.yaml
-│   ├── python-qa-runner.yaml
-│   ├── quick-commit-agent.yaml
-│   ├── release-changelog-validator.yaml
-│   ├── release-qa-reviewer.yaml
-│   ├── rust-qa-runner.yaml
-│   ├── sdd-snapshot-agent.yaml
-│   └── sdd-status-analyzer.yaml
+├── agent_personas/                  # 10 headless subagent persona Markdown files
+│   ├── gh-workflows-runner.md
+│   ├── git-workflows-runner.md
+│   ├── go-qa-runner.md
+│   ├── python-qa-runner.md
+│   ├── quick-commit-agent.md
+│   ├── release-changelog-validator.md
+│   ├── release-qa-reviewer.md
+│   ├── rust-qa-runner.md
+│   ├── sdd-snapshot-agent.md
+│   └── sdd-status-analyzer.md
 │
 ├── docs/                            # User-facing reference documentation
 │   ├── INSTALL.md
@@ -174,11 +174,11 @@ Each skill lives under `skills/<dir-name>/SKILL.md`.
 
 ## Agent Persona Inventory
 
-Agent personas are headless subagent YAML files located in `agent_personas/`. Each is spawned
+Agent personas are headless subagent Markdown files located in `agent_personas/`. Each is spawned
 via `spawn_subagent` by its owning skill. Personas are contract-bound: they either read or
 write, never both, and always return a structured JSON result.
 
-| Persona File (without `.yaml`) | Display Name | Owning Skill | Delegation Role |
+| Persona File (without extension) | Display Name | Owning Skill | Delegation Role |
 |---|---|---|---|
 | `gh-workflows-runner` | gh-workflows-runner | `git-workflows` | Queries a GitHub repository via `gh` CLI and returns a structured report on open PRs, failing workflows, issue backlog health, and release readiness. |
 | `git-workflows-runner` | git-workflows-runner | `git-workflows` | Runs local Git checks and lint scripts against a local repository and returns a structured report. |

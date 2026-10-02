@@ -65,20 +65,20 @@ The bundle includes a custom Bob mode (`modes/sdd-workflower.yaml`) that activat
 
 ## Agent Personas
 
-The bundle includes agent personas for subagents (`agent_personas/`) — declarative YAML persona specs that Bob spawns to handle focused sub-tasks:
+The bundle includes agent personas for subagents (`agent_personas/`) — declarative Markdown persona specs that Bob spawns to handle focused sub-tasks:
 
 | Persona | Purpose |
 |---------|---------|
-| [`gh-workflows-runner`](agent_personas/gh-workflows-runner.yaml) | GitHub CLI operations subagent |
-| [`git-workflows-runner`](agent_personas/git-workflows-runner.yaml) | Git operations subagent |
-| [`go-qa-runner`](agent_personas/go-qa-runner.yaml) | Go test, vet, and lint subagent |
-| [`python-qa-runner`](agent_personas/python-qa-runner.yaml) | Python pytest, ruff, and type-check subagent |
-| [`rust-qa-runner`](agent_personas/rust-qa-runner.yaml) | Rust cargo test, clippy, and fmt subagent |
-| [`quick-commit-agent`](agent_personas/quick-commit-agent.yaml) | Miscellaneous quick-commit subagent |
-| [`release-changelog-validator`](agent_personas/release-changelog-validator.yaml) | CHANGELOG format validation subagent |
-| [`release-qa-reviewer`](agent_personas/release-qa-reviewer.yaml) | Release QA review subagent |
-| [`sdd-snapshot-agent`](agent_personas/sdd-snapshot-agent.yaml) | Phase snapshot subagent |
-| [`sdd-status-analyzer`](agent_personas/sdd-status-analyzer.yaml) | Project status analysis subagent |
+| [`gh-workflows-runner`](agent_personas/gh-workflows-runner.md) | GitHub CLI operations subagent |
+| [`git-workflows-runner`](agent_personas/git-workflows-runner.md) | Git operations subagent |
+| [`go-qa-runner`](agent_personas/go-qa-runner.md) | Go test, vet, and lint subagent |
+| [`python-qa-runner`](agent_personas/python-qa-runner.md) | Python pytest, ruff, and type-check subagent |
+| [`rust-qa-runner`](agent_personas/rust-qa-runner.md) | Rust cargo test, clippy, and fmt subagent |
+| [`quick-commit-agent`](agent_personas/quick-commit-agent.md) | Miscellaneous quick-commit subagent |
+| [`release-changelog-validator`](agent_personas/release-changelog-validator.md) | CHANGELOG format validation subagent |
+| [`release-qa-reviewer`](agent_personas/release-qa-reviewer.md) | Release QA review subagent |
+| [`sdd-snapshot-agent`](agent_personas/sdd-snapshot-agent.md) | Phase snapshot subagent |
+| [`sdd-status-analyzer`](agent_personas/sdd-status-analyzer.md) | Project status analysis subagent |
 
 ## Project Layout Conventions
 
