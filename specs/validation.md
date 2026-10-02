@@ -89,7 +89,7 @@
 |------|------|----------|--------|----------|
 | `specs/tasks.md` contains T26-01 through T26-29 with correct workstream sequence | T26-26 | ✅ Yes | [x] | `grep -q "T26-29" specs/tasks.md && echo pass` |
 | `specs/validation.md` contains mappings for all task IDs T26-01 through T26-29 | T26-27 | ✅ Yes | [ ] | `for id in $(seq -w 1 29 \| xargs -I{} echo "T26-{}"); do grep -q "$id" specs/validation.md \|\| exit 1; done && echo pass` |
-| Spec-driven folder structure validations pass with no errors | T26-28 | ✅ Yes | [ ] | `bash scripts/ci-validate.sh` |
+| Spec-driven folder structure validations pass with no errors | T26-28 | ✅ Yes | [x] | `bash scripts/ci-validate.sh` |
 
 ### Phase Governance
 
