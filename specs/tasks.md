@@ -47,7 +47,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T27-04 | Validate persona renames and record extension-policy decision | B | T27-03 | [x] |
 | T27-05 | Audit active specs and docs for `.yaml` persona references | C | T27-03 | [x] |
 | T27-06 | Update all in-scope active file persona path references to `.md` | C | T27-05 | [x] |
-| T27-07 | Inventory all 17 `SKILL.md` files for persona/subagent content | D | T27-06 | [ ] |
+| T27-07 | Inventory all 17 `SKILL.md` files for persona/subagent content | D | T27-06 | [x] |
 | T27-08 | Remove or relocate detailed persona/subagent instructions from `SKILL.md` files | D | T27-07 | [ ] |
 | T27-09 | Derive canonical `## Companion Skills and Agent Personas` section structure | E | T27-07 | [ ] |
 | T27-10 | Add or normalize the section across all 17 applicable `SKILL.md` files | E | T27-09 | [ ] |
@@ -184,6 +184,10 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 
 **Verification:**
 - Inventory table lists all 17 skills with line count, persona/subagent content presence, and relocation candidates.
+
+
+**Result:** [`specs/t27-07-skill-inventory.md`](t27-07-skill-inventory.md) — 8 of 17 skills contain detailed persona/subagent instructions; 7 are candidates for relocation to `subagent-guide.md`; 0 files have `.yaml` persona-path references requiring update.
+
 
 ---
 
