@@ -307,11 +307,11 @@ Each guide must contain the detailed information needed to use subagents, includ
 
 All planned subagent-spawning examples and instructions must begin with the exact opener:
 
-`**Act as the &lt;agent_persona&gt; agent persona ... **`
+`**Act as the <agent_persona> agent persona ... **`
 
 In this opener:
 
-- `&lt;agent_persona&gt;` is a placeholder for the agent-persona name.
+- `<agent_persona>` is a placeholder for the agent-persona name.
 - Implementations replace the placeholder with the applicable persona name, such as `sdd-snapshot-agent`.
 - The plan must ensure that equivalent but inconsistent openers are normalized.
 - The plan must account for spacing and Markdown emphasis so the canonical form is applied consistently.
