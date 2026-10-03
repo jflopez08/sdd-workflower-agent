@@ -51,15 +51,6 @@ go test ./... -race -count=1
 go vet ./...
 ```
 
-Or spawn as a parallel subagent when multiple toolchains are present:
-
-```
-spawn_subagent(
-  name="general",
-  description="Run go test ./... and go vet ./... in the workspace root. Report exit code and any failures."
-)
-```
-
 ---
 
 ## 2. `qa-rust`
@@ -90,15 +81,6 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo fmt --all -- --check
 ```
 
-Or spawn as a parallel subagent:
-
-```
-spawn_subagent(
-  name="general",
-  description="Run cargo test and cargo clippy -- -D warnings in the workspace root. Report exit code and any failures."
-)
-```
-
 ---
 
 ## 3. `qa-python`
@@ -127,15 +109,6 @@ use_skill("qa-python")
 pytest --tb=short -q
 mypy src/
 ruff check .
-```
-
-Or spawn as a parallel subagent:
-
-```
-spawn_subagent(
-  name="general",
-  description="Run pytest and ruff check . in the workspace root. Report exit code and any failures."
-)
 ```
 
 ---

@@ -65,79 +65,9 @@ Fresh \`tasks.md\` and \`validation.md\` ready for phase 3 planning.
 
 ---
 
-## 3 — `git-workflows-runner` (persona)
-
-**What it is:** A delegatable subagent persona specialised in executing local Git operations —
-staging, committing, tagging, and pushing — in an isolated context. It knows nothing about SDD
-or phase rotation; it only executes Git commands as instructed.
-
-**When it is relevant:** When the parent `sdd-rotate-phase` agent wants to off-load the commit
-and push sequence to a focused delegate so that Git output does not pollute the rotation
-planning context. Particularly useful in long rotation sessions where context is already large.
-
-**How it is used:** Delegated via `spawn_subagent`. The parent passes a precise instruction
-block describing exactly which files to stage, the commit message, and the tag (if any). The
-persona executes and returns the commit SHA and push result.
-
-**Example invocation pattern:**
-```python
-spawn_subagent(
-    name="general",
-    description="""
-You are git-workflows-runner. Execute these Git steps exactly:
-
-1. git add specs/phases/phase-02/ specs/plan.md specs/tasks.md specs/validation.md
-2. git commit -m "chore(sdd): rotate to phase 3" -m "<body>"
-3. git tag -a phase-02-snapshot -m "Phase 2 snapshot"
-4. git push origin feature/rotate-phase-2 --follow-tags
-
-Return the commit SHA and push confirmation. Stop on any error.
-"""
-)
-```
-
----
-
-## 4 — `gh-workflows-runner` (persona)
-
-**What it is:** A delegatable subagent persona specialised in remote GitHub operations — creating
-PRs, checking CI run status, merging PRs, and managing releases — using the `gh` CLI.
-
-**When it is relevant:** When the parent `sdd-rotate-phase` agent has finished the local commit
-and push but needs to handle remote GitHub steps (open PR, wait for CI, auto-merge on green)
-without loading `github-cli` skill content into the rotation context.
-
-**How it is used:** Delegated via `spawn_subagent` immediately after `git-workflows-runner`
-confirms a successful push. The parent passes the branch name, base branch, PR title, and body.
-The persona creates the PR, polls CI, and returns the PR URL and final CI status.
-
-**Example invocation pattern:**
-```python
-spawn_subagent(
-    name="general",
-    description="""
-You are gh-workflows-runner. Perform these GitHub steps:
-
-1. gh pr create \
-     --base main \
-     --head feature/rotate-phase-2 \
-     --title "chore(sdd): rotate to phase 3" \
-     --body "<rotation PR body>"
-2. gh run watch --exit-status   # wait for CI to finish; fail if any check fails
-3. Return the PR URL and CI outcome (pass / fail).
-
-Stop on any error and report it clearly.
-"""
-)
-```
-
----
-
 ## Quick-reference table
 
-| Companion | Type | Activation | Primary use in rotation |
-|---|---|---|---|
-| `git-workflows` | Skill | `use_skill git-workflows` | Commit message format, tag conventions |
-| `github-cli` | Skill | `use_skill github-cli` | PR creation flags, CI polling commands |
-| `git-workflows-runner` | Persona / subagent | `spawn_subagent` | Local stage → commit → tag → push |
-| `gh-workflows-runner` | Persona / subagent | `spawn_subagent` | Remote PR creation, CI wait, merge |
+| Companion | Type | Primary use in rotation |
+|---|---|---|
+| `git-workflows` | Skill | Commit message format, tag conventions |
+| `github-cli` | Skill | PR creation flags, CI polling commands |

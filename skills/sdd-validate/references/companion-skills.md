@@ -55,63 +55,10 @@ gh run view --log-failed
 
 ---
 
-## `git-workflows-runner`
-
-**What it is:** A local Git delegate subagent — a persona that executes Git operations
-(stage, commit, amend) on the local working tree on behalf of the main agent after a
-validation run completes.
-
-**When it is relevant to sdd-validate workflows:**
-- When `sdd-validate` identifies one or more doc fixes that must be committed before the
-  next gate check, `git-workflows-runner` can be spawned to handle staging and committing
-  those fixes autonomously, keeping the main agent's context clean.
-- Useful in long validation runs where multiple small corrections are needed across several
-  spec files — the runner handles the Git mechanics while the main agent continues
-  evaluating remaining documents.
-
-**Example invocation patterns:**
-```
-# Spawn after applying doc fixes to commit them:
-spawn git-workflows-runner — stage and commit the sdd-validate doc fixes with message
-  "docs(specs): add missing ## Goals section to requirements.md"
-
-# Amend the last commit to include an additional file that was missed:
-git-workflows-runner — amend the last commit to include specs/validation.md
-```
-
----
-
-## `gh-workflows-runner`
-
-**What it is:** A GitHub remote operations delegate subagent — a persona that handles
-pushing branches to remote, opening pull requests, and polling PR status on behalf of the
-main agent.
-
-**When it is relevant to sdd-validate workflows:**
-- After local doc fixes have been committed (typically by `git-workflows-runner`),
-  `gh-workflows-runner` pushes the branch and opens a PR, so the main agent does not need
-  to context-switch into GitHub operations.
-- When a validation workflow requires that a PR be open and CI-green before merge, this
-  persona monitors the PR and reports back when all required checks pass.
-
-**Example invocation patterns:**
-```
-# Push the fix branch and open a PR after committing doc corrections:
-spawn gh-workflows-runner — push feature/fix-spec-goals and open a PR against main
-  with title "fix(specs): add missing sections flagged by sdd-validate"
-
-# Poll until CI is green on the open PR:
-gh-workflows-runner — wait for all required checks to pass on PR #42 and report back
-```
-
----
-
 ## Quick-Reference: When to Invoke Which Companion
 
 | Situation | Companion to invoke |
 |-----------|---------------------|
-| Need to commit a doc fix after a validation failure | `git-workflows` (conventions) or `git-workflows-runner` (execution) |
+| Need to commit a doc fix after a validation failure | `git-workflows` (for conventions) |
 | Need to check CI gate status before marking a doc set merge-ready | `github-cli` |
-| Need to push a fix branch and open a PR automatically | `gh-workflows-runner` |
 | Need to confirm correct commit message format for a spec edit | `git-workflows` |
-| Need to amend or squash doc-fix commits before push | `git-workflows-runner` |

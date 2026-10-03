@@ -1,6 +1,6 @@
-# Companion Skills & Personas — `sdd-status`
+# Companion Skills — `sdd-status`
 
-A catalogue of companion skills and delegatable personas used by or interacting with `sdd-status` workflows. Each entry details when the skill or persona is relevant, whether it is activated directly or delegated as a subagent, and provides concrete invocation patterns.
+A catalogue of companion skills used by or interacting with `sdd-status` workflows. Each entry details when the skill is relevant and provides concrete invocation patterns.
 
 ---
 
@@ -57,91 +57,9 @@ gh run list --limit 5
 
 ---
 
-## `git-workflows-runner`
-
-**Type:** Persona / Subagent (Delegatable)  
-**Agent file:** `agent_personas/git-workflows-runner.yaml`
-
-### When Relevant to `sdd-status` Workflows
-
-Spawn `git-workflows-runner` when you need an autonomous delegate to perform local Git inspections or pre-commit checks without polluting the main agent's context:
-
-- **Commit Message Linting (`commit-lint`):** Verifying that a generated status commit message strictly adheres to conventional commit specifications before running `git commit`.
-- **Pre-Merge / Working Tree Audit (`pre-merge`):** Inspecting the branch for conflict markers, unstaged artifacts, or untracked changes before creating a status commit.
-
-> **Note:** For routine, standard status commits where the commit message is directly formed inline, `sdd-status` executes `git commit` inline. `git-workflows-runner` is used when detached validation or automated staging analysis is preferred.
-
-### Invocation Pattern
-
-```yaml
-# Delegating commit message linting to git-workflows-runner
-spawn_subagent:
-  name: "general"
-  description: |
-    Use agent_personas/git-workflows-runner.yaml to audit the proposed status commit message.
-    Scope: commit-lint
-    Commit message: "docs(status): checkpoint Phase 23 reference documentation"
-```
-
----
-
-## `gh-workflows-runner`
-
-**Type:** Persona / Subagent (Delegatable)  
-**Agent file:** `agent_personas/gh-workflows-runner.yaml`
-
-### When Relevant to `sdd-status` Workflows
-
-Spawn `gh-workflows-runner` when remote repository operations or PR monitoring need to be performed headlessly:
-
-- **Remote Branch & PR Status (`pr-status`):** Polling remote PR checks and reporting the review/CI status back to the main agent.
-- **Repository Health Audits (`all` or `repo-health`):** Checking remote upstream health and release branch status following a status push.
-
-> **Note:** Similar to `git-workflows-runner`, post-push operations in `sdd-status` can be handled directly via CLI or delegated to `gh-workflows-runner` when asynchronous monitoring or structured reporting is required.
-
-### Invocation Pattern
-
-```yaml
-# Delegating PR and remote health check to gh-workflows-runner
-spawn_subagent:
-  name: "general"
-  description: |
-    Use agent_personas/gh-workflows-runner.yaml to monitor PR status and verify CI checks.
-    Repository: "owner/sdd-workflower-agent"
-    Scope: "pr-status"
-```
-
----
-
-## Optional Commit Delegate: `quick-commit-agent`
-
-**Type:** Persona / Subagent (Optional Delegation)  
-**Agent file:** `agent_personas/quick-commit-agent.yaml`
-
-Per **DEC-031**, `sdd-status` does not define a dedicated `status-commit-agent`. Instead:
-- In standard flows, `sdd-status` executes Steps 3.1–3.4 (`git add`, `git commit`, `git push`) inline.
-- When delegating commit execution to a subagent (e.g. for context isolation or automated handling of multi-file status checkpoints), `agent_personas/quick-commit-agent.yaml` is the designated delegation target.
-
-### Invocation Pattern
-
-```yaml
-spawn_subagent:
-  name: "general"
-  description: |
-    Delegate status checkpoint commit to quick-commit-agent.
-    Files: ["specs/tasks.md", "CHANGELOG.md", "sdd-status/references/companion-skills.md"]
-    Commit message: "docs(status): update Phase 23 tasks and add companion-skills reference"
-    Push: true
-```
-
----
-
 ## Quick Reference Summary
 
-| Companion / Persona | Mode | Primary Role in `sdd-status` | Execution Method |
-|---|---|---|---|
-| `git-workflows` | Skill | Conventional commit conventions, branch standards, staging advice | Activated skill in context |
-| `github-cli` | Skill | Interactive `gh` commands for PR creation, CI status, and issue queries | Activated skill / CLI commands |
-| `git-workflows-runner` | Persona | Headless local Git inspection, commit message linting, pre-merge checks | Subagent delegation (`git-workflows-runner.yaml`) |
-| `gh-workflows-runner` | Persona | Headless remote GitHub audit, PR status polling, CI monitoring | Subagent delegation (`gh-workflows-runner.yaml`) |
-| `quick-commit-agent` | Persona | Optional headless executor for staging, committing, and pushing status changes | Subagent delegation (`quick-commit-agent.yaml`) |
+| Companion | Mode | Primary Role in `sdd-status` |
+|---|---|---|
+| `git-workflows` | Skill | Conventional commit conventions, branch standards, staging advice |
+| `github-cli` | Skill | Interactive `gh` commands for PR creation, CI status, and issue queries |

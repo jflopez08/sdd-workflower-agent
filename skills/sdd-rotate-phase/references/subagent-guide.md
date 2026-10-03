@@ -96,3 +96,92 @@ done
 ## Failure Modes
 
 If any file is missing or empty: check `warnings` in the returned JSON, then write the missing file inline — do not re-spawn the subagent for a single missing file.
+
+---
+
+## `git-workflows-runner`
+
+Executes local Git operations (staging, committing, tagging, pushing) during Step 5 of the
+rotation workflow, keeping Git output out of the main rotation context.
+
+### When to Spawn
+
+Spawn when the parent context is already large and the local git sequence (stage → commit →
+tag → push) should be delegated to a focused runner.
+
+### Call Pattern
+
+```python
+spawn_subagent(
+    name="general",
+    description="""
+You are git-workflows-runner. Execute these Git steps exactly:
+
+1. git add specs/phases/phase-02/ specs/plan.md specs/tasks.md specs/validation.md
+2. git commit -m "chore(sdd): rotate to phase 3" -m "<body>"
+3. git tag -a phase-02-snapshot -m "Phase 2 snapshot"
+4. git push origin feature/rotate-phase-2 --follow-tags
+
+Return the commit SHA and push confirmation. Stop on any error.
+"""
+)
+```
+
+### Variables to Populate Before Calling
+
+| Variable | Source |
+|----------|--------|
+| `filesToStage` | Space-separated list of paths (phase snapshot dir + plan.md, tasks.md, validation.md) |
+| `commitSubject` | Conventional commit subject (e.g. `chore(sdd): rotate to phase 3`) |
+| `commitBody` | Multi-line body describing what was snapshotted and cleared |
+| `tagCommand` | Tag command if applicable (e.g. `git tag -a phase-02-snapshot -m "Phase 2 snapshot"`), or omit |
+| `branch` | Current feature branch name (e.g. `feature/rotate-phase-2`) |
+
+### Expected Return
+
+The subagent returns the commit SHA and push confirmation. Verify with `git log --oneline -1` if needed.
+
+---
+
+## `gh-workflows-runner`
+
+Executes remote GitHub operations (PR creation, CI polling) after `git-workflows-runner`
+confirms a successful push, so the parent context stays free.
+
+### When to Spawn
+
+Spawn immediately after a successful push when a PR needs to be opened and/or CI status
+needs to be polled.
+
+### Call Pattern
+
+```python
+spawn_subagent(
+    name="general",
+    description="""
+You are gh-workflows-runner. Perform these GitHub steps:
+
+1. gh pr create \
+     --base main \
+     --head feature/rotate-phase-2 \
+     --title "chore(sdd): rotate to phase 3" \
+     --body "<rotation PR body>"
+2. gh run watch --exit-status   # wait for CI to finish; fail if any check fails
+3. Return the PR URL and CI outcome (pass / fail).
+
+Stop on any error and report it clearly.
+"""
+)
+```
+
+### Variables to Populate Before Calling
+
+| Variable | Source |
+|----------|--------|
+| `branch` | Current feature branch name |
+| `prTitle` | PR title — typically the rotation commit subject line |
+| `prBody` | PR body — snapshot paths, phase number, verification checklist |
+
+### Expected Return
+
+The subagent returns the PR URL and CI outcome. If CI fails, it reports failing check names and error summaries.
