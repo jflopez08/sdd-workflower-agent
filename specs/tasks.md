@@ -53,7 +53,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T27-10 | Add or normalize the section across all 17 applicable `SKILL.md` files | E | T27-09 | [x] |
 | T27-11 | Derive canonical `subagent-guide.md` structure from reference implementation | F | T27-09 | [x] |
 | T27-12 | Create or update `subagent-guide.md` for all applicable skills | F | T27-11 | [x] |
-| T27-13 | Inventory all existing `companion-skills.md` files for mixed subagent content | G | — | [ ] |
+| T27-13 | Inventory all existing `companion-skills.md` files for mixed subagent content | G | — | [x] |
 | T27-14 | Remove mixed subagent content and create missing `companion-skills.md` files | G | T27-13 | [ ] |
 | T27-15 | Run static, link, and line-count validation | H | T27-08, T27-10, T27-12, T27-14 | [ ] |
 | T27-16 | Confirm migration completeness: no stale `.yaml` persona references remain | H | T27-15 | [ ] |
