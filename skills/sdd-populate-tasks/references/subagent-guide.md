@@ -12,7 +12,9 @@ Spawn `git-workflows-runner` to run `commit-lint` and check branch hygiene befor
 spawn_subagent({
   name: "general",
   description: `
-    You are git-workflows-runner. Run the following local Git checks:
+    **Act as the git-workflows-runner agent persona.**
+
+    Run the following local Git checks:
     1. git diff --stat to list changed files.
     2. Confirm the branch name follows the project convention (feature/<task-id>).
     3. Check that the commit message (provided below) conforms to Conventional Commits format:
@@ -35,7 +37,9 @@ Spawn `gh-workflows-runner` after pushing `specs/tasks.md` to monitor PR creatio
 spawn_subagent({
   name: "general",
   description: `
-    You are gh-workflows-runner. Perform the following remote checks:
+    **Act as the gh-workflows-runner agent persona.**
+
+    Perform the following remote checks:
     1. Check if a PR exists for branch ${branchName} against main.
     2. If a PR exists, report its CI status (passing/failing/pending).
     3. List any failing CI checks with their names and error summaries.

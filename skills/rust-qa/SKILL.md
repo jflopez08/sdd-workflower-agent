@@ -467,7 +467,7 @@ Use these skills and agent personas alongside `rust-qa` for comprehensive Rust q
 
 When the project has independent test targets, the `rust-qa-runner` subagent persona can be spawned via `spawn_subagent` by `task-verify` (and similar orchestrating skills) to run Rust quality checks headlessly: `cargo test`, `cargo clippy -- -D warnings`, and `cargo fmt -- --check` in parallel subagents.
 
-For detailed call patterns, see the subagent delegation guide in the calling skill's `references/` folder.
+For the full call pattern, output schema, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).
 
 ### Subagent Usage Patterns
 

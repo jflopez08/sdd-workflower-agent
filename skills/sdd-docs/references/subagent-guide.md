@@ -18,7 +18,9 @@ Spawn when all four snapshot files need to be written at once. If only one or tw
 spawn_subagent({
   name: "general",
   description: `
-    You are sdd-snapshot-agent. Write exactly four snapshot files for Phase ${PHASE_NUM} into
+    **Act as the sdd-snapshot-agent agent persona.**
+
+    Write exactly four snapshot files for Phase ${PHASE_NUM} into
     specs/phases/phase-${PHASE_NUM}/. Do not write any other files and do not modify any file
     outside that directory.
 
@@ -107,7 +109,9 @@ Spawn when `specs/tasks.md` has **> 30 tasks**. For â‰¤ 30 tasks, read inline â€
 spawn_subagent({
   name: "general",
   description: `
-    You are sdd-status-analyzer. Read specs/tasks.md and return a structured progress summary.
+    **Act as the sdd-status-analyzer agent persona.**
+
+    Read specs/tasks.md and return a structured progress summary.
 
     For each task, extract:
     - Task ID (e.g. T5-01)
@@ -156,7 +160,9 @@ Spawn when the parent context is already large and the local git sequence (stage
 spawn_subagent({
   name: "general",
   description: `
-    You are git-workflows-runner. Execute these Git steps exactly:
+    **Act as the git-workflows-runner agent persona.**
+
+    Execute these Git steps exactly:
 
     1. git add ${filesToStage}
     2. git commit -m "${commitSubject}" -m "${commitBody}"
@@ -199,7 +205,9 @@ Spawn immediately after a successful push when a PR needs to be opened and/or CI
 spawn_subagent({
   name: "general",
   description: `
-    You are gh-workflows-runner. Perform these GitHub steps:
+    **Act as the gh-workflows-runner agent persona.**
+
+    Perform these GitHub steps:
 
     1. gh pr create \
          --base main \

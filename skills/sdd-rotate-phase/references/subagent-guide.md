@@ -16,7 +16,9 @@ Spawn `sdd-snapshot-agent` during **Step 3 — Create Phase Snapshot** when all 
 spawn_subagent({
   name: "general",
   description: `
-    You are sdd-snapshot-agent. Write exactly four snapshot files for Phase ${PHASE_NUM} into
+    **Act as the sdd-snapshot-agent agent persona.**
+
+    Write exactly four snapshot files for Phase ${PHASE_NUM} into
     specs/phases/phase-${PHASE_NUM}/. Do not write any other files and do not modify any file
     outside that directory.
 

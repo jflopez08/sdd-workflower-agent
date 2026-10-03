@@ -267,7 +267,7 @@ Use these skills and agent personas alongside `sdd-validate` in typical workflow
 
 Two agent personas can be spawned via `spawn_subagent` to offload work after validation: `git-workflows-runner` (local Git delegate for committing doc fixes) and `gh-workflows-runner` (GitHub remote ops delegate for pushing and opening PRs after fixes are committed).
 
-For detailed call patterns and output schemas, see the subagent guide in [`references/companion-skills.md`](references/companion-skills.md).
+For detailed call patterns, output schemas, and handoff rules, see [`references/subagent-guide.md`](references/subagent-guide.md).
 
 ### Subagent Usage Patterns
 

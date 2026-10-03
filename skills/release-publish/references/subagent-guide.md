@@ -16,6 +16,8 @@ Spawn all three subagents simultaneously during **Step B2 — Preflight Checks**
 spawn_subagent({
   name: "general",
   description: `
+    **Act as the release-preflight-clean-tree agent persona.**
+
     Run: git status --short
     Expected: Empty output (clean working tree).
     Report the exit code and exact output.
@@ -35,6 +37,8 @@ spawn_subagent({
 spawn_subagent({
   name: "general",
   description: `
+    **Act as the release-preflight-tag-check agent persona.**
+
     Run: git tag --list "${VERSION}"
     Expected: Empty output (tag does not exist).
     Report the exit code and exact output.
@@ -54,6 +58,8 @@ spawn_subagent({
 spawn_subagent({
   name: "general",
   description: `
+    **Act as the release-preflight-test-suite agent persona.**
+
     Run the test suite:
     - If scripts/ci-test.sh exists: Run ./scripts/ci-test.sh all
     - Otherwise: Run go test ./... 2>&1 | tail -20

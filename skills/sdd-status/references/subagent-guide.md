@@ -16,7 +16,9 @@ Spawn `sdd-status-analyzer` when `specs/tasks.md` has **> 30 tasks** and reading
 spawn_subagent({
   name: "general",
   description: `
-    You are sdd-status-analyzer. Read specs/tasks.md and return a structured progress summary.
+    **Act as the sdd-status-analyzer agent persona.**
+
+    Read specs/tasks.md and return a structured progress summary.
 
     For each task, extract:
     - Task ID (e.g. T5-01)

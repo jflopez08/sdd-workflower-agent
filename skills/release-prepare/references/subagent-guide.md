@@ -17,7 +17,9 @@ Spawn `release-changelog-validator` after writing `release-notes/RELEASE_NOTES.m
 spawn_subagent({
   name: "general",
   description: `
-    You are release-changelog-validator. Validate the release notes file for format compliance.
+    **Act as the release-changelog-validator agent persona.**
+
+    Validate the release notes file for format compliance.
 
     File to validate: release-notes/RELEASE_NOTES.md
     Format reference: release-prepare/references/changelog-format.md

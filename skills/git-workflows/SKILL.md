@@ -225,6 +225,8 @@ Use these skills and agent personas alongside `git-workflows` for complete Git a
 
 `git-workflows` does not spawn subagents. Instead, it is the knowledge source for the `git-workflows-runner` agent persona, which is spawned by other skills (such as `sdd-status`, `sdd-rotate-phase`, and `sdd-validate`) to execute local Git operations headlessly.
 
+See [`references/subagent-guide.md`](references/subagent-guide.md) for the N/A rationale and a cross-reference to all skills that do spawn `git-workflows-runner`.
+
 ### Subagent Usage Patterns
 
 N/A — this skill runs entirely in the main context and does not delegate to subagents.

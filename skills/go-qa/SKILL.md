@@ -408,7 +408,7 @@ Use these skills and agent personas alongside `go-qa` for comprehensive Go quali
 
 When the project has independent test targets, the `go-qa-runner` subagent persona can be spawned via `spawn_subagent` by `task-verify` (and similar orchestrating skills) to run Go quality checks headlessly: `go test ./...`, `go vet ./...`, and `golangci-lint run` in parallel subagents.
 
-For detailed call patterns, see the subagent delegation guide in the calling skill's `references/` folder.
+For the full call pattern, output schema, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).
 
 ### Subagent Usage Patterns
 

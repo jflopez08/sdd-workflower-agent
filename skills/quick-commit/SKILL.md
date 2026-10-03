@@ -203,6 +203,8 @@ Use these skills and agent personas alongside `quick-commit` for ad-hoc commit a
 
 `quick-commit` does not spawn dedicated subagents. It operates inline. For workflows that require a headless commit agent, the `git-workflows-runner` persona from `git-workflows` can be used as a delegate.
 
+For the full `quick-commit-agent` invocation contract, output schema, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).
+
 ### Subagent Usage Patterns
 
 N/A — this skill runs entirely in the main context. No subagent delegation is performed by `quick-commit`.

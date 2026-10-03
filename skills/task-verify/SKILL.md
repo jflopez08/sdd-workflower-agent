@@ -107,8 +107,8 @@ Activate the relevant skill(s) at Step 4 (test suite) or post-Step 5 (commit / r
 
 When the project has independent test targets (e.g., unit, lint, integration), parallel subagents are spawned at Step 4 to run them concurrently. Each test target runs as a separate `spawn_subagent` call in the same turn; results are collected before continuing; fail-fast on any non-zero exit code.
 
-For detailed call patterns and parallel verification recipes, see [`references/parallel-verification.md`](references/parallel-verification.md).
+For detailed call patterns, dispatch examples, result-merging rules, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md). For parallel verification strategy and fail-fast semantics, see [`references/parallel-verification.md`](references/parallel-verification.md).
 
 ### Subagent Usage Patterns
 
-For invocation examples covering parallel test suite execution (unit + lint + integration), see [`references/parallel-verification.md`](references/parallel-verification.md) and [`references/companion-skills.md`](references/companion-skills.md).
+For invocation examples covering parallel test suite execution (unit + lint + integration), see [`references/subagent-guide.md`](references/subagent-guide.md), [`references/parallel-verification.md`](references/parallel-verification.md), and [`references/companion-skills.md`](references/companion-skills.md).

@@ -426,7 +426,7 @@ Use these skills and agent personas alongside `python-qa` for comprehensive Pyth
 
 When the project has independent test targets, the `python-qa-runner` subagent persona can be spawned via `spawn_subagent` by `task-verify` (and similar orchestrating skills) to run Python quality checks headlessly: `pytest`, `ruff check`, and `mypy` in parallel subagents.
 
-For detailed call patterns, see the subagent delegation guide in the calling skill's `references/` folder.
+For the full call pattern, output schema, and failure modes, see [`references/subagent-guide.md`](references/subagent-guide.md).
 
 ### Subagent Usage Patterns
 
