@@ -368,7 +368,7 @@ The following normative documents govern the conventions enforced by these skill
 | Risk Register | [`specs/risk-register.md`](../specs/risk-register.md) | Known risks and mitigations |
 | Validation | [`specs/validation.md`](../specs/validation.md) | Per-phase acceptance gates and verification commands |
 | Roadmap | [`specs/plan.md`](../specs/plan.md) | Multi-phase roadmap with status, version ranges, and phase dependencies |
-| Critical Rules | [`rules/critical.md`](../rules/critical.md) | Mandatory constraints for all agents and humans (C-00 … C-19) |
-| Code Style Rules | [`rules/code-style.md`](../rules/code-style.md) | Coding conventions enforced in all skill and script work (S-01 … S-33) |
-| Testing Rules | [`rules/testing.md`](../rules/testing.md) | Testing standards for scripts, SKILL.md changes, and CI (T-01 … T-15) |
-| Documentation Rules | [`rules/documentation.md`](../rules/documentation.md) | Documentation and process standards (D-01 … D-26) |
+| Critical Rules | [`rules/01-critical.md`](../rules/01-critical.md) | Mandatory constraints for all agents and humans (C-00 … C-19) |
+| Code Style Rules | [`rules/02-code-style.md`](../rules/02-code-style.md) | Coding conventions enforced in all skill and script work (S-01 … S-33) |
+| Testing Rules | [`rules/03-testing.md`](../rules/03-testing.md) | Testing standards for scripts, SKILL.md changes, and CI (T-01 … T-15) |
+| Documentation Rules | [`rules/04-documentation.md`](../rules/04-documentation.md) | Documentation and process standards (D-01 … D-26) |

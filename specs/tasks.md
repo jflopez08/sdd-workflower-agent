@@ -46,7 +46,7 @@ Tasks are ordered strictly to align with the numeric workstream order defined in
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
 | T28-01 | Rename all four rule files to zero-padded prefixed names | 1 | — | [x] |
-| T28-02 | Update all active file references to prefixed rule filenames | 1 | T28-01 | [ ] |
+| T28-02 | Update all active file references to prefixed rule filenames | 1 | T28-01 | [x] |
 | T28-03 | Document rule naming convention in constitution, architecture, and README | 2 | T28-01 | [ ] |
 | T28-04 | Normalize all Companion Skills table cells to plain skill names | 3 | — | [ ] |
 | T28-05 | Add `uses_subagents` boolean to all 17 `SKILL.md` frontmatter blocks | 4 | — | [ ] |
@@ -108,7 +108,7 @@ Tasks are ordered strictly to align with the numeric workstream order defined in
 3. Verify `specs/phases/` frozen snapshots are not modified (historical references preserved).
 
 **Verification:**
-- `grep -rn "rules/critical\|rules/code-style\|rules/testing\|rules/documentation" modes/ docs/ README.md specs/ --include="*.yaml" --include="*.md" | grep -v specs/phases/ | grep -v specs/t26-18` returns no output.
+- `grep -rn "rules/critical\|rules/code-style\|rules/testing\|rules/documentation" modes/ docs/ README.md specs/ --include="*.yaml" --include="*.md" | grep -v specs/phases/ | grep -v specs/t26-18 | grep -v specs/plan.md | grep -v specs/tasks.md` returns no output.
 - Frozen snapshot files under `specs/phases/` are unchanged.
 
 ---

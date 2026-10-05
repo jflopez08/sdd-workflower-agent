@@ -518,7 +518,7 @@ ls rules/*.md | grep -vE 'rules/[0-9]{2}-'   # no output = all prefixed
 ls rules/*.md | sed 's|rules/\([0-9]*\)-.*|\1|' | sort | uniq -d   # no output = no dup prefixes
 grep -rn "rules/critical\|rules/code-style\|rules/testing\|rules/documentation" \
   modes/ docs/ README.md specs/ --include="*.yaml" --include="*.md" | grep -v specs/phases/ \
-  | grep -v specs/t26-18   # no output = no stale references
+  | grep -v specs/t26-18 | grep -v specs/plan.md | grep -v specs/tasks.md   # no output = no stale references
 ```
 
 #### Workstream 2 — Rule Naming Convention Documentation
