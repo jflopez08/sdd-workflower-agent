@@ -20,6 +20,7 @@ metadata:
     - "Break down the Phase 5 deliverables into tasks"
     - "Create the task list for Phase 8"
     - "Translate plan.md Phase 3 into tasks.md"
+  uses_subagents: true
 ---
 
 # SDD Populate Tasks

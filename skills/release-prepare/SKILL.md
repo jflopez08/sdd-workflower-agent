@@ -18,6 +18,7 @@ metadata:
     - "Draft release notes for everything since v1.8.0"
     - "We finished a workstream, time to tag a release"
     - "What's changed since the last tag?"
+  uses_subagents: true
 ---
 
 # Release Prepare

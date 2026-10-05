@@ -17,6 +17,7 @@ metadata:
     - "Approve and merge T-05"
     - "task-merge — the PR is ready"
     - "Merge the pull request after reviewing the diff"
+  uses_subagents: false
 ---
 
 # Task Merge

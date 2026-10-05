@@ -18,6 +18,7 @@ metadata:
     - "Add criterion benchmarks to my Rust project"
     - "Set up property-based tests with proptest"
     - "Configure pre-commit hooks for Rust"
+  uses_subagents: true
 ---
 
 Comprehensive Rust quality assurance covering testing, linting, type checking, and code quality. Prefer automated tooling and clear standards.

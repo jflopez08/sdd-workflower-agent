@@ -18,6 +18,7 @@ metadata:
     - "How do I rebase my branch onto main?"
     - "Help me resolve this merge conflict"
     - "Clean up my local branches"
+  uses_subagents: false
 ---
 
 Guide Git operations with safe defaults and clear workflow recommendations. Prefer focused, reversible steps over broad Git changes.

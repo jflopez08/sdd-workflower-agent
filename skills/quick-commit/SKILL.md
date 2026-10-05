@@ -22,6 +22,7 @@ metadata:
     - "Commit and push these docs changes without a PR"
     - "Stage everything and push a quick fix"
     - "feat!: breaking change — commit and push"
+  uses_subagents: true
 ---
 
 # Quick Commit

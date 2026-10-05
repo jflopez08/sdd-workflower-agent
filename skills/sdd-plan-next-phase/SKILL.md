@@ -23,6 +23,7 @@ metadata:
     - "What should the next phase contain?"
     - "Help me write the Phase N+1 section after rotation"
     - "sdd-plan-next-phase — generate next phase objectives and exit criteria"
+  uses_subagents: true
 ---
 
 # SDD Plan Next Phase

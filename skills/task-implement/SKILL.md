@@ -17,6 +17,7 @@ metadata:
     - "Start the next task in the project"
     - "Do task T-05"
     - "Implement T-02 from tasks.md"
+  uses_subagents: false
 ---
 
 # Task Implement

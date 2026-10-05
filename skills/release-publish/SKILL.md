@@ -18,6 +18,7 @@ metadata:
     - "Tag and publish the release binaries"
     - "Run the release pipeline for v1.9.0"
     - "Publish the release to GitHub"
+  uses_subagents: true
 ---
 
 # Release Publish

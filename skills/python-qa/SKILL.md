@@ -18,6 +18,7 @@ metadata:
     - "Add type hints and configure mypy"
     - "Create parametrized test cases with pytest"
     - "Configure pre-commit hooks for Python"
+  uses_subagents: true
 ---
 
 Comprehensive Python quality assurance covering testing, linting, type checking, and code quality.

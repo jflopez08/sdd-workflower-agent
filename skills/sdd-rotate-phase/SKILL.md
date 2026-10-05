@@ -23,6 +23,7 @@ metadata:
     - "Snapshot phase 01 and prepare phase 02"
     - "Finish phase and prepare phase N+1"
     - "snapshot phase and start next phase"
+  uses_subagents: true
 ---
 
 # Rotate Phase (SDD)

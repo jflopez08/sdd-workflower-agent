@@ -21,6 +21,7 @@ metadata:
     - "Initialize a spec-driven development workspace"
     - "Help me set up requirements.md for this feature"
     - "Create SDD documentation structure for this project"
+  uses_subagents: true
 ---
 
 # Spec‑Driven Development (SDD) Docs Skill

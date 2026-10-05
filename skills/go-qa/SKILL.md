@@ -18,6 +18,7 @@ metadata:
     - "How do I add benchmarks to my Go code?"
     - "Configure pre-commit hooks for Go formatting"
     - "Add race detection to my test suite"
+  uses_subagents: true
 ---
 
 Comprehensive Go quality assurance covering testing, linting, type safety, and code quality. Prefer automated tooling and clear standards.

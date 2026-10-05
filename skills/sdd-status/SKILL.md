@@ -20,6 +20,7 @@ metadata:
     - "Sync the SDD docs and push a status commit"
     - "/sdd-status \"feat(utils): implement network utilities\""
     - "Commit my SDD progress with a status update"
+  uses_subagents: true
 ---
 
 # Status Update (SDD)

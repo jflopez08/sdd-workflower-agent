@@ -17,6 +17,7 @@ metadata:
     - "Create a pull request for task T-05"
     - "git commit for this task"
     - "Stage and push task T-02 changes to GitHub"
+  uses_subagents: false
 ---
 
 # Task Commit

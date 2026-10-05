@@ -22,6 +22,7 @@ metadata:
     - "sdd-validate — are my spec documents correct?"
     - "Lint my spec files for compliance"
     - "Is my specs/ folder structure correct?"
+  uses_subagents: true
 ---
 
 # SDD Validate

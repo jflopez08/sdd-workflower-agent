@@ -17,6 +17,7 @@ metadata:
     - "Validate my implementation of T-05"
     - "Check if task T-03 is working correctly"
     - "task-verify — make sure nothing is broken"
+  uses_subagents: true
 ---
 
 # Task Verify
