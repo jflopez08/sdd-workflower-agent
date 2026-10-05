@@ -1,419 +1,549 @@
 # Current Tasks — SDD Workflow Skills
 
-**Phase:** 27 — Agent Persona Markdown Migration and Skill Subagent Guidance Standardization
+**Phase:** 28 — Rule File Ordering, Skill Metadata & Companion Skills Normalization, CI Enforcement, Installer Redesign, and AGENT.md Scaffolding
 
-**Version:** v1.20.0 → v1.21.0
+**Version:** v1.21.0 → v1.22.0
 
-**Target Release:** `v1.21.0`
+**Target Release:** `v1.22.0`
 
-**Status:** ✅ Complete
+**Status:** 🔄 In Progress
 
 ---
 
 > **Lifecycle notice**
 >
-> At Phase 27 close, this file will be snapshotted to
-> `specs/phases/phase-27/tasks.md` before root rotation.
+> At Phase 28 close, this file will be snapshotted to
+> `specs/phases/phase-28/tasks.md` before root rotation.
 >
-> **Phase 26 tasks** are archived in [`specs/phases/phase-26/tasks.md`](phases/phase-26/tasks.md).
+> **Phase 27 tasks** are archived in [`specs/phases/phase-27/tasks.md`](phases/phase-27/tasks.md).
 
 ---
 
-## Phase 27 — Agent Persona Markdown Migration and Skill Subagent Guidance Standardization
+## Phase 28 — Rule File Ordering, Skill Metadata & Companion Skills Normalization, CI Enforcement, Installer Redesign, and AGENT.md Scaffolding
 
 ### Overview
 
-Phase 27 normalizes the `agent_personas/` directory by migrating all persona filenames from `.yaml` to `.md`, updates `scripts/validate_agent.py` to accept the new extension, audits and repairs all active documentation and specification references, removes detailed persona-usage instructions from `SKILL.md` files, standardizes the `## Companion Skills and Agent Personas` section across all 17 skills, creates or updates per-skill `subagent-guide.md` reference files with the canonical spawning opener, ensures `companion-skills.md` files cover skill relationships only, and prepares the release for Git tag `v1.21.0`.
+Phase 28 renames all four rule files in `rules/` to carry zero-padded numeric load-order prefixes, documents the rule naming convention across `specs/constitution.md`, `docs/ARCHITECTURE.md`, and `README.md`, normalizes all `SKILL.md` Companion Skills table cells to plain skill names only, adds a `uses_subagents` YAML boolean to every `SKILL.md` frontmatter `metadata` block, creates `scripts/ci-validate-openers.sh` to enforce the canonical subagent opener in CI, repairs the two non-compliant `subagent-guide.md` files, resolves the missing `release-preflight-*` persona discrepancy, adds `README.md` for the 12 skills currently lacking one, adds a **SDD LIFECYCLE AGENT PERSONAS** section to `modes/sdd-workflower.yaml` `roleDefinition`, documents the mandatory subagent opener in `customInstructions`, redesigns `install.sh` and `install.ps1` with dynamic skill discovery, YAML-aware mode installation, and new flags, refreshes `docs/` and `README.md`, and generates scoped `AGENT.md` files at six repository scopes.
 
 **Workstreams:**
-- **A**: Archived Validation Gate Normalization — 2 tasks
-- **B**: Agent Persona File Extension Migration — 2 tasks
-- **C**: Active Specification and Documentation Reference Audit — 2 tasks
-- **D**: `SKILL.md` Agent Persona Guidance Audit — 2 tasks
-- **E**: Standardized Companion Skills and Agent Personas Sections — 2 tasks
-- **F**: Per-Skill Subagent Guides — 2 tasks
-- **G**: Companion Skill Documentation Separation — 2 tasks
-- **H**: Repository-Wide Validation and Release Preparation — 4 tasks
+- **1**: Ordered Rule-File Naming — 2 tasks
+- **2**: Rule Naming Convention Documentation — 1 task
+- **3**: Normalize Companion Skills References — 1 task
+- **4**: `uses_subagents` Frontmatter Metadata — 2 tasks
+- **5**: Enforce Canonical Subagent Opener in CI — 3 tasks
+- **6**: Add Missing Skill READMEs — 1 task
+- **7**: SDD Lifecycle Agent Personas in Mode `roleDefinition` — 1 task
+- **8**: Document Canonical Subagent Opener in Mode `customInstructions` — 1 task
+- **9**: Redesign Installation and Version Selection — 2 tasks
+- **10**: Release Rotation for `1.22.0` — 1 task
+- **11**: Refresh Codebase-Status Documentation — 1 task
+- **12**: AGENT.md via `/init` — 1 task
 
 ### Task Index
 
-Tasks are ordered strictly to align with the alphabetical workstream order defined in the phase specifications of `specs/plan.md`.
+Tasks are ordered strictly to align with the numeric workstream order defined in the phase specifications of `specs/plan.md`.
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T27-01 | Inventory archived phase validation files | A | — | [x] |
-| T27-02 | Confirm all archived gates are completed | A | T27-01 | [x] |
-| T27-03 | Rename all 10 persona files from `.yaml` to `.md` and update `validate_agent.py` | B | — | [x] |
-| T27-04 | Validate persona renames and record extension-policy decision | B | T27-03 | [x] |
-| T27-05 | Audit active specs and docs for `.yaml` persona references | C | T27-03 | [x] |
-| T27-06 | Update all in-scope active file persona path references to `.md` | C | T27-05 | [x] |
-| T27-07 | Inventory all 17 `SKILL.md` files for persona/subagent content | D | T27-06 | [x] |
-| T27-08 | Remove or relocate detailed persona/subagent instructions from `SKILL.md` files | D | T27-07 | [x] |
-| T27-09 | Derive canonical `## Companion Skills and Agent Personas` section structure | E | T27-07 | [x] |
-| T27-10 | Add or normalize the section across all 17 applicable `SKILL.md` files | E | T27-09 | [x] |
-| T27-11 | Derive canonical `subagent-guide.md` structure from reference implementation | F | T27-09 | [x] |
-| T27-12 | Create or update `subagent-guide.md` for all applicable skills | F | T27-11 | [x] |
-| T27-13 | Inventory all existing `companion-skills.md` files for mixed subagent content | G | — | [x] |
-| T27-14 | Remove mixed subagent content and create missing `companion-skills.md` files | G | T27-13 | [x] |
-| T27-15 | Run static, link, and line-count validation | H | T27-08, T27-10, T27-12, T27-14 | [x] |
-| T27-16 | Confirm migration completeness: no stale `.yaml` persona references remain | H | T27-15 | [x] |
-| T27-17 | Run `ci-lint.sh` and `ci-validate.sh` validation checks | H | T27-16 | [x] |
-| T27-18 | Snapshot Phase 27 and release `v1.21.0` | H | T27-17 | [x] |
+| T28-01 | Rename all four rule files to zero-padded prefixed names | 1 | — | [ ] |
+| T28-02 | Update all active file references to prefixed rule filenames | 1 | T28-01 | [ ] |
+| T28-03 | Document rule naming convention in constitution, architecture, and README | 2 | T28-01 | [ ] |
+| T28-04 | Normalize all Companion Skills table cells to plain skill names | 3 | — | [ ] |
+| T28-05 | Add `uses_subagents` boolean to all 17 `SKILL.md` frontmatter blocks | 4 | — | [ ] |
+| T28-06 | Update `validate-skill.sh` to enforce `uses_subagents` field and type | 4 | T28-05 | [ ] |
+| T28-07 | Resolve missing `release-preflight-*` personas (DEC-NEEDED-P28-01) | 5 | — | [ ] |
+| T28-08 | Repair non-compliant canonical openers in two `subagent-guide.md` files | 5 | T28-07 | [ ] |
+| T28-09 | Create `ci-validate-openers.sh` with fixtures and `--self-test` flag | 5 | T28-08 | [ ] |
+| T28-10 | Create `README.md` for all 12 skills currently missing one | 6 | — | [ ] |
+| T28-11 | Add **SDD LIFECYCLE AGENT PERSONAS** section to `modes/sdd-workflower.yaml` `roleDefinition` | 7 | — | [ ] |
+| T28-12 | Document mandatory subagent opener in `modes/sdd-workflower.yaml` `customInstructions` | 8 | T28-11 | [ ] |
+| T28-13 | Redesign `install.sh` and `install.ps1` with dynamic discovery and new flags | 9 | — | [ ] |
+| T28-14 | Validate installer end-to-end across all documented scenarios | 9 | T28-13 | [ ] |
+| T28-15 | Refresh `docs/` and `README.md` to reflect post-Phase-28 state | 11 | T28-01, T28-05, T28-13 | [ ] |
+| T28-16 | Generate all six scoped `AGENT.md` files via `/init` | 12 | — | [ ] |
+| T28-17 | Snapshot Phase 28 and release `v1.22.0` | 10 | T28-06, T28-09, T28-10, T28-12, T28-14, T28-15, T28-16 | [ ] |
 
 ---
 
 ## Detailed Task Specifications
 
-### Workstream A — Archived Validation Gate Normalization
+### Workstream 1 — Ordered Rule-File Naming
 
 ---
 
-#### T27-01 — Inventory archived phase validation files
+#### T28-01 — Rename all four rule files to zero-padded prefixed names
 
-- **Task ID:** `T27-01`
-- **Workstream:** A (Archived Validation Gate Normalization)
+- **Task ID:** `T28-01`
+- **Workstream:** 1 (Ordered Rule-File Naming)
 - **Dependencies:** None
-- **Files:** `specs/phases/` (Scan — all 26 archived `validation.md` files)
-- **Goal:** Inspect every `specs/phases/phase-*/validation.md` file and record which gate format each file uses (`[x]`, `[ ]`, or other).
-
-**Verification:**
-- A complete inventory table lists all 26 files with their gate-completion status.
-- Any `[ ]` incomplete gates found are flagged for remediation before T27-02 completes.
-
----
-
-#### T27-02 — Confirm all archived gates are completed
-
-- **Task ID:** `T27-02`
-- **Workstream:** A (Archived Validation Gate Normalization)
-- **Dependencies:** T27-01
-- **Files:** `specs/phases/` (any files flagged in T27-01)
-- **Goal:** Confirm that every archived validation gate is `[x]`. Document any exceptions discovered and remediate them; if all gates are already `[x]`, document the confirmation result with no file changes required.
-
-**Verification:**
-- `grep -r "- \[ \]" specs/phases/` returns no output.
-- Inventory record or planning note documents the confirmation outcome.
-
----
-
-### Workstream B — Agent Persona File Extension Migration
-
----
-
-#### T27-03 — Rename all 10 persona files from `.yaml` to `.md` and update `validate_agent.py`
-
-- **Task ID:** `T27-03`
-- **Workstream:** B (Agent Persona File Extension Migration)
-- **Dependencies:** None
-- **Files:** `agent_personas/gh-workflows-runner.yaml`, `agent_personas/git-workflows-runner.yaml`, `agent_personas/go-qa-runner.yaml`, `agent_personas/python-qa-runner.yaml`, `agent_personas/quick-commit-agent.yaml`, `agent_personas/release-changelog-validator.yaml`, `agent_personas/release-qa-reviewer.yaml`, `agent_personas/rust-qa-runner.yaml`, `agent_personas/sdd-snapshot-agent.yaml`, `agent_personas/sdd-status-analyzer.yaml`, `scripts/validate_agent.py`
-- **Goal:** Execute all 10 `git mv` renames from `.yaml` to `.md` and update `scripts/validate_agent.py` to accept `.md` as a valid persona extension — or require it as the new convention — so post-rename validation exits 0 for all renamed files.
+- **Files:** `rules/critical.md` → `rules/01-critical.md`, `rules/code-style.md` → `rules/02-code-style.md`, `rules/testing.md` → `rules/03-testing.md`, `rules/documentation.md` → `rules/04-documentation.md`
+- **Goal:** Execute all four `git mv` renames to carry zero-padded two-digit numeric load-order prefixes, preserving file content unchanged.
 
 **Steps:**
-1. Pre-flight check: confirm no `agent_personas/*.md` file already exists (collision guard).
-2. For each of the 10 files: `git mv agent_personas/<name>.yaml agent_personas/<name>.md`.
-3. Update `scripts/validate_agent.py` extension acceptance logic (decision per T27-04).
-4. Run `python3 scripts/validate_agent.py` against all renamed files and confirm exit 0 with no warnings.
+1. Pre-flight: confirm current state — `ls rules/*.md` lists exactly four unordered files; no prefixed files exist.
+2. `git mv rules/critical.md rules/01-critical.md`
+3. `git mv rules/code-style.md rules/02-code-style.md`
+4. `git mv rules/testing.md rules/03-testing.md`
+5. `git mv rules/documentation.md rules/04-documentation.md`
+6. Confirm `git status` shows four renames and no other changes.
 
 **Verification:**
-- `ls agent_personas/*.yaml` returns no matches (or `No such file or directory`).
-- `ls agent_personas/*.md` lists all 10 renamed files.
-- `python3 scripts/validate_agent.py` exits 0 with no extension warnings for any `.md` persona file.
+- `ls rules/*.md | grep -vE 'rules/[0-9]{2}-'` returns no output (all files prefixed).
+- `ls rules/*.md | sed 's|rules/\([0-9]*\)-.*|\1|' | sort | uniq -d` returns no output (no duplicate prefixes).
+- File content is byte-for-byte unchanged (confirmed via `git diff HEAD rules/`).
 
 ---
 
-#### T27-04 — Validate persona renames and record extension-policy decision
+#### T28-02 — Update all active file references to prefixed rule filenames
 
-- **Task ID:** `T27-04`
-- **Workstream:** B (Agent Persona File Extension Migration)
-- **Dependencies:** T27-03
-- **Files:** `specs/decisions.md`
-- **Goal:** Confirm the rename map is complete and there are no broken links to the renamed files; record the extension-policy decision (accept both `.yaml` and `.md`, or require `.md` only) in `specs/decisions.md` as a new decision entry.
+- **Task ID:** `T28-02`
+- **Workstream:** 1 (Ordered Rule-File Naming)
+- **Dependencies:** T28-01
+- **Files:** `modes/sdd-workflower.yaml` (rule 11 filenames), `docs/ARCHITECTURE.md`, `docs/INSTALL.md`, `README.md`, `specs/constitution.md`, `specs/decisions.md` (forward-instruction refs only)
+- **Goal:** Replace every reference to the old unordered rule filenames (`critical.md`, `code-style.md`, `testing.md`, `documentation.md`) in all active (non-frozen) files with the corresponding prefixed names.
+
+**Steps:**
+1. `grep -rn "rules/critical\|rules/code-style\|rules/testing\|rules/documentation" modes/ docs/ README.md specs/ --include="*.yaml" --include="*.md" | grep -v specs/phases/` — record all hits.
+2. Update each file identified, replacing old path with new prefixed path.
+3. Verify `specs/phases/` frozen snapshots are not modified (historical references preserved).
 
 **Verification:**
-- No `.yaml` files remain in `agent_personas/`.
-- `specs/decisions.md` contains a new decision entry documenting the `.yaml` → `.md` migration policy and the `validate_agent.py` extension convention chosen.
+- `grep -rn "rules/critical\|rules/code-style\|rules/testing\|rules/documentation" modes/ docs/ README.md specs/ --include="*.yaml" --include="*.md" | grep -v specs/phases/ | grep -v specs/t26-18` returns no output.
+- Frozen snapshot files under `specs/phases/` are unchanged.
 
 ---
 
-### Workstream C — Active Specification and Documentation Reference Audit
+### Workstream 2 — Rule Naming Convention Documentation
 
 ---
 
-#### T27-05 — Audit active specs and docs for `.yaml` persona references
+#### T28-03 — Document rule naming convention in constitution, architecture, and README
 
-- **Task ID:** `T27-05`
-- **Workstream:** C (Active Specification and Documentation Reference Audit)
-- **Dependencies:** T27-03
-- **Files:** `README.md`, `specs/spec-index.md`, `specs/tasks.md`, `specs/decisions.md`, `docs/ARCHITECTURE.md` (Scan)
-- **Goal:** Scan all active (non-frozen) files for references to `agent_personas/*.yaml` or `agents/*.yaml` paths; classify each occurrence as a forward-instruction reference (must be updated) or a historical record (must be preserved).
+- **Task ID:** `T28-03`
+- **Workstream:** 2 (Rule Naming Convention Documentation)
+- **Dependencies:** T28-01
+- **Files:** `specs/constitution.md`, `docs/ARCHITECTURE.md`, `README.md`
+- **Goal:** Add a subsection to `specs/constitution.md` documenting the zero-padded two-digit prefix format, how load order is determined, how new files are inserted, renumbering compatibility implications, and CI validation. Update `docs/ARCHITECTURE.md` rule files table to show prefixed names and describe ordering. Update `README.md` rule-file path references to use prefixed names.
 
 **Verification:**
-- A classified list of all occurrences is compiled.
-- Every forward-instruction reference is flagged for update in T27-06.
-- Every historical record is explicitly flagged as preserve.
+- `specs/constitution.md` contains a new rule naming convention subsection with all required elements (format, load order, insertion procedure, renumbering implications, CI validation reference).
+- `docs/ARCHITECTURE.md` rule files table lists all four files with prefixed names and ordering description.
+- `README.md` rule-file references use prefixed names and no unordered names remain.
 
 ---
 
-#### T27-06 — Update all in-scope active file persona path references to `.md`
-
-- **Task ID:** `T27-06`
-- **Workstream:** C (Active Specification and Documentation Reference Audit)
-- **Dependencies:** T27-05
-- **Files:** `README.md`, `specs/spec-index.md`, `specs/tasks.md`, `specs/decisions.md`, `docs/ARCHITECTURE.md` (as applicable from T27-05)
-- **Goal:** Apply all updates identified in T27-05: update the 10 persona links in `README.md`, update the 5 `agents/*.yaml` rows in `specs/spec-index.md`, update the governance tip in `specs/tasks.md`, update forward-instruction references in `specs/decisions.md`, and update any `.yaml` persona path references in `docs/ARCHITECTURE.md`.
-
-**Verification:**
-- `grep -n "agent_personas.*\.yaml" README.md` returns no output.
-- `grep -n "agents.*\.yaml" specs/spec-index.md` returns no output.
-- No active in-scope file instructs creation, update, or enhancement of a `.yaml` agent-persona file.
-- Historical decision records in `specs/decisions.md` are unchanged.
+### Workstream 3 — Normalize Companion Skills References
 
 ---
 
-### Workstream D — `SKILL.md` Agent Persona Guidance Audit
+#### T28-04 — Normalize all Companion Skills table cells to plain skill names
 
----
-
-#### T27-07 — Inventory all 17 `SKILL.md` files for persona/subagent content
-
-- **Task ID:** `T27-07`
-- **Workstream:** D (`SKILL.md` Agent Persona Guidance Audit)
-- **Dependencies:** T27-06
-- **Files:** `skills/*/SKILL.md` (all 17, Scan)
-- **Goal:** For each of the 17 `SKILL.md` files, record: current line count, whether detailed persona/subagent instructions are present, what content is a candidate for relocation to `subagent-guide.md`, and any `.yaml`-path references that must be updated to `.md`.
-
-**Verification:**
-- Inventory table lists all 17 skills with line count, persona/subagent content presence, and relocation candidates.
-
-**Result:** [`specs/t27-07-skill-inventory.md`](t27-07-skill-inventory.md) — 8 of 17 skills contain detailed persona/subagent instructions; 7 are candidates for relocation to `subagent-guide.md`; 0 files have `.yaml` persona-path references requiring update.
-
----
-
-#### T27-08 — Remove or relocate detailed persona/subagent instructions from `SKILL.md` files
-
-- **Task ID:** `T27-08`
-- **Workstream:** D (`SKILL.md` Agent Persona Guidance Audit)
-- **Dependencies:** T27-07
-- **Files:** `skills/*/SKILL.md` (affected files identified in T27-07)
-- **Goal:** Remove or relocate all detailed persona-usage procedures, spawn invocation blocks, persona prompt templates, and `.yaml`-path references from each affected `SKILL.md`, retaining only concise routing pointers to the skill's `subagent-guide.md`.
-
-**Verification:**
-- No affected `SKILL.md` contains detailed subagent spawning instructions that belong in a `subagent-guide.md`.
-- Every affected `SKILL.md` retains a concise routing pointer to its `subagent-guide.md`.
-- Every `SKILL.md` is ≤ 500 lines after changes (`wc -l skills/*/SKILL.md` — all files ≤ 500).
-
----
-
-### Workstream E — Standardized Companion Skills and Agent Personas Sections
-
----
-
-#### T27-09 — Derive canonical `## Companion Skills and Agent Personas` section structure
-
-- **Task ID:** `T27-09`
-- **Workstream:** E (Standardized Companion Skills and Agent Personas Sections)
-- **Dependencies:** T27-07
-- **Files:** `skills/sdd-docs/SKILL.md` (Read — canonical reference)
-- **Goal:** Read `skills/sdd-docs/SKILL.md` to extract and document the canonical three-subsection structure (`### Companion Skills`, `### Delegatable Agent Personas`, `### Subagent Usage Patterns`) as the normalization template for all other skills.
-
-**Verification:**
-- Canonical section template is documented and ready for application in T27-10.
-- `skills/sdd-docs/SKILL.md` is confirmed unchanged by this task.
-
----
-
-#### T27-10 — Add or normalize the section across all 17 applicable `SKILL.md` files
-
-- **Task ID:** `T27-10`
-- **Workstream:** E (Standardized Companion Skills and Agent Personas Sections)
-- **Dependencies:** T27-09
+- **Task ID:** `T28-04`
+- **Workstream:** 3 (Normalize Companion Skills References)
+- **Dependencies:** None
 - **Files:** All 17 `skills/*/SKILL.md` files
-- **Goal:** Apply the canonical `## Companion Skills and Agent Personas` section (with all three required subsections) to every applicable `SKILL.md`. Skills already compliant are verified unchanged; non-compliant skills are normalized. Only real, verified relationships from repository content may be listed — no invented personas or companion-skill relationships.
+- **Goal:** Audit every Companion Skills table cell across all 17 `SKILL.md` files; replace any Markdown link formatting (`[name](path)`) or inline-code backtick formatting (`` `name` ``) with the plain skill name only. No other content in the files is modified.
 
 **Steps:**
-1. `skills/sdd-docs/SKILL.md` — verify already compliant; no changes.
-2. `skills/sdd-populate-tasks/SKILL.md` — normalize to canonical parent heading.
-3. `skills/sdd-rotate-phase/SKILL.md` — restructure existing `## Companion Skills` and `## Subagent Usage` sections under canonical heading.
-4. `skills/sdd-status/SKILL.md` — restructure existing sections under canonical heading.
-5. `skills/sdd-plan-next-phase/SKILL.md` — add or complete missing subsections.
-6. `skills/release-prepare/SKILL.md` — add section with applicable personas.
-7. `skills/release-publish/SKILL.md` — add section with applicable personas.
-8. `skills/quick-commit/SKILL.md` — add section with `quick-commit-agent` persona.
-9. `skills/task-verify/SKILL.md` — add section; note parallel subagent usage pattern.
-10. `skills/sdd-validate/SKILL.md` — add section with `git-workflows-runner` persona.
-11. `skills/git-workflows/SKILL.md` — add section; if no subagent used, document N/A.
-12. `skills/go-qa/SKILL.md` — add section with `go-qa-runner` persona.
-13. `skills/rust-qa/SKILL.md` — add section with `rust-qa-runner` persona.
-14. `skills/python-qa/SKILL.md` — add section with `python-qa-runner` persona.
-15. `skills/task-implement/SKILL.md` — add section; note no dedicated subagent used.
-16. `skills/task-commit/SKILL.md` — add section; note no dedicated subagent used.
-17. `skills/task-merge/SKILL.md` — add section; note no dedicated subagent used.
+1. `grep -n "\[.*\](.*SKILL\.md)" skills/*/SKILL.md` — record all Markdown-linked cells.
+2. `grep -n "| \`[a-z-]*\` |" skills/*/SKILL.md` — record all inline-code cells.
+3. For each file with hits, replace affected cells with plain text equivalents.
+4. Re-run both grep commands to confirm zero output.
 
 **Verification:**
-- All 17 `SKILL.md` files have exactly the canonical `## Companion Skills and Agent Personas` section with the three required subsections.
-- No empty, invented, or misleading persona relationships are present.
-- All files are ≤ 500 lines after additions.
+- `grep -n "\[.*\](.*SKILL\.md)" skills/*/SKILL.md` returns no output.
+- `grep -n "| \`[a-z-]*\` |" skills/*/SKILL.md` returns no output.
+- No other content in any `SKILL.md` is altered by this task.
 
 ---
 
-### Workstream F — Per-Skill Subagent Guides
+### Workstream 4 — `uses_subagents` Frontmatter Metadata
 
 ---
 
-#### T27-11 — Derive canonical `subagent-guide.md` structure from reference implementation
+#### T28-05 — Add `uses_subagents` boolean to all 17 `SKILL.md` frontmatter blocks
 
-- **Task ID:** `T27-11`
-- **Workstream:** F (Per-Skill Subagent Guides)
-- **Dependencies:** T27-09
-- **Files:** `skills/sdd-docs/references/subagent-guide.md` (Read — canonical reference)
-- **Goal:** Read `skills/sdd-docs/references/subagent-guide.md` to extract and document the canonical `subagent-guide.md` structure as the template for new and updated guides, including the required canonical opener: `**Act as the <agent_persona> agent persona ... **`.
-
-**Verification:**
-- Canonical `subagent-guide.md` template is documented and ready for application in T27-12.
-- The canonical opener format is confirmed: `**Act as the <agent_persona> agent persona ... **`
-
----
-
-#### T27-12 — Create or update `subagent-guide.md` for all applicable skills
-
-- **Task ID:** `T27-12`
-- **Workstream:** F (Per-Skill Subagent Guides)
-- **Dependencies:** T27-11
-- **Files:** `skills/quick-commit/references/subagent-guide.md`, `skills/release-prepare/references/subagent-guide.md`, `skills/sdd-docs/references/subagent-guide.md`, `skills/sdd-rotate-phase/references/subagent-guide.md`, `skills/sdd-status/references/subagent-guide.md`, `skills/sdd-populate-tasks/references/subagent-guide.md` (create), `skills/release-publish/references/subagent-guide.md` (create), `skills/go-qa/references/subagent-guide.md` (create), `skills/rust-qa/references/subagent-guide.md` (create), `skills/python-qa/references/subagent-guide.md` (create), `skills/task-verify/references/subagent-guide.md` (create), `skills/sdd-validate/references/subagent-guide.md` (create)
-- **Goal:** Create `subagent-guide.md` for every skill missing one (7 new files) and update existing guides (5 files) to standardize all subagent-spawning examples to the canonical opener. Confirm whether `skills/git-workflows` spawns subagents; create or note N/A accordingly.
-
-**Steps:**
-1. Update existing guides for canonical opener: `quick-commit`, `release-prepare`, `sdd-docs`, `sdd-rotate-phase`, `sdd-status`.
-2. Create new `subagent-guide.md` for: `sdd-populate-tasks` (headless runners), `release-publish` (parallel subagents), `go-qa` (`go-qa-runner`), `rust-qa` (`rust-qa-runner`), `python-qa` (`python-qa-runner`), `task-verify` (parallel suite subagents), `sdd-validate` (`git-workflows-runner`).
-3. Inspect `skills/git-workflows/SKILL.md` to confirm whether it spawns subagents; create guide if applicable, otherwise document N/A in `skills/git-workflows/references/`.
-4. Verify each corresponding `SKILL.md` contains a concise pointer to its `subagent-guide.md`.
-
-**Verification:**
-- Every skill that uses subagents has a compliant `subagent-guide.md` in its `references/` directory.
-- Every subagent-spawning pattern across all `subagent-guide.md` files uses the canonical opener `**Act as the <agent_persona> agent persona ... **`.
-- Every `SKILL.md` that has a `subagent-guide.md` contains a concise routing pointer to it.
-- Detailed invocation content lives only in the `subagent-guide.md`, not in the `SKILL.md`.
-
----
-
-### Workstream G — Companion Skill Documentation Separation
-
----
-
-#### T27-13 — Inventory all existing `companion-skills.md` files for mixed subagent content
-
-- **Task ID:** `T27-13`
-- **Workstream:** G (Companion Skill Documentation Separation)
+- **Task ID:** `T28-05`
+- **Workstream:** 4 (`uses_subagents` Frontmatter Metadata)
 - **Dependencies:** None
-- **Files:** `skills/sdd-docs/references/companion-skills.md`, `skills/sdd-plan-next-phase/references/companion-skills.md`, `skills/sdd-populate-tasks/references/companion-skills.md`, `skills/sdd-rotate-phase/references/companion-skills.md`, `skills/sdd-status/references/companion-skills.md`, `skills/sdd-validate/references/companion-skills.md`, `skills/task-commit/references/companion-skills.md`, `skills/task-implement/references/companion-skills.md`, `skills/task-merge/references/companion-skills.md`, `skills/task-verify/references/companion-skills.md` (all 10, Scan)
-- **Goal:** Inspect each of the 10 existing `companion-skills.md` files for mixed subagent or agent-persona usage instructions, spawning patterns, or persona prompt openers. Document which files contain mixed content requiring removal and where that content should be relocated.
-
-**Verification:**
-- Inventory table lists all 10 files with a classification: clean (skill relationships only) or mixed (contains subagent/persona content requiring removal).
-- Relocation destination is documented for every piece of mixed content identified.
-
----
-
-#### T27-14 — Remove mixed subagent content and create missing `companion-skills.md` files
-
-- **Task ID:** `T27-14`
-- **Workstream:** G (Companion Skill Documentation Separation)
-- **Dependencies:** T27-13
-- **Files:** Affected `companion-skills.md` files from T27-13; new files: `skills/go-qa/references/companion-skills.md`, `skills/rust-qa/references/companion-skills.md`, `skills/python-qa/references/companion-skills.md`, `skills/release-prepare/references/companion-skills.md`, `skills/release-publish/references/companion-skills.md`, `skills/git-workflows/references/companion-skills.md`, `skills/quick-commit/references/companion-skills.md` (create if applicable after per-skill inspection)
-- **Goal:** Remove subagent and agent-persona usage instructions from any `companion-skills.md` that contains them (relocating to applicable `subagent-guide.md`); create missing `companion-skills.md` files for the 7 skills that may need them, documenting only verified skill-relationship content.
-
-**Verification:**
-- Every `companion-skills.md` covers skill relationships only; no spawning instructions, persona openers, or delegation procedures remain.
-- Every newly created `companion-skills.md` documents only real companion-skill relationships verified from repository content — no invented relationships.
-- Removed subagent content is confirmed present in the applicable `subagent-guide.md`.
-
----
-
-### Workstream H — Repository-Wide Validation and Release Preparation
-
----
-
-#### T27-15 — Run static, link, and line-count validation
-
-- **Task ID:** `T27-15`
-- **Workstream:** H (Repository-Wide Validation and Release Preparation)
-- **Dependencies:** T27-08, T27-10, T27-12, T27-14
-- **Files:** Entire repository (Validate)
-- **Goal:** Execute static validation (no `.yaml` files in `agent_personas/`; `validate_agent.py` exits 0), link validation (all Markdown links to persona files resolve to `.md` targets), and line-count compliance (`wc -l skills/*/SKILL.md` — all ≤ 500).
-
-**Verification:**
-- `ls agent_personas/*.yaml` returns no matches.
-- `python3 scripts/validate_agent.py` exits 0 for every file in `agent_personas/`.
-- All Markdown links from `README.md`, `specs/`, and `skills/*/SKILL.md` to persona files resolve to `.md` targets.
-- `wc -l skills/*/SKILL.md` — all files ≤ 500 lines.
-
----
-
-#### T27-16 — Confirm migration completeness: no stale `.yaml` persona references remain
-
-- **Task ID:** `T27-16`
-- **Workstream:** H (Repository-Wide Validation and Release Preparation)
-- **Dependencies:** T27-15
-- **Files:** `README.md`, `specs/**` (active files), `docs/**`, `skills/*/SKILL.md` (Scan)
-- **Goal:** Run a comprehensive grep sweep across all active files to confirm zero stale `agent_personas/*.yaml` or `agents/*.yaml` references remain in any in-scope file. Confirm all internal links among `SKILL.md`, `companion-skills.md`, `subagent-guide.md`, and renamed persona files resolve correctly.
-
-**Verification:**
-- `grep -r "agent_personas.*\.yaml\|agents.*\.yaml" README.md docs/ specs/ skills/` returns no results for active (non-archived) files.
-- All internal links among `SKILL.md`, `companion-skills.md`, `subagent-guide.md`, and renamed persona files resolve correctly.
-- Historical decision records in `specs/decisions.md` are preserved (not modified by the sweep).
-
----
-
-#### T27-17 — Run `ci-lint.sh` and `ci-validate.sh` validation checks
-
-- **Task ID:** `T27-17`
-- **Workstream:** H (Repository-Wide Validation and Release Preparation)
-- **Dependencies:** T27-16
-- **Files:** Entire repository (Validate)
-- **Goal:** Execute the full CI validation suite locally to confirm the repository is in a releasable state before tagging `v1.21.0`.
-
-**Verification:**
-- `bash scripts/ci-lint.sh` completes with exit code 0.
-- `bash scripts/ci-validate.sh` completes with exit code 0.
-- `VERSION` file, `CHANGELOG.md`, and all release metadata consistently reference target `1.21.0`.
-
----
-
-#### T27-18 — Snapshot Phase 27 and release `v1.21.0`
-
-- **Task ID:** `T27-18`
-- **Workstream:** H (Repository-Wide Validation and Release Preparation)
-- **Dependencies:** T27-17
-- **Files:** `specs/`, `VERSION`, `CHANGELOG.md`, `README.md`
-- **Goal:** Snapshot Phase 27 specifications into `specs/phases/phase-27/`, ensure all exit criteria, validation gates, merge readiness checklists, and status fields in the snapshotted/rotated files are marked as Complete (`[x]` / `✅ Complete`), bump repo version to `1.21.0`, run script to sync skill versions, finalize changelog, update `README.md` to reflect the released version and current codebase stage, and push tag `v1.21.0`.
+- **Files:** All 17 `skills/*/SKILL.md` files
+- **Goal:** Insert `uses_subagents: true` or `uses_subagents: false` (native YAML boolean, not a quoted string) into the `metadata` block of every `SKILL.md`, immediately after `example_prompts`. Use the canonical value table from `specs/plan.md` Workstream 4.
 
 **Steps:**
-1. Snapshot Phase 27 files (`plan.md`, `tasks.md`, `validation.md`, optional `notes.md`) into `specs/phases/phase-27/`.
-2. Ensure that across the rotated and snapshotted Phase 27 files (`specs/phases/phase-27/plan.md`, `specs/phases/phase-27/validation.md`, and `specs/phases/phase-27/tasks.md`):
+1. Activate the `skill-creator` skill before modifying any `SKILL.md` (constitution §7.5 requirement).
+2. For each skill, locate the `metadata` block in the YAML frontmatter, find `example_prompts`, and insert `uses_subagents: <value>` on the line immediately following the last example prompt entry.
+3. Apply the 17 values as specified in `specs/plan.md` §WS-4 table.
+4. Confirm all 17 frontmatter blocks parse as valid YAML.
+
+**Expected values (from plan):**
+
+| Skill | `uses_subagents` |
+|---|---|
+| `git-workflows` | `false` |
+| `go-qa` | `true` |
+| `python-qa` | `true` |
+| `quick-commit` | `true` |
+| `release-prepare` | `true` |
+| `release-publish` | `true` |
+| `rust-qa` | `true` |
+| `sdd-docs` | `true` |
+| `sdd-plan-next-phase` | `true` |
+| `sdd-populate-tasks` | `true` |
+| `sdd-rotate-phase` | `true` |
+| `sdd-status` | `true` |
+| `sdd-validate` | `true` |
+| `task-commit` | `false` |
+| `task-implement` | `false` |
+| `task-merge` | `false` |
+| `task-verify` | `true` |
+
+**Verification:**
+- `grep -L "uses_subagents" skills/*/SKILL.md` returns no output (all 17 files contain the field).
+- `grep -n 'uses_subagents: "' skills/*/SKILL.md` returns no output (no quoted string values).
+- `python3 -c "import yaml, sys; [yaml.safe_load(open(f)) for f in sys.argv[1:]]" skills/*/SKILL.md` exits 0 (all frontmatter parses cleanly).
+
+---
+
+#### T28-06 — Update `validate-skill.sh` to enforce `uses_subagents` field and type
+
+- **Task ID:** `T28-06`
+- **Workstream:** 4 (`uses_subagents` Frontmatter Metadata)
+- **Dependencies:** T28-05
+- **Files:** `scripts/validate-skill.sh`, `.github/workflows/skill-lint.yml`
+- **Goal:** Update `scripts/validate-skill.sh` to enforce: (1) `uses_subagents` field is present; (2) value is a native YAML boolean (not a quoted string `"true"` / `"false"`); (3) if `uses_subagents: true`, a `spawn_subagent` block must exist in `references/subagent-guide.md`; (4) if `uses_subagents: false`, no `spawn_subagent` call appears in the `SKILL.md` body below the frontmatter fence (warn if found). Confirm `skill-lint.yml` picks up the updated script without additional changes.
+
+**Verification:**
+- `bash scripts/validate-skill.sh` exits 0 for all 17 skills after T28-05 is complete.
+- A skill with a missing `uses_subagents` field causes `validate-skill.sh` to exit non-zero.
+- A skill with `uses_subagents: "true"` (quoted) causes `validate-skill.sh` to exit non-zero.
+- A skill with `uses_subagents: false` that contains `spawn_subagent` in its body causes `validate-skill.sh` to emit a MISMATCH warning.
+- The consistency check loop from `specs/plan.md` WS-4 returns no output when run against the repository.
+
+---
+
+### Workstream 5 — Enforce Canonical Subagent Opener in CI
+
+---
+
+#### T28-07 — Resolve missing `release-preflight-*` personas (DEC-NEEDED-P28-01)
+
+- **Task ID:** `T28-07`
+- **Workstream:** 5 (Enforce Canonical Subagent Opener in CI)
+- **Dependencies:** None
+- **Files:** `agent_personas/release-preflight-clean-tree.md`, `agent_personas/release-preflight-tag-check.md`, `agent_personas/release-preflight-test-suite.md` (create), `specs/decisions.md`
+- **Goal:** Resolve DEC-NEEDED-P28-01: the three persona names (`release-preflight-clean-tree`, `release-preflight-tag-check`, `release-preflight-test-suite`) referenced in `skills/release-publish/references/subagent-guide.md` are absent from `agent_personas/`. Create the three missing `.md` persona files so the CI opener check can pass for that guide. Record the decision and chosen resolution in `specs/decisions.md`.
+
+**Steps:**
+1. Activate the `persona-creator` skill before authoring any agent persona (constitution §7.6 requirement).
+2. Inspect `skills/release-publish/references/subagent-guide.md` to understand the expected identity, tools, and behavior for each of the three missing personas.
+3. Create `agent_personas/release-preflight-clean-tree.md`, `agent_personas/release-preflight-tag-check.md`, and `agent_personas/release-preflight-test-suite.md` using `persona-creator` structured process.
+4. Run `python3 scripts/validate_agent.py` against all three new files and confirm exit 0.
+5. Record decision in `specs/decisions.md` as a new entry (DEC-P28-01).
+
+**Verification:**
+- `ls agent_personas/release-preflight-clean-tree.md agent_personas/release-preflight-tag-check.md agent_personas/release-preflight-test-suite.md` — all three files exist.
+- `python3 scripts/validate_agent.py` exits 0 for all three new persona files with no warnings.
+- `specs/decisions.md` contains a new entry for DEC-P28-01 documenting the resolution.
+
+---
+
+#### T28-08 — Repair non-compliant canonical openers in two `subagent-guide.md` files
+
+- **Task ID:** `T28-08`
+- **Workstream:** 5 (Enforce Canonical Subagent Opener in CI)
+- **Dependencies:** T28-07
+- **Files:** `skills/quick-commit/references/subagent-guide.md`, `skills/sdd-plan-next-phase/references/subagent-guide.md`
+- **Goal:** Fix the two `subagent-guide.md` files identified in `specs/plan.md` as using non-canonical openers so both comply with the bold-form pattern `**Act as the <persona> agent persona.**`.
+
+**Steps:**
+1. `skills/quick-commit/references/subagent-guide.md` — add `**Act as the quick-commit-agent agent persona.**` as the first non-blank line of the `spawn_subagent` description block (currently opens with plain prose).
+2. `skills/sdd-plan-next-phase/references/subagent-guide.md` — replace `"You are git-workflows-runner."` with `**Act as the git-workflows-runner agent persona.**`.
+3. Confirm no other guide files have non-canonical openers by scanning all 17 `subagent-guide.md` files (excluding the N/A stub).
+
+**Verification:**
+- `grep -n "You are " skills/quick-commit/references/subagent-guide.md skills/sdd-plan-next-phase/references/subagent-guide.md` returns no output.
+- Both files' first non-blank line of the description block matches `^\s*\*\*Act as the [a-z][a-z0-9-]+ agent persona\.\*\*\s*$`.
+- No other `subagent-guide.md` files are modified by this task.
+
+---
+
+#### T28-09 — Create `ci-validate-openers.sh` with fixtures and `--self-test` flag
+
+- **Task ID:** `T28-09`
+- **Workstream:** 5 (Enforce Canonical Subagent Opener in CI)
+- **Dependencies:** T28-08
+- **Files:** `scripts/ci-validate-openers.sh` (create), `scripts/tests/fixtures/opener-valid-bold.md` (create), `scripts/tests/fixtures/opener-valid-unbolded.md` (create), `scripts/tests/fixtures/opener-wrong-wording.md` (create), `scripts/tests/fixtures/opener-wrong-persona.md` (create), `scripts/tests/fixtures/opener-wrong-case.md` (create), `scripts/tests/fixtures/opener-not-applicable.md` (create), `scripts/validate-skill.sh` (update), `.github/workflows/skill-lint.yml` (update)
+- **Goal:** Create `scripts/ci-validate-openers.sh` that validates canonical opener compliance for all non-stub `subagent-guide.md` files, create the six test fixture files, add a `--self-test` flag, integrate the check into `skill-lint.yml`, and add a local equivalent check to `scripts/validate-skill.sh`.
+
+**Steps:**
+1. Create `scripts/ci-validate-openers.sh` with shebang `#!/usr/bin/env bash` and `set -euo pipefail`.
+2. Script logic:
+   - For each `skills/*/references/subagent-guide.md`:
+     - Skip files whose body contains only `Not applicable` (case-insensitive).
+     - For each `spawn_subagent` description block, find the first non-blank line.
+     - Verify it matches the bold form `^\s*\*\*Act as the [a-z][a-z0-9-]+ agent persona\.\*\*\s*$` or the unbolded form `^\s*Act as the [a-z][a-z0-9-]+ agent persona\.\s*$` (case-sensitive).
+     - Extract the persona name (capture group) and verify `agent_personas/<name>.md` exists.
+     - On failure: emit `FAIL: <path>: expected opener "Act as the <persona> agent persona." on first non-blank line of spawn_subagent description block, got: "<actual line>"`.
+   - Exit non-zero if any file fails; exactly one FAIL line per failing file.
+3. Add `--self-test` flag: runs script against the six fixture files and asserts expected pass/fail outcomes; exits 0 only if all assertions pass.
+4. Create six fixture files in `scripts/tests/fixtures/` as specified in `specs/plan.md` WS-5.
+5. Add opener-compliance step to `.github/workflows/skill-lint.yml` (run `--self-test` first, then main sweep).
+6. Add equivalent local check to `scripts/validate-skill.sh`.
+
+**Verification:**
+- `bash scripts/ci-validate-openers.sh --self-test` exits 0 (all fixture assertions pass).
+- `bash scripts/ci-validate-openers.sh` exits 0 against the full repository after T28-07 and T28-08 are complete.
+- `.github/workflows/skill-lint.yml` contains the opener-compliance step with `--self-test` run before the main sweep.
+- `bash scripts/validate-skill.sh` includes equivalent opener check and exits 0.
+
+---
+
+### Workstream 6 — Add Missing Skill READMEs
+
+---
+
+#### T28-10 — Create `README.md` for all 12 skills currently missing one
+
+- **Task ID:** `T28-10`
+- **Workstream:** 6 (Add Missing Skill READMEs)
+- **Dependencies:** None
+- **Files:** `skills/quick-commit/README.md`, `skills/release-prepare/README.md`, `skills/release-publish/README.md`, `skills/sdd-plan-next-phase/README.md`, `skills/sdd-populate-tasks/README.md`, `skills/sdd-rotate-phase/README.md`, `skills/sdd-status/README.md`, `skills/sdd-validate/README.md`, `skills/task-commit/README.md`, `skills/task-implement/README.md`, `skills/task-merge/README.md`, `skills/task-verify/README.md` (all create)
+- **Goal:** Create a `README.md` for each of the 12 skills currently missing one, using `skills/sdd-docs/README.md` as the structural benchmark. Each file must include: skill name (H1), what it does, how to invoke, example output, workflow/structure, companion skills (where applicable), subagent usage consistent with the skill's `uses_subagents` value, and a see-also link to `SKILL.md`.
+
+**Steps:**
+1. Read `skills/sdd-docs/README.md` to confirm the canonical section structure.
+2. For each of the 12 skills, read `skills/<name>/SKILL.md` to extract the description, invocation patterns, and companion relationships.
+3. Author each `README.md` with content grounded in the corresponding `SKILL.md`; do not invent behaviors.
+4. Ensure subagent usage section is consistent with the `uses_subagents` value set in T28-05.
+
+**Verification:**
+- `for d in skills/*/; do [ -f "${d}README.md" ] || echo "MISSING: $d"; done` returns no output.
+- Each new `README.md` contains all required sections (H1, what it does, how to invoke, example output, workflow/structure, companion skills, subagent usage, see-also).
+- Content is consistent with the corresponding `SKILL.md` and `uses_subagents` value.
+
+---
+
+### Workstream 7 — SDD Lifecycle Agent Personas in Mode `roleDefinition`
+
+---
+
+#### T28-11 — Add **SDD LIFECYCLE AGENT PERSONAS** section to `modes/sdd-workflower.yaml` `roleDefinition`
+
+- **Task ID:** `T28-11`
+- **Workstream:** 7 (SDD Lifecycle Agent Personas in Mode `roleDefinition`)
+- **Dependencies:** None
+- **Files:** `modes/sdd-workflower.yaml`
+- **Goal:** Add a **SDD LIFECYCLE AGENT PERSONAS:** bullet-list section to `roleDefinition` in `modes/sdd-workflower.yaml`, immediately after the **SDD LIFECYCLE SKILLS:** section. One entry per persona (10 total) with a one-line delegation-purpose summary. Format mirrors the existing skills section.
+
+**Steps:**
+1. Read `modes/sdd-workflower.yaml` to locate the **SDD LIFECYCLE SKILLS:** section and identify the insertion point.
+2. List all 10 persona names from `agent_personas/` (`ls agent_personas/*.md`).
+3. For each persona, derive a concise one-line delegation-purpose summary from the persona's `.md` file content.
+4. Insert the **SDD LIFECYCLE AGENT PERSONAS:** section with all 10 entries immediately after the skills section.
+5. Validate YAML parses cleanly: `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))"`.
+
+**Verification:**
+- `modes/sdd-workflower.yaml` `roleDefinition` contains a **SDD LIFECYCLE AGENT PERSONAS:** section with exactly 10 entries.
+- Persona count in added section equals `ls agent_personas/*.md | wc -l`.
+- No duplicate persona entries exist.
+- `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))"` exits 0.
+
+---
+
+### Workstream 8 — Document Canonical Subagent Opener in Mode `customInstructions`
+
+---
+
+#### T28-12 — Document mandatory subagent opener in `modes/sdd-workflower.yaml` `customInstructions`
+
+- **Task ID:** `T28-12`
+- **Workstream:** 8 (Document Canonical Subagent Opener in Mode `customInstructions`)
+- **Dependencies:** T28-11
+- **Files:** `modes/sdd-workflower.yaml`
+- **Goal:** Within the `SUBAGENT DELEGATION` section of `customInstructions` in `modes/sdd-workflower.yaml`, add an explicit **SUBAGENT OPENER — MANDATORY** note stating that every `spawn_subagent` description must begin with `Act as the <agent_persona_name> agent persona.`. The wording must align exactly with the CI rule in Workstream 5 and with every `subagent-guide.md`.
+
+**Steps:**
+1. Locate the `SUBAGENT DELEGATION` section in `modes/sdd-workflower.yaml` `customInstructions`.
+2. Insert a **SUBAGENT OPENER — MANDATORY** note with the exact required wording.
+3. Validate YAML parses cleanly after the edit.
+
+**Verification:**
+- `modes/sdd-workflower.yaml` `customInstructions` contains an explicit **SUBAGENT OPENER — MANDATORY** note in the `SUBAGENT DELEGATION` section.
+- The note wording is: `Act as the <agent_persona_name> agent persona.` (matching the CI rule exactly).
+- `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))"` exits 0.
+
+---
+
+### Workstream 9 — Redesign Installation and Version Selection
+
+---
+
+#### T28-13 — Redesign `install.sh` and `install.ps1` with dynamic discovery and new flags
+
+- **Task ID:** `T28-13`
+- **Workstream:** 9 (Redesign Installation and Version Selection)
+- **Dependencies:** None
+- **Files:** `install.sh`, `install.ps1`, `docs/INSTALL.md`
+- **Goal:** Rewrite `install.sh` and `install.ps1` to replace hard-coded `SKILL_DIRS` arrays with dynamic skill discovery, add a `install_mode()` function for YAML-aware mode merge into `~/.bob/settings/custom_modes.yaml`, and implement `--version`/`-Version`, `--help`/`-Help`, `--dry-run`/`-DryRun`, and `--clean`/`-Clean` flags. Implement all behaviors described in `specs/plan.md` WS-9 (trusted download handling, tag validation, backup/restore semantics, colorized output, stale-artifact cleanup).
+
+**Steps:**
+1. **Dynamic skill discovery:** Replace `SKILL_DIRS` array with `find skills/ -name "SKILL.md" -exec dirname {} \;` (Bash) / equivalent PowerShell glob filtered by `SKILL.md` presence.
+2. **Mode install function (`install_mode`):** Read `modes/sdd-workflower.yaml`; backup `~/.bob/settings/custom_modes.yaml` with timestamp; parse with `python3`; replace-or-append `sdd-workflower` slug; write to `.tmp`; validate with `yaml.safe_load`; `os.replace` to real path; restore backup on failure. Skip with WARN if `python3` absent and print manual-merge instructions.
+3. **Flags:** Implement `--version <tag>` (query GitHub Releases API, validate tag exists, download tarball to temp dir, copy to destinations), `--help` (print usage), `--dry-run` (print actions without executing), `--clean` (remove stale unordered rule filenames and warn about orphaned skill directories).
+4. **Colorized output:** INFO/SUCCESS/WARN/ERROR levels; disable when `NO_COLOR` is set or stdout is not a tty.
+5. **Tag validation:** On `--version <tag>`, HTTP 404 or empty release list → `ERROR: tag <tag> not found in GitHub releases`, exit non-zero, no destination files modified. Network failure → abort, destinations unchanged.
+6. **Trusted download:** Extract tarball to temp dir before any copy; never `curl … | sh`.
+7. Update `docs/INSTALL.md` with mode installation step, new flags, and stale-artifact upgrade note.
+
+**Verification:**
+- `bash install.sh --help` prints usage including all four new flags without error.
+- `bash install.sh --dry-run` prints all intended actions and exits 0 with no files modified.
+- `ls skills/*/SKILL.md | wc -l` matches the number of skills the installer discovers (dynamic discovery parity).
+- `install_mode()` function exists in `install.sh` and references `python3` for YAML merge.
+- `install.ps1` implements equivalent logic for all four flags.
+- `docs/INSTALL.md` documents mode installation step and all new flags.
+
+---
+
+#### T28-14 — Validate installer end-to-end across all documented scenarios
+
+- **Task ID:** `T28-14`
+- **Workstream:** 9 (Redesign Installation and Version Selection)
+- **Dependencies:** T28-13
+- **Files:** `install.sh`, `install.ps1`, `specs/validation.md` (update with results)
+- **Goal:** Validate `install.sh` (and, where feasible in the CI/local environment, `install.ps1`) against every scenario documented in `specs/plan.md` WS-9. Record pass/fail outcomes in `specs/validation.md`.
+
+**Scenarios to validate:**
+1. Fresh install (no prior destination directories).
+2. Reinstall same version (idempotent; no corruption).
+3. Upgrade (newer version replaces older installed files).
+4. Downgrade (older version replaces newer installed files).
+5. Invalid tag (`--version nonexistent-tag` → error, no destinations modified).
+6. Paths with spaces in `$HOME` / destination directory.
+7. Missing destination directories (auto-created).
+8. Existing unrelated custom modes (preserved after merge).
+9. Existing same-slug mode (replaced, not duplicated).
+10. Malformed `custom_modes.yaml` (backup restored; error message printed).
+11. Interrupted install simulation (`--dry-run` covers intent; note actual interrupt is manual).
+12. No-color / noninteractive (`NO_COLOR=1`; stdout not a tty).
+13. Dynamic skill discovery (all 17 skills installed; no extra directories copied).
+14. `--clean` flag removes unordered rule filenames from destination.
+
+**Verification:**
+- All 14 scenarios documented in `specs/validation.md` with pass/fail results.
+- `bash install.sh --dry-run` (scenario 12 noninteractive) exits 0.
+- `bash install.sh --version nonexistent-tag` exits non-zero and prints `ERROR: tag nonexistent-tag not found in GitHub releases`.
+- No destination files are modified by `--dry-run` or invalid-tag runs.
+
+### Workstream 11 — Refresh Codebase-Status Documentation
+
+---
+
+#### T28-15 — Refresh `docs/` and `README.md` to reflect post-Phase-28 state
+
+- **Task ID:** `T28-15`
+- **Workstream:** 11 (Refresh Codebase-Status Documentation)
+- **Dependencies:** T28-01, T28-05, T28-13
+- **Files:** `README.md`, `docs/ARCHITECTURE.md`, `docs/INSTALL.md`, `specs/constitution.md`, `specs/spec-index.md`
+- **Goal:** Update all five files to accurately reflect the post-Phase-28 repository state, as specified in `specs/plan.md` WS-11.
+
+**Changes per file:**
+
+| File | Required changes |
+|---|---|
+| `README.md` | Prefixed rule file names; `uses_subagents` mention; mode install step; version `1.22.0` |
+| `docs/ARCHITECTURE.md` | Rule files table → prefixed names + ordering; agent personas section updated; installer destinations (add mode) |
+| `docs/INSTALL.md` | Mode installation step; new flags (`--version`, `--help`, `--dry-run`, `--clean`); stale-artifact upgrade note |
+| `specs/constitution.md` | Rule naming convention subsection (from T28-03); `uses_subagents` as required frontmatter field |
+| `specs/spec-index.md` | Register any new specs artifacts from Phase 28 |
+
+**Verification:**
+- `README.md` mentions prefixed rule file names, `uses_subagents`, mode install step, and version `1.22.0`.
+- `docs/ARCHITECTURE.md` rule files table uses prefixed names with ordering description.
+- `docs/INSTALL.md` documents mode installation, all four new flags, and stale-artifact upgrade note.
+- `specs/constitution.md` includes `uses_subagents` as a required frontmatter field.
+- `specs/spec-index.md` registers all Phase 28 new artifacts.
+
+---
+
+### Workstream 12 — AGENT.md via `/init`
+
+---
+
+#### T28-16 — Generate all six scoped `AGENT.md` files via `/init`
+
+- **Task ID:** `T28-16`
+- **Workstream:** 12 (AGENT.md via `/init`)
+- **Dependencies:** None
+- **Files:** `AGENT.md` (create), `skills/AGENT.md` (create), `agent_personas/AGENT.md` (create), `rules/AGENT.md` (create), `specs/AGENT.md` (create), `scripts/AGENT.md` (create), `specs/constitution.md` (add governance rule)
+- **Goal:** Generate `AGENT.md` at six scopes using the `/init` skill. After generation, review each file against `specs/constitution.md` and record any contradictions as follow-up tasks. Add a governance rule to `specs/constitution.md` §9 requiring `AGENT.md` updates in the same PR as structural changes.
+
+**Scopes and purposes:**
+
+| Scope | Path | Purpose |
+|---|---|---|
+| Repository root | `./AGENT.md` | Repository identity, key files, entry points, conventions |
+| Skills | `./skills/AGENT.md` | `SKILL.md` schema, `validate-skill.sh` checks, reference layout |
+| Agent personas | `./agent_personas/AGENT.md` | `.md` extension convention, frontmatter requirements |
+| Rules | `./rules/AGENT.md` | Numeric prefix convention, load-order determination |
+| Specs | `./specs/AGENT.md` | Document types, rotation policy, frozen vs. active distinction |
+| Scripts | `./scripts/AGENT.md` | Shebang, `set -euo pipefail`, exit codes, `--dry-run` requirement |
+
+**Steps:**
+1. Invoke the `/init` skill (or equivalent generation procedure) for each of the six scopes.
+2. Review each generated file against `specs/constitution.md`; record any contradictions or content that duplicates constitution verbatim as follow-up tasks in `specs/decisions.md`.
+3. Confirm no `AGENT.md` file duplicates `specs/constitution.md` content verbatim.
+4. Add a governance rule to `specs/constitution.md` §9 requiring `AGENT.md` updates in the same PR as structural changes to their scoped directory.
+
+**Verification:**
+- All six `AGENT.md` files exist at their respective paths.
+- No `AGENT.md` file duplicates `specs/constitution.md` content verbatim.
+- `specs/constitution.md` §9 contains a governance rule requiring `AGENT.md` updates alongside structural changes.
+- Any contradictions between generated content and `specs/constitution.md` are recorded as follow-up tasks.
+
+---
+
+### Workstream 10 — Release Rotation for `1.22.0`
+
+*(Executed last — all other workstreams must be complete)*
+
+---
+
+#### T28-17 — Snapshot Phase 28 and release `v1.22.0`
+
+- **Task ID:** `T28-17`
+- **Workstream:** 10 (Release Rotation for `1.22.0`)
+- **Dependencies:** T28-06, T28-09, T28-10, T28-12, T28-14, T28-15, T28-16
+- **Files:** `specs/`, `VERSION`, `CHANGELOG.md`, `release-notes/RELEASE_NOTES.md`, `README.md`, `specs/plan.md`
+- **Goal:** Snapshot Phase 28 specifications into `specs/phases/phase-28/`, ensure all exit criteria, validation gates, merge readiness checklists, and status fields in the snapshotted/rotated files are marked as Complete (`[x]` / `✅ Complete`), bump repo version to `1.22.0`, run script to sync skill versions, finalize changelog and release notes, update `README.md` and `specs/plan.md`, and push tag `v1.22.0`.
+
+**Steps:**
+1. Confirm all Phase 28 exit criteria in `specs/plan.md` are satisfied (run `bash scripts/ci-lint.sh && bash scripts/ci-validate.sh && bash scripts/ci-validate-openers.sh`; all exit 0).
+2. Create `specs/phases/phase-28/` and snapshot `plan.md`, `tasks.md`, `validation.md` (and optional `notes.md`).
+3. Ensure that across all snapshotted Phase 28 files:
    - All phase exit criteria checkboxes are marked completed (`- [x]`).
    - All validation gates and gate checklist items are marked completed (`[x]`).
    - The merge readiness checklist is marked completed (`- [x]`).
    - Phase status headers and table entries are set to `✅ Complete`.
    - All task statuses in the task index and detailed task specifications are marked as completed (`[x]`).
-3. Update root `specs/plan.md` Phase 27 status to `✅ Complete`.
-4. Bump `VERSION` file to `1.21.0` and execute `scripts/sync-skill-versions.sh`.
-5. Finalize the `CHANGELOG.md` with release notes for `1.21.0`.
-6. Update `README.md` to display version `1.21.0` and reflect the released stable stage of the codebase.
-7. Tag the commit as `v1.21.0` and push to remote.
+4. Update root `specs/plan.md` Phase 28 status to `✅ Complete`.
+5. Bump `VERSION` file to `1.22.0` and execute `scripts/sync-skill-versions.sh`.
+6. Finalize `CHANGELOG.md` and `release-notes/RELEASE_NOTES.md` with Phase 28 entries.
+7. Update `README.md` to display version `1.22.0` and reflect the post-Phase-28 state.
+8. Tag the commit as `v1.22.0` and push to remote.
+9. Publish GitHub release for `v1.22.0`.
 
 **Verification:**
-- `specs/phases/phase-27/` exists containing `plan.md`, `tasks.md`, `validation.md`, and optionally `notes.md`.
-- In `specs/phases/phase-27/`:
-  - `grep -r -- "- \[ \]" specs/phases/phase-27/` returns no matches (all checkboxes are `[x]`).
-  - Validation gates, exit criteria, merge readiness checklist, and task items are all marked completed.
-  - Phase status is set to `✅ Complete`.
-- Root `specs/plan.md` has Phase 27 status marked as `✅ Complete`.
-- `README.md` is updated with version `1.21.0` and correctly reflects the current stage of the codebase.
-- Git tag `v1.21.0` is successfully published.
+- `specs/phases/phase-28/` exists containing `plan.md`, `tasks.md`, `validation.md`, and optionally `notes.md`.
+- `grep -r -- "- \[ \]" specs/phases/phase-28/` returns no matches (all checkboxes are `[x]`).
+- Root `specs/plan.md` has Phase 28 status marked as `✅ Complete`.
+- `cat VERSION` outputs `1.22.0`.
+- `README.md` displays version `1.22.0`.
+- Git tag `v1.22.0` is successfully published and GitHub release is visible.
 
 ---
 
-> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 27**
+> ⚠️ **Mandatory skill consultation rules — applies to ALL phases including Phase 28**
 >
 > These rules are codified in [`constitution.md §7.5`](constitution.md) and
 > [`§7.6`](constitution.md) and enforced at PR review time (§6.2 checklist):
