@@ -12,6 +12,7 @@
 #   7. metadata.uses_subagents is a native YAML boolean (not a quoted string)
 #   8. If uses_subagents: true, references/subagent-guide.md must exist
 #   9. If uses_subagents: false, warn if spawn_subagent appears in the SKILL.md body
+#  10. If references/subagent-guide.md exists, validate canonical opener in every description block
 #
 # Usage:
 #   ./scripts/validate-skill.sh <skill-directory>
@@ -205,6 +206,71 @@ if [ "${USES_SUBAGENTS}" = "false" ]; then
     BODY=$(awk 'BEGIN{n=0} /^---$/{n++; if(n==2){found=1; next}} found{print}' "${SKILL_MD}")
     if echo "${BODY}" | grep -q "spawn_subagent"; then
         warn "uses_subagents: false but spawn_subagent found in body (mismatch)"
+    fi
+fi
+
+# ─── Check 10: opener compliance in subagent-guide.md ────────────────────────
+SUBAGENT_GUIDE="${SKILL_DIR}/references/subagent-guide.md"
+if [ -f "${SUBAGENT_GUIDE}" ]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    PERSONAS_DIR="$(cd "${SCRIPT_DIR}/../agent_personas" && pwd)"
+    OPENER_RESULT=""
+    set +e
+    OPENER_RESULT=$(python3 - "${SUBAGENT_GUIDE}" "${PERSONAS_DIR}" <<'OPENER_PYEOF'
+import re, sys, os
+
+filepath     = sys.argv[1]
+personas_dir = sys.argv[2]
+
+content = open(filepath, encoding='utf-8').read()
+
+if re.search(r'^\s*not applicable\s*$', content, re.IGNORECASE | re.MULTILINE):
+    sys.exit(0)
+
+patterns = [
+    r'description:\s*`\s*\n(.*?)(?:`)',
+    r'description\s*=\s*"""\s*\n(.*?)(?:""")',
+]
+
+blocks = []
+for pat in patterns:
+    blocks.extend(re.findall(pat, content, re.DOTALL))
+
+if not blocks:
+    sys.exit(0)
+
+persona_re_bold   = re.compile(r'^\s*\*\*Act as the ([a-z][a-z0-9-]+) agent persona\.\*\*\s*$')
+persona_re_unbold = re.compile(r'^\s*Act as the ([a-z][a-z0-9-]+) agent persona\.\s*$')
+
+fail_lines = []
+for block in blocks:
+    lines = [l for l in block.split('\n') if l.strip()]
+    if not lines:
+        continue
+    first = lines[0]
+    m = persona_re_bold.match(first) or persona_re_unbold.match(first)
+    if not m:
+        fail_lines.append(
+            f'expected opener "Act as the <persona> agent persona." on first '
+            f'non-blank line of spawn_subagent description block, got: "{first.strip()}"'
+        )
+        continue
+    persona = m.group(1)
+    if not os.path.isfile(os.path.join(personas_dir, f'{persona}.md')):
+        fail_lines.append(
+            f'opener references persona "{persona}" but agent_personas/{persona}.md does not exist'
+        )
+
+for line in fail_lines:
+    print(line)
+
+sys.exit(1 if fail_lines else 0)
+OPENER_PYEOF
+)
+    OPENER_EXIT=$?
+    set -e
+    if [ "${OPENER_EXIT}" -ne 0 ]; then
+        fail "subagent-guide.md opener check: ${OPENER_RESULT}"
     fi
 fi
 
