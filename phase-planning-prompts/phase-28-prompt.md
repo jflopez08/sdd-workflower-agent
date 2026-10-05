@@ -1,929 +1,404 @@
-#### Objective
-
-Plan **Phase 28**, targeting Git tag **1.22.0**, by updating only:
-- `@specs/plan.md`
-- Any other files within `@specs/` that must be updated to remain consistent with the plan
-
-This request is for **planning only**. Do not implement any of the changes described below.
-
-## Roadmap Planning Rules
-
-Organize the Phase 28 plan by coherent workstreams. Within each workstream, define prefixed goals such as **A1**, **A2**, **B1**, and **B2**. Do not organize the plan as a flat list of the goals supplied in this prompt.
-
-The plan must be dependency ordered, independently verifiable, and explicit about future implementation targets, validation evidence, migration concerns, rollback considerations, and release readiness. References to files outside `@specs/` describe future implementation work only.
-
-## Phase Context
-
-### Current State
-
-Before defining the Phase 28 implementation plan, inspect and document the repository state relevant to this phase, including:
-- The current Git tag, version, release, and phase references
-- `README.md`
-- All applicable files under `@specs/`
-- All applicable files under `@docs/`
-- Every file under `@rules/`, including the current load order and all references to rule filenames
-- Every skill directory and `SKILL.md` under `@skills/`
-- Every existing skill `README.md`, plus each skill directory that is missing one
-- `@skills/sdd-docs/README.md` as the reference implementation for new skill quick-reference files
-- Every file under `@agent_personas/`
-- `@modes/sdd-workflower.yaml`, including `roleDefinition` and the `STRUCTURED SDD WORKFLOWS` portion of `customInstructions`
-- `@external-references/custom_modes.yaml`, read completely and treated as a read-only structural reference
-- `install.sh` and `install.ps1`, including existing flags, help output, version selection, download behavior, destination handling, update behavior, color handling, error handling, and YAML-editing behavior
-- Tests, fixtures, schemas, scripts, CI workflows, examples, templates, release metadata, and documentation that cover or refer to installation, upgrades, downgrades, modes, rules, skills, or agent personas
-- Prior phases on which Phase 28 depends, especially changes introduced for the rules directory, mode structure, personas, skills, documentation, and release `1.21.x`
-
-Verify rather than assume:
-- The complete ordered inventory of rule files
-- The actual rule-loading mechanism and whether ordering is lexical, explicit, or schema-controlled
-- Whether rule filenames are referenced by exact path anywhere in the repository
-- Whether examples, tests, or documentation assume unnumbered rule filenames
-- The exact list of skills and which lack `README.md`
-- The exact `Companion Skills` subsection structure in each `SKILL.md`, including variations in heading level, table columns, plain text, links, aliases, malformed links, and absent sections
-- Whether any companion-skill links appear outside the intended subsection and should remain unchanged
-- The exact inventory, names, filenames, roles, and expected invocation names of agent personas
-- The current structure used for `SDD LIFECYCLE SKILLS` in the mode file and the analogous structure appropriate for `SDD LIFECYCLE AGENT PERSONAS`
-- Every instruction related to spawning subagents and whether the required opener is already present or conflicts with another convention
-- The precise top-level structure of `@modes/sdd-workflower.yaml` and each mode entry in `@external-references/custom_modes.yaml`
-- Whether `custom_modes.yaml` can contain multiple modes and how mode identity is determined, especially by slug
-- Whether the target environments reliably provide a YAML-aware runtime or parser
-- Current installation destinations and whether the scripts preserve, overwrite, merge, append, or delete existing user content
-- The repository and release URL conventions required to install the latest version or a particular Git tag
-- The behavior expected when a requested tag does not exist, assets are missing, installation is interrupted, or an installed version is newer or older
-- The current status of the codebase and where that status is documented
+# Planning Prompt: Phase 28 for Git Tag `1.22.0`
 
-Record assumptions, uncertainties, conflicts, and repository-state discrepancies in the plan. Do not convert assumptions into implementation requirements without evidence or an explicit decision task.
+You are working in the SDD Workflower repository. Plan **Phase 28**, targeting git tag release **`1.22.0`**.
 
-## Planned Phase
+## Mission
 
-### Phase 28 — Ordered Packaging, Persona-Aware Workflows, and Versioned Installation
+Create a complete, implementation-ready Phase 28 planning package under `@specs/phases/phase-28` that covers every workstream below, reflects the repository's actual current state, preserves established project conventions, and defines verifiable completion gates for release `1.22.0`.
 
-#### Release Target
+This is a **planning task**, not an implementation task. Inspect the repository before proposing changes. Do not invent files, schemas, skills, personas, CI jobs, validation behavior, installer behavior, or conventions that are not present. Where the requested behavior requires a design decision, record the decision, alternatives, risks, dependencies, rollback implications, and acceptance criteria in the phase plan.
 
-- Git tag: `1.22.0`
-- The plan must distinguish the repository's verified current version from the future `1.22.0` release state.
-- Do not create the tag or present `1.22.0` as released during planning.
+## Required preparation
 
-#### Objectives
+1. Read the repository-level contributor and agent guidance, including any existing `AGENT.md` files.
+2. Use the **`/init` skill** to create any required `AGENT.md` files before finalizing the phase plan. Do not hand-author substitutes when `/init` is applicable.
+3. Inspect at minimum:
+   - `@rules`
+   - `@specs`, especially existing phase structure and Phase 27
+   - `@docs`
+   - `@skills`, including all `SKILL.md`, `README.md`, and `subagent-guide.md` files
+   - `@skills/sdd-docs/README.md`
+   - `@agent_personas`
+   - `@modes/sdd-workflower.yaml`
+   - `@scripts/validate-skill.sh`
+   - CI workflow/configuration files
+   - `@install.sh` and `@install.ps1`
+   - `@external-references/custom_modes.yaml`
+   - `@CHANGELOG.md`
+   - `@release-notes/RELEASE_NOTES.md`
+   - `@VERSION`
+   - `@README.md`
+   - `@specs/phases/phase-27/notes.md`
+4. Identify existing validation commands, release rotation procedures, installer conventions, supported shell/PowerShell environments, and documentation patterns.
+5. Build an inventory before planning:
+   - Current ordered/unordered rule files
+   - Skills and their companion-skill table formats
+   - Skills that spawn subagents
+   - Skills missing `README.md`
+   - All `subagent-guide.md` files and their openers
+   - All agent personas
+   - Current CI checks
+   - Current installer flags, behaviors, and output conventions
+   - Existing mode slugs and the structure of `custom_modes.yaml`
 
-Plan a cohesive release that:
-- Makes rule load order explicit through numbered filenames
-- Documents the rule naming and ordering convention in specifications and user documentation
-- Normalizes companion-skill references to plain skill names in every applicable `SKILL.md`
-- Gives every skill a concise, consistent `README.md`
-- Documents lifecycle agent personas and a mandatory subagent opener in the SDD Workflower mode
-- Installs skills, agent personas, rules, and the SDD Workflower mode into Bob's supported user paths on Linux, macOS, and Windows
-- Supports latest, upgrade, downgrade, and explicit Git-tag installation flows
-- Safely merges or replaces the SDD Workflower mode entry in `custom_modes.yaml` without corrupting YAML or duplicating the mode slug
-- Provides polished, detailed, colorized script output with non-color fallbacks
-- Updates repository status documentation and prepares release `1.22.0` without performing release operations during planning
+## Required Phase 28 workstreams
 
-#### Deliverables
+### 1. Ordered rule-file naming
 
-The Phase 28 plan must cover these future implementation deliverables:
-- Number-prefixed rule filenames and updated references
-- Rule-order convention documented in `@specs/` and `@docs/`
-- Plain-name companion-skill references in applicable `SKILL.md` files
-- A `README.md` in every skill directory that currently lacks one
-- A new `SDD LIFECYCLE AGENT PERSONAS` section in `roleDefinition`
-- Updated structured workflow instructions requiring the exact subagent opener
-- Cross-platform installers for all four artifact types
-- Safe YAML-aware installation or replacement of the `sdd-workflower` mode
-- Latest and explicit-tag install, upgrade, and downgrade procedures
-- Help menus, validation, error reporting, colorized UX, and noninteractive behavior where appropriate
-- Installation tests and release validation evidence
-- Updated `README.md`, `@docs/`, applicable `@specs/`, and release metadata
-- Git tag `1.22.0`, created only after implementation, validation, and release readiness are complete
+Plan the rename of every rule file in `@rules` so each filename starts with a zero-padded numeric load-order prefix:
 
-### Workstream A — Repository Discovery and Release Baseline
+- `01-...`
+- `02-...`
+- `03-...`
+- and so on
 
-#### Purpose
+For example, `critical.md` may become `01-critical.md` when it is the first rule loaded.
 
-Establish the authoritative repository state and decisions needed by all other workstreams before filenames, content, installers, or release references change.
+The plan must:
 
-#### Goals
+- Determine the intended canonical load order from repository evidence.
+- Provide an explicit old-to-new rename map.
+- Identify and update every reference to renamed rule files.
+- Preserve stable ordering and avoid collisions.
+- Define validation for gaps, duplicates, malformed prefixes, and stale references.
+- Consider backward compatibility and upgrade/downgrade behavior for previously installed rule names.
 
-- **A1 — Inventory Phase 28 surfaces and references.** Identify exact files, schemas, conventions, generated content, and cross-references that may be affected.
-- **A2 — Establish authoritative artifact identities and version semantics.** Define how rules, skills, personas, and the mode are identified across source, packaged release, and installed state.
-- **A3 — Define release-state wording.** Separate current status, Phase 28 in-progress status, release-candidate status, and released `1.22.0` wording.
+### 2. Document the rule naming convention
 
-For each goal, identify purpose, dependencies, expected implementation scope, affected files, validation requirements, risks, and unresolved decisions.
+Plan updates to the appropriate files in `@specs` and `@docs` to document:
 
-#### Scope
+- The zero-padded numeric prefix convention.
+- How order is determined.
+- How new rule files are inserted or appended.
+- Whether renumbering is allowed and what compatibility impact it has.
+- How validation enforces the convention.
 
-Include repository inspection, reference searches, schema discovery, current-version discovery, prior-phase dependency review, and classification of future changes. Exclude implementation, file renames, installer execution against user homes, remote operations, and tag creation.
+### 3. Normalize Companion Skills references
 
-#### Dependencies
+For every `@skills/**/SKILL.md`, plan updates to the **Companion Skills** subsection so each companion skill is referenced using only its plain skill name, with no link to another `SKILL.md`.
 
-This workstream has no Phase 28 implementation dependency and must precede workstreams that rely on exact inventories or schemas.
+The table cell must contain the plain name, for example:
 
-#### Ordered Tasks
+```text
+skill_name
+```
 
-Plan tasks to:
-1. Inspect the complete repository tree and relevant file contents.
-2. Search for rule filenames, skill names, persona names, mode slugs, install destinations, versions, and release status.
-3. Classify authoritative sources, generated artifacts, external references, and historical examples.
-4. Record decisions required before renaming, installation merging, or release updates.
-5. Produce a traceability matrix from each user goal to future implementation and validation targets.
+It must not contain a Markdown link, repository path, or inline-code formatting unless the repository's actual schema proves that another interpretation is required. Inventory all affected files and define a check that prevents regression.
 
-For every task, identify prerequisites, blockers, parallel opportunities, outputs, and completion criteria.
+### 4. Add `uses_subagents` metadata
 
-#### Expected Deliverables
+Plan a frontmatter metadata flag named `uses_subagents` for every `SKILL.md` so skills that spawn subagents can be identified programmatically.
 
-- Repository-state inventory
-- Reference and impact matrix
-- Version/status baseline
-- Decision register
-- Phase 28 traceability map
+The plan must define:
 
-#### Acceptance Criteria
+- The exact type and allowed values, preferably a YAML boolean unless existing frontmatter conventions require otherwise.
+- Whether the field is mandatory for every skill.
+- How true/false is determined from repository evidence.
+- The complete inventory of skills expected to use `true` and `false`.
+- Updates to `@scripts/validate-skill.sh` if required.
+- Validation for missing, duplicate, malformed, quoted, or inconsistent values.
+- A consistency check between `uses_subagents: true`, subagent documentation, and actual skill instructions.
 
-- Every impacted artifact type has an authoritative inventory.
-- Exact current versions and release-status locations are documented.
-- Generated and read-only files are distinguished from editable sources.
-- No implementation change is performed.
+### 5. Enforce the canonical subagent opener in CI
 
-#### Validation Steps
+Plan a CI check for every `subagent-guide.md` that enforces an opener matching the canonical form:
 
-Include repository-wide searches, path existence checks, duplicate-name checks, schema discovery, current-version comparison, and a second-pass consistency review.
+```text
+Act as the <agent_persona_name> agent persona
+```
 
-#### Documentation Updates
+The plan must specify:
 
-Plan future updates only where discovery shows that repository structure, status, version semantics, or installation behavior must be explained.
+- The exact regex or parser behavior.
+- Whether leading headings, whitespace, punctuation, or Markdown formatting are allowed.
+- Case-sensitivity.
+- How the persona name is validated against `@agent_personas`.
+- Actionable failure output including the failing path and expected opener.
+- Local validation parity with CI.
+- Positive and negative test fixtures or equivalent tests.
 
-#### Risks and Migration Considerations
+Do not leave the requirement as only a broad regex such as `Act as the.*agent persona`; define behavior precisely enough to avoid false positives.
 
-Address incomplete inventories, hidden references, generated files, stale historical examples, ambiguous version sources, and implementation based on assumptions.
+### 6. Add missing skill READMEs
 
-#### Expected Affected Files or File Groups
+Audit all directories directly under `@skills` and identify those missing `README.md`. Plan creation of one quick-reference README for each missing file, using `@skills/sdd-docs/README.md` as the structural and quality example.
 
-- Inspect: entire repository, with focused review of `README.md`, `@specs/`, `@docs/`, `@rules/`, `@skills/`, `@agent_personas/`, `@modes/`, `@external-references/`, installers, tests, schemas, scripts, workflows, and release metadata
-- Update during planning: `@specs/plan.md` and only other necessary files inside `@specs/`
-- Do not modify: implementation files and external references
+For each README, require at minimum:
 
-### Workstream B — Ordered Rule Filenames and Reference Migration
+- Skill purpose.
+- When to use it.
+- Inputs or prerequisites.
+- Typical workflow.
+- Outputs/artifacts.
+- Companion skills, where applicable.
+- Subagent usage, consistent with `uses_subagents`.
+- A concise example.
+- Links to relevant local documentation without duplicating `SKILL.md` unnecessarily.
 
-#### Purpose
+Include a complete affected-skill inventory and a validation method for README coverage.
 
-Make rule-loading order explicit and maintainable without losing rule content, breaking references, or changing behavior unintentionally.
+### 7. Add SDD lifecycle agent personas to the mode definition
 
-#### Goals
+Within `roleDefinition` in `@modes/sdd-workflower.yaml`, plan a new **SDD LIFECYCLE AGENT PERSONAS** section that documents the personas in `@agent_personas`, modeled on the existing **SDD LIFECYCLE SKILLS** section.
 
-- **B1 — Determine authoritative rule order.** Derive the current intended load order from mode configuration, prior specifications, documentation, tests, or other concrete evidence.
-- **B2 — Define the numbered naming map.** Plan names in the form `<number>-<name-of-rule-file>.md`, using zero-padding sufficient for stable lexical ordering, for example `01-critical.md`.
-- **B3 — Plan atomic rename and reference migration.** Update every exact-path reference, loader, test, example, specification, and document that depends on old names.
-- **B4 — Document and validate the convention.** Add actionable maintenance guidance to appropriate `@specs/` and `@docs/` files.
+The plan must:
 
-The plan must not invent an order from alphabetical filenames when repository evidence indicates another order. If no authoritative order exists, require an explicit decision before implementation.
+- Inventory all personas.
+- Define how each persona is named and summarized.
+- Preserve valid YAML scalar structure and indentation.
+- Prevent drift between the persona directory and mode documentation.
+- Define tests or validation for completeness and uniqueness.
 
-#### Scope
+### 8. Document the required subagent-spawn opener
 
-Include all files directly under `@rules/`, loaders, paths, links, tests, docs, specs, examples, installers, package manifests, and mode references. Exclude semantic rewrites of rule content unless required solely to repair a renamed self-reference.
+Within **STRUCTURED SDD WORKFLOWS** in `customInstructions` of `@modes/sdd-workflower.yaml`, plan explicit documentation that all subagents must be spawned with:
 
-#### Dependencies
+```text
+Act as the <agent_persona_name> agent persona
+```
 
-Depends on A1 and A2. The naming map must be finalized before installer packaging and documentation cleanup.
+Ensure this wording aligns exactly with the CI rule in Workstream 5 and with every `subagent-guide.md`.
 
-#### Ordered Tasks
+### 9. Redesign installation and version selection
 
-Plan discovery, order decision, rename map, collision checks, atomic future renames, reference updates, validation, and cleanup. Require old-name searches after migration and a rollback map from new names to old names.
+Plan coordinated updates to `@install.sh` and `@install.ps1`.
 
-#### Expected Deliverables
+#### Installation destinations
 
-- Ordered rule inventory
-- Old-to-new rename map
-- Updated rule references
-- Documented filename and load-order convention
-- Rename validation and rollback evidence
+The scripts must install:
 
-#### Acceptance Criteria
+- Every directory inside `@skills` to:
+  - Linux/macOS: `~/.bob/skills`
+  - Windows: `$HOME\.bob\skills`
+- Every file inside `@agent_personas` to:
+  - Linux/macOS: `~/.bob/agents`
+  - Windows: `$HOME\.bob\agents`
+- Every file inside `@rules` to:
+  - Linux/macOS: `~/.bob/rules-sdd-workflower`
+  - Windows: `$HOME\.bob\rules-sdd-workflower`
 
-- Every rule filename starts with its unique sequence number and a hyphen.
-- Sequence numbers preserve the intended load order.
-- No two files share a sequence number.
-- All active references resolve to the new names.
-- Rule content and effective order remain unchanged except where the phase explicitly intends otherwise.
-- Appropriate specs and docs explain how numbering controls order and how to add a future rule.
+The implementation must be agnostic to the number and names of skills, persona files, and rule files present.
 
-#### Validation Steps
+#### Mode installation
 
-Include lexical-order checks, duplicate-prefix checks, loader tests, missing-target searches, old-name searches, Markdown link checks, mode parsing, installation tests, and behavior/regression comparisons.
+All modes live in:
 
-#### Documentation Updates
+- Linux/macOS: `~/.bob/settings/custom_modes.yaml`
+- Windows: `$HOME\.bob\settings\custom_modes.yaml`
 
-Evaluate `@specs/constitution.md`, `@specs/plan.md`, architecture and rule documentation under `@docs/`, contributor guidance, installer documentation, and examples. Avoid duplicate normative requirements when an authoritative rule already exists.
+Inspect `@external-references/custom_modes.yaml` and the actual structure of `@modes/sdd-workflower.yaml`. Plan a safe, idempotent YAML-aware procedure that adds or updates the mode by slug without:
 
-#### Risks and Migration Considerations
+- Producing invalid YAML.
+- Duplicating the mode.
+- Overwriting unrelated modes.
+- Losing comments or user content where preservation is feasible.
+- Leaving a partially written file after failure.
 
-Address broken links, incorrect inferred order, non-zero-padded names, scripts that hard-code filenames, concurrent old/new names, case sensitivity, installed stale rule files, rollback, and downstream consumers pinned to old paths.
+Require backup, temporary-file, atomic-write, parse-validation, duplicate-slug detection, and rollback behavior. Do not plan fragile text concatenation unless repository evidence and validation prove it safe.
 
-#### Expected Affected Files or File Groups
+#### Version install, upgrade, and downgrade
 
-- Rename: files under `@rules/`
-- Update: references across mode, installers, specs, docs, tests, examples, scripts, templates, and release metadata
-- Validate only: generated or historical artifacts unless their source requires an update
+For skills, personas, rules, and modes, design a consistent procedure that supports installation of a specific git tag release. Requirements:
 
-### Workstream C — Skill Companion Reference Normalization
+- Default to the latest release.
+- Support explicit tag `1.22.0` and other valid release tags.
+- Add documented flags and a help menu if absent.
+- Define tag discovery, download/source selection, validation, and failure behavior.
+- Avoid executing untrusted remote content directly.
+- Verify that all artifacts come from the same selected tag.
+- Define upgrade and downgrade semantics.
+- Address stale artifacts that existed in one version but not another.
+- Back up replaced content and define restoration behavior.
+- Preserve unrelated user-created content.
+- Define offline/local-clone behavior if supported by current scripts; otherwise document its absence.
+- Keep Bash and PowerShell behavior equivalent.
 
-#### Purpose
+#### Installer UX
 
-Make each `Companion Skills` table easy to scan and resilient to directory changes by using plain skill names rather than links to companion `SKILL.md` files.
+Plan detailed, well-colorized, accessible output for both scripts:
 
-#### Goals
+- Consistent status levels such as info, success, warning, and error.
+- Color only when the terminal supports it, with a no-color path.
+- Selected version and resolved destinations.
+- Per-artifact summaries.
+- Clear dry-run or preview behavior if introduced.
+- Useful error messages and nonzero exit codes.
+- Final summary and next steps.
 
-- **C1 — Inventory every Companion Skills subsection.** Capture heading and table variations, links, plain names, aliases, and malformed entries.
-- **C2 — Normalize only the intended table cells.** Convert ``[`<skill_name>`](../<skill_name>/SKILL.md)`` and equivalent valid companion links to `<skill_name>` while preserving the surrounding table structure and meaning.
-- **C3 — Validate skill identities and references.** Ensure every retained companion name maps to an actual skill or is dispositioned as an existing defect.
+#### Installer tests
 
-#### Scope
+Include tests or validation scenarios for:
 
-Include the `Companion Skills` subsection of every `@skills/*/SKILL.md`. Exclude unrelated links elsewhere in a skill, source citations, examples, and links whose removal would change their purpose.
+- Fresh install.
+- Reinstall of the same version.
+- Upgrade.
+- Downgrade.
+- Latest-version resolution.
+- Invalid/nonexistent tag.
+- Paths containing spaces.
+- Missing destination directories.
+- Existing unrelated custom modes.
+- Existing same-slug mode.
+- Malformed `custom_modes.yaml`.
+- Interrupted or failed installation.
+- No-color/noninteractive environment.
+- Dynamic addition/removal of skills, personas, and rules.
+- Linux/macOS and Windows parity.
 
-#### Dependencies
+### 10. Complete release rotation and phase closure
 
-Depends on A1 and the verified skill inventory. Can proceed in parallel with Workstream B after discovery.
+At the end of the plan, include release rotation for `1.22.0` and require appropriate updates to:
 
-#### Ordered Tasks
+- `@CHANGELOG.md`
+- `@release-notes/RELEASE_NOTES.md`
+- `@VERSION`
 
-Plan exact subsection detection, table parsing or conservative edits, link-to-name conversion, diff review, missing-skill checks, Markdown validation, and regression checks.
+Also require:
 
-#### Expected Deliverables
+- All gates in `plan.md`, `tasks.md`, and `validation.md` to be marked only after evidence exists.
+- Status in each phase file to be set to `Completed` only when all required gates pass.
+- Creation of `@specs/phases/phase-28/notes.md`, modeled on `@specs/phases/phase-27/notes.md`, with reflections, decisions, deviations, lessons learned, residual risks, and follow-up items.
+- Verification that the tag, version files, changelog, release notes, and installer default/latest behavior agree.
 
-- Companion Skills inventory
-- Normalized tables using plain skill names
-- Validation report for names, links removed, and exceptions
+### 11. Refresh codebase-status documentation
 
-#### Acceptance Criteria
+Plan updates to relevant files in `@docs` and to `@README.md` so they accurately reflect the post-Phase-28 codebase, including:
 
-- Every applicable companion-skill table uses plain names only.
-- No companion cell links to `../<skill_name>/SKILL.md`.
-- No unrelated links are removed.
-- Table formatting remains valid.
-- Companion names match the authoritative skill inventory or have an explicit disposition.
+- Ordered rules.
+- Skill README coverage.
+- Companion-skill reference convention.
+- `uses_subagents` metadata.
+- Canonical subagent opener and CI enforcement.
+- Agent persona documentation.
+- Installer destinations and version-selection behavior.
+- Release version `1.22.0`.
 
-#### Validation Steps
+Identify exact candidate files after repository inspection rather than using a blanket “update docs” task.
 
-Use scoped searches for `Companion Skills`, link-pattern searches, Markdown table validation, skill-directory comparison, and before/after semantic review.
+### 12. Generate AGENT.md files via `/init`
 
-#### Documentation Updates
+Use the `/init` skill to create the required `AGENT.md` files. The plan must identify:
 
-Evaluate skill-authoring guidance and applicable specification rules so future companion tables use plain names consistently.
+- Which repository scopes need an `AGENT.md`.
+- Why each scope needs one.
+- How generated guidance interacts with parent guidance.
+- How the generated files will be validated and kept current.
 
-#### Risks and Migration Considerations
+Do not duplicate or overwrite existing instructions without comparison and an explicit migration decision.
 
-Address inconsistent headings, aliases, nonstandard relative links, false-positive edits outside the subsection, missing skills, and formatting regressions.
+## Required planning artifacts
 
-#### Expected Affected Files or File Groups
+Create or update the Phase 28 package using the repository's established phase template. At minimum, produce:
 
-- Update: applicable `@skills/*/SKILL.md`
-- Possibly update: skill-authoring docs/specs when an authoritative convention is absent or incomplete
+```text
+@specs/phases/phase-28/
+  plan.md
+  tasks.md
+  validation.md
+  notes.md
+```
 
-### Workstream D — Skill README Coverage and Quick Reference Standard
+If the repository template includes additional files, include them as required.
 
-#### Purpose
+### `plan.md`
 
-Ensure every skill supplies a concise quick-reference entry point consistent with the established `@skills/sdd-docs/README.md` pattern.
+Include:
 
-#### Goals
+- Phase metadata: Phase 28, target `1.22.0`, initial status, owners/placeholders according to repository convention.
+- Current-state findings and inventory.
+- Scope and non-goals.
+- Workstream-by-workstream design.
+- Dependencies and sequencing.
+- File impact map.
+- Compatibility and migration strategy.
+- Installer architecture for Bash and PowerShell.
+- YAML mode update strategy.
+- CI and validation design.
+- Risks, mitigations, rollback strategy, and open questions.
+- Entry and exit gates.
+- Release rotation and phase closure steps.
 
-- **D1 — Audit README coverage.** Identify every skill directory missing `README.md` and any present README that is generated, intentionally absent, or governed by another convention.
-- **D2 — Extract the reference structure.** Analyze `@skills/sdd-docs/README.md` for required and optional sections without blindly cloning skill-specific content.
-- **D3 — Plan skill-specific README creation.** Derive each README from its own `SKILL.md` and supporting resources, without inventing unsupported capabilities.
-- **D4 — Validate complete coverage and consistency.** Ensure every skill has an accurate, useful quick reference.
+### `tasks.md`
 
-#### Scope
+Create atomic, ordered, implementation-ready tasks with stable IDs. For each task include:
 
-Create future `README.md` files only for skill directories proven to lack them. Do not rewrite existing READMEs unless required for repository-wide consistency and explicitly justified in the plan.
+- Workstream mapping.
+- Exact files or discovery glob.
+- Prerequisites/dependencies.
+- Implementation action.
+- Acceptance criteria.
+- Validation command or evidence.
+- Documentation impact.
+- Rollback notes where relevant.
 
-#### Dependencies
+Tasks must cover discovery, implementation, tests, docs, release rotation, `/init`, and closure. Do not combine unrelated changes into a single catch-all task.
 
-Depends on A1 and the skill inventory. Can run in parallel with Workstream C after the reference structure is established.
+### `validation.md`
 
-#### Ordered Tasks
+Build a traceability matrix from all 12 workstreams to:
 
-Plan coverage audit, reference-template analysis, per-skill source review, README drafting, cross-link validation, accuracy checks against `SKILL.md`, coverage verification, and linting.
+- Task IDs.
+- Files/artifacts.
+- Automated checks.
+- Manual checks only where automation is impractical.
+- Expected results.
+- Gate status.
 
-#### Expected Deliverables
+Include concrete validation for shell syntax, PowerShell parsing, YAML parsing, duplicate slugs, idempotency, tag selection, artifact parity, rule ordering, stale references, frontmatter, companion-skill formatting, canonical openers, README coverage, docs, release metadata, and phase completion.
 
-- README coverage report
-- Documented quick-reference pattern
-- New `README.md` files for missing skills
-- Accuracy and consistency evidence
+### `notes.md`
 
-#### Acceptance Criteria
+Seed the file using the structure of Phase 27's notes, but leave implementation-specific outcomes as explicit placeholders until work is executed. Include headings for:
 
-- Every directory directly under `@skills/` that represents a skill contains `README.md`.
-- New READMEs follow the useful structural pattern of `@skills/sdd-docs/README.md` while remaining skill-specific.
-- No README claims capabilities, tools, inputs, or outputs unsupported by that skill's authoritative resources.
-- Links and examples resolve.
+- Summary.
+- Decisions.
+- Deviations from plan.
+- Validation evidence.
+- Release rotation evidence.
+- Lessons learned.
+- Residual risks.
+- Follow-up work.
 
-#### Validation Steps
+## Sequencing expectations
 
-Include directory-to-README comparison, content comparison against each `SKILL.md`, link checks, Markdown linting, duplicate boilerplate review, and quick-reference usability checks.
+Use repository evidence to refine the order, but the plan should generally account for these dependencies:
 
-#### Documentation Updates
+1. Repository inspection and inventory.
+2. `/init` and scoped guidance review.
+3. Schema/convention decisions for rule ordering, frontmatter, persona names, and opener syntax.
+4. Rule renames and reference updates.
+5. Skill metadata, Companion Skills normalization, and README coverage.
+6. Mode/persona documentation changes.
+7. Local validators and CI enforcement.
+8. Installer/versioning redesign and parity tests.
+9. Documentation refresh.
+10. Full validation and regression checks.
+11. Release rotation for `1.22.0`.
+12. Phase notes, final gates, and `Completed` statuses.
 
-Evaluate contributor and skill-authoring documentation for an explicit README requirement and reference pattern.
+## Quality and safety constraints
 
-#### Risks and Migration Considerations
+- Preserve cross-platform behavior and quote paths safely.
+- Never delete or overwrite unrelated user content.
+- Use atomic updates for settings files.
+- Do not report gates as passed without recorded evidence.
+- Do not set Phase 28 to `Completed` during planning.
+- Do not update release files during planning unless the repository's planning template explicitly requires planned placeholders.
+- Ensure every workstream has testable acceptance criteria.
+- Ensure every requested artifact is represented in the task and validation traceability.
+- Prefer automated audits over hard-coded inventories where the request requires future agnosticism.
+- Keep scripts behaviorally equivalent across Bash and PowerShell.
+- Treat malformed existing user YAML as a safe failure with a clear remediation message, not an opportunity to overwrite it.
 
-Address stale duplicated content, unsupported claims, excessive boilerplate, divergence between README and `SKILL.md`, and future maintenance ownership.
+## Final response
 
-#### Expected Affected Files or File Groups
+After creating the Phase 28 planning package:
 
-- Inspect: `@skills/sdd-docs/README.md`, every `@skills/*/SKILL.md`, and existing skill READMEs
-- Create: `@skills/<skill-name>/README.md` only where missing
-- Possibly update: applicable authoring specs/docs
-
-### Workstream E — Lifecycle Agent Personas in the SDD Workflower Mode
-
-#### Purpose
-
-Make available agent personas discoverable and actionable in the mode's `roleDefinition`, using the existing `SDD LIFECYCLE SKILLS` section as the structural analogue.
-
-#### Goals
-
-- **E1 — Inventory agent personas.** Determine canonical persona names, filenames, responsibilities, invocation names, and any lifecycle grouping.
-- **E2 — Design `SDD LIFECYCLE AGENT PERSONAS`.** Plan placement, hierarchy, formatting, descriptions, and references similar to `SDD LIFECYCLE SKILLS` while respecting YAML schema and mode semantics.
-- **E3 — Preserve source-of-truth boundaries.** Keep persona details accurate to `@agent_personas/` and avoid duplicating excessive content that will drift.
-
-#### Scope
-
-Update the `roleDefinition` in `@modes/sdd-workflower.yaml` during future implementation. Do not redesign persona files unless an inconsistency is discovered and explicitly planned.
-
-#### Dependencies
-
-Depends on A1, A2, the persona inventory, and full inspection of the existing lifecycle-skills section.
-
-#### Ordered Tasks
-
-Plan persona inventory, naming normalization decision, lifecycle mapping, section design, YAML-safe insertion, reference validation, behavior review, and documentation synchronization.
-
-#### Expected Deliverables
-
-- Authoritative persona inventory
-- New `SDD LIFECYCLE AGENT PERSONAS` section
-- Persona-to-lifecycle and persona-to-skill traceability
-- Mode validation evidence
-
-#### Acceptance Criteria
-
-- Every active persona intended for subagent use is represented exactly once or has an explicit exclusion rationale.
-- Names match canonical persona names.
-- The section is structurally comparable to `SDD LIFECYCLE SKILLS` without copying irrelevant content.
-- YAML remains valid and existing `roleDefinition` behavior remains coherent.
-
-#### Validation Steps
-
-Include persona-file comparison, duplicate/missing persona checks, YAML parsing, schema validation, mode loading, and documentation consistency checks.
-
-#### Documentation Updates
-
-Evaluate mode/architecture/persona documentation, examples, and specs that explain persona discovery and lifecycle usage.
-
-#### Risks and Migration Considerations
-
-Address name mismatches, duplicated persona descriptions, unsupported schema changes, mode-size growth, stale persona inventories, and divergence from persona source files.
-
-#### Expected Affected Files or File Groups
-
-- Update: `@modes/sdd-workflower.yaml`
-- Inspect: `@agent_personas/`, relevant `@skills/`, `@specs/`, `@docs/`, tests, and examples
-
-### Workstream F — Mandatory Subagent Opener
-
-#### Purpose
-
-Standardize persona activation when structured workflows spawn subagents, so each delegation explicitly establishes the intended persona.
-
-#### Goals
-
-- **F1 — Inventory subagent-spawning instructions and examples.** Identify all mode, rule, skill, persona, spec, doc, test, and template references.
-- **F2 — Define the exact mandatory instruction.** Require spawned subagent prompts to begin with the opener `Act as the <agent_persona_name> agent persona`.
-- **F3 — Integrate the rule into `STRUCTURED SDD WORKFLOWS`.** Place or update the instruction in `customInstructions` without conflicting duplication.
-- **F4 — Plan validation and migration of examples.** Ensure examples and tests demonstrate the exact opener and a valid canonical persona name.
-
-The plan must clarify punctuation, casing, placeholder replacement, whether any prefix may precede the opener, and how non-persona subtasks are handled. The requested wording must be preserved exactly unless repository evidence requires a documented compatibility decision.
-
-#### Scope
-
-Include spawning of persona-based subagents in the `STRUCTURED SDD WORKFLOWS` subsection and dependent examples/tests. Exclude generic prose that discusses subagents without spawning them.
-
-#### Dependencies
-
-Depends on E1 and the canonical persona vocabulary. The new persona section and opener rule should be designed together.
-
-#### Ordered Tasks
-
-Plan reference inventory, exact-contract definition, instruction placement, conflict resolution, example updates, test creation/update, and regression validation.
-
-#### Expected Deliverables
-
-- Exact subagent opener contract
-- Updated structured workflow instructions
-- Updated examples/tests
-- Validation showing canonical persona-name substitution
-
-#### Acceptance Criteria
-
-- Persona-based subagent prompts begin with exactly `Act as the <agent_persona_name> agent persona`, with the placeholder replaced by a valid canonical name.
-- The mandatory instruction appears in the intended `STRUCTURED SDD WORKFLOWS` portion of `customInstructions`.
-- Conflicting or weaker instructions are reconciled.
-- Tests or deterministic checks catch missing, malformed, or unknown persona openers.
-
-#### Validation Steps
-
-Include exact-string searches, negative searches for conflicting examples, persona-name validation, YAML parsing, mode loading, and workflow regression tests.
-
-#### Documentation Updates
-
-Evaluate subagent, persona, workflow, mode, and skill documentation and examples.
-
-#### Risks and Migration Considerations
-
-Address ambiguity over punctuation and prompt prefixes, invalid persona names, legacy examples, duplicated mandates, conflict with runtime-generated prompts, and non-persona subagents.
-
-#### Expected Affected Files or File Groups
-
-- Update: `@modes/sdd-workflower.yaml`
-- Possibly update: rules, specs, docs, skills, personas, templates, examples, and tests containing spawning instructions
-
-### Workstream G — Cross-Platform Artifact Installation
-
-#### Purpose
-
-Install the repository's skills, agent personas, and rules into deterministic Bob user directories on Linux, macOS, and Windows while preserving user safety and supporting repeatable runs.
-
-#### Goals
-
-- **G1 — Install skills.** Copy the directories inside `@skills/` to `~/.bob/skills` on Linux/macOS and `$HOME\.bob\skills` on Windows.
-- **G2 — Install agent personas.** Copy files inside `@agent_personas/` to `~/.bob/agents` or `$HOME\.bob\agents`.
-- **G3 — Install ordered rules.** Copy files inside `@rules/` to `~/.bob/rules-sdd-workflower` or `$HOME\.bob\rules-sdd-workflower`.
-- **G4 — Define safe destination semantics.** Plan directory creation, overwrite/replace behavior, stale managed-file cleanup, preservation of unrelated user artifacts, idempotency, permissions, and partial-failure recovery.
-- **G5 — Maintain Bash/PowerShell parity.** Ensure `install.sh` and `install.ps1` implement equivalent behavior and option semantics.
-
-#### Scope
-
-Include source acquisition, staging, path resolution, artifact validation, destination creation, managed replacement, failure handling, and cross-platform parity. Exclude global/system installation and modification of unrelated Bob assets.
-
-#### Dependencies
-
-Depends on B2 for final rule filenames, C/D for final skill tree, and A2 for managed artifact identities. Mode installation is handled separately in Workstream H.
-
-#### Ordered Tasks
-
-Plan destination policy, managed-file manifest or equivalent ownership strategy, staging, preflight validation, directory creation, atomic copy/replace, stale managed-artifact handling, rollback, idempotent reruns, and platform-specific tests.
-
-#### Expected Deliverables
-
-- Updated `install.sh`
-- Updated `install.ps1`
-- Consistent installation layout for skills, personas, and rules
-- Managed-artifact and rollback strategy
-- Cross-platform test evidence
-
-#### Acceptance Criteria
-
-- All source skill directories appear under the correct Bob skills path.
-- All source persona files appear under the correct Bob agents path.
-- All numbered rule files appear under the correct dedicated rules path.
-- Unrelated user files are not deleted or overwritten.
-- Re-running the same version is idempotent.
-- Partial failures do not leave a falsely successful installation.
-- Bash and PowerShell outcomes are equivalent.
-
-#### Validation Steps
-
-Include clean-home tests, prepopulated-home tests, path-with-spaces tests, idempotency tests, stale-managed-file tests, permission/error tests, interrupted-install simulation where practical, checksums or file comparisons, and Linux/macOS/Windows path assertions.
-
-#### Documentation Updates
-
-Evaluate installation, upgrade, downgrade, uninstall/cleanup, troubleshooting, artifact-layout, and permission documentation.
-
-#### Risks and Migration Considerations
-
-Address destructive directory replacement, stale files from older releases, shell quoting, PowerShell path semantics, permissions, symlinks, archive layout differences, partial copies, and divergence between scripts.
-
-#### Expected Affected Files or File Groups
-
-- Update: `install.sh`, `install.ps1`
-- Inspect/update as needed: installer tests, fixtures, CI workflows, README, docs, specs, examples, release assets, and packaging metadata
-
-### Workstream H — Safe Custom Mode Installation and YAML Merge
-
-#### Purpose
-
-Install the SDD Workflower mode into Bob's shared `custom_modes.yaml` without malformed YAML, duplicate slugs, lost user modes, or unsafe text concatenation.
-
-#### Goals
-
-- **H1 — Analyze both YAML structures completely.** Read `@modes/sdd-workflower.yaml` and `@external-references/custom_modes.yaml` as whole files and determine the exact mode-entry boundary and slug representation.
-- **H2 — Define create, append, and replace behavior.** Handle an absent settings directory, absent file, empty file, existing unrelated modes, and an existing `sdd-workflower` slug.
-- **H3 — Select a YAML-safe implementation.** Prefer an available YAML-aware mechanism; if runtimes differ by platform, plan a bundled parser/helper or another deterministic structural method rather than fragile raw append logic.
-- **H4 — Preserve formatting and user content as far as safely possible.** Define backups, comments/anchors/line-ending considerations, document markers, encoding, and deterministic serialization behavior.
-- **H5 — Validate before commit and restore on failure.** Write through a temporary file, parse the result, verify slug uniqueness, then atomically replace the destination.
-
-#### Scope
-
-Install the mode from `@modes/sdd-workflower.yaml` into `~/.bob/settings/custom_modes.yaml` or `$HOME\.bob\settings\custom_modes.yaml`. Preserve unrelated mode entries. Treat `@external-references/custom_modes.yaml` as read-only.
-
-#### Dependencies
-
-Depends on A1/A2, E/F for final mode content, and verified YAML schema. Must complete before full end-to-end installer validation.
-
-#### Ordered Tasks
-
-Plan schema analysis, mode extraction, slug-key decision, parser/runtime decision, backup policy, create/merge/replace algorithm, temp-file validation, atomic replacement, rollback, and parity tests.
-
-#### Expected Deliverables
-
-- Documented mode merge algorithm
-- Bash and PowerShell implementation or shared helper
-- Backup and rollback behavior
-- Fixtures covering valid and invalid YAML states
-- Mode syntax, structure, and uniqueness validation
-
-#### Acceptance Criteria
-
-- A missing `custom_modes.yaml` is created as valid YAML with the mode in the correct top-level structure.
-- An existing valid file retains unrelated modes.
-- An existing `sdd-workflower` entry is replaced or updated rather than duplicated.
-- The resulting file has exactly one SDD Workflower mode slug.
-- Invalid destination YAML causes a clear failure without destructive replacement.
-- The source mode file and external reference remain unmodified by installation.
-- Linux/macOS and Windows produce semantically equivalent YAML.
-
-#### Validation Steps
-
-Include parser round trips, schema validation, create/append/replace fixtures, duplicate-slug tests, invalid-YAML tests, comment/anchor behavior tests where supported, encoding and line-ending checks, atomic-failure tests, and Bob mode-loading tests.
-
-#### Documentation Updates
-
-Explain shared-file behavior, backups, conflict handling, prerequisites, troubleshooting, and manual recovery.
-
-#### Risks and Migration Considerations
-
-Address malformed indentation, incompatible top-level structures, destructive reserialization, lost comments or anchors, unavailable parsers, duplicate slugs, concurrent edits, PowerShell/Bash encoding differences, and failed atomic replacement.
-
-#### Expected Affected Files or File Groups
-
-- Update: `install.sh`, `install.ps1`, and any justified shared installer helper
-- Inspect: `@modes/sdd-workflower.yaml`, read-only `@external-references/custom_modes.yaml`, schemas, tests, CI, docs, and examples
-
-### Workstream I — Version Selection, Upgrade, and Downgrade
-
-#### Purpose
-
-Allow installation of the latest release by default or a specifically requested Git tag, with explicit and safe upgrade/downgrade behavior for every managed artifact.
-
-#### Goals
-
-- **I1 — Define latest-version resolution.** Determine an authoritative, verifiable latest release source and behavior when network or API access fails.
-- **I2 — Add explicit tag selection.** Plan matching flags for both scripts, such as `--version <tag>` or a repository-compatible equivalent, without assuming the final flag name before auditing existing conventions.
-- **I3 — Define upgrade and downgrade semantics.** Apply the selected release consistently to skills, personas, rules, and mode content.
-- **I4 — Track installed version.** Plan a safe manifest or state record that supports comparisons, diagnostics, rollback, and stale managed-artifact cleanup.
-- **I5 — Validate release provenance and compatibility.** Reject nonexistent tags, malformed archives, mixed-version artifacts, and unsupported layouts.
-
-The default installation must resolve to the latest appropriate Git tag release, not an arbitrary development branch, unless repository policy explicitly establishes a different definition of latest.
-
-#### Scope
-
-Include version parsing, tag normalization, source retrieval, archive validation, installed-state comparison, upgrade, downgrade, reinstall, rollback, and offline/error behavior. Exclude creating or publishing releases during planning.
-
-#### Dependencies
-
-Depends on A2, G/H, and repository release conventions. Must precede final UX and documentation.
-
-#### Ordered Tasks
-
-Plan existing flag audit, version semantics, latest resolution, explicit-tag validation, staged download/extraction, artifact layout checks, installed-state comparison, managed replacement, rollback, and upgrade/downgrade matrix testing.
-
-#### Expected Deliverables
-
-- Matching version-selection flags
-- Default latest-release behavior
-- Installed-version state or manifest
-- Upgrade and downgrade procedures for all artifacts
-- Compatibility and rollback checks
-
-#### Acceptance Criteria
-
-- With no version flag, both scripts install the same latest release.
-- With an explicit valid tag, both scripts install only artifacts from that tag.
-- Upgrade and downgrade update all managed artifacts as one coherent version.
-- A nonexistent or invalid tag fails before modifying the active installation.
-- Mixed-version partial installation is detected or prevented.
-- Installed version can be reported to the user.
-- Failed upgrades/downgrades can restore the prior managed state.
-
-#### Validation Steps
-
-Include latest-resolution tests, explicit-tag tests, semantic-version ordering tests if applicable, nonexistent-tag tests, reinstall, upgrade, downgrade, rollback, interrupted-download, corrupt-archive, mixed-layout, and manifest-consistency tests.
-
-#### Documentation Updates
-
-Document flags, examples, default behavior, version formats, upgrade/downgrade workflows, rollback, network requirements, checksums/provenance if used, and installed-state location.
-
-#### Risks and Migration Considerations
-
-Address rate limits, prerelease tags, `v` prefix normalization, mutable development branches, archive structure drift, removed artifacts across versions, downgrade incompatibility, state-file corruption, and release-source trust.
-
-#### Expected Affected Files or File Groups
-
-- Update: installers, installer helpers, manifests/state definitions, tests, CI, README, docs, specs, release metadata, and examples
-
-### Workstream J — Installer CLI, Help, Output UX, and Diagnostics
-
-#### Purpose
-
-Provide a professional, detailed, accessible command-line experience that makes actions, selected versions, destinations, progress, warnings, and failures clear.
-
-#### Goals
-
-- **J1 — Audit and standardize CLI flags.** Preserve compatible existing flags and add only necessary options.
-- **J2 — Provide help menus.** Ensure `-h`/`--help` or platform-appropriate equivalents explain usage, versions, destinations, upgrade/downgrade behavior, color controls, and examples.
-- **J3 — Design colorized status output.** Use consistent semantic colors and symbols for information, progress, success, warning, and error while supporting `NO_COLOR`, non-TTY output, and terminals without color.
-- **J4 — Provide detailed summaries and actionable errors.** Show selected release, source, destinations, artifact counts discovered at runtime, backups, actions taken, skipped items, and final installed version without exposing secrets.
-- **J5 — Preserve automation friendliness.** Define stable exit codes, quiet/noninteractive behavior if justified, and stdout/stderr separation.
-
-#### Scope
-
-Include CLI parsing, help, output formatting, diagnostics, accessibility, redaction, exit codes, and parity. Exclude decorative output that obscures errors or depends on fixed artifact counts.
-
-#### Dependencies
-
-Depends on G, H, and I so help and summaries describe actual behavior.
-
-#### Ordered Tasks
-
-Plan CLI compatibility audit, option model, output vocabulary, color abstraction, no-color behavior, progress stages, error taxonomy, final summary, and snapshot/parity tests.
-
-#### Expected Deliverables
-
-- Help menus in both scripts
-- Consistent flags and examples
-- Colorized and no-color output modes
-- Detailed success/failure summaries
-- Stable exit behavior and diagnostics
-
-#### Acceptance Criteria
-
-- Help exits successfully and performs no installation.
-- Both scripts document equivalent capabilities.
-- Color is used consistently but is not required to understand output.
-- `NO_COLOR` or equivalent suppresses ANSI styling.
-- Noninteractive logs do not contain unreadable control sequences when color is disabled or unsupported.
-- Errors identify the failed stage and recovery action.
-- Output never prints credentials or sensitive tokens.
-- Success is reported only after all selected artifacts validate.
-
-#### Validation Steps
-
-Include help snapshots, unknown/missing option tests, no-color tests, redirected-output tests, terminal-capability tests, success/failure summary tests, exit-code tests, secret-redaction tests, and cross-platform wording comparison.
-
-#### Documentation Updates
-
-Update installation examples, CLI reference, troubleshooting, automation usage, and screenshots or transcripts if maintained.
-
-#### Risks and Migration Considerations
-
-Address ANSI incompatibility, localization/encoding, misleading progress, excessive verbosity, divergent script flags, unstable output consumed by automation, and secret leakage.
-
-#### Expected Affected Files or File Groups
-
-- Update: `install.sh`, `install.ps1`, helpers, tests, README, docs, and examples
-
-### Workstream K — Codebase Status, Documentation, and Release 1.22.0
-
-#### Purpose
-
-Synchronize user-facing and internal documentation with the implemented Phase 28 state and prepare a verifiable release without prematurely claiming completion.
-
-#### Goals
-
-- **K1 — Update codebase status.** Reflect verified capabilities, limitations, supported platforms, artifact layout, installation behavior, and maturity.
-- **K2 — Update installation and architecture documentation.** Cover ordered rules, plain companion references, skill READMEs, lifecycle personas, subagent opener, destinations, mode merging, version flags, upgrades, downgrades, rollback, and troubleshooting.
-- **K3 — Synchronize specifications and cross-references.** Keep normative requirements and implementation documentation consistent without duplicate or conflicting rules.
-- **K4 — Prepare release metadata and notes.** Identify version strings, changelog/release notes, compatibility notes, migration guidance, checksums/assets, and release gates.
-- **K5 — Gate Git tag `1.22.0`.** Plan tag creation only after all workstream acceptance criteria and release validations pass.
-
-#### Scope
-
-Include `README.md`, applicable `@docs/`, applicable `@specs/`, release notes, changelog, metadata, examples, and migration guidance. Exclude claims not supported by completed implementation and validation.
-
-#### Dependencies
-
-Depends on B through J. Documentation planning can begin earlier, but final content and release state must follow validated implementation behavior.
-
-#### Ordered Tasks
-
-Plan document inventory, authoritative-source mapping, draft updates, post-implementation truth pass, cross-reference checks, migration notes, release validation, release notes, and final tag gate.
-
-#### Expected Deliverables
-
-- Updated root `README.md`
-- Updated applicable `@docs/`
-- Updated applicable `@specs/`
-- Migration and troubleshooting guidance
-- Release notes/changelog and metadata for `1.22.0`
-- Release-readiness checklist and evidence
-- Git tag `1.22.0` only after approval and validation
-
-#### Acceptance Criteria
-
-- Documentation accurately describes the verified codebase state.
-- All installation destinations and version-selection behaviors are correct for each platform.
-- Rule naming and ordering are documented.
-- Persona and subagent conventions are documented.
-- Every active link/path/version reference resolves or is explicitly historical.
-- `1.22.0` is not described as released until release operations complete.
-- Release notes identify migration and compatibility impacts.
-- All required release gates pass before tag creation.
-
-#### Validation Steps
-
-Include Markdown linting, link/path checks, stale-name searches, stale-version searches, example command tests, docs-versus-help comparison, release metadata consistency, clean install, upgrade, downgrade, rollback, YAML merge, mode loading, and complete regression testing.
-
-#### Documentation Updates
-
-This is the primary documentation workstream. Classify each target as normative spec, user guide, architecture reference, quick reference, historical artifact, generated document, or release record.
-
-#### Risks and Migration Considerations
-
-Address premature release claims, contradictions between specs/docs/scripts, stale screenshots, inaccurate platform wording, broken links after rule renames, undocumented destructive behavior, and missing downgrade caveats.
-
-#### Expected Affected Files or File Groups
-
-- Update: `README.md`, applicable files under `@docs/` and `@specs/`, changelog/release notes, version/release metadata, examples, and package assets
-- Validate only or regenerate from source: generated documentation
-- Do not modify: external references unless repository policy explicitly requires a separate, justified change
-
-## Non-Goals
-
-The Phase 28 plan must explicitly keep the following out of scope unless repository evidence demonstrates that one is required to satisfy a stated goal:
-- Changing the semantic content of rules beyond rename-related reference repairs
-- Adding, removing, or redesigning skills
-- Changing skill behavior while adding READMEs or normalizing companion references
-- Creating new agent personas or changing persona responsibilities
-- Introducing unrelated mode capabilities
-- Copying unrelated content from `@external-references/custom_modes.yaml`
-- Installing to system-wide directories
-- Deleting unrelated user-created Bob skills, agents, rules, settings, or modes
-- Replacing a user's complete `custom_modes.yaml` with the repository example
-- Supporting arbitrary branches or unverified commits as release versions by default
-- Performing implementation, release publication, or tag creation during this planning request
-
-For each non-goal, explain why it is excluded, whether it may be planned later, and any relevant constraints.
-
-## Phase Dependencies
-
-Document explicit ordering at minimum as follows:
-- Workstream A precedes all implementation-specific workstreams.
-- Workstream B must finalize the rule naming map before rules are packaged, installed, documented, or release-tested.
-- Workstreams C and D depend on the authoritative skill inventory and may run in parallel.
-- Workstreams E and F must share the canonical persona inventory; F depends on E1.
-- Workstream G depends on final artifact layouts from B, C, and D.
-- Workstream H depends on final mode content from E and F and on verified YAML schema.
-- Workstream I depends on the installation semantics of G and H.
-- Workstream J depends on finalized behaviors and flags from G, H, and I.
-- Workstream K may draft in parallel but cannot finalize until B through J pass validation.
-- Git tag `1.22.0` is blocked by all Phase 28 exit criteria.
-
-Identify additional dependencies, decisions, required tools, schemas, external services, and parallel execution opportunities supported by repository evidence.
-
-## Cross-Reference and Impact Analysis
-
-Before finalizing the plan, require repository-wide searches for:
-- Every current rule filename and every proposed numbered filename
-- References to `@rules/`, rule load order, and loader configuration
-- `Companion Skills`
-- Relative links matching `../<skill_name>/SKILL.md`
-- Every skill directory name
-- Missing and existing skill `README.md` files
-- `sdd-docs/README.md`
-- Every agent persona filename and canonical name
-- `SDD LIFECYCLE SKILLS`
-- `SDD LIFECYCLE AGENT PERSONAS`
-- `STRUCTURED SDD WORKFLOWS`
-- `Act as the`
-- `subagent`, `subagents`, `subtask`, and spawning/delegation instructions
-- `.bob/skills`, `.bob/agents`, `.bob/rules-sdd-workflower`, and `custom_modes.yaml`
-- `sdd-workflower` and its mode slug
-- Existing installer flags, help text, color functions, download URLs, version parsing, and backup logic
-- Existing version strings, phase status, codebase status, changelog, release notes, badges, examples, and release metadata
-
-The analysis must cover:
-- `README.md`
-- `@specs/`
-- `@docs/`
-- `@rules/`
-- `@skills/`
-- `@agent_personas/`
-- `@modes/`
-- `@external-references/`
-- `install.sh` and `install.ps1`
-- Scripts and installer helpers
-- Tests and fixtures
-- Schemas and validators
-- CI/CD workflows
-- Templates and examples
-- Package and release metadata
-- Generated files and their sources
-
-Classify findings as:
-- Files requiring future changes
-- Files that may require changes pending analysis or decision
-- Files inspected and determined unaffected
-- Generated artifacts to update through their source
-- Read-only external references
-- Historical artifacts that should remain unchanged or receive an annotation
-- Files to create, update, rename, validate only, deprecate, or remove
-
-## Phase Dependency Matrix
-
-Provide a matrix mapping every workstream to:
-- Prerequisite workstreams and goals
-- Decisions required
-- Artifacts consumed
-- Artifacts produced
-- Parallelizable work
-- Blocking relationships
-- Validation gates
-- Rollback dependencies
-
-## Release and Migration Strategy
-
-The Phase 28 plan must include a future implementation strategy covering:
-1. Pre-change inventory and backup.
-2. Rule rename map and reference update in one coherent change.
-3. Skill metadata/documentation normalization.
-4. Persona and subagent mode updates.
-5. Installer staging and preflight validation.
-6. YAML-safe mode merge implementation.
-7. Version-aware artifact installation with managed-state tracking.
-8. Clean-install, reinstall, upgrade, downgrade, rollback, and failure-path validation.
-9. Documentation truth pass after behavior is verified.
-10. Release-candidate validation.
-11. Git tag `1.22.0` only after all gates pass.
-
-The strategy must prevent partial mixed-version installations and define how to recover if any artifact group fails after another has been staged.
-
-## Phase-Level Exit Criteria
-
-Phase 28 is complete only when objective evidence shows that:
-- Every active rule file uses a unique ordered `<number>-<name>.md` filename.
-- Effective rule order is preserved and all active references resolve.
-- The rule naming convention is documented in appropriate specs and docs.
-- Every applicable `Companion Skills` table contains plain skill names, not links to companion `SKILL.md` files.
-- Every skill directory has an accurate `README.md`, with new files modeled on the useful structure of `@skills/sdd-docs/README.md`.
-- `roleDefinition` contains an accurate `SDD LIFECYCLE AGENT PERSONAS` section.
-- Structured workflow instructions require persona-spawn prompts to begin with `Act as the <agent_persona_name> agent persona`.
-- `install.sh` and `install.ps1` install skills, personas, and rules to the required platform-specific paths.
-- The installers create, merge, or replace the SDD Workflower mode entry in `custom_modes.yaml` without malformed YAML, duplicate slugs, or loss of unrelated modes.
-- Default installation selects the latest appropriate release.
-- A user can select a valid Git tag and perform coherent upgrade and downgrade flows.
-- Invalid versions or YAML fail safely before active installation is corrupted.
-- Installer help, colorized output, no-color behavior, detailed summaries, diagnostics, and exit codes are validated.
-- Bash and PowerShell exhibit equivalent behavior.
-- `README.md`, docs, specs, examples, and release metadata accurately reflect the codebase state.
-- Clean install, reinstall, upgrade, downgrade, rollback, YAML merge, mode load, and regression suites pass.
-- Release notes and migration guidance are complete.
-- Git tag `1.22.0` is created only after all acceptance gates pass.
-
-Map every exit criterion to one or more workstream goals and named validation evidence.
-
-## Roadmap-Level Deliverables
-
-The resulting specification must provide:
-- A complete Phase 28 roadmap
-- Git tag release target `1.22.0`
-- Workstream-based, dependency-ordered execution
-- Traceability from each requested outcome to tasks, artifacts, acceptance criteria, and validation
-- Repository-wide cross-reference and impact analysis
-- An explicit rule rename and migration strategy
-- Skill companion-reference and README coverage strategies
-- Persona and subagent instruction strategies
-- Cross-platform artifact installation and YAML merge strategies
-- Latest/tagged install, upgrade, downgrade, and rollback strategies
-- Installer UX and diagnostics strategy
-- Documentation and release-readiness strategy
-- Objective exit criteria and release gates
-- Clear planning-versus-implementation boundaries
-
-## Roadmap-Level Acceptance Criteria
-
-Planning is complete when:
-- Phase 28 includes objectives, deliverables, workstreams, non-goals, dependencies, migration strategy, and exit criteria.
-- Every workstream contains goals, scope, dependencies, ordered tasks, expected deliverables, acceptance criteria, validation steps, documentation updates, risks, and expected affected files.
-- Tasks are ordered by actual dependencies and parallel opportunities are identified.
-- Every user-provided goal is represented without being flattened into a goal-number list.
-- Current state is verified rather than assumed.
-- Files outside `@specs/` are identified only as future implementation targets.
-- Validation precedes cleanup, migration completion, and release operations.
-- Upgrade and downgrade apply to all managed artifact types coherently.
-- The YAML merge plan is structural and safe, not raw unvalidated concatenation.
-- User-owned unrelated Bob content is preserved.
-- The plan is internally consistent and does not claim `1.22.0` is already released.
-- No implementation work has been performed.
+1. Summarize the proposed architecture and sequencing.
+2. List all created or modified planning files.
+3. Report unresolved questions or repository ambiguities with recommended defaults.
+4. Provide the workstream-to-task-to-validation traceability summary.
+5. Confirm that the plan targets git tag release `1.22.0` and that implementation/release completion has **not** been falsely claimed.
 
 ## Critical Constraints
 
