@@ -1,6 +1,6 @@
 # sdd-workflower Agent for Bob — Project Constitution
 
-**Version:** 1.7 (Phase 28)
+**Version:** 1.8 (Phase 28)
 **Applies to:** All contributors, agents, and automated tooling working in this repository.
 
 ---
@@ -28,6 +28,7 @@ metadata:
     - "<prompt 1>"
     - "<prompt 2>"
     - "<prompt 3>"
+  uses_subagents: <true|false>
 ---
 ```
 
@@ -43,10 +44,11 @@ metadata:
 | `metadata.short_description` | Single sentence; ends with a period; no markdown |
 | `metadata.iconName` | Non-empty string; use existing icon names from the platform |
 | `metadata.example_prompts` | List of 3–5 realistic invocations |
+| `metadata.uses_subagents` | Boolean (`true` or `false`); declares whether this skill spawns subagents via `spawn_subagent` |
 
 #### Allowed Optional Fields
 
-Optional fields may appear after `example_prompts`. Permitted optional fields:
+Optional fields may appear after `uses_subagents`. Permitted optional fields:
 
 - `argument-hint` — Short hint for command palette (e.g. `"[version, e.g. v1.9.0]"`)
 - `user-invocable` — Boolean (defaults to `true`)
@@ -487,3 +489,4 @@ This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
 | 1.5 | Phase 25 | Removed `task-run/` and `release-run/` from §2.2 dependency diagram and §7.5 managed directories list (T25-50) |
 | 1.6 | Phase 26 | Added §2.4 (Architecture Documentation Maintenance) rule requiring `docs/ARCHITECTURE.md` to remain synchronized with current skills |
 | 1.7 | Phase 28 | Added §2.5 (Rule File Naming Convention) documenting zero-padded two-digit prefix format, load order, insertion procedure, renumbering implications, and CI validation (T28-03) |
+| 1.8 | Phase 28 | Added `uses_subagents` as a required frontmatter field in §1.1 (T28-15); updated optional fields note to reference `uses_subagents` ordering |

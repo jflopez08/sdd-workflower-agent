@@ -6,10 +6,10 @@ The **sdd-workflower agent for Bob** is a coherent bundle of a custom mode, a sk
 
 | Metric | Value |
 |--------|-------|
-| **Current Version** | 1.21.0 |
+| **Current Version** | 1.22.0 |
 | **Status** | Stable |
 | **Skills** | 17 |
-| **Agent Personas** | 10 |
+| **Agent Personas** | 13 |
 
 ## Skill Inventory
 
@@ -63,6 +63,9 @@ The bundle includes a custom Bob mode (`modes/sdd-workflower.yaml`) that activat
 |------|------|---------|
 | **`sdd-workflower`** | [`modes/sdd-workflower.yaml`](modes/sdd-workflower.yaml) | Expert SDD orchestrator covering the entire lifecycle: specification setup, task execution pipelines, QA validation, phase rotation, and release automation with mandatory confirmation gates. |
 
+The installer automatically merges this mode entry into `~/.bob/settings/custom_modes.yaml`
+(macOS/Linux) or `$HOME\.bob\settings\custom_modes.yaml` (Windows). See [`docs/INSTALL.md`](docs/INSTALL.md) for details.
+
 ## Agent Personas
 
 The bundle includes agent personas for subagents (`agent_personas/`) — declarative Markdown persona specs that Bob spawns to handle focused sub-tasks:
@@ -76,6 +79,9 @@ The bundle includes agent personas for subagents (`agent_personas/`) — declara
 | [`rust-qa-runner`](agent_personas/rust-qa-runner.md) | Rust cargo test, clippy, and fmt subagent |
 | [`quick-commit-agent`](agent_personas/quick-commit-agent.md) | Miscellaneous quick-commit subagent |
 | [`release-changelog-validator`](agent_personas/release-changelog-validator.md) | CHANGELOG format validation subagent |
+| [`release-preflight-clean-tree`](agent_personas/release-preflight-clean-tree.md) | Pre-release clean working tree check subagent |
+| [`release-preflight-tag-check`](agent_personas/release-preflight-tag-check.md) | Pre-release tag existence check subagent |
+| [`release-preflight-test-suite`](agent_personas/release-preflight-test-suite.md) | Pre-release test suite run subagent |
 | [`release-qa-reviewer`](agent_personas/release-qa-reviewer.md) | Release QA review subagent |
 | [`sdd-snapshot-agent`](agent_personas/sdd-snapshot-agent.md) | Phase snapshot subagent |
 | [`sdd-status-analyzer`](agent_personas/sdd-status-analyzer.md) | Project status analysis subagent |
@@ -128,15 +134,23 @@ The sdd-workflower agent enforces a canonical project layout. See `specs/` for f
 │   ├── python-qa/
 │   ├── rust-qa/
 │   └── quick-commit/
-├── agent_personas/          # Agent personas for subagents
+├── agent_personas/          # Agent personas for subagents (13 files)
 ├── scripts/                 # Release automation and CI helpers
 │   ├── release.sh
 │   ├── ci-lint.sh
-│   ├── ci-validate.sh
 │   ├── ci-release.sh
 │   ├── ci-test.sh
+│   ├── ci-validate.sh
+│   ├── ci-validate-openers.sh
 │   ├── cleanup.sh
-│   └── sync-skill-versions.sh
+│   ├── sync-skill-versions.sh
+│   ├── test-sync-skill-versions.sh
+│   ├── validate-changelog.sh
+│   ├── validate-skill.sh
+│   ├── grade-skill-evals.py
+│   ├── validate_agent.py
+│   ├── eval-viewer/
+│   └── tests/
 ├── install.sh               # End-user installer (macOS/Linux)
 └── install.ps1              # End-user installer (Windows)
 ```
@@ -152,6 +166,13 @@ See [`specs/`](specs/) for the normative conventions these skills follow:
 | [`specs/decisions.md`](specs/decisions.md) | Architectural decisions with rationale and alternatives |
 | [`specs/validation.md`](specs/validation.md) | Per-phase acceptance gates and verification commands |
 | [`specs/plan.md`](specs/plan.md) | Multi-phase roadmap with status and phase dependencies |
+
+## Skill Metadata
+
+All skills carry a `metadata.uses_subagents` boolean field that declares whether the skill
+spawns subagents via `spawn_subagent`. Set to `true` for skills that delegate to agent
+personas; `false` for skills that run entirely in-process. This field is validated by
+`scripts/validate-skill.sh`.
 
 ## Version Policy
 

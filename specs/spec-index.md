@@ -177,6 +177,14 @@ Use this file to quickly answer:
 | SPEC-139 | Multi-workflow custom mode schema enhancement in `sdd-workflower.yaml` | Planned | Phase 26 (v1.20.0) | [`plan.md §Phase 26 Goal 5`](plan.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml) |
 | SPEC-140 | Extracted topic-based reusable rules in `rules/` with strict formatting | Planned | Phase 26 (v1.20.0) | [`plan.md §Phase 26 Goal 6`](plan.md), [`rules/`](../rules/) |
 | SPEC-141 | Complete 10 tool-groups permission list integration | Planned | Phase 26 (v1.20.0) | [`plan.md §Phase 26 Goal 7`](plan.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml) |
+| SPEC-142 | Rule file renaming to zero-padded prefixed names (`01-critical.md` … `04-documentation.md`) | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-A`](plan.md), [`rules/`](../rules/), [`specs/constitution.md §2.5`](constitution.md) |
+| SPEC-143 | `uses_subagents` boolean field in all 17 `SKILL.md` frontmatter blocks | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-D`](plan.md), [`specs/constitution.md §1.1`](constitution.md) |
+| SPEC-144 | `validate-skill.sh` enforcement of `uses_subagents` field and type | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-D`](plan.md), [`scripts/validate-skill.sh`](../scripts/validate-skill.sh) |
+| SPEC-145 | Canonical subagent opener convention and `ci-validate-openers.sh` with fixtures | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-E`](plan.md), [`scripts/ci-validate-openers.sh`](../scripts/ci-validate-openers.sh) |
+| SPEC-146 | `README.md` for all 12 skills previously missing one | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-F`](plan.md), [`skills/*/README.md`](../skills/) |
+| SPEC-147 | `sdd-workflower.yaml` SDD lifecycle agent personas section and mandatory opener instruction | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-G+H`](plan.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml) |
+| SPEC-148 | Redesigned `install.sh` and `install.ps1` with dynamic discovery, mode installation, and new flags | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-I`](plan.md), [`install.sh`](../install.sh), [`install.ps1`](../install.ps1), [`docs/INSTALL.md`](../docs/INSTALL.md) |
+| SPEC-149 | Documentation refresh: `README.md`, `docs/ARCHITECTURE.md`, `docs/INSTALL.md`, `specs/constitution.md`, `specs/spec-index.md` updated for post-Phase-28 state | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-K`](plan.md) |
 
 ---
 
@@ -443,3 +451,4 @@ This file should remain concise and index-oriented. Detailed design belongs in l
   `agent_personas/` directory following the rename decision DEC-042.
 - **v4.1** (Phase 26 baseline): Promoted SPEC-130–SPEC-135 (Phase 25 deliverables) to `Implemented`. Added SPEC-136–SPEC-141 (Phase 26 deliverables) as `Planned`.
 - **v4.2** (Phase 26, T26-05): Updated document title and introductory description to canonical "sdd-workflower agent for Bob" bundle identity (DEC-044).
+- **v4.3** (Phase 28, T28-15): Added SPEC-142 (rule file prefixed naming), SPEC-143 (`uses_subagents` frontmatter field), SPEC-144 (`validate-skill.sh` enforcement), SPEC-145 (opener convention + `ci-validate-openers.sh`), SPEC-146 (skill `README.md` files), SPEC-147 (`sdd-workflower.yaml` agent personas section), SPEC-148 (installer redesign), and SPEC-149 (documentation refresh) as Implemented Phase 28 items.

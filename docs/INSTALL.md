@@ -189,6 +189,7 @@ By default the installer uses `~/.bob/skills/`, `~/.bob/agents/`, and `~/.bob/ru
 SKILLS_DIR=/custom/path/skills \
 AGENTS_DIR=/custom/path/agents \
 RULES_DIR=/custom/path/rules-sdd-workflower \
+MODES_DIR=/custom/path/settings \
 bash install.sh
 ```
 
@@ -354,11 +355,11 @@ unavailable, install git first:
 
 **Could not determine latest release version**
 
-The installer queries the GitHub API to find the latest tag. Set `VERSION` explicitly as a
+The installer queries the GitHub API to find the latest tag. Pass `--version` explicitly as a
 workaround:
 
 ```bash
-VERSION=v1.20.0 bash install.sh
+bash install.sh --version v1.20.0
 ```
 
 **Permission denied**

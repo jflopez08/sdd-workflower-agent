@@ -22,7 +22,7 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `specs/constitution.md` documents rule naming convention | T28-02 | ✅ Yes | [ ] | Pending T28-15 |
+| `specs/constitution.md` documents rule naming convention | T28-02 | ✅ Yes | [x] | §2.5 present in constitution.md v1.8 |
 
 ### Workstream 3 — Normalize Companion Skills References
 
@@ -85,7 +85,7 @@
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `README.md`, `docs/ARCHITECTURE.md`, `docs/INSTALL.md`, `specs/constitution.md`, `specs/spec-index.md` refreshed | T28-15 | ✅ Yes | [ ] | Pending T28-15 |
+| `README.md`, `docs/ARCHITECTURE.md`, `docs/INSTALL.md`, `specs/constitution.md`, `specs/spec-index.md` refreshed | T28-15 | ✅ Yes | [x] | All five files updated; version 1.22.0, uses_subagents, mode install step, SPEC-142–149 registered |
 
 ### Workstream 12 — AGENT.md via `/init`
 

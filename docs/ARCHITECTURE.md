@@ -12,7 +12,7 @@ workflow diagrams, and governance references for the **SDD Workflow Skills** pro
 spec-driven development (SDD) lifecycle — from project initialization and phase management,
 through structured task execution, quality assurance, and automated release publishing.
 
-The repository ships **17 skills** and **10 agent personas**. Skills provide natural-language
+The repository ships **17 skills** and **13 agent personas**. Skills provide natural-language
 instructions that Bob follows when a user triggers them. Agent personas are headless subagents
 that skills delegate to via `spawn_subagent` for parallel, isolated workloads (e.g., running
 QA checks concurrently, snapshotting phase artifacts).
@@ -39,7 +39,7 @@ QA checks concurrently, snapshotting phase artifacts).
 sdd-workflower-agent/
 ├── README.md                        # Human overview and quick-reference skill table
 ├── CONTRIBUTING.md                  # Version policy and release checklist
-├── VERSION                          # Single source of truth for the current version (e.g. "1.19.0")
+├── VERSION                          # Single source of truth for the current version (e.g. "1.22.0")
 ├── CHANGELOG.md                     # Keep a Changelog format; updated on every release
 │
 ├── modes/                           # Custom Bob mode definitions
@@ -70,13 +70,16 @@ sdd-workflower-agent/
 │   ├── rust-qa/
 │   └── quick-commit/
 │
-├── agent_personas/                  # 10 headless subagent persona Markdown files
+├── agent_personas/                  # 13 headless subagent persona Markdown files
 │   ├── gh-workflows-runner.md
 │   ├── git-workflows-runner.md
 │   ├── go-qa-runner.md
 │   ├── python-qa-runner.md
 │   ├── quick-commit-agent.md
 │   ├── release-changelog-validator.md
+│   ├── release-preflight-clean-tree.md
+│   ├── release-preflight-tag-check.md
+│   ├── release-preflight-test-suite.md
 │   ├── release-qa-reviewer.md
 │   ├── rust-qa-runner.md
 │   ├── sdd-snapshot-agent.md
@@ -96,7 +99,7 @@ sdd-workflower-agent/
 │   ├── risk-register.md
 │   ├── spec-index.md
 │   ├── new-skill-candidates.md
-│   └── phases/                      # Phase snapshots (phase-01/ … phase-25/)
+│   └── phases/                      # Phase snapshots (phase-01/ … phase-28/)
 │
 ├── scripts/                         # Release automation and CI helpers
 │   ├── release.sh
@@ -104,18 +107,36 @@ sdd-workflower-agent/
 │   ├── ci-release.sh
 │   ├── ci-test.sh
 │   ├── ci-validate.sh
+│   ├── ci-validate-openers.sh       # Canonical subagent opener validation (T28-09)
 │   ├── cleanup.sh
 │   ├── sync-skill-versions.sh
+│   ├── test-sync-skill-versions.sh
 │   ├── validate-changelog.sh
 │   ├── validate-skill.sh
 │   ├── grade-skill-evals.py
-│   └── validate_agent.py
+│   ├── validate_agent.py
+│   ├── eval-viewer/                 # Shared eval result viewer
+│   └── tests/                       # Script unit tests and fixtures
 │
 ├── external-references/             # Reference schemas and example configs used by skills
 ├── install.sh                       # End-user installer (macOS / Linux)
 ├── install.ps1                      # End-user installer (Windows)
 └── .github/workflows/               # CI/CD pipelines (lint, validate, release)
 ```
+
+### Installer Destinations
+
+When you run `install.sh` (macOS/Linux) or `install.ps1` (Windows), assets are copied to:
+
+| Type   | Default path                              |
+|--------|-------------------------------------------|
+| Skills | `~/.bob/skills/`                          |
+| Agents | `~/.bob/agents/`                          |
+| Rules  | `~/.bob/rules-sdd-workflower/`            |
+| Mode   | `~/.bob/settings/custom_modes.yaml`       |
+
+The mode entry is merged into `custom_modes.yaml` (existing entry replaced; backup created
+before modification). See [`docs/INSTALL.md`](INSTALL.md) for flags and override variables.
 
 ---
 
@@ -186,6 +207,9 @@ write, never both, and always return a structured JSON result.
 | `python-qa-runner` | python-qa-runner | `python-qa` | Runs Python unit tests, ruff linting, mypy type checks, and format checks against a target project and returns a structured QA report. |
 | `quick-commit-agent` | quick-commit-agent | `quick-commit` | Generates a conventional commit message, validates it with `validate_commit.py`, then commits and pushes to the target branch. |
 | `release-changelog-validator` | release-changelog-validator | `release-prepare` | Reads `RELEASE_NOTES.md` against `references/changelog-format.md` and returns a structured pass/fail report with line-level errors. |
+| `release-preflight-clean-tree` | release-preflight-clean-tree | `release-prepare` | Pre-release preflight: runs `git status --short` and reports whether the working tree is clean before tagging. |
+| `release-preflight-tag-check` | release-preflight-tag-check | `release-prepare` | Pre-release preflight: checks whether the target git tag already exists before tagging. |
+| `release-preflight-test-suite` | release-preflight-test-suite | `release-prepare` | Pre-release preflight: runs `scripts/ci-test.sh` (or `go test ./...` as fallback) and reports pass/fail before tagging. |
 | `release-qa-reviewer` | release-qa-reviewer | `release-prepare` | Post-publish QA specialist: verifies git tag reachability, GitHub release visibility, CHANGELOG head entry, and install script version references. |
 | `rust-qa-runner` | rust-qa-runner | `rust-qa` | Runs Rust unit tests, clippy, rustfmt, and unsafe detection against a target workspace and returns a structured QA report. |
 | `sdd-snapshot-agent` | sdd-snapshot-agent | `sdd-rotate-phase` | Write-only: creates `specs/phases/phase-XX/` and writes frozen snapshot files (plan, tasks, validation, notes) from content passed inline. |
@@ -243,6 +267,26 @@ User: "run task T25-34"
 User: "do the full release" (via `sdd-workflower` mode)
          │
          ▼
+  ┌──────────────────────────────────────────────┐
+  │  Pre-release preflight (parallel subagents)  │
+  │                                              │
+  │  ┌──────────────────────────┐                │
+  │  │  release-preflight-      │ git status     │
+  │  │  clean-tree              │ → clean? yes   │
+  │  └──────────────────────────┘                │
+  │                                              │
+  │  ┌──────────────────────────┐                │
+  │  │  release-preflight-      │ git tag list   │
+  │  │  tag-check               │ → tag free?    │
+  │  └──────────────────────────┘                │
+  │                                              │
+  │  ┌──────────────────────────┐                │
+  │  │  release-preflight-      │ ci-test.sh     │
+  │  │  test-suite              │ → tests pass?  │
+  │  └──────────────────────────┘                │
+  └─────────────────┬────────────────────────────┘
+                    │  All three must pass
+                    ▼
   ┌─────────────────────┐
   │  release-prepare    │  git log since last tag
   │                     │  Propose version bump (semver)
@@ -258,8 +302,7 @@ User: "do the full release" (via `sdd-workflower` mode)
              │
              ▼
   ┌─────────────────────┐
-  │  release-publish    │  scripts/build-release.sh (or manual pipeline)
-  │                     │  git tag vX.Y.Z → git push --tags
+  │  release-publish    │  git tag vX.Y.Z → git push --tags
   │                     │  gh release create
   │                     │  Update CHANGELOG.md
   │                     │  Spawn: release-qa-reviewer (parallel)
@@ -343,6 +386,7 @@ The following summarizes how skills call each other and delegate to personas:
 |---|---|---|
 | `sdd-workflower` mode | `task-implement`, `task-verify`, `task-commit` | Full task pipeline (Phase 1, 2, 3) |
 | `sdd-workflower` mode | `release-prepare`, `release-publish` | Full release pipeline |
+| `release-prepare` | `release-preflight-clean-tree`, `release-preflight-tag-check`, `release-preflight-test-suite` (personas, parallel) | Pre-release preflight checks before drafting notes |
 | `release-prepare` | `release-changelog-validator` (persona) | Validate RELEASE_NOTES.md format |
 | `release-publish` | `release-qa-reviewer` (persona) | Post-publish QA check |
 | `sdd-rotate-phase` | `sdd-validate`, `sdd-snapshot-agent` (persona) | Phase exit validation + snapshot |
