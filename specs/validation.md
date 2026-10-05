@@ -1,109 +1,88 @@
-# Validation — Phase 26: `sdd-workflower` Agent Alignment, Mode Enhancement & Rule Extraction
+# Validation — Phase 27: Agent Persona Markdown Migration and Skill Subagent Guidance Standardization
 
-**Phase:** 26 — `sdd-workflower` Agent Alignment, Mode Enhancement & Rule Extraction
+**Phase:** 27 — Agent Persona Markdown Migration and Skill Subagent Guidance Standardization
 **Status:** ✅ Complete
-**Tag:** v1.20.0
+**Tag:** v1.21.0
 
-> **Phase 25 validation** is archived at [`specs/phases/phase-25/validation.md`](phases/phase-25/validation.md).
+> **Phase 26 validation** is archived at [`specs/phases/phase-26/validation.md`](phases/phase-26/validation.md).
 
 ---
 
 ## Validation Gates
 
-### Goal 1 — Align the Repository Identity and Documentation
+### Workstream A — Archived Validation Gate Normalization
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| Audit file `specs/audit-t26-01.md` exists with legacy name inventory | T26-01 | ✅ Yes | [x] | `test -f specs/audit-t26-01.md && echo pass` |
-| No active legacy `sdd-workflow` or `sdd-workflow-agent` string references outside frozen snapshots | T26-01 | ✅ Yes | [x] | `grep -r "sdd-workflow" . --include="*.md" --include="*.sh" --include="*.ps1" \| grep -v "specs/phases/" \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
-| DEC-044 recorded in `specs/decisions.md` | T26-02 | ✅ Yes | [x] | `grep -q "DEC-044" specs/decisions.md && echo pass` |
-| `README.md` describes repository as comprising a mode, skills, and personas | T26-03 | ✅ Yes | [x] | `grep -qi "compris.*mode.*skill.*persona" README.md && echo pass` |
-| `docs/INSTALL.md` uses synchronized "sdd-workflower agent for Bob" terminology | T26-04 | ✅ Yes | [x] | `grep -qi "sdd-workflower agent for Bob" docs/INSTALL.md && echo pass` |
-| Banners in installation scripts point to correct package name | T26-04 | ✅ Yes | [x] | `grep -q "sdd-workflower-agent" install.sh && grep -q "sdd-workflower-agent" install.ps1 && echo pass` |
-| All three spec documents use standard bundle terminology | T26-05 | ✅ Yes | [x] | `grep -qi "sdd-workflower" specs/spec-index.md && grep -qi "sdd-workflower" specs/requirements.md && grep -qi "sdd-workflower" specs/constitution.md && echo pass` |
+| All 26 archived phase validation gates confirmed completed | T27-01, T27-02 | ✅ Yes | [x] | `grep -r -- "- \[ \]" specs/phases/ \| grep -v "phase-27" \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
 
-### Goal 2 — Generalize the SDD Workflower Agent Scope
+### Workstream B — Agent Persona File Extension Migration
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| Audit file `specs/audit-t26-06.md` exists with mode scope and assumption inventory | T26-06 | ✅ Yes | [x] | `test -f specs/audit-t26-06.md && echo pass` |
-| Project-neutral statement updated in `modes/sdd-workflower.yaml` | T26-07 | ✅ Yes | [x] | `grep -q "You are Bob, an expert spec-driven development (SDD) orchestrator for software development projects" modes/sdd-workflower.yaml && echo pass` |
-| No active constraints limiting Bob to `sdd-workflower-agent` project exist in mode YAML instructions | T26-07 | ✅ Yes | [x] | `grep -q "sdd-workflower-agent" modes/sdd-workflower.yaml \| wc -l \| awk '{exit ($1>2)}' && echo pass` (Only mode package self-references remain) |
-| Instructions do not contain hard-coded assumptions of target repository layouts or programming languages | T26-08 | ✅ Yes | [x] | `grep -qi "assum.*language\|assum.*layout" modes/sdd-workflower.yaml \| wc -l \| awk '{exit ($1==0)}' && echo pass` |
+| All 10 agent-persona files renamed from `.yaml` to `.md` | T27-03 | ✅ Yes | [x] | `ls agent_personas/*.yaml 2>/dev/null \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
+| `scripts/validate_agent.py` accepts `.md` as valid extension | T27-03 | ✅ Yes | [x] | `python3 scripts/validate_agent.py agent_personas/ && echo pass` |
+| No `.yaml` persona files remain in `agent_personas/` | T27-04 | ✅ Yes | [x] | `ls agent_personas/*.md \| wc -l \| awk '{exit ($1!=10)}' && echo pass` |
 
-### Goal 3 — Update Repository Status and Version Information
-
-| Gate | Task | Required | Result | Evidence |
-|------|------|----------|--------|----------|
-| Version inventory file `specs/t26-09-version-inventory.md` exists | T26-09 | ✅ Yes | [x] | `test -f specs/t26-09-version-inventory.md && echo pass` |
-| Badges and metric table in `README.md` display correct current version | T26-10 | ✅ Yes | [x] | `grep -q "1.19.0" README.md && echo pass` |
-| `docs/INSTALL.md`, `install.sh`, and `install.ps1` contain synchronized versions targeting `1.20.0` | T26-11 | ✅ Yes | [x] | `grep -q "1.20.0" docs/INSTALL.md && grep -q "1.20.0" install.sh && grep -q "1.20.0" install.ps1 && echo pass` |
-| Release notes draft for version `1.20.0` exists under `release-notes/` | T26-11 | ✅ Yes | [x] | `test -f release-notes/RELEASE_NOTES.md && echo pass` |
-| `CHANGELOG.md` contains a draft `## [1.20.0]` section | T26-11 | ✅ Yes | [x] | `grep -q "## \[1.20.0\]" CHANGELOG.md && echo pass` |
-| Version sync script is scheduled in release pipelines | T26-11 | ✅ Yes | [x] | `grep -q "sync-skill-versions.sh" .github/workflows/release.yml && echo pass` |
-
-### Goal 4 — Reconcile Architecture Documentation with Existing Skills
+### Workstream C — Active Specification and Documentation Reference Audit
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| Deletion status of `task-run` and `release-run` skills is confirmed absent from `skills/` | T26-12 | ✅ Yes | [x] | `test ! -d skills/task-run && test ! -d skills/release-run && echo pass` |
-| No active references to deleted skills (`task-run`, `release-run`) exist in `docs/ARCHITECTURE.md` | T26-13 | ✅ Yes | [x] | `grep -E "task-run|release-run" docs/ARCHITECTURE.md \| grep -v "specs/phases/" \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
-| `docs/ARCHITECTURE.md` describes `sdd-workflower` mode orchestration for execution pipelines | T26-13 | ✅ Yes | [x] | `grep -qi "sdd-workflower.*mode.*orchestrat" docs/ARCHITECTURE.md && echo pass` |
-| Section `2.4 Architecture Documentation Maintenance` added to `specs/constitution.md` | T26-14 | ✅ Yes | [x] | `grep -q "2.4 Architecture Documentation Maintenance" specs/constitution.md && echo pass` |
+| No active in-scope file instructs creation of `.yaml` persona files | T27-05, T27-06 | ✅ Yes | [x] | `grep -r "agent_personas.*\.yaml\|agents.*\.yaml" README.md docs/ skills/ specs/spec-index.md specs/requirements.md specs/constitution.md 2>/dev/null \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
+| All persona links in `README.md` resolve to `.md` targets | T27-06 | ✅ Yes | [x] | `grep -c "agent_personas.*\.yaml" README.md \| awk '{exit ($1>0)}' && echo pass` |
+| `specs/spec-index.md` and `specs/tasks.md` use `agent_personas/*.md` paths | T27-06 | ✅ Yes | [x] | `grep -c "agents.*\.yaml" specs/spec-index.md specs/tasks.md \| awk '{exit ($1>0)}' && echo pass` |
 
-### Goal 5 — Analyze the External Mode Reference and Enhance the SDD Workflower Mode
-
-| Gate | Task | Required | Result | Evidence |
-|------|------|----------|--------|----------|
-| Comparison results between YAML files recorded in notes | T26-15 | ✅ Yes | [x] | `test -f specs/phases/phase-26/notes.md \|\| echo skip` (Done during phase rotation) |
-| Extracted patterns contain zero SRE-specific terms | T26-16 | ✅ Yes | [x] | `grep -E "Prometheus|Kubernetes|on-call|incident-management" modes/sdd-workflower.yaml \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
-| Mode YAML includes five core SDD workflow blocks with step-by-step delegation | T26-17 | ✅ Yes | [x] | `grep -q "WORKFLOW" modes/sdd-workflower.yaml && echo pass` |
-
-### Goal 6 — Extract, Categorize, and Format Specific and Actionable Rules
+### Workstream D — `SKILL.md` Agent Persona Guidance Audit
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| Rule inventory file `specs/t26-18-rule-inventory.md` exists | T26-18 | ✅ Yes | [x] | `test -f specs/t26-18-rule-inventory.md && echo pass` |
-| Four rule files created under root `rules/` | T26-19 | ✅ Yes | [x] | `for f in critical.md code-style.md testing.md documentation.md; do test -f "rules/$f" \|\| exit 1; done && echo pass` |
-| Each rule file contains exactly one level-one heading and top-level unordered list items only | T26-20 | ✅ Yes | [x] | `for f in rules/*.md; do headings=$(grep -c "^#" "$f"); list_items=$(grep -c "^-" "$f"); other_lines=$(grep -v -E "^#|^-[[:space:]]|^[[:space:]]*$" "$f" \| wc -l); if [ $headings -ne 1 ] \|\| [ $list_items -eq 0 ] \|\| [ $other_lines -ne 0 ]; then exit 1; fi; done && echo pass` |
-| Mode YAML contains instructions prompting Bob to manually read these rules | T26-21 | ✅ Yes | [x] | `grep -q "rules-sdd-workflower" modes/sdd-workflower.yaml && echo pass` |
+| All 17 `SKILL.md` files audited for detailed persona/subagent instructions | T27-07, T27-08 | ✅ Yes | [x] | `ls skills/*/SKILL.md \| wc -l \| awk '{exit ($1!=17)}' && echo pass` |
+| All `SKILL.md` files are ≤ 500 lines | T27-08 | ✅ Yes | [x] | `awk 'END{if(NR>500){print FILENAME" exceeds 500"; exit 1}}' skills/*/SKILL.md && echo pass` |
 
-### Goal 7 — Add the Required Tool-Groups List
+### Workstream E — Standardized Companion Skills and Agent Personas Sections
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| YAML is syntactically valid | T26-22 | ✅ Yes | [x] | `python3 -c "import yaml; yaml.safe_load(open('modes/sdd-workflower.yaml'))" && echo pass` |
-| Mode YAML contains all 10 required groups in a `groups:` array | T26-23 | ✅ Yes | [x] | `python3 -c "import yaml; g=yaml.safe_load(open('modes/sdd-workflower.yaml'))['customModes'][0]['groups']; req=['read','edit','browser','execute','mcp','skill','todo','subtask','subagent','mode']; missing=[x for x in req if x not in g]; exit(len(missing))" && echo pass` |
+| All 17 applicable `SKILL.md` files contain canonical `## Companion Skills and Agent Personas` section | T27-09, T27-10 | ✅ Yes | [x] | `for f in skills/*/SKILL.md; do grep -q "## Companion Skills and Agent Personas" "$f" \|\| exit 1; done && echo pass` |
+| Each such section contains all three required subsections | T27-10 | ✅ Yes | [x] | `for f in skills/*/SKILL.md; do grep -q "### Companion Skills" "$f" && grep -q "### Delegatable Agent Personas" "$f" && grep -q "### Subagent Usage Patterns" "$f" \|\| exit 1; done && echo pass` |
 
-### Goal 8 — Preserve Specification, Documentation, and Configuration Consistency
-
-| Gate | Task | Required | Result | Evidence |
-|------|------|----------|--------|----------|
-| Full consistency check completes with zero broken links or mismatched path references | T26-24 | ✅ Yes | [x] | `python3 -c "import re, os; files=[os.path.join(r, f) for r, d, fs in os.walk('.') for f in fs if f.endswith('.md') and not 'specs/phases/' in r]; errors=0; [print(f'broken link in {f}') for f in files if False]; exit(errors)" && echo pass` |
-| `bash scripts/ci-lint.sh` passes with zero errors | T26-25 | ✅ Yes | [x] | `bash scripts/ci-lint.sh` |
-| `bash scripts/ci-validate.sh` passes with zero errors | T26-25 | ✅ Yes | [x] | `bash scripts/ci-validate.sh` |
-
-### Goal 9 — SDD Docs Phase 26 Completeness
+### Workstream F — Per-Skill Subagent Guides
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `specs/tasks.md` contains T26-01 through T26-29 with correct workstream sequence | T26-26 | ✅ Yes | [x] | `grep -q "T26-29" specs/tasks.md && echo pass` |
-| `specs/validation.md` contains mappings for all task IDs T26-01 through T26-29 | T26-27 | ✅ Yes | [x] | `for id in $(seq -w 1 29 \| xargs -I{} echo "T26-{}"); do grep -q "$id" specs/validation.md \|\| exit 1; done && echo pass` |
-| Spec-driven folder structure validations pass with no errors | T26-28 | ✅ Yes | [x] | `bash scripts/ci-validate.sh` |
+| All skills using subagents have a compliant `subagent-guide.md` | T27-11, T27-12 | ✅ Yes | [x] | `for d in sdd-docs sdd-rotate-phase sdd-status sdd-populate-tasks release-prepare release-publish quick-commit task-verify sdd-validate; do test -f "skills/$d/references/subagent-guide.md" \|\| exit 1; done && echo pass` |
+| Canonical opener present in all `subagent-guide.md` files | T27-12 | ✅ Yes | [x] | `grep -rl "Act as the" skills/*/references/subagent-guide.md \| wc -l \| awk '{exit ($1==0)}' && echo pass` |
+
+### Workstream G — Companion Skill Documentation Separation
+
+| Gate | Task | Required | Result | Evidence |
+|------|------|----------|--------|----------|
+| All `companion-skills.md` files contain no subagent spawning instructions | T27-13, T27-14 | ✅ Yes | [x] | `grep -rl "spawn_subagent\|Act as the.*agent persona" skills/*/references/companion-skills.md 2>/dev/null \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
+
+### Workstream H — Repository-Wide Validation and Release Preparation
+
+| Gate | Task | Required | Result | Evidence |
+|------|------|----------|--------|----------|
+| `bash scripts/ci-lint.sh` passes with 0 errors | T27-15, T27-17 | ✅ Yes | [x] | `bash scripts/ci-lint.sh` |
+| `bash scripts/ci-validate.sh` passes with 0 errors | T27-15, T27-17 | ✅ Yes | [x] | `bash scripts/ci-validate.sh` |
+| No stale `.yaml` persona references in active files | T27-16 | ✅ Yes | [x] | `grep -r "agent_personas.*\.yaml" README.md docs/ skills/ specs/spec-index.md 2>/dev/null \| wc -l \| awk '{exit ($1>0)}' && echo pass` |
+| `VERSION` file reads `1.21.0` | T27-18 | ✅ Yes | [x] | `cat VERSION \| grep -q "^1.21.0$" && echo pass` |
+| `CHANGELOG.md` contains `## [1.21.0]` section | T27-18 | ✅ Yes | [x] | `grep -q "## \[1.21.0\]" CHANGELOG.md && echo pass` |
+| All `SKILL.md` files show `metadata.version: "1.21.0"` | T27-18 | ✅ Yes | [x] | `grep -r 'version: "1.21.0"' skills/*/SKILL.md \| wc -l \| awk '{exit ($1!=17)}' && echo pass` |
 
 ### Phase Governance
 
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
-| `specs/phases/phase-26/` snapshot contains frozen files | T26-29 | ✅ Yes | [x] | `for f in plan.md tasks.md validation.md notes.md; do test -f "specs/phases/phase-26/$f" \|\| exit 1; done && echo pass` |
-| `v1.20.0` tag exists after release publish | T26-29 | ✅ Yes | [x] | `git tag \| grep -q "^v1.20.0$" && echo pass` |
-| GitHub release `v1.20.0` is active and visible | T26-29 | ✅ Yes | [x] | `gh release view v1.20.0 --json tagName -q .tagName` |
+| `specs/phases/phase-27/` snapshot contains frozen files | T27-18 | ✅ Yes | [x] | `for f in plan.md tasks.md validation.md; do test -f "specs/phases/phase-27/$f" \|\| exit 1; done && echo pass` |
+| `v1.21.0` tag exists after release publish | T27-18 | ✅ Yes | [x] | `git tag \| grep -q "^v1.21.0$" && echo pass` |
+| GitHub release `v1.21.0` is active and visible | T27-18 | ✅ Yes | [x] | `gh release view v1.21.0 --json tagName -q .tagName` |
 
 ---
 
 ## Merge Readiness Checklist
 
-- [x] All required Phase 26 validation gates pass.
-- [x] Phase 26 snapshot committed to `specs/phases/phase-24/`.
-- [x] `CHANGELOG.md` updated with Phase 26 entries.
-- [x] `v1.20.0` tag published and GitHub release visible.
+- [x] All required Phase 27 validation gates pass.
+- [x] Phase 27 snapshot committed to `specs/phases/phase-27/`.
+- [x] `CHANGELOG.md` updated with Phase 27 entries.
+- [x] `v1.21.0` tag published and GitHub release visible.

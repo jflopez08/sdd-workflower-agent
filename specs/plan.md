@@ -30,7 +30,7 @@
 | Phase 24 | `rotate-phase-sdd` → `sdd-rotate-phase` Rename & Enhancement | ✅ Complete | v1.18.5 → v1.18.6 |
 | Phase 25 | Repository Restructure, Architecture Documentation & `sdd-workflower` Mode | ✅ Complete | v1.18.6 → v1.19.0 |
 | Phase 26 | `sdd-workflower` Agent Alignment, Mode Enhancement & Rule Extraction | ✅ Complete | v1.19.0 → v1.20.0 |
-| Phase 27 | Agent Persona Markdown Migration and Skill Subagent Guidance Standardization | 🔵 In Progress | v1.20.0 → v1.21.0 |
+| Phase 27 | Agent Persona Markdown Migration and Skill Subagent Guidance Standardization | ✅ Complete | v1.20.0 → v1.21.0 |
 
 ### Phase Dependencies
 
@@ -420,7 +420,7 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 ## Phase 27 — Agent Persona Markdown Migration and Skill Subagent Guidance Standardization
 
 **Target Release:** v1.21.0
-**Status:** 🔵 In Progress
+**Status:** ✅ Complete
 **Depends On:** Phase 26 complete (v1.20.0 released)
 
 ### Objectives
@@ -785,21 +785,21 @@ See [Non-Goals for Phase 27](#non-goals-for-phase-27) above.
 
 ### Exit Criteria
 
-- [ ] All 26 archived phase validation gates in `specs/phases/` are confirmed completed (`grep -r "- \[ \]" specs/phases/` returns no output).
-- [ ] All 10 agent-persona files under `agent_personas/` are renamed from `.yaml` to `.md` (`ls agent_personas/*.yaml` returns no matches).
-- [ ] `scripts/validate_agent.py` accepts `.md` as a valid persona extension and exits 0 for every renamed file.
-- [ ] No active in-scope file instructs creation, update, or enhancement of a `.yaml` agent-persona file (`grep -r "agent_personas.*\.yaml\|agents.*\.yaml" README.md docs/ specs/ skills/` returns no results for active files).
-- [ ] All persona links in `README.md` resolve to `.md` targets (`grep -n "agent_personas.*\.yaml" README.md` returns no output).
-- [ ] All `specs/spec-index.md` and `specs/tasks.md` persona path references use `agent_personas/*.md`.
-- [ ] Historical decision records in `specs/decisions.md` are preserved; only forward-instruction references to `.yaml` persona files are updated.
-- [ ] Every `SKILL.md` has been audited and contains no detailed persona-usage or subagent-spawning instructions that belong in a `subagent-guide.md`.
-- [ ] Every applicable `SKILL.md` contains the canonical `## Companion Skills and Agent Personas` section with `### Companion Skills`, `### Delegatable Agent Personas`, and `### Subagent Usage Patterns` subsections.
-- [ ] Every `SKILL.md` is no longer than 500 lines (`wc -l skills/*/SKILL.md` — all files ≤ 500).
-- [ ] Every skill that uses subagents has a compliant `subagent-guide.md` in its `references/` directory.
-- [ ] Every subagent-spawning pattern across all `subagent-guide.md` files uses the canonical opener `**Act as the <agent_persona> agent persona ... **`.
-- [ ] Every applicable skill has a `companion-skills.md` that covers skill relationships only and contains no subagent or agent-persona usage instructions.
-- [ ] All internal links among `SKILL.md`, `companion-skills.md`, `subagent-guide.md`, and renamed persona files resolve correctly.
-- [ ] `scripts/ci-lint.sh` and `scripts/ci-validate.sh` pass with 0 errors.
-- [ ] Phase 27 snapshot is committed to `specs/phases/phase-27/`.
-- [ ] `CHANGELOG.md` updated with Phase 27 entries.
-- [ ] `v1.21.0` tag published and GitHub release visible.
+- [x] All 26 archived phase validation gates in `specs/phases/` are confirmed completed (`grep -r "- \[ \]" specs/phases/` returns no output).
+- [x] All 10 agent-persona files under `agent_personas/` are renamed from `.yaml` to `.md` (`ls agent_personas/*.yaml` returns no matches).
+- [x] `scripts/validate_agent.py` accepts `.md` as a valid persona extension and exits 0 for every renamed file.
+- [x] No active in-scope file instructs creation, update, or enhancement of a `.yaml` agent-persona file (`grep -r "agent_personas.*\.yaml\|agents.*\.yaml" README.md docs/ specs/ skills/` returns no results for active files).
+- [x] All persona links in `README.md` resolve to `.md` targets (`grep -n "agent_personas.*\.yaml" README.md` returns no output).
+- [x] All `specs/spec-index.md` and `specs/tasks.md` persona path references use `agent_personas/*.md`.
+- [x] Historical decision records in `specs/decisions.md` are preserved; only forward-instruction references to `.yaml` persona files are updated.
+- [x] Every `SKILL.md` has been audited and contains no detailed persona-usage or subagent-spawning instructions that belong in a `subagent-guide.md`.
+- [x] Every applicable `SKILL.md` contains the canonical `## Companion Skills and Agent Personas` section with `### Companion Skills`, `### Delegatable Agent Personas`, and `### Subagent Usage Patterns` subsections.
+- [x] Every `SKILL.md` is no longer than 500 lines (`wc -l skills/*/SKILL.md` — all files ≤ 500).
+- [x] Every skill that uses subagents has a compliant `subagent-guide.md` in its `references/` directory.
+- [x] Every subagent-spawning pattern across all `subagent-guide.md` files uses the canonical opener `**Act as the <agent_persona> agent persona ... **`.
+- [x] Every applicable skill has a `companion-skills.md` that covers skill relationships only and contains no subagent or agent-persona usage instructions.
+- [x] All internal links among `SKILL.md`, `companion-skills.md`, `subagent-guide.md`, and renamed persona files resolve correctly.
+- [x] `scripts/ci-lint.sh` and `scripts/ci-validate.sh` pass with 0 errors.
+- [x] Phase 27 snapshot is committed to `specs/phases/phase-27/`.
+- [x] `CHANGELOG.md` updated with Phase 27 entries.
+- [x] `v1.21.0` tag published and GitHub release visible.

@@ -6,7 +6,7 @@
 
 **Target Release:** `v1.21.0`
 
-**Status:** 🔵 In Progress
+**Status:** ✅ Complete
 
 ---
 
@@ -58,7 +58,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T27-15 | Run static, link, and line-count validation | H | T27-08, T27-10, T27-12, T27-14 | [x] |
 | T27-16 | Confirm migration completeness: no stale `.yaml` persona references remain | H | T27-15 | [x] |
 | T27-17 | Run `ci-lint.sh` and `ci-validate.sh` validation checks | H | T27-16 | [x] |
-| T27-18 | Snapshot Phase 27 and release `v1.21.0` | H | T27-17 | [ ] |
+| T27-18 | Snapshot Phase 27 and release `v1.21.0` | H | T27-17 | [x] |
 
 ---
 

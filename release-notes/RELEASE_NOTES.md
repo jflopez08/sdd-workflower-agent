@@ -1,15 +1,17 @@
-## [v1.20.0] - Unreleased
+## [v1.21.0] - 2026-10-05
 
 ### Added
-- **`rules/`** — root rules directory containing 4 topic-based rule files (`critical.md`, `code-style.md`, `testing.md`, `documentation.md`) establishing actionable, objectively testable operational constraints for Bob.
-- **`modes/sdd-workflower.yaml` tool groups** — appended full 10-item `groups:` list matching Bob's custom mode schema (`read`, `edit`, `browser`, `execute`, `mcp`, `skill`, `todo`, `subtask`, `subagent`, `mode`).
-- **Structured SDD workflow definitions** — integrated 5 core SDD workflow blocks into `modes/sdd-workflower.yaml` (SDD Documentation & Setup, Task Planning & Population, Task Execution Pipeline, Release Pipeline, Phase Cadence & Rotation).
-- **`specs/constitution.md` §2.4** — added mandatory Architecture Documentation Maintenance governance rule.
-- **`specs/decisions.md`** — DEC-044 recorded for repository identity and terminology alignment.
+- **`specs/phases/phase-27/`** — Phase 27 snapshot: `plan.md`, `tasks.md`, and `validation.md`.
+- **Per-skill `subagent-guide.md` files** — created for `sdd-populate-tasks`, `release-publish`, `go-qa`, `rust-qa`, `python-qa`, `task-verify`, and `sdd-validate`; updated existing guides for `quick-commit`, `release-prepare`, `sdd-docs`, `sdd-rotate-phase`, and `sdd-status` to use the canonical `**Act as the <agent_persona> agent persona ... **` opener.
+- **Per-skill `companion-skills.md` files** — created for `go-qa`, `rust-qa`, `python-qa`, `release-prepare`, `release-publish`, `git-workflows`, and `quick-commit`.
 
 ### Changed
-- **Repository bundle identity alignment** — standardized identity as **sdd-workflower agent for Bob** (bundle of custom mode, skills collection, and agent personas) across `README.md`, `docs/INSTALL.md`, `install.sh`, `install.ps1`, and active specifications.
-- **Custom mode scope generalization** — updated `modes/sdd-workflower.yaml` identity to project-neutral orchestrator and replaced hardcoded path/toolchain assumptions with dynamic specification context derivation.
-- **`docs/ARCHITECTURE.md`** — removed stale references to deleted skills (`task-run`, `release-run`) and updated pipeline descriptions to reflect mode-level orchestration.
-- **Installation guides and scripts** — synchronized version examples and pinned version targets to `v1.20.0`.
-- All `SKILL.md` files synchronized to `metadata.version: "1.20.0"` via `scripts/sync-skill-versions.sh`.
+- **Agent persona file extension migration** — all 10 files in `agent_personas/` renamed from `.yaml` to `.md` (`gh-workflows-runner.md`, `git-workflows-runner.md`, `go-qa-runner.md`, `python-qa-runner.md`, `quick-commit-agent.md`, `release-changelog-validator.md`, `release-qa-reviewer.md`, `rust-qa-runner.md`, `sdd-snapshot-agent.md`, `sdd-status-analyzer.md`). DEC-045 recorded.
+- **`scripts/validate_agent.py`** — updated to accept `.md` as a valid persona file extension.
+- **`README.md`** — all 10 agent-persona links updated from `.yaml` to `.md` targets.
+- **`specs/spec-index.md`** and **`specs/tasks.md`** — persona path references updated to `agent_personas/*.md` convention.
+- **`specs/decisions.md`** — forward-instruction `.yaml` references updated; historical decision records preserved.
+- **All 17 `SKILL.md` files** — audited and normalized: detailed persona-usage instructions relocated to `subagent-guide.md`; canonical `## Companion Skills and Agent Personas` section with three required subsections (`### Companion Skills`, `### Delegatable Agent Personas`, `### Subagent Usage Patterns`) added or normalized across all skills.
+- **`companion-skills.md` files** — all existing 10 files inspected; mixed subagent content removed where present.
+- **`specs/plan.md`** — Phase 27 status updated to `✅ Complete`.
+- All `SKILL.md` files synchronized to `metadata.version: "1.21.0"` via `scripts/sync-skill-versions.sh`.
