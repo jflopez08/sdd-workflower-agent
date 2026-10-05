@@ -45,7 +45,7 @@ Tasks are ordered strictly to align with the numeric workstream order defined in
 
 | Task ID | Title | Workstream | Deps | Status |
 |---------|-------|------------|------|--------|
-| T28-01 | Rename all four rule files to zero-padded prefixed names | 1 | — | [ ] |
+| T28-01 | Rename all four rule files to zero-padded prefixed names | 1 | — | [x] |
 | T28-02 | Update all active file references to prefixed rule filenames | 1 | T28-01 | [ ] |
 | T28-03 | Document rule naming convention in constitution, architecture, and README | 2 | T28-01 | [ ] |
 | T28-04 | Normalize all Companion Skills table cells to plain skill names | 3 | — | [ ] |
