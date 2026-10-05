@@ -89,13 +89,13 @@ Use these skills and agent personas alongside `task-implement`. Activate them wh
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`git-workflows`](../git-workflows/SKILL.md) | Branch management, stash/rebase, merge-conflict resolution (Phase 0 / Phase 3) |
-| [`github-cli`](../github-cli/SKILL.md) | PR creation and GitHub operations via `gh` CLI (Phase 3) |
-| [`go-qa`](../go-qa/SKILL.md) | Go project test suite, vet, and lint (Phase 2) |
-| [`rust-qa`](../rust-qa/SKILL.md) | Rust project test suite, clippy, and fmt check (Phase 2) |
-| [`python-qa`](../python-qa/SKILL.md) | Python project test suite, type-check, and lint (Phase 2) |
-| [`release-prepare`](../release-prepare/SKILL.md) | Changelog and version bump after the final task in a release milestone |
-| [`release-publish`](../release-publish/SKILL.md) | Tagging, publishing, and distributing a release |
+| git-workflows | Branch management, stash/rebase, merge-conflict resolution (Phase 0 / Phase 3) |
+| github-cli | PR creation and GitHub operations via `gh` CLI (Phase 3) |
+| go-qa | Go project test suite, vet, and lint (Phase 2) |
+| rust-qa | Rust project test suite, clippy, and fmt check (Phase 2) |
+| python-qa | Python project test suite, type-check, and lint (Phase 2) |
+| release-prepare | Changelog and version bump after the final task in a release milestone |
+| release-publish | Tagging, publishing, and distributing a release |
 
 ### Delegatable Agent Personas
 

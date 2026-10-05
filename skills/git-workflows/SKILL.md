@@ -215,11 +215,11 @@ Use these skills and agent personas alongside `git-workflows` for complete Git a
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`github-cli`](../github-cli/SKILL.md) | Remote GitHub operations — PR creation, CI status, GitHub Release management |
-| [`task-commit`](../task-commit/SKILL.md) | Commit a completed and verified task from tasks.md with a PR |
-| [`quick-commit`](../quick-commit/SKILL.md) | Commit miscellaneous ad-hoc changes directly on any branch |
-| [`release-prepare`](../release-prepare/SKILL.md) | Conventional commit and tag conventions for version bump commits |
-| [`release-publish`](../release-publish/SKILL.md) | Tag creation and push at release time |
+| github-cli | Remote GitHub operations — PR creation, CI status, GitHub Release management |
+| task-commit | Commit a completed and verified task from tasks.md with a PR |
+| quick-commit | Commit miscellaneous ad-hoc changes directly on any branch |
+| release-prepare | Conventional commit and tag conventions for version bump commits |
+| release-publish | Tag creation and push at release time |
 
 ### Delegatable Agent Personas
 

@@ -258,10 +258,10 @@ Use these skills and agent personas alongside `sdd-validate` in typical workflow
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`git-workflows`](../git-workflows/SKILL.md) | Commit conventions for doc-fix commits after a validation failure |
-| [`github-cli`](../github-cli/SKILL.md) | Check CI status as part of merge-readiness validation |
-| [`sdd-docs`](../sdd-docs/SKILL.md) | Re-initialize or repair missing SDD documents identified by the validator |
-| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | Run after all validation failures are resolved and phase rotation is needed |
+| git-workflows | Commit conventions for doc-fix commits after a validation failure |
+| github-cli | Check CI status as part of merge-readiness validation |
+| sdd-docs | Re-initialize or repair missing SDD documents identified by the validator |
+| sdd-rotate-phase | Run after all validation failures are resolved and phase rotation is needed |
 
 ### Delegatable Agent Personas
 

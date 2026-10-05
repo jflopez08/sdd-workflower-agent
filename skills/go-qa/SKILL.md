@@ -400,9 +400,9 @@ Use these skills and agent personas alongside `go-qa` for comprehensive Go quali
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`task-verify`](../task-verify/SKILL.md) | Run the full test suite and task-specific verification commands after implementation |
-| [`git-workflows`](../git-workflows/SKILL.md) | Conventional commit conventions for test-fix commits |
-| [`github-cli`](../github-cli/SKILL.md) | Check CI status for Go test and lint pipelines after pushing |
+| task-verify | Run the full test suite and task-specific verification commands after implementation |
+| git-workflows | Conventional commit conventions for test-fix commits |
+| github-cli | Check CI status for Go test and lint pipelines after pushing |
 
 ### Delegatable Agent Personas
 

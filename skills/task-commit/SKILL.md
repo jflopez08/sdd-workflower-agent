@@ -128,13 +128,13 @@ Use these skills and agent personas alongside `task-commit`. Invoke them when th
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`git-workflows`](../git-workflows/SKILL.md) | Branching, commit history cleanup, rebase, push troubleshooting |
-| [`github-cli`](../github-cli/SKILL.md) | PR creation via `gh` CLI, reviewers, labels, milestones, draft PRs |
-| [`go-qa`](../go-qa/SKILL.md) | Go project — `go test`, `go vet`, `golangci-lint` |
-| [`rust-qa`](../rust-qa/SKILL.md) | Rust project — `cargo test`, `cargo clippy`, `cargo fmt` |
-| [`python-qa`](../python-qa/SKILL.md) | Python project — `pytest`, `ruff`, `mypy` |
-| [`release-prepare`](../release-prepare/SKILL.md) | Task completes a workstream and a version bump is needed |
-| [`release-publish`](../release-publish/SKILL.md) | Release notes exist and the version tag is ready to cut |
+| git-workflows | Branching, commit history cleanup, rebase, push troubleshooting |
+| github-cli | PR creation via `gh` CLI, reviewers, labels, milestones, draft PRs |
+| go-qa | Go project — `go test`, `go vet`, `golangci-lint` |
+| rust-qa | Rust project — `cargo test`, `cargo clippy`, `cargo fmt` |
+| python-qa | Python project — `pytest`, `ruff`, `mypy` |
+| release-prepare | Task completes a workstream and a version bump is needed |
+| release-publish | Release notes exist and the version tag is ready to cut |
 
 ### Delegatable Agent Personas
 

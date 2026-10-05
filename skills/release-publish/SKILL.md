@@ -321,10 +321,10 @@ Use these skills and agent personas alongside `release-publish` throughout the r
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`release-prepare`](../release-prepare/SKILL.md) | Prerequisite — must produce `release-notes/RELEASE_NOTES.md` before running this skill |
-| [`git-workflows`](../git-workflows/SKILL.md) | Tag naming conventions and commit message format for the version bump commit |
-| [`github-cli`](../github-cli/SKILL.md) | GitHub Release creation and asset upload when `build-release.sh` is unavailable |
-| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | When this publish concludes an SDD phase boundary requiring a phase snapshot |
+| release-prepare | Prerequisite — must produce `release-notes/RELEASE_NOTES.md` before running this skill |
+| git-workflows | Tag naming conventions and commit message format for the version bump commit |
+| github-cli | GitHub Release creation and asset upload when `build-release.sh` is unavailable |
+| sdd-rotate-phase | When this publish concludes an SDD phase boundary requiring a phase snapshot |
 
 ### Delegatable Agent Personas
 

@@ -195,9 +195,9 @@ Use these skills and agent personas alongside `quick-commit` for ad-hoc commit a
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`git-workflows`](../git-workflows/SKILL.md) | Conventional commit message conventions and branch-naming guidance |
-| [`task-commit`](../task-commit/SKILL.md) | When the change belongs to a tracked task and a PR is required |
-| [`github-cli`](../github-cli/SKILL.md) | When the push must also open a PR despite the quick-commit context |
+| git-workflows | Conventional commit message conventions and branch-naming guidance |
+| task-commit | When the change belongs to a tracked task and a PR is required |
+| github-cli | When the push must also open a PR despite the quick-commit context |
 
 ### Delegatable Agent Personas
 

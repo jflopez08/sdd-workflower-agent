@@ -88,7 +88,7 @@ Files legitimately outside `specs/` during rotation: `CHANGELOG.md` (root) and g
    - <key deliverable>
    ```
    Insert after the file header, before the first existing `## [` entry.
-   For drafting richer release notes, use [`release-notes`](../release-notes/SKILL.md).
+   For drafting richer release notes, use `release-notes`.
 
 2. **`specs/plan.md`** — two sub-steps:
    - **2a. Mark complete:** Update the Roadmap Overview table row for Phase XX from
@@ -190,14 +190,14 @@ Files legitimately outside `specs/` during rotation: `CHANGELOG.md` (root) and g
    git tag -a v<version> -m "Phase XX complete — v<version>"
    git push origin v<version>
    ```
-   For the full tag + publish pipeline, use [`release-publish`](../release-publish/SKILL.md).
-   For creating the GitHub Release, use [`github-cli`](../github-cli/SKILL.md).
+   For the full tag + publish pipeline, use `release-publish`.
+   For creating the GitHub Release, use `github-cli`.
 4. Push the commit:
    ```bash
    git push origin <branch>
    ```
-   For branch strategy decisions at phase boundaries, see [`git-workflows`](../git-workflows/SKILL.md).
-   To open a phase-completion PR, use [`github-cli`](../github-cli/SKILL.md).
+   For branch strategy decisions at phase boundaries, see `git-workflows`.
+   To open a phase-completion PR, use `github-cli`.
 
 ---
 
@@ -241,14 +241,14 @@ Use these skills and agent personas alongside `sdd-rotate-phase` throughout the 
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`sdd-docs`](../sdd-docs/SKILL.md) | Understand or set up the full SDD document layout |
-| [`sdd-status`](../sdd-status/SKILL.md) | Commit in-progress state mid-phase without rotating |
-| [`task-implement`](../task-implement/SKILL.md) | Implement remaining tasks before rotation |
-| [`release-prepare`](../release-prepare/SKILL.md) | Draft `RELEASE_NOTES.md` before tagging at rotation |
-| [`release-publish`](../release-publish/SKILL.md) | Tag + publish a version when the phase carries a release |
-| [`release-notes`](../release-notes/SKILL.md) | Draft human-readable changelogs before the version tag |
-| [`git-workflows`](../git-workflows/SKILL.md) | Commit message format and tag conventions at phase boundaries |
-| [`github-cli`](../github-cli/SKILL.md) | Create a phase-completion PR or GitHub Release after the tag |
+| sdd-docs | Understand or set up the full SDD document layout |
+| sdd-status | Commit in-progress state mid-phase without rotating |
+| task-implement | Implement remaining tasks before rotation |
+| release-prepare | Draft `RELEASE_NOTES.md` before tagging at rotation |
+| release-publish | Tag + publish a version when the phase carries a release |
+| release-notes | Draft human-readable changelogs before the version tag |
+| git-workflows | Commit message format and tag conventions at phase boundaries |
+| github-cli | Create a phase-completion PR or GitHub Release after the tag |
 
 ### Delegatable Agent Personas
 

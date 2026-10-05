@@ -317,10 +317,10 @@ Use these skills and agent personas alongside `release-prepare` throughout the r
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`release-publish`](../release-publish/SKILL.md) | After `RELEASE_NOTES.md` is approved — tag, build, and publish the release |
-| [`git-workflows`](../git-workflows/SKILL.md) | Version bump commit conventions and tag naming before cutting the release |
-| [`github-cli`](../github-cli/SKILL.md) | Open a pre-release PR or check CI status before tagging |
-| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | When this release concludes an SDD phase boundary |
+| release-publish | After `RELEASE_NOTES.md` is approved — tag, build, and publish the release |
+| git-workflows | Version bump commit conventions and tag naming before cutting the release |
+| github-cli | Open a pre-release PR or check CI status before tagging |
+| sdd-rotate-phase | When this release concludes an SDD phase boundary |
 
 ### Delegatable Agent Personas
 

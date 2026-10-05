@@ -95,13 +95,13 @@ Activate the relevant skill(s) at Step 4 (test suite) or post-Step 5 (commit / r
 
 | Skill | Domain | When to activate |
 |-------|--------|-----------------|
-| [`go-qa`](../go-qa/SKILL.md) | Go test runners, `go vet`, and lint | Step 4 — project has `go.mod` |
-| [`rust-qa`](../rust-qa/SKILL.md) | Rust test runners and Clippy | Step 4 — project has `Cargo.toml` |
-| [`python-qa`](../python-qa/SKILL.md) | Python test runners and linting | Step 4 — project has `pyproject.toml` / `setup.py` |
-| [`git-workflows`](../git-workflows/SKILL.md) | Branch hygiene before committing | Post Step 5 — pre-commit hygiene needed |
-| [`github-cli`](../github-cli/SKILL.md) | PR creation and CI status | Post Step 5 — `create_pull_request` unavailable |
-| [`release-prepare`](../release-prepare/SKILL.md) | Next-version decision and release notes | Post Step 5 — last task in a release milestone |
-| [`release-publish`](../release-publish/SKILL.md) | Tag creation and GitHub release publication | Post Step 5 — after `release-prepare` approved |
+| go-qa | Go test runners, `go vet`, and lint | Step 4 — project has `go.mod` |
+| rust-qa | Rust test runners and Clippy | Step 4 — project has `Cargo.toml` |
+| python-qa | Python test runners and linting | Step 4 — project has `pyproject.toml` / `setup.py` |
+| git-workflows | Branch hygiene before committing | Post Step 5 — pre-commit hygiene needed |
+| github-cli | PR creation and CI status | Post Step 5 — `create_pull_request` unavailable |
+| release-prepare | Next-version decision and release notes | Post Step 5 — last task in a release milestone |
+| release-publish | Tag creation and GitHub release publication | Post Step 5 — after `release-prepare` approved |
 
 ### Delegatable Agent Personas
 

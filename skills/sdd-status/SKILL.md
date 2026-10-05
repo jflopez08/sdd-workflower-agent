@@ -93,7 +93,7 @@ Or with an optional commit message:
    git push
    ```
    If working on a **feature branch** and the status commit should be visible for review, use
-   [`github-cli`](../github-cli/SKILL.md) to open a PR after pushing.
+   `github-cli` to open a PR after pushing.
 
 ---
 
@@ -137,13 +137,13 @@ Use these skills and agent personas alongside `sdd-status` throughout the status
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`sdd-docs`](../sdd-docs/SKILL.md) | Understand or set up the full SDD document layout |
-| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | Snapshot + rotate at phase close (not just a status commit) |
-| [`task-implement`](../task-implement/SKILL.md) | Implement a single task from `tasks.md` step-by-step |
-| [`task-commit`](../task-commit/SKILL.md) | Preferred alternative when a task is **fully complete** rather than in progress |
-| [`quick-commit`](../quick-commit/SKILL.md) | Commit miscellaneous changes directly to `main` without a PR |
-| [`git-workflows`](../git-workflows/SKILL.md) | Branch strategy decisions during active development |
-| [`github-cli`](../github-cli/SKILL.md) | Open a PR after a status commit when working on a feature branch |
+| sdd-docs | Understand or set up the full SDD document layout |
+| sdd-rotate-phase | Snapshot + rotate at phase close (not just a status commit) |
+| task-implement | Implement a single task from `tasks.md` step-by-step |
+| task-commit | Preferred alternative when a task is **fully complete** rather than in progress |
+| quick-commit | Commit miscellaneous changes directly to `main` without a PR |
+| git-workflows | Branch strategy decisions during active development |
+| github-cli | Open a PR after a status commit when working on a feature branch |
 
 > **sdd-status vs task-commit:** Use `sdd-status` for in-progress checkpoints. Switch to
 > `task-commit` once the task passes all verification gates and is ready for review.

@@ -38,13 +38,13 @@ Use these skills and agent personas alongside `task-merge`. Activate the relevan
 
 | Skill | When to activate |
 |-------|-----------------|
-| [`git-workflows`](../git-workflows/SKILL.md) | Phase 4 — rebase, conflict resolution, branch hygiene, `force-with-lease` patterns |
-| [`github-cli`](../github-cli/SKILL.md) | Phase 1 (surface PR), Phase 4 (`gh pr merge`), Phase 5 (confirm state), `gh` fallback |
-| [`go-qa`](../go-qa/SKILL.md) | Phase 2 Tests dimension — re-run `go test ./...` on a Go repository |
-| [`rust-qa`](../rust-qa/SKILL.md) | Phase 2 Tests dimension — re-run `cargo test` on a Rust repository |
-| [`python-qa`](../python-qa/SKILL.md) | Phase 2 Tests dimension — re-run `pytest` on a Python repository |
-| [`release-prepare`](../release-prepare/SKILL.md) | Post-Phase 5 — draft release notes when this merge closes a workstream |
-| [`release-publish`](../release-publish/SKILL.md) | Post-Phase 5 — tag, build, and publish after `release-prepare` is complete |
+| git-workflows | Phase 4 — rebase, conflict resolution, branch hygiene, `force-with-lease` patterns |
+| github-cli | Phase 1 (surface PR), Phase 4 (`gh pr merge`), Phase 5 (confirm state), `gh` fallback |
+| go-qa | Phase 2 Tests dimension — re-run `go test ./...` on a Go repository |
+| rust-qa | Phase 2 Tests dimension — re-run `cargo test` on a Rust repository |
+| python-qa | Phase 2 Tests dimension — re-run `pytest` on a Python repository |
+| release-prepare | Post-Phase 5 — draft release notes when this merge closes a workstream |
+| release-publish | Post-Phase 5 — tag, build, and publish after `release-prepare` is complete |
 
 ### Delegatable Agent Personas
 

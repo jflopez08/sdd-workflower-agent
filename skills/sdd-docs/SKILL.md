@@ -217,7 +217,7 @@ See [`templates/spec-index.md.template`](templates/spec-index.md.template).
 5. Write `phases/phase-xx/notes.md` — deviations, lessons learned, risks, follow-ups
 6. Update `specs/phases/README.md`
 
-Use [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) to run this procedure end-to-end.
+Use `sdd-rotate-phase` to run this procedure end-to-end.
 
 ### Root file rotation after snapshot
 
@@ -261,18 +261,18 @@ Use these skills and agent personas alongside `sdd-docs` throughout the SDD life
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`git-workflows`](../git-workflows/SKILL.md) | Branching strategy decisions, conventional commit hygiene, and pre-merge checks at phase boundaries |
-| [`github-cli`](../github-cli/SKILL.md) | Opening PRs after task/phase commits, polling CI status, and managing GitHub releases |
-| [`sdd-rotate-phase`](../sdd-rotate-phase/SKILL.md) | Snapshot + rotate at phase close; archives completed phase artifacts |
-| [`sdd-status`](../sdd-status/SKILL.md) | Commit in-progress state mid-phase without full task completion |
-| [`task-implement`](../task-implement/SKILL.md) | Implement a single task from `tasks.md` step-by-step |
-| [`task-verify`](../task-verify/SKILL.md) | Run verification commands for a completed task |
-| [`task-commit`](../task-commit/SKILL.md) | Stage and commit a completed task with a conventional commit message |
-| [`task-merge`](../task-merge/SKILL.md) | Review and merge a task PR into main |
-| [`quick-commit`](../quick-commit/SKILL.md) | Commit miscellaneous doc changes directly to main (no PR) |
-| [`release-prepare`](../release-prepare/SKILL.md) | Draft `release-notes/RELEASE_NOTES.md` before cutting a version |
-| [`release-publish`](../release-publish/SKILL.md) | Tag and publish a version; invoked at phase-close when the phase carries a release |
-| [`release-notes`](../release-notes/SKILL.md) | Draft human-readable changelogs at phase close or before a version tag |
+| git-workflows | Branching strategy decisions, conventional commit hygiene, and pre-merge checks at phase boundaries |
+| github-cli | Opening PRs after task/phase commits, polling CI status, and managing GitHub releases |
+| sdd-rotate-phase | Snapshot + rotate at phase close; archives completed phase artifacts |
+| sdd-status | Commit in-progress state mid-phase without full task completion |
+| task-implement | Implement a single task from `tasks.md` step-by-step |
+| task-verify | Run verification commands for a completed task |
+| task-commit | Stage and commit a completed task with a conventional commit message |
+| task-merge | Review and merge a task PR into main |
+| quick-commit | Commit miscellaneous doc changes directly to main (no PR) |
+| release-prepare | Draft `release-notes/RELEASE_NOTES.md` before cutting a version |
+| release-publish | Tag and publish a version; invoked at phase-close when the phase carries a release |
+| release-notes | Draft human-readable changelogs at phase close or before a version tag |
 
 ### Delegatable Agent Personas
 

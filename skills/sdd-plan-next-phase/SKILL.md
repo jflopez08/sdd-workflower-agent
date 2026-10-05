@@ -254,8 +254,8 @@ Use these skills and agent personas alongside `sdd-plan-next-phase` for Git and 
 
 | Skill | When to invoke |
 |-------|---------------|
-| [`git-workflows`](../git-workflows/SKILL.md) | Branching, conventional commit messages, rebasing, and merge-conflict resolution for `plan.md` changes |
-| [`github-cli`](../github-cli/SKILL.md) | Opening PRs, checking CI status, and listing open PRs for `plan.md` phase addition branches |
+| git-workflows | Branching, conventional commit messages, rebasing, and merge-conflict resolution for `plan.md` changes |
+| github-cli | Opening PRs, checking CI status, and listing open PRs for `plan.md` phase addition branches |
 
 ### Delegatable Agent Personas
 
