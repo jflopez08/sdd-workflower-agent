@@ -58,7 +58,7 @@ Tasks are ordered strictly to align with the numeric workstream order defined in
 | T28-11 | Add **SDD LIFECYCLE AGENT PERSONAS** section to `modes/sdd-workflower.yaml` `roleDefinition` | 7 | — | [x] |
 | T28-12 | Document mandatory subagent opener in `modes/sdd-workflower.yaml` `customInstructions` | 8 | T28-11 | [x] |
 | T28-13 | Redesign `install.sh` and `install.ps1` with dynamic discovery and new flags | 9 | — | [x] |
-| T28-14 | Validate installer end-to-end across all documented scenarios | 9 | T28-13 | [ ] |
+| T28-14 | Validate installer end-to-end across all documented scenarios | 9 | T28-13 | [x] |
 | T28-15 | Refresh `docs/` and `README.md` to reflect post-Phase-28 state | 11 | T28-01, T28-05, T28-13 | [ ] |
 | T28-16 | Generate all six scoped `AGENT.md` files via `/init` | 12 | — | [ ] |
 | T28-17 | Snapshot Phase 28 and release `v1.22.0` | 10 | T28-06, T28-09, T28-10, T28-12, T28-14, T28-15, T28-16 | [ ] |

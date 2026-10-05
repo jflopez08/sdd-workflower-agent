@@ -414,7 +414,8 @@ install_mode() {
 
     local tmp_out="${custom_modes}.tmp"
 
-    python3 - "${mode_src}" "${custom_modes}" "${tmp_out}" <<'PYEOF'
+    local py_exit=0
+    python3 - "${mode_src}" "${custom_modes}" "${tmp_out}" <<'PYEOF' || py_exit=$?
 import sys, os
 
 try:
@@ -481,7 +482,6 @@ with open(tmp_out, "r") as f:
 print(f"[ok] {'replaced' if replaced else 'appended'} sdd-workflower entry")
 PYEOF
 
-    local py_exit=$?
     if [ "${py_exit}" -ne 0 ]; then
         log_error "Mode merge failed (exit ${py_exit})."
         if [ -n "${backup}" ] && [ -f "${backup}" ]; then

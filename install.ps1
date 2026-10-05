@@ -180,7 +180,8 @@ function Confirm-Tag {
 # Download and extract the release tarball to a temp directory
 # ---------------------------------------------------------------------------
 function Get-Release {
-    $script:TmpDir = Join-Path $env:TEMP "sdd-workflower-agent-install-$(Get-Random)"
+    $tempBase = if ($env:TEMP) { $env:TEMP } elseif ($env:TMPDIR) { $env:TMPDIR } else { "/tmp" }
+    $script:TmpDir = Join-Path $tempBase "sdd-workflower-agent-install-$(Get-Random)"
     New-Item -ItemType Directory -Path $script:TmpDir -Force | Out-Null
 
     $authHeaders = @{}
@@ -461,15 +462,16 @@ with open(tmp_out, "r", encoding="utf-8") as f:
 print(f"[ok] {'replaced' if replaced else 'appended'} sdd-workflower entry")
 '@
 
-    $pyScriptPath = Join-Path $script:TmpDir "mode_merge.py"
     if (-not $script:TmpDir) {
-        $script:TmpDir = Join-Path $env:TEMP "sdd-workflower-agent-install-$(Get-Random)"
+        $tempBase = if ($env:TEMP) { $env:TEMP } elseif ($env:TMPDIR) { $env:TMPDIR } else { "/tmp" }
+        $script:TmpDir = Join-Path $tempBase "sdd-workflower-agent-install-$(Get-Random)"
         New-Item -ItemType Directory -Path $script:TmpDir -Force | Out-Null
     }
     $pyScriptPath = Join-Path $script:TmpDir "mode_merge.py"
     [System.IO.File]::WriteAllText($pyScriptPath, $pyScript, [System.Text.Encoding]::UTF8)
 
-    & $py.Source $pyScriptPath $modeSrc $customModes $tmpOut
+    $pyExe = if ($py.Source) { $py.Source } else { $py.Name }
+    & $pyExe $pyScriptPath $modeSrc $customModes $tmpOut
     $pyExit = $LASTEXITCODE
 
     if ($pyExit -ne 0) {
