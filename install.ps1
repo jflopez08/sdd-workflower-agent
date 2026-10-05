@@ -300,7 +300,8 @@ function Install-Agents {
         return
     }
 
-    $agentFiles = Get-ChildItem -Path $agentsSrc -File -ErrorAction SilentlyContinue
+    $agentFiles = Get-ChildItem -Path $agentsSrc -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne "AGENT.md" }
     if (-not $agentFiles -or $agentFiles.Count -eq 0) {
         Write-Info "agent_personas\ directory is empty — no agents to install."
         return
@@ -337,7 +338,8 @@ function Install-Rules {
         return
     }
 
-    $ruleFiles = Get-ChildItem -Path $rulesSrc -Filter "*.md" -File -ErrorAction SilentlyContinue
+    $ruleFiles = Get-ChildItem -Path $rulesSrc -Filter "*.md" -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne "AGENT.md" }
     if (-not $ruleFiles -or $ruleFiles.Count -eq 0) {
         Write-Info "rules\ directory is empty — no rules to install."
         return

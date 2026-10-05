@@ -60,7 +60,7 @@ Tasks are ordered strictly to align with the alphabetical workstream order defin
 | T28-13 | Redesign `install.sh` and `install.ps1` with dynamic discovery and new flags | I | — | [x] |
 | T28-14 | Validate installer end-to-end across all documented scenarios | I | T28-13 | [x] |
 | T28-15 | Refresh `docs/` and `README.md` to reflect post-Phase-28 state | K | T28-01, T28-05, T28-13 | [x] |
-| T28-16 | Generate all six scoped `AGENT.md` files via `/init` | L | — | [ ] |
+| T28-16 | Generate all six scoped `AGENT.md` files via `/init` | L | — | [x] |
 | T28-17 | Snapshot Phase 28 and release `v1.22.0` | J | T28-06, T28-09, T28-10, T28-12, T28-14, T28-15, T28-16 | [ ] |
 
 ---

@@ -1,6 +1,6 @@
 # sdd-workflower Agent for Bob — Project Constitution
 
-**Version:** 1.8 (Phase 28)
+**Version:** 1.9 (Phase 28)
 **Applies to:** All contributors, agents, and automated tooling working in this repository.
 
 ---
@@ -477,6 +477,25 @@ This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
 2. Changes to §7 (Agent Rules) or §8 (Versioning) require explicit maintainer approval.
 3. Record the change in the Version History below.
 
+### 9.3 AGENT.md Update Policy
+
+Scoped `AGENT.md` files exist at the following directory roots:
+
+- `./AGENT.md` — repository root
+- `skills/AGENT.md` — skills collection
+- `agent_personas/AGENT.md` — agent personas
+- `rules/AGENT.md` — rule files
+- `specs/AGENT.md` — SDD specification documents
+- `scripts/AGENT.md` — automation scripts
+
+**Governance rule:** Whenever a structural change is made to a scoped directory — adding,
+removing, or renaming a skill, persona, rule file, script, or spec document — the
+corresponding `AGENT.md` file **must** be updated in the **same PR** as the structural
+change. Agents and contributors must not merge a structural change without a paired
+`AGENT.md` update.
+
+This rule applies to all contributors, agents, and automated tooling.
+
 ### 9.2 Version History
 
 | Version | Date | Change |
@@ -490,3 +509,4 @@ This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
 | 1.6 | Phase 26 | Added §2.4 (Architecture Documentation Maintenance) rule requiring `docs/ARCHITECTURE.md` to remain synchronized with current skills |
 | 1.7 | Phase 28 | Added §2.5 (Rule File Naming Convention) documenting zero-padded two-digit prefix format, load order, insertion procedure, renumbering implications, and CI validation (T28-03) |
 | 1.8 | Phase 28 | Added `uses_subagents` as a required frontmatter field in §1.1 (T28-15); updated optional fields note to reference `uses_subagents` ordering |
+| 1.9 | Phase 28 | Added §9.3 (AGENT.md Update Policy) requiring scoped `AGENT.md` updates in the same PR as structural changes (T28-16) |
