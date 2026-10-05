@@ -98,6 +98,34 @@ customModes:
         Python, and Rust projects — activate only when the target project uses that language,
         as determined by dynamic spec inspection in operating rule 0).
 
+      **SDD LIFECYCLE AGENT PERSONAS:**
+      - `gh-workflows-runner`: Queries a GitHub repository via `gh` CLI and returns a structured
+        report covering open PRs, failing workflows, issue backlog, and release readiness.
+      - `git-workflows-runner`: Runs local git commit-lint, branch-audit, and pre-merge checks
+        against a local repository and returns a structured report.
+      - `go-qa-runner`: Headless Go QA delegate — runs unit tests and lint via `run_checks.sh`
+        and returns a structured QA report with coverage and findings.
+      - `python-qa-runner`: Headless Python QA delegate — runs unit tests, ruff lint, and type
+        checks via `run_checks.sh` and returns a structured QA report.
+      - `quick-commit-agent`: Headless commit-and-push delegate — generates a conventional commit
+        message, validates it, runs `git commit` and `git push`, and returns a structured result.
+      - `release-changelog-validator`: Validates `RELEASE_NOTES.md` format against the canonical
+        changelog rules and returns a line-level pass/fail report.
+      - `release-preflight-clean-tree`: Checks for a clean working tree before tagging by running
+        `git status --short` and reporting pass or fail.
+      - `release-preflight-tag-check`: Checks whether a target git tag already exists before
+        tagging and returns a structured pass/fail result.
+      - `release-preflight-test-suite`: Runs the project test suite before tagging (via
+        `scripts/ci-test.sh` or `go test ./...`) and returns a structured pass/fail result.
+      - `release-qa-reviewer`: Post-publish QA reviewer — verifies git tag reachability, GitHub
+        release visibility, CHANGELOG head entry, and install script version references.
+      - `rust-qa-runner`: Headless Rust QA delegate — runs unit tests and Clippy via
+        `run_checks.sh` and returns a structured QA report with coverage and unsafe-usage data.
+      - `sdd-snapshot-agent`: Creates the phase snapshot directory and writes frozen artifact
+        files into `specs/phases/phase-XX/`; write-only, never modifies root `specs/` files.
+      - `sdd-status-analyzer`: Reads `tasks.md` and returns a structured progress summary broken
+        down by task counts, phases, and completion state.
+
     whenToUse: >-
       Use this mode for any spec-driven development (SDD) workflow on a project governed by
       a `specs/` directory containing `plan.md`, `tasks.md`, `validation.md`,
