@@ -1,22 +1,25 @@
 #!/usr/bin/env bash
-# install.sh — Install or upgrade sdd-workflower-agent skills and agents on macOS and Linux
+# install.sh — Install or upgrade sdd-workflower-agent skills, agents, rules, and mode on macOS and Linux
 #
-# Usage:
-#   # Install latest release (token required for SAML-protected GHE)
-#   export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
-#   curl -fsSL -H "Authorization: token $GH_TOKEN" \
-#     https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
+# Usage (run from the repository root, or pipe from a raw URL):
+#   bash install.sh [--version <tag>] [--dry-run] [--clean] [--help]
 #
-#   # Install a specific version
-#   VERSION=v1.20.0 bash install.sh
+# Flags:
+#   --version <tag>   Install a specific release tag (e.g. v1.22.0).
+#                     Without this flag the installer copies from the local working tree.
+#   --dry-run         Print all actions without modifying any destination files.
+#   --clean           Remove stale unordered rule filenames and warn about orphaned skills.
+#   --help            Print this usage text and exit.
 #
-# Environment variables (export before piping to bash):
-#   GH_TOKEN     — personal access token for SAML-protected GHE (required)
-#   VERSION      — override the release to install (default: latest)
+# Environment variables (export before running or piping to bash):
+#   GH_TOKEN     — personal access token for SAML-protected GHE (required when using --version)
 #   SKILLS_DIR   — override skills install directory (default: ~/.bob/skills)
 #   AGENTS_DIR   — override agents install directory (default: ~/.bob/agents)
+#   RULES_DIR    — override rules install directory (default: ~/.bob/rules-sdd-workflower)
+#   MODES_DIR    — override custom modes directory (default: ~/.bob/settings)
 #   GH_HOST      — GitHub host (default: github.ibm.com)
 #   REPO         — repository path (default: jfls/sdd-workflower-agent)
+#   NO_COLOR     — set to any value to disable colored output
 
 set -euo pipefail
 
@@ -28,132 +31,208 @@ REPO="${REPO:-jfls/sdd-workflower-agent}"
 SKILLS_DIR="${SKILLS_DIR:-${HOME}/.bob/skills}"
 AGENTS_DIR="${AGENTS_DIR:-${HOME}/.bob/agents}"
 RULES_DIR="${RULES_DIR:-${HOME}/.bob/rules-sdd-workflower}"
-VERSION="${VERSION:-}"
+MODES_DIR="${MODES_DIR:-${HOME}/.bob/settings}"
 GH_TOKEN="${GH_TOKEN:-}"
 
 # ---------------------------------------------------------------------------
-# Skills to install (authoritative list from constitution §7.5)
+# Flags (parsed below)
 # ---------------------------------------------------------------------------
-SKILL_DIRS=(
-    "git-workflows"
-    "go-qa"
-    "python-qa"
-    "quick-commit"
-    "release-prepare"
-    "release-publish"
-    "sdd-rotate-phase"
-    "rust-qa"
-    "sdd-docs"
-    "sdd-populate-tasks"
-    "sdd-plan-next-phase"
-    "sdd-validate"
-    "sdd-status"
-    "task-commit"
-    "task-implement"
-    "task-merge"
-    "task-verify"
-)
+FLAG_VERSION=""
+FLAG_DRY_RUN=false
+FLAG_CLEAN=false
+FLAG_HELP=false
 
 # ---------------------------------------------------------------------------
-# Colors
+# Colorized output — disabled when NO_COLOR is set or stdout is not a tty
 # ---------------------------------------------------------------------------
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
+if [ -z "${NO_COLOR:-}" ] && [ -t 1 ]; then
+    _RED='\033[0;31m'
+    _GREEN='\033[0;32m'
+    _YELLOW='\033[1;33m'
+    _BLUE='\033[0;34m'
+    _NC='\033[0m'
+else
+    _RED='' _GREEN='' _YELLOW='' _BLUE='' _NC=''
+fi
 
-log_info()    { echo -e "${BLUE}[INFO]${NC}    $*"; }
-log_success() { echo -e "${GREEN}[SUCCESS]${NC} $*"; }
-log_warn()    { echo -e "${YELLOW}[WARN]${NC}    $*"; }
-log_error()   { echo -e "${RED}[ERROR]${NC}   $*" >&2; }
+log_info()    { echo -e "${_BLUE}[INFO]${_NC}    $*"; }
+log_success() { echo -e "${_GREEN}[SUCCESS]${_NC} $*"; }
+log_warn()    { echo -e "${_YELLOW}[WARN]${_NC}    $*"; }
+log_error()   { echo -e "${_RED}[ERROR]${_NC}   $*" >&2; }
+log_dry()     { echo -e "${_YELLOW}[DRY-RUN]${_NC} $*"; }
 
 # ---------------------------------------------------------------------------
-# Resolve the version to install (latest if not specified)
+# Parse flags
 # ---------------------------------------------------------------------------
-resolve_version() {
-    if [ -n "${VERSION}" ]; then
-        # Normalise: ensure the tag has a leading v
-        [[ "${VERSION}" == v* ]] || VERSION="v${VERSION}"
-        log_info "Using specified version: ${VERSION}"
-        return
-    fi
-
-    log_info "Fetching latest release from ${GH_HOST}..."
-
-    local api_url="https://${GH_HOST}/api/v3/repos/${REPO}/releases/latest"
-    # Fall back to public GitHub API endpoint format for github.com
-    if [ "${GH_HOST}" = "github.com" ]; then
-        api_url="https://api.${GH_HOST}/repos/${REPO}/releases/latest"
-    fi
-
-    local auth_args=()
-    [ -n "${GH_TOKEN}" ] && auth_args=(-H "Authorization: token ${GH_TOKEN}")
-
-    local tag=""
-    if command -v python3 >/dev/null 2>&1; then
-        tag=$(curl -fsSL "${auth_args[@]}" "${api_url}" 2>/dev/null \
-            | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name',''))" \
-            2>/dev/null || true)
-    else
-        tag=$(curl -fsSL "${auth_args[@]}" "${api_url}" 2>/dev/null \
-            | grep '"tag_name"' | head -1 \
-            | sed 's/.*"tag_name": *"//;s/".*//' || true)
-    fi
-
-    if [ -z "${tag}" ]; then
-        log_error "Could not determine latest release version."
-        log_error "Check your network access to ${GH_HOST} or set VERSION explicitly."
-        exit 1
-    fi
-
-    VERSION="${tag}"
-    log_info "Latest release: ${VERSION}"
+parse_args() {
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --version|-v)
+                if [[ $# -lt 2 || "$2" == --* ]]; then
+                    log_error "--version requires a tag argument (e.g. --version v1.22.0)"
+                    exit 1
+                fi
+                FLAG_VERSION="$2"
+                shift 2
+                ;;
+            --dry-run)
+                FLAG_DRY_RUN=true
+                shift
+                ;;
+            --clean)
+                FLAG_CLEAN=true
+                shift
+                ;;
+            --help|-h)
+                FLAG_HELP=true
+                shift
+                ;;
+            *)
+                log_error "Unknown flag: $1"
+                log_error "Run 'bash install.sh --help' for usage."
+                exit 1
+                ;;
+        esac
+    done
 }
 
 # ---------------------------------------------------------------------------
-# Clone or download the repository at the requested tag into a temp directory
+# Print usage
 # ---------------------------------------------------------------------------
-clone_repo() {
+print_help() {
+    cat <<'EOF'
+
+Usage: bash install.sh [--version <tag>] [--dry-run] [--clean] [--help]
+
+Flags:
+  --version <tag>   Install a specific release tag (e.g. --version v1.22.0).
+                    Without this flag the installer copies from the local working tree.
+  --dry-run         Print all intended actions without modifying any files.
+  --clean           Remove stale unordered rule filenames and warn about orphaned skills.
+  --help            Print this help text and exit 0.
+
+Environment variables:
+  GH_TOKEN     Personal access token for github.ibm.com (required with --version)
+  SKILLS_DIR   Skills install directory      (default: ~/.bob/skills)
+  AGENTS_DIR   Agents install directory      (default: ~/.bob/agents)
+  RULES_DIR    Rules install directory       (default: ~/.bob/rules-sdd-workflower)
+  MODES_DIR    Custom modes directory        (default: ~/.bob/settings)
+  GH_HOST      GitHub host                  (default: github.ibm.com)
+  REPO         Repository path              (default: jfls/sdd-workflower-agent)
+  NO_COLOR     Set to any value to disable colored output
+
+Offline / local-clone usage:
+  Run without --version to install directly from the local working tree.
+  The --version flag downloads the specified release tarball from GitHub Releases.
+
+EOF
+}
+
+# ---------------------------------------------------------------------------
+# Discover skill directories dynamically (any skills/ subdirectory containing SKILL.md)
+# ---------------------------------------------------------------------------
+discover_skills() {
+    # REPO_DIR is set by set_repo_dir() — either the local tree or a downloaded tarball
+    local skills_root="${REPO_DIR}/skills"
+    SKILL_DIRS=()
+    if [ ! -d "${skills_root}" ]; then
+        log_warn "No skills/ directory found in source — no skills to install."
+        return
+    fi
+    while IFS= read -r -d '' skill_md; do
+        local skill_dir
+        skill_dir=$(dirname "${skill_md}")
+        SKILL_DIRS+=("$(basename "${skill_dir}")")
+    done < <(find "${skills_root}" -mindepth 2 -maxdepth 2 -name "SKILL.md" -print0 2>/dev/null | sort -z)
+}
+
+# ---------------------------------------------------------------------------
+# Set REPO_DIR: either the local working tree or a downloaded release tarball
+# ---------------------------------------------------------------------------
+set_repo_dir() {
+    if [ -z "${FLAG_VERSION}" ]; then
+        # No --version flag: use the local working tree (the directory containing this script)
+        REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+        log_info "Installing from local working tree: ${REPO_DIR}"
+        return
+    fi
+
+    # --version <tag>: validate tag then download tarball
+    validate_tag
+    download_release
+}
+
+# ---------------------------------------------------------------------------
+# Validate that the requested tag exists on GitHub Releases (requires network)
+# ---------------------------------------------------------------------------
+validate_tag() {
+    # Normalise: ensure leading v
+    [[ "${FLAG_VERSION}" == v* ]] || FLAG_VERSION="v${FLAG_VERSION}"
+    log_info "Validating tag ${FLAG_VERSION} on ${GH_HOST}..."
+
+    local api_url="https://${GH_HOST}/api/v3/repos/${REPO}/releases/tags/${FLAG_VERSION}"
+    if [ "${GH_HOST}" = "github.com" ]; then
+        api_url="https://api.${GH_HOST}/repos/${REPO}/releases/tags/${FLAG_VERSION}"
+    fi
+
+    local auth_header=""
+    [ -n "${GH_TOKEN}" ] && auth_header="Authorization: token ${GH_TOKEN}"
+
+    local http_code
+    if [ -n "${auth_header}" ]; then
+        http_code=$(curl -sSL -o /dev/null -w "%{http_code}" -H "${auth_header}" "${api_url}" 2>/dev/null) || http_code="000"
+    else
+        http_code=$(curl -sSL -o /dev/null -w "%{http_code}" "${api_url}" 2>/dev/null) || http_code="000"
+    fi
+
+    if [ "${http_code}" != "200" ]; then
+        log_error "tag ${FLAG_VERSION} not found in GitHub releases"
+        log_error "(HTTP ${http_code} from ${api_url})"
+        exit 1
+    fi
+
+    log_success "Tag ${FLAG_VERSION} confirmed."
+}
+
+# ---------------------------------------------------------------------------
+# Download and extract the release tarball to a temp directory
+# ---------------------------------------------------------------------------
+download_release() {
     _INSTALL_TMP_DIR=$(mktemp -d)
     trap 'rm -rf "${_INSTALL_TMP_DIR:-}"' EXIT
 
-    local auth_args=()
-    [ -n "${GH_TOKEN}" ] && auth_args=(-H "Authorization: token ${GH_TOKEN}")
+    local auth_header=""
+    [ -n "${GH_TOKEN}" ] && auth_header="Authorization: token ${GH_TOKEN}"
 
-    # Embed token in clone URL if provided (avoids interactive prompt)
-    local clone_url="https://${GH_HOST}/${REPO}.git"
-    if [ -n "${GH_TOKEN}" ]; then
-        clone_url="https://x-token:${GH_TOKEN}@${GH_HOST}/${REPO}.git"
-    fi
-
-    if command -v git >/dev/null 2>&1; then
-        log_info "Cloning ${REPO} at ${VERSION}..."
-        if git clone --quiet --depth 1 --branch "${VERSION}" "${clone_url}" "${_INSTALL_TMP_DIR}/repo" 2>/dev/null; then
-            REPO_DIR="${_INSTALL_TMP_DIR}/repo"
-            log_success "Cloned successfully."
-            return
-        fi
-        log_warn "git clone failed — falling back to tarball download."
-    else
-        log_warn "git not found in PATH — using tarball download."
-    fi
-
-    # Fallback: download source tarball from GitHub
-    local tarball_url="https://${GH_HOST}/${REPO}/archive/refs/tags/${VERSION}.tar.gz"
+    local tarball_url
     if [ "${GH_HOST}" != "github.com" ]; then
-        tarball_url="https://${GH_HOST}/${REPO}/archive/${VERSION}.tar.gz"
+        tarball_url="https://${GH_HOST}/${REPO}/archive/${FLAG_VERSION}.tar.gz"
+    else
+        tarball_url="https://${GH_HOST}/${REPO}/archive/refs/tags/${FLAG_VERSION}.tar.gz"
     fi
 
-    log_info "Downloading source tarball from ${tarball_url}..."
-    if ! curl -fsSL "${auth_args[@]}" "${tarball_url}" | tar xz -C "${_INSTALL_TMP_DIR}" 2>/dev/null; then
-        log_error "Failed to download source tarball."
-        log_error "Check your network access and that ${VERSION} exists as a release."
+    log_info "Downloading ${tarball_url}..."
+    local tarball_path="${_INSTALL_TMP_DIR}/source.tar.gz"
+
+    if [ -n "${auth_header}" ]; then
+        curl -fsSL -H "${auth_header}" -o "${tarball_path}" "${tarball_url}" 2>/dev/null || {
+            log_error "Failed to download release tarball."
+            log_error "Check your network access and that ${FLAG_VERSION} exists as a release."
+            exit 2
+        }
+    elif ! curl -fsSL -o "${tarball_path}" "${tarball_url}" 2>/dev/null; then
+        log_error "Failed to download release tarball."
+        log_error "Check your network access and that ${FLAG_VERSION} exists as a release."
         [ -z "${GH_TOKEN}" ] && log_error "This host may require authentication — try setting GH_TOKEN."
         exit 2
     fi
 
-    # GitHub tarballs extract to <repo>-<version-without-v>/
+    log_info "Extracting tarball..."
+    if ! tar xz -C "${_INSTALL_TMP_DIR}" -f "${tarball_path}" 2>/dev/null; then
+        log_error "Failed to extract tarball — the archive may be corrupt or require authentication."
+        exit 2
+    fi
+
     local extracted
     extracted=$(find "${_INSTALL_TMP_DIR}" -maxdepth 1 -type d ! -path "${_INSTALL_TMP_DIR}" | head -1)
     if [ -z "${extracted}" ] || [ ! -d "${extracted}" ]; then
@@ -162,7 +241,7 @@ clone_repo() {
     fi
 
     REPO_DIR="${extracted}"
-    log_success "Downloaded and extracted tarball."
+    log_success "Downloaded and extracted ${FLAG_VERSION}."
 }
 
 # ---------------------------------------------------------------------------
@@ -176,11 +255,13 @@ check_bob_installation() {
 }
 
 # ---------------------------------------------------------------------------
-# Install all skill directories
+# Install all discovered skill directories
 # ---------------------------------------------------------------------------
 install_skills() {
-    log_info "Installing skills to ${SKILLS_DIR}..."
-    mkdir -p "${SKILLS_DIR}"
+    log_info "Installing ${#SKILL_DIRS[@]} skill(s) to ${SKILLS_DIR}..."
+    if ! ${FLAG_DRY_RUN}; then
+        mkdir -p "${SKILLS_DIR}"
+    fi
 
     local installed=0
     local skipped=0
@@ -190,19 +271,26 @@ install_skills() {
         local dst="${SKILLS_DIR}/${skill}"
 
         if [ ! -d "${src}" ]; then
-            log_warn "  Skill directory not found in release: ${skill} (skipped)"
+            log_warn "  Skill directory not found in source: ${skill} (skipped)"
             ((skipped++)) || true
             continue
         fi
 
-        # Remove destination and copy fresh (idempotent overwrite)
-        rm -rf "${dst}"
-        cp -r "${src}" "${dst}"
-        log_info "  Installed: ${skill} → ${dst}"
+        if ${FLAG_DRY_RUN}; then
+            log_dry "  Would install: ${skill} → ${dst}"
+        else
+            rm -rf "${dst}"
+            cp -r "${src}" "${dst}"
+            log_info "  Installed: ${skill} → ${dst}"
+        fi
         ((installed++)) || true
     done
 
-    log_success "Skills installed: ${installed} installed, ${skipped} skipped."
+    if ${FLAG_DRY_RUN}; then
+        log_dry "Skills: would install ${installed} skill(s), ${skipped} skipped."
+    else
+        log_success "Skills installed: ${installed} installed, ${skipped} skipped."
+    fi
 }
 
 # ---------------------------------------------------------------------------
@@ -212,7 +300,7 @@ install_agents() {
     local agents_src="${REPO_DIR}/agent_personas"
 
     if [ ! -d "${agents_src}" ]; then
-        log_info "No agent_personas/ directory found in release — skipping agent install."
+        log_info "No agent_personas/ directory found in source — skipping agent install."
         return
     fi
 
@@ -227,16 +315,24 @@ install_agents() {
     fi
 
     log_info "Installing ${#agent_files[@]} agent file(s) to ${AGENTS_DIR}..."
-    mkdir -p "${AGENTS_DIR}"
+    if ! ${FLAG_DRY_RUN}; then
+        mkdir -p "${AGENTS_DIR}"
+    fi
 
     for agent_file in "${agent_files[@]}"; do
         local fname
         fname=$(basename "${agent_file}")
-        cp "${agent_file}" "${AGENTS_DIR}/${fname}"
-        log_info "  Installed agent: ${fname} → ${AGENTS_DIR}/${fname}"
+        if ${FLAG_DRY_RUN}; then
+            log_dry "  Would install agent: ${fname} → ${AGENTS_DIR}/${fname}"
+        else
+            cp "${agent_file}" "${AGENTS_DIR}/${fname}"
+            log_info "  Installed agent: ${fname} → ${AGENTS_DIR}/${fname}"
+        fi
     done
 
-    log_success "Agents installed: ${#agent_files[@]} file(s)."
+    if ! ${FLAG_DRY_RUN}; then
+        log_success "Agents installed: ${#agent_files[@]} file(s)."
+    fi
 }
 
 # ---------------------------------------------------------------------------
@@ -246,7 +342,7 @@ install_rules() {
     local rules_src="${REPO_DIR}/rules"
 
     if [ ! -d "${rules_src}" ]; then
-        log_info "No rules/ directory found in release — skipping rules install."
+        log_info "No rules/ directory found in source — skipping rules install."
         return
     fi
 
@@ -261,16 +357,202 @@ install_rules() {
     fi
 
     log_info "Installing ${#rule_files[@]} rule file(s) to ${RULES_DIR}..."
-    mkdir -p "${RULES_DIR}"
+    if ! ${FLAG_DRY_RUN}; then
+        mkdir -p "${RULES_DIR}"
+    fi
 
     for rule_file in "${rule_files[@]}"; do
         local fname
         fname=$(basename "${rule_file}")
-        cp "${rule_file}" "${RULES_DIR}/${fname}"
-        log_info "  Installed rule: ${fname} → ${RULES_DIR}/${fname}"
+        if ${FLAG_DRY_RUN}; then
+            log_dry "  Would install rule: ${fname} → ${RULES_DIR}/${fname}"
+        else
+            cp "${rule_file}" "${RULES_DIR}/${fname}"
+            log_info "  Installed rule: ${fname} → ${RULES_DIR}/${fname}"
+        fi
     done
 
-    log_success "Rules installed: ${#rule_files[@]} file(s)."
+    if ! ${FLAG_DRY_RUN}; then
+        log_success "Rules installed: ${#rule_files[@]} file(s)."
+    fi
+}
+
+# ---------------------------------------------------------------------------
+# install_mode — YAML-aware merge of sdd-workflower mode into custom_modes.yaml
+# ---------------------------------------------------------------------------
+install_mode() {
+    local mode_src="${REPO_DIR}/modes/sdd-workflower.yaml"
+    local custom_modes="${MODES_DIR}/custom_modes.yaml"
+
+    if [ ! -f "${mode_src}" ]; then
+        log_warn "modes/sdd-workflower.yaml not found in source — skipping mode install."
+        return
+    fi
+
+    if ! command -v python3 >/dev/null 2>&1; then
+        log_warn "python3 not found — skipping automatic mode install."
+        log_warn "To install manually, merge modes/sdd-workflower.yaml into ${custom_modes}:"
+        log_warn "  Add or replace the 'sdd-workflower' entry in the customModes list."
+        return
+    fi
+
+    if ${FLAG_DRY_RUN}; then
+        log_dry "Would merge sdd-workflower mode into ${custom_modes}"
+        return
+    fi
+
+    log_info "Installing sdd-workflower mode into ${custom_modes}..."
+    mkdir -p "${MODES_DIR}"
+
+    # Backup before any modification
+    local backup=""
+    if [ -f "${custom_modes}" ]; then
+        backup="${custom_modes}.bak.$(date +%Y%m%d%H%M%S)"
+        cp "${custom_modes}" "${backup}"
+        log_info "  Backed up ${custom_modes} → ${backup}"
+    fi
+
+    local tmp_out="${custom_modes}.tmp"
+
+    python3 - "${mode_src}" "${custom_modes}" "${tmp_out}" <<'PYEOF'
+import sys, os
+
+try:
+    import yaml
+except ImportError:
+    print("[WARN]    PyYAML not available — skipping mode install.", file=sys.stderr)
+    print("[WARN]    Install PyYAML (pip3 install pyyaml) and re-run, or merge manually.", file=sys.stderr)
+    sys.exit(0)
+
+mode_src, custom_modes_path, tmp_out = sys.argv[1], sys.argv[2], sys.argv[3]
+
+# Read source mode entry
+with open(mode_src, "r") as f:
+    source_doc = yaml.safe_load(f)
+
+if not isinstance(source_doc, dict):
+    print(f"[ERROR]   {mode_src} is not a valid YAML mapping.", file=sys.stderr)
+    sys.exit(3)
+
+# The mode file may be a full customModes document or a bare mode entry
+if "customModes" in source_doc:
+    # Full document — find the sdd-workflower entry
+    entries = source_doc.get("customModes", []) or []
+    mode_entry = next((e for e in entries if e.get("slug") == "sdd-workflower"), None)
+    if mode_entry is None:
+        print("[ERROR]   No slug 'sdd-workflower' found in modes/sdd-workflower.yaml.", file=sys.stderr)
+        sys.exit(3)
+else:
+    # Bare mode entry
+    mode_entry = source_doc
+
+# Read existing custom_modes.yaml (empty doc if missing)
+existing_doc = {"customModes": []}
+if os.path.exists(custom_modes_path):
+    with open(custom_modes_path, "r") as f:
+        loaded = yaml.safe_load(f)
+    if loaded is not None:
+        existing_doc = loaded
+    if "customModes" not in existing_doc or not isinstance(existing_doc["customModes"], list):
+        existing_doc["customModes"] = []
+
+modes_list = existing_doc["customModes"]
+
+# Replace-or-append
+replaced = False
+for i, entry in enumerate(modes_list):
+    if isinstance(entry, dict) and entry.get("slug") == "sdd-workflower":
+        modes_list[i] = mode_entry
+        replaced = True
+        break
+if not replaced:
+    modes_list.append(mode_entry)
+
+existing_doc["customModes"] = modes_list
+
+# Write to tmp, validate, then atomic replace
+with open(tmp_out, "w") as f:
+    yaml.dump(existing_doc, f, default_flow_style=False, allow_unicode=True, sort_keys=False)
+
+# Validate round-trip
+with open(tmp_out, "r") as f:
+    yaml.safe_load(f)
+
+print(f"[ok] {'replaced' if replaced else 'appended'} sdd-workflower entry")
+PYEOF
+
+    local py_exit=$?
+    if [ "${py_exit}" -ne 0 ]; then
+        log_error "Mode merge failed (exit ${py_exit})."
+        if [ -n "${backup}" ] && [ -f "${backup}" ]; then
+            cp "${backup}" "${custom_modes}"
+            log_warn "  Restored backup from ${backup}."
+        fi
+        rm -f "${tmp_out}"
+        exit "${py_exit}"
+    fi
+
+    if [ ! -f "${tmp_out}" ]; then
+        log_warn "PyYAML not available — mode install skipped (see WARN above)."
+        return
+    fi
+
+    mv "${tmp_out}" "${custom_modes}"
+    log_success "Mode sdd-workflower installed to ${custom_modes}."
+}
+
+# ---------------------------------------------------------------------------
+# --clean: remove stale unordered rule filenames; warn about orphaned skills
+# ---------------------------------------------------------------------------
+run_clean() {
+    log_info "Running --clean: checking for stale artifacts..."
+
+    # Stale unordered rule filenames (pre-Phase-28 names without numeric prefix)
+    local stale_rules=("critical.md" "code-style.md" "testing.md" "documentation.md")
+    local removed_rules=0
+
+    if [ -d "${RULES_DIR}" ]; then
+        for fname in "${stale_rules[@]}"; do
+            local stale_path="${RULES_DIR}/${fname}"
+            if [ -f "${stale_path}" ]; then
+                if ${FLAG_DRY_RUN}; then
+                    log_dry "  Would remove stale rule: ${stale_path}"
+                else
+                    rm -f "${stale_path}"
+                    log_warn "  Removed stale rule: ${stale_path}"
+                fi
+                ((removed_rules++)) || true
+            fi
+        done
+    fi
+
+    if [ "${removed_rules}" -eq 0 ]; then
+        log_info "  No stale rule filenames found."
+    fi
+
+    # Warn about orphaned skill directories (installed but not in current release)
+    if [ -d "${SKILLS_DIR}" ]; then
+        local orphaned=0
+        for installed_skill_dir in "${SKILLS_DIR}"/*/; do
+            [ -d "${installed_skill_dir}" ] || continue
+            local skill_name
+            skill_name=$(basename "${installed_skill_dir}")
+            local found=false
+            for s in "${SKILL_DIRS[@]}"; do
+                if [ "${s}" = "${skill_name}" ]; then
+                    found=true
+                    break
+                fi
+            done
+            if ! ${found}; then
+                log_warn "  Orphaned skill (not in current release): ${skill_name} at ${installed_skill_dir}"
+                ((orphaned++)) || true
+            fi
+        done
+        if [ "${orphaned}" -eq 0 ]; then
+            log_info "  No orphaned skill directories found."
+        fi
+    fi
 }
 
 # ---------------------------------------------------------------------------
@@ -278,20 +560,31 @@ install_rules() {
 # ---------------------------------------------------------------------------
 print_summary() {
     echo ""
-    log_success "Installation complete!"
+    if ${FLAG_DRY_RUN}; then
+        log_dry "Dry run complete — no files were modified."
+    else
+        log_success "Installation complete!"
+    fi
     echo ""
-    echo "  Version:    ${VERSION}"
+    if [ -n "${FLAG_VERSION}" ]; then
+        echo "  Version:    ${FLAG_VERSION}"
+    else
+        echo "  Source:     local working tree"
+    fi
     echo "  Skills dir: ${SKILLS_DIR}"
     echo "  Agents dir: ${AGENTS_DIR}"
     echo "  Rules dir:  ${RULES_DIR}"
+    echo "  Modes dir:  ${MODES_DIR}"
     echo ""
-    echo "Installed skills:"
-    for skill in "${SKILL_DIRS[@]}"; do
-        if [ -d "${SKILLS_DIR}/${skill}" ]; then
-            printf "  ✓ %s\n" "${skill}"
-        fi
-    done
-    echo ""
+    if ! ${FLAG_DRY_RUN}; then
+        echo "Installed skills:"
+        for skill in "${SKILL_DIRS[@]}"; do
+            if [ -d "${SKILLS_DIR}/${skill}" ]; then
+                printf "  ✓ %s\n" "${skill}"
+            fi
+        done
+        echo ""
+    fi
     log_info "Documentation: https://${GH_HOST}/${REPO}"
     echo ""
 }
@@ -300,16 +593,26 @@ print_summary() {
 # Main
 # ---------------------------------------------------------------------------
 main() {
+    parse_args "$@"
+
+    if ${FLAG_HELP}; then
+        print_help
+        exit 0
+    fi
+
     echo ""
     log_info "sdd-workflower agent for Bob — installer"
+    ${FLAG_DRY_RUN} && log_dry "Dry-run mode active — no files will be modified."
     echo ""
 
-    resolve_version
-    clone_repo
+    set_repo_dir
+    discover_skills
     check_bob_installation
     install_skills
     install_agents
     install_rules
+    install_mode
+    ${FLAG_CLEAN} && run_clean
     print_summary
 }
 

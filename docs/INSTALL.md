@@ -1,7 +1,7 @@
 # Installing the sdd-workflower agent for Bob
 
 This guide covers installing the **sdd-workflower agent for Bob** — a coherent bundle of a custom
-mode, a skills collection, and agent personas for subagents — into your local Bob environment.
+mode, skills, agent personas, and rule files for subagents — into your local Bob environment.
 For usage after installation see the [README](../README.md).
 
 ---
@@ -10,8 +10,12 @@ For usage after installation see the [README](../README.md).
 
 The `sdd-workflower-agent` repository is the **sdd-workflower agent for Bob**: a bundle of a
 custom mode, skills, and agent personas that deliver a complete spec-driven development (SDD)
-workflow. The install scripts copy each `skills/<name>` subdirectory from the repository into
-`~/.bob/skills/` and any agent persona files into `~/.bob/agents/`.
+workflow. The install scripts:
+
+- Copy each `skills/<name>` subdirectory (dynamically discovered) into `~/.bob/skills/`
+- Copy agent persona files from `agent_personas/` into `~/.bob/agents/`
+- Copy rule files from `rules/` into `~/.bob/rules-sdd-workflower/`
+- Merge the `sdd-workflower` custom mode into `~/.bob/settings/custom_modes.yaml`
 
 No compiled binaries are installed — the installer copies `SKILL.md` files and supporting
 content that Bob reads directly.
@@ -43,24 +47,18 @@ content that Bob reads directly.
 
 ### macOS / Linux
 
-The installer requires a GitHub Enterprise personal access token. You can supply it in two ways:
-
-**Option A — temp variable (one-time export):**
+**Option A — install from local clone (no token needed for local use):**
 
 ```bash
-# Set the token for this shell session only
-export GH_TOKEN="ghp_your_token_here"
-
-# Install the latest release
-curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
+# Clone the repository and run directly from the working tree
+git clone https://x-token:$GH_TOKEN@github.ibm.com/jfls/sdd-workflower-agent.git
+cd sdd-workflower-agent
+bash install.sh
 ```
 
-**Option B — 1Password CLI (recommended; avoids storing the token in shell history):**
+**Option B — pipe from raw URL (token required for SAML-protected GHE):**
 
 ```bash
-# Requires the 1Password CLI (op) — https://developer.1password.com/docs/cli/get-started
-# Replace "op://vault/item/field" with your actual secret reference
 GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
   curl -fsSL -H "Authorization: token $GH_TOKEN" \
   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
@@ -80,77 +78,104 @@ This installs the latest published release into the default directories:
 | Skills | `~/.bob/skills/`                   |
 | Agents | `~/.bob/agents/`                   |
 | Rules  | `~/.bob/rules-sdd-workflower/`     |
+| Mode   | `~/.bob/settings/custom_modes.yaml`|
 
 ### Windows (PowerShell)
 
-The installer requires a GitHub Enterprise personal access token. You can supply it in two ways:
-
-**Option A — temp variable (current session only):**
+**Option A — install from local clone (no token needed for local use):**
 
 ```powershell
-# Set the token for this session only (not persisted)
-$env:GH_TOKEN = "ghp_your_token_here"
-$headers = @{ Authorization = "token $env:GH_TOKEN" }
-
-# Install the latest release
-irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
+# Clone the repository and run directly from the working tree
+git clone https://x-token:$env:GH_TOKEN@github.ibm.com/jfls/sdd-workflower-agent.git
+cd sdd-workflower-agent
+.\install.ps1
 ```
 
-**Option B — 1Password CLI (recommended; avoids storing the token in session history):**
+**Option B — pipe from raw URL (token required for SAML-protected GHE):**
 
 ```powershell
-# Requires the 1Password CLI (op) — https://developer.1password.com/docs/cli/get-started
 $env:GH_TOKEN = op read "op://Tools/GHES-PAT/credential"
 $headers = @{ Authorization = "token $env:GH_TOKEN" }
-
-# Install the latest release
 irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
-
-# Clear the token from the session when done
 Remove-Item Env:GH_TOKEN
 ```
 
 This installs into:
 
-| Type   | Default path                         |
-|--------|--------------------------------------|
-| Skills | `$HOME\.bob\skills\`                 |
-| Agents | `$HOME\.bob\agents\`                 |
-| Rules  | `$HOME\.bob\rules-sdd-workflower\`   |
+| Type   | Default path                              |
+|--------|-------------------------------------------|
+| Skills | `$HOME\.bob\skills\`                      |
+| Agents | `$HOME\.bob\agents\`                      |
+| Rules  | `$HOME\.bob\rules-sdd-workflower\`        |
+| Mode   | `$HOME\.bob\settings\custom_modes.yaml`   |
+
+---
+
+## Installer Flags
+
+Both `install.sh` and `install.ps1` support the following flags:
+
+| Flag (bash) | Flag (PowerShell) | Description |
+|---|---|---|
+| `--version <tag>` | `-Version <tag>` | Download and install a specific release tag (e.g. `v1.22.0`). Without this flag the installer uses the local working tree. |
+| `--dry-run` | `-DryRun` | Print all intended actions without modifying any destination files. Exit 0. |
+| `--clean` | `-Clean` | Remove stale unordered rule filenames (`critical.md`, `code-style.md`, etc.) and warn about orphaned skill directories not present in the current release. |
+| `--help` | `-Help` | Print usage text and exit 0. |
 
 ---
 
 ## Install a Specific Version
 
+Use `--version` / `-Version` to download and install a tagged release from GitHub Releases.
+The installer validates that the tag exists before downloading; if not found, it exits non-zero
+without modifying any destination files.
+
 ### macOS / Linux
 
 ```bash
-# Inline version pin — no separate export needed
 GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
-  VERSION=v1.20.0 \
-  curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
+  bash install.sh --version v1.22.0
 ```
 
-Or download and run directly:
+Or when piping from raw URL:
 
 ```bash
 curl -fsSL -H "Authorization: token $GH_TOKEN" \
   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh -o install.sh
-VERSION=v1.20.0 bash install.sh
+bash install.sh --version v1.22.0
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
 $env:GH_TOKEN = op read "op://Tools/GHES-PAT/credential"
-$env:VERSION  = "v1.20.0"
-$headers      = @{ Authorization = "token $env:GH_TOKEN" }
-
-irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
-
+.\install.ps1 -Version v1.22.0
 Remove-Item Env:GH_TOKEN
 ```
+
+---
+
+## Mode Installation
+
+The installer automatically merges the `sdd-workflower` custom mode into
+`~/.bob/settings/custom_modes.yaml` (macOS/Linux) or
+`$HOME\.bob\settings\custom_modes.yaml` (Windows).
+
+**Behavior:**
+
+- If a `sdd-workflower` entry already exists in `custom_modes.yaml`, it is replaced.
+- If no entry exists, the mode is appended.
+- A timestamped backup is created before any modification:
+  `custom_modes.yaml.bak.<timestamp>`
+- If the merge fails, the backup is restored automatically.
+- If `python3` is not available, the mode step is skipped with a WARN message and
+  manual merge instructions are printed.
+
+**Requirements:** `python3` and `PyYAML` (`pip3 install pyyaml`).
+
+> **Manual merge:** If `python3` is unavailable, copy the `sdd-workflower` entry from
+> `modes/sdd-workflower.yaml` and add it to the `customModes` list in
+> `~/.bob/settings/custom_modes.yaml`.
 
 ---
 
@@ -181,25 +206,20 @@ irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/
 
 ## Manual Install (without piping to shell)
 
-If you prefer to review the script before running it:
-
-```bash
-# 1. Download the script
-curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh -o install.sh
-
-# 2. Review it
-less install.sh
-
-# 3. Run it
-bash install.sh
-```
-
-Alternatively, clone the repository and run the script from the clone:
+The recommended approach is to clone the repository and run the script locally:
 
 ```bash
 git clone --depth 1 https://x-token:$GH_TOKEN@github.ibm.com/jfls/sdd-workflower-agent.git
 cd sdd-workflower-agent
+bash install.sh
+```
+
+Or download the script, review it, then run it:
+
+```bash
+curl -fsSL -H "Authorization: token $GH_TOKEN" \
+  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh -o install.sh
+less install.sh
 bash install.sh
 ```
 
@@ -245,72 +265,78 @@ before executing any workflow, applying the rules they define:
 
 | Rule File | Contents |
 |-----------|----------|
-| `critical.md` | Mandatory constraints (C-00 … C-19) — always read first |
-| `code-style.md` | Coding conventions (S-01 … S-33) |
-| `testing.md` | Testing standards (T-01 … T-15) |
-| `documentation.md` | Documentation and process standards (D-01 … D-26) |
+| `01-critical.md` | Mandatory constraints (C-00 … C-19) — always read first |
+| `02-code-style.md` | Coding conventions (S-01 … S-33) |
+| `03-testing.md` | Testing standards (T-01 … T-15) |
+| `04-documentation.md` | Documentation and process standards (D-01 … D-26) |
 
 ---
 
 ## Upgrade
 
 Re-run the install command to upgrade to the latest version. The install is idempotent:
-existing skill directories are replaced cleanly.
+existing skill directories are replaced cleanly and the mode entry is updated in place.
 
 ```bash
-# Upgrade to latest
-GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
-  curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
+# Upgrade to latest (from local clone)
+git pull && bash install.sh
 
-# Upgrade to a specific version
-GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
-  VERSION=v1.20.0 \
-  curl -fsSL -H "Authorization: token $GH_TOKEN" \
-  https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
+# Upgrade to a specific version (downloads from GitHub Releases)
+bash install.sh --version v1.22.0
+```
+
+### Stale artifact cleanup
+
+When upgrading from a version prior to v1.22.0, rule files used unordered filenames
+(`critical.md`, `code-style.md`, `testing.md`, `documentation.md`). These are replaced
+by zero-padded prefixed names (`01-critical.md`, etc.) starting in v1.22.0.
+
+Run `--clean` after upgrading to remove the old filenames:
+
+```bash
+bash install.sh --clean
+```
+
+Or preview what would be removed without making changes:
+
+```bash
+bash install.sh --dry-run --clean
 ```
 
 ---
 
 ## Uninstall
 
-To remove all installed skills and agents:
+To remove all installed skills, agents, rules, and the custom mode:
 
 ### macOS / Linux
 
 ```bash
-# Remove all sdd-workflower-agent skills
-for skill in git-workflows go-qa python-qa quick-commit \
-             release-prepare release-publish \
-             rust-qa sdd-docs sdd-plan-next-phase sdd-populate-tasks sdd-rotate-phase \
-             sdd-status sdd-validate \
-             task-commit task-implement task-merge task-verify; do
-  rm -rf "${HOME}/.bob/skills/${skill}"
-  echo "Removed: ${skill}"
+# Remove all sdd-workflower-agent skills (dynamically discovered at install time)
+for skill_dir in "${HOME}/.bob/skills"/*/; do
+  [ -f "${skill_dir}SKILL.md" ] && rm -rf "${skill_dir}" && echo "Removed: $(basename ${skill_dir})"
 done
 
-# Remove agents (if any were installed)
-# ls ~/.bob/agents/  — identify files installed by sdd-workflower-agent
-# rm ~/.bob/agents/<agent-file>
+# Remove rule files
+rm -rf "${HOME}/.bob/rules-sdd-workflower"
+
+# Remove the custom mode entry from custom_modes.yaml (manual step — edit the file directly)
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
-$skills = @(
-    "git-workflows", "go-qa", "python-qa", "quick-commit",
-    "release-prepare", "release-publish",
-    "rust-qa", "sdd-docs", "sdd-plan-next-phase", "sdd-populate-tasks", "sdd-rotate-phase",
-    "sdd-status", "sdd-validate",
-    "task-commit", "task-implement", "task-merge", "task-verify"
-)
-foreach ($skill in $skills) {
-    $path = Join-Path $HOME ".bob\skills\$skill"
-    if (Test-Path $path) {
-        Remove-Item -Recurse -Force $path
-        Write-Host "Removed: $skill"
-    }
+# Remove skill directories (those containing SKILL.md)
+Get-ChildItem (Join-Path $HOME ".bob\skills") -Directory | Where-Object {
+    Test-Path (Join-Path $_.FullName "SKILL.md")
+} | ForEach-Object {
+    Remove-Item -Recurse -Force $_.FullName
+    Write-Host "Removed: $($_.Name)"
 }
+
+# Remove rule files
+$rulesDir = Join-Path $HOME ".bob\rules-sdd-workflower"
+if (Test-Path $rulesDir) { Remove-Item -Recurse -Force $rulesDir }
 ```
 
 ---
@@ -366,13 +392,15 @@ Then retry the install command.
 
 | Variable          | Platform   | Default                          | Description                                        |
 |-------------------|------------|----------------------------------|----------------------------------------------------|
-| `GH_TOKEN`        | Both       | _(required)_                     | Personal access token for `github.ibm.com`         |
-| `VERSION`         | Both       | latest release                   | Release tag to install (e.g. `v1.20.0`)            |
+| `GH_TOKEN`        | Both       | _(optional)_                     | Personal access token — required only when using `--version` / `-Version` |
 | `SKILLS_DIR`      | bash       | `~/.bob/skills`                  | Skills install directory                            |
 | `AGENTS_DIR`      | bash       | `~/.bob/agents`                  | Agents install directory                            |
 | `RULES_DIR`       | bash       | `~/.bob/rules-sdd-workflower`    | Rules install directory                             |
+| `MODES_DIR`       | bash       | `~/.bob/settings`                | Custom modes directory                              |
 | `GH_HOST`         | Both       | `github.ibm.com`                 | GitHub host (use `github.com` for public GitHub)    |
 | `REPO`            | Both       | `jfls/sdd-workflower-agent`      | Repository path                                     |
+| `NO_COLOR`        | Both       | _(unset)_                        | Set to any value to disable colored output          |
 | `$env:SKILLS_DIR` | PowerShell | `$HOME\.bob\skills`              | Skills install directory                            |
 | `$env:AGENTS_DIR` | PowerShell | `$HOME\.bob\agents`              | Agents install directory                            |
 | `$env:RULES_DIR`  | PowerShell | `$HOME\.bob\rules-sdd-workflower` | Rules install directory                            |
+| `$env:MODES_DIR`  | PowerShell | `$HOME\.bob\settings`            | Custom modes directory                              |

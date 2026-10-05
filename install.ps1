@@ -1,27 +1,38 @@
-# install.ps1 — Install or upgrade sdd-workflower-agent skills and agents on Windows
+# install.ps1 — Install or upgrade sdd-workflower-agent skills, agents, rules, and mode on Windows
 #
 # Usage:
-#   # Install latest release (token required for SAML-protected GHE)
-#   $env:GH_TOKEN = "your-pat"
-#   irm -Headers @{ Authorization = "token $env:GH_TOKEN" } `
-#     https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.ps1 | iex
+#   .\install.ps1 [-Version <tag>] [-DryRun] [-Clean] [-Help]
 #
-#   # Install a specific version
-#   $env:VERSION = "v1.20.0"; .\install.ps1
+# Flags:
+#   -Version <tag>   Install a specific release tag (e.g. v1.22.0).
+#                    Without this flag the installer copies from the local working tree.
+#   -DryRun          Print all intended actions without modifying any files.
+#   -Clean           Remove stale unordered rule filenames and warn about orphaned skills.
+#   -Help            Print usage text and exit.
 #
 # Environment variables (set before running):
-#   GH_TOKEN     — personal access token for SAML-protected GHE (required)
-#   VERSION      — override the release to install (default: latest)
+#   GH_TOKEN     — personal access token for SAML-protected GHE (required when using -Version)
 #   SKILLS_DIR   — override skills install directory (default: $HOME\.bob\skills)
 #   AGENTS_DIR   — override agents install directory (default: $HOME\.bob\agents)
+#   RULES_DIR    — override rules install directory (default: $HOME\.bob\rules-sdd-workflower)
+#   MODES_DIR    — override custom modes directory (default: $HOME\.bob\settings)
 #   GH_HOST      — GitHub host (default: github.ibm.com)
 #   REPO         — repository path (default: jfls/sdd-workflower-agent)
+#
+# Offline / local-clone usage:
+#   Run without -Version to install directly from the local working tree.
+#   The -Version flag downloads the specified release tarball from GitHub Releases.
 #
 # Requirements: PowerShell 5.1+
 
 #Requires -Version 5.1
 [CmdletBinding()]
-param()
+param(
+    [string] $Version  = "",
+    [switch] $DryRun,
+    [switch] $Clean,
+    [switch] $Help
+)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
@@ -34,147 +45,174 @@ $Repo      = if ($env:REPO)       { $env:REPO }       else { "jfls/sdd-workflowe
 $SkillsDir = if ($env:SKILLS_DIR) { $env:SKILLS_DIR } else { Join-Path $HOME ".bob\skills" }
 $AgentsDir = if ($env:AGENTS_DIR) { $env:AGENTS_DIR } else { Join-Path $HOME ".bob\agents" }
 $RulesDir  = if ($env:RULES_DIR)  { $env:RULES_DIR }  else { Join-Path $HOME ".bob\rules-sdd-workflower" }
-$Version   = if ($env:VERSION)    { $env:VERSION }    else { "" }
+$ModesDir  = if ($env:MODES_DIR)  { $env:MODES_DIR }  else { Join-Path $HOME ".bob\settings" }
 $GhToken   = if ($env:GH_TOKEN)   { $env:GH_TOKEN }   else { "" }
 
-# Script-scope temp dir — initialised here so the finally block is safe under Set-StrictMode
-$script:TmpDir   = $null
-$script:RepoDir  = $null
+# -Version flag takes precedence over the $env:VERSION environment variable.
+# Support piped/iex invocation that traditionally set $env:VERSION.
+if (-not $Version -and $env:VERSION) { $Version = $env:VERSION }
+
+# Script-scope temp dir and repo dir — initialised here so the finally block is safe
+$script:TmpDir  = $null
+$script:RepoDir = $null
 
 # ---------------------------------------------------------------------------
-# Authoritative skill list (mirrors install.sh §SKILL_DIRS)
+# Colorized output — disabled when NO_COLOR is set or output is redirected
 # ---------------------------------------------------------------------------
-$SkillDirs = @(
-    "git-workflows"
-    "go-qa"
-    "python-qa"
-    "quick-commit"
-    "release-prepare"
-    "release-publish"
-    "sdd-rotate-phase"
-    "rust-qa"
-    "sdd-docs"
-    "sdd-populate-tasks"
-    "sdd-plan-next-phase"
-    "sdd-validate"
-    "sdd-status"
-    "task-commit"
-    "task-implement"
-    "task-merge"
-    "task-verify"
-)
+$script:UseColor = (-not $env:NO_COLOR) -and [Console]::IsOutputRedirected -eq $false
+
+function Write-Info    { param([string]$Msg)
+    if ($script:UseColor) { Write-Host "[INFO]    $Msg" -ForegroundColor Cyan }
+    else { Write-Host "[INFO]    $Msg" }
+}
+function Write-Success { param([string]$Msg)
+    if ($script:UseColor) { Write-Host "[SUCCESS] $Msg" -ForegroundColor Green }
+    else { Write-Host "[SUCCESS] $Msg" }
+}
+function Write-Warn    { param([string]$Msg)
+    if ($script:UseColor) { Write-Host "[WARN]    $Msg" -ForegroundColor Yellow }
+    else { Write-Host "[WARN]    $Msg" }
+}
+function Write-Err     { param([string]$Msg)
+    if ($script:UseColor) { Write-Host "[ERROR]   $Msg" -ForegroundColor Red }
+    else { Write-Host "[ERROR]   $Msg" }
+}
+function Write-DryRun  { param([string]$Msg)
+    if ($script:UseColor) { Write-Host "[DRY-RUN] $Msg" -ForegroundColor Yellow }
+    else { Write-Host "[DRY-RUN] $Msg" }
+}
 
 # ---------------------------------------------------------------------------
-# Logging helpers
+# Print usage
 # ---------------------------------------------------------------------------
-function Write-Info    { param([string]$Msg) Write-Host "[INFO]    $Msg" -ForegroundColor Cyan }
-function Write-Success { param([string]$Msg) Write-Host "[SUCCESS] $Msg" -ForegroundColor Green }
-function Write-Warn    { param([string]$Msg) Write-Host "[WARN]    $Msg" -ForegroundColor Yellow }
-function Write-Err     { param([string]$Msg) Write-Host "[ERROR]   $Msg" -ForegroundColor Red }
+function Show-Help {
+    Write-Host @"
+
+Usage: .\install.ps1 [-Version <tag>] [-DryRun] [-Clean] [-Help]
+
+Flags:
+  -Version <tag>   Install a specific release tag (e.g. -Version v1.22.0).
+                   Without this flag the installer copies from the local working tree.
+  -DryRun          Print all intended actions without modifying any files.
+  -Clean           Remove stale unordered rule filenames and warn about orphaned skills.
+  -Help            Print this help text and exit.
+
+Environment variables:
+  GH_TOKEN     Personal access token for github.ibm.com (required with -Version)
+  SKILLS_DIR   Skills install directory      (default: `$HOME\.bob\skills)
+  AGENTS_DIR   Agents install directory      (default: `$HOME\.bob\agents)
+  RULES_DIR    Rules install directory       (default: `$HOME\.bob\rules-sdd-workflower)
+  MODES_DIR    Custom modes directory        (default: `$HOME\.bob\settings)
+  GH_HOST      GitHub host                  (default: github.ibm.com)
+  REPO         Repository path              (default: jfls/sdd-workflower-agent)
+  NO_COLOR     Set to any value to disable colored output
+
+Offline / local-clone usage:
+  Run without -Version to install directly from the local working tree.
+  The -Version flag downloads the specified release tarball from GitHub Releases.
+
+"@
+}
 
 # ---------------------------------------------------------------------------
-# Resolve the version to install (latest if not specified)
+# Discover skill directories dynamically (any skills\ subdirectory containing SKILL.md)
 # ---------------------------------------------------------------------------
-function Resolve-Version {
-    # Re-read from env so the function works correctly when the script is piped via iex
-    if ($env:VERSION) {
-        $v = $env:VERSION
-        if (-not $v.StartsWith("v")) { $v = "v$v" }
-        $script:Version = $v
-        Write-Info "Using specified version: $($script:Version)"
+function Get-SkillDirs {
+    param([string]$SkillsRoot)
+    $dirs = @()
+    if (-not (Test-Path $SkillsRoot)) { return $dirs }
+    Get-ChildItem -Path $SkillsRoot -Directory | ForEach-Object {
+        $skillMd = Join-Path $_.FullName "SKILL.md"
+        if (Test-Path $skillMd) { $dirs += $_.Name }
+    }
+    return $dirs | Sort-Object
+}
+
+# ---------------------------------------------------------------------------
+# Set $script:RepoDir: either the local working tree or a downloaded release tarball
+# ---------------------------------------------------------------------------
+function Set-RepoDir {
+    if (-not $Version) {
+        # No -Version: use the local working tree (directory containing this script)
+        $script:RepoDir = $PSScriptRoot
+        if (-not $script:RepoDir) {
+            # Fallback when invoked via iex/piped
+            $script:RepoDir = (Get-Location).Path
+        }
+        Write-Info "Installing from local working tree: $($script:RepoDir)"
         return
     }
 
-    Write-Info "Fetching latest release from $GheHost..."
+    # -Version <tag>: validate tag then download tarball
+    Confirm-Tag
+    Get-Release
+}
 
-    $apiUrl = "https://$GheHost/api/v3/repos/$Repo/releases/latest"
+# ---------------------------------------------------------------------------
+# Validate that the requested tag exists on GitHub Releases
+# ---------------------------------------------------------------------------
+function Confirm-Tag {
+    # Normalise: ensure leading v
+    if (-not $script:Version.StartsWith("v")) { $script:Version = "v$script:Version" }
+    Write-Info "Validating tag $script:Version on $GheHost..."
+
+    $apiUrl = "https://$GheHost/api/v3/repos/$Repo/releases/tags/$script:Version"
     if ($GheHost -eq "github.com") {
-        $apiUrl = "https://api.$GheHost/repos/$Repo/releases/latest"
+        $apiUrl = "https://api.$GheHost/repos/$Repo/releases/tags/$script:Version"
     }
 
     $authHeaders = @{}
     if ($GhToken) { $authHeaders["Authorization"] = "token $GhToken" }
 
     try {
-        $release = Invoke-RestMethod -Uri $apiUrl -Headers $authHeaders -UseBasicParsing -ErrorAction Stop
+        $null = Invoke-RestMethod -Uri $apiUrl -Headers $authHeaders -UseBasicParsing -ErrorAction Stop
     } catch {
-        Write-Err "Failed to fetch latest release from $apiUrl"
-        Write-Err $_.Exception.Message
-        Write-Err "Check your network access to $GheHost or set `$env:VERSION explicitly."
+        $statusCode = $_.Exception.Response.StatusCode.value__
+        Write-Err "tag $script:Version not found in GitHub releases"
+        Write-Err "(HTTP $statusCode from $apiUrl)"
         exit 1
     }
 
-    $tag = $release.tag_name
-    if (-not $tag) {
-        Write-Err "Could not determine latest release version."
-        Write-Err "Check your network access to $GheHost or set `$env:VERSION explicitly."
-        exit 1
-    }
-
-    $script:Version = $tag
-    Write-Info "Latest release: $($script:Version)"
+    Write-Success "Tag $script:Version confirmed."
 }
 
 # ---------------------------------------------------------------------------
-# Clone or download the repository at the requested tag into a temp directory
+# Download and extract the release tarball to a temp directory
 # ---------------------------------------------------------------------------
-function Clone-Repo {
+function Get-Release {
     $script:TmpDir = Join-Path $env:TEMP "sdd-workflower-agent-install-$(Get-Random)"
     New-Item -ItemType Directory -Path $script:TmpDir -Force | Out-Null
 
     $authHeaders = @{}
     if ($GhToken) { $authHeaders["Authorization"] = "token $GhToken" }
 
-    $repoDir = Join-Path $script:TmpDir "repo"
-
-    # Try git clone first
-    if (Get-Command git -ErrorAction SilentlyContinue) {
-        Write-Info "Cloning $Repo at $script:Version..."
-        $cloneUrl = "https://$GheHost/$Repo.git"
-        if ($GhToken) { $cloneUrl = "https://x-token:${GhToken}@${GheHost}/${Repo}.git" }
-
-        & git clone --quiet --depth 1 --branch $script:Version $cloneUrl $repoDir 2>&1 | Out-Null
-        if ($LASTEXITCODE -eq 0) {
-            $script:RepoDir = $repoDir
-            Write-Success "Cloned successfully."
-            return
-        }
-        Write-Warn "git clone failed — falling back to tarball download."
-    } else {
-        Write-Warn "git not found in PATH — using tarball download."
-    }
-
-    # Fallback: download source tarball
     $tarballUrl = if ($GheHost -ne "github.com") {
         "https://$GheHost/$Repo/archive/$script:Version.tar.gz"
     } else {
         "https://$GheHost/$Repo/archive/refs/tags/$script:Version.tar.gz"
     }
 
-    Write-Info "Downloading source tarball from $tarballUrl..."
+    Write-Info "Downloading $tarballUrl..."
     $tarballPath = Join-Path $script:TmpDir "source.tar.gz"
 
     try {
         Invoke-WebRequest -Uri $tarballUrl -Headers $authHeaders -OutFile $tarballPath `
             -UseBasicParsing -ErrorAction Stop
     } catch {
-        Write-Err "Failed to download source tarball: $($_.Exception.Message)"
+        Write-Err "Failed to download release tarball: $($_.Exception.Message)"
         Write-Err "Check your network access and that $script:Version exists as a release."
         if (-not $GhToken) { Write-Err "This host may require authentication — try setting `$env:GH_TOKEN." }
         exit 2
     }
 
-    # Detect SAML / auth-wall redirect — GitHub Enterprise returns an HTML page instead of
-    # the tarball when the request lacks a valid token (mirrors the reference installer pattern)
+    # Validate gzip magic bytes — GitHub Enterprise returns HTML on auth failure
     $tarballBytes = [System.IO.File]::ReadAllBytes($tarballPath)
-    # A gzip file starts with magic bytes 0x1F 0x8B; anything else is likely an HTML error page
     if ($tarballBytes.Length -lt 2 -or $tarballBytes[0] -ne 0x1F -or $tarballBytes[1] -ne 0x8B) {
         Write-Err "Download returned an unexpected response — authentication may be required."
         Write-Err "Set `$env:GH_TOKEN to a valid personal access token and retry."
         exit 2
     }
 
-    # Extract tarball — tar is available on Windows 10 build 17063+ and all PowerShell 7 installs
     $extractDir = Join-Path $script:TmpDir "extracted"
     New-Item -ItemType Directory -Path $extractDir -Force | Out-Null
 
@@ -189,7 +227,6 @@ function Clone-Repo {
         exit 2
     }
 
-    # GitHub tarballs extract to <repo>-<version-without-v>/
     $extracted = Get-ChildItem -Path $extractDir -Directory | Select-Object -First 1
     if (-not $extracted) {
         Write-Err "Could not locate extracted repository directory."
@@ -197,13 +234,13 @@ function Clone-Repo {
     }
 
     $script:RepoDir = $extracted.FullName
-    Write-Success "Downloaded and extracted tarball."
+    Write-Success "Downloaded and extracted $script:Version."
 }
 
 # ---------------------------------------------------------------------------
 # Check if $HOME\.bob\ exists; warn if not
 # ---------------------------------------------------------------------------
-function Check-BobInstallation {
+function Test-BobInstallation {
     $bobDir = Join-Path $HOME ".bob"
     if (-not (Test-Path $bobDir)) {
         Write-Warn "$bobDir does not exist — Bob AI may not be installed."
@@ -212,35 +249,43 @@ function Check-BobInstallation {
 }
 
 # ---------------------------------------------------------------------------
-# Install all skill directories
+# Install all discovered skill directories
 # ---------------------------------------------------------------------------
 function Install-Skills {
-    Write-Info "Installing skills to $SkillsDir..."
-    if (-not (Test-Path $SkillsDir)) {
-        New-Item -ItemType Directory -Path $SkillsDir -Force | Out-Null
+    param([string[]]$SkillDirs)
+    Write-Info "Installing $($SkillDirs.Count) skill(s) to $SkillsDir..."
+    if (-not $DryRun) {
+        if (-not (Test-Path $SkillsDir)) { New-Item -ItemType Directory -Path $SkillsDir -Force | Out-Null }
     }
 
     $installed = 0
     $skipped   = 0
 
     foreach ($skill in $SkillDirs) {
-        $src = Join-Path $script:RepoDir "skills/$skill"
+        $src = Join-Path $script:RepoDir "skills\$skill"
         $dst = Join-Path $SkillsDir $skill
 
         if (-not (Test-Path $src)) {
-            Write-Warn "  Skill directory not found in release: $skill (skipped)"
+            Write-Warn "  Skill directory not found in source: $skill (skipped)"
             $skipped++
             continue
         }
 
-        # Remove destination and copy fresh (idempotent overwrite)
-        if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
-        Copy-Item -Recurse -Force -Path $src -Destination $dst
-        Write-Info "  Installed: $skill → $dst"
+        if ($DryRun) {
+            Write-DryRun "  Would install: $skill → $dst"
+        } else {
+            if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
+            Copy-Item -Recurse -Force -Path $src -Destination $dst
+            Write-Info "  Installed: $skill → $dst"
+        }
         $installed++
     }
 
-    Write-Success "Skills installed: $installed installed, $skipped skipped."
+    if ($DryRun) {
+        Write-DryRun "Skills: would install $installed skill(s), $skipped skipped."
+    } else {
+        Write-Success "Skills installed: $installed installed, $skipped skipped."
+    }
 }
 
 # ---------------------------------------------------------------------------
@@ -250,7 +295,7 @@ function Install-Agents {
     $agentsSrc = Join-Path $script:RepoDir "agent_personas"
 
     if (-not (Test-Path $agentsSrc)) {
-        Write-Info "No agent_personas\ directory found in release — skipping agent install."
+        Write-Info "No agent_personas\ directory found in source — skipping agent install."
         return
     }
 
@@ -261,17 +306,23 @@ function Install-Agents {
     }
 
     Write-Info "Installing $($agentFiles.Count) agent file(s) to $AgentsDir..."
-    if (-not (Test-Path $AgentsDir)) {
-        New-Item -ItemType Directory -Path $AgentsDir -Force | Out-Null
+    if (-not $DryRun) {
+        if (-not (Test-Path $AgentsDir)) { New-Item -ItemType Directory -Path $AgentsDir -Force | Out-Null }
     }
 
     foreach ($agentFile in $agentFiles) {
         $dest = Join-Path $AgentsDir $agentFile.Name
-        Copy-Item -Force -Path $agentFile.FullName -Destination $dest
-        Write-Info "  Installed agent: $($agentFile.Name) → $dest"
+        if ($DryRun) {
+            Write-DryRun "  Would install agent: $($agentFile.Name) → $dest"
+        } else {
+            Copy-Item -Force -Path $agentFile.FullName -Destination $dest
+            Write-Info "  Installed agent: $($agentFile.Name) → $dest"
+        }
     }
 
-    Write-Success "Agents installed: $($agentFiles.Count) file(s)."
+    if (-not $DryRun) {
+        Write-Success "Agents installed: $($agentFiles.Count) file(s)."
+    }
 }
 
 # ---------------------------------------------------------------------------
@@ -281,7 +332,7 @@ function Install-Rules {
     $rulesSrc = Join-Path $script:RepoDir "rules"
 
     if (-not (Test-Path $rulesSrc)) {
-        Write-Info "No rules\ directory found in release — skipping rules install."
+        Write-Info "No rules\ directory found in source — skipping rules install."
         return
     }
 
@@ -292,38 +343,224 @@ function Install-Rules {
     }
 
     Write-Info "Installing $($ruleFiles.Count) rule file(s) to $RulesDir..."
-    if (-not (Test-Path $RulesDir)) {
-        New-Item -ItemType Directory -Path $RulesDir -Force | Out-Null
+    if (-not $DryRun) {
+        if (-not (Test-Path $RulesDir)) { New-Item -ItemType Directory -Path $RulesDir -Force | Out-Null }
     }
 
     foreach ($ruleFile in $ruleFiles) {
         $dest = Join-Path $RulesDir $ruleFile.Name
-        Copy-Item -Force -Path $ruleFile.FullName -Destination $dest
-        Write-Info "  Installed rule: $($ruleFile.Name) → $dest"
+        if ($DryRun) {
+            Write-DryRun "  Would install rule: $($ruleFile.Name) → $dest"
+        } else {
+            Copy-Item -Force -Path $ruleFile.FullName -Destination $dest
+            Write-Info "  Installed rule: $($ruleFile.Name) → $dest"
+        }
     }
 
-    Write-Success "Rules installed: $($ruleFiles.Count) file(s)."
+    if (-not $DryRun) {
+        Write-Success "Rules installed: $($ruleFiles.Count) file(s)."
+    }
+}
+
+# ---------------------------------------------------------------------------
+# Install-Mode — YAML-aware merge of sdd-workflower mode into custom_modes.yaml
+# ---------------------------------------------------------------------------
+function Install-Mode {
+    $modeSrc     = Join-Path $script:RepoDir "modes\sdd-workflower.yaml"
+    $customModes = Join-Path $ModesDir "custom_modes.yaml"
+
+    if (-not (Test-Path $modeSrc)) {
+        Write-Warn "modes\sdd-workflower.yaml not found in source — skipping mode install."
+        return
+    }
+
+    # Check for python3
+    $py = Get-Command python3 -ErrorAction SilentlyContinue
+    if (-not $py) { $py = Get-Command python -ErrorAction SilentlyContinue }
+    if (-not $py) {
+        Write-Warn "python3 not found — skipping automatic mode install."
+        Write-Warn "To install manually, merge modes\sdd-workflower.yaml into ${customModes}:"
+        Write-Warn "  Add or replace the 'sdd-workflower' entry in the customModes list."
+        return
+    }
+
+    if ($DryRun) {
+        Write-DryRun "Would merge sdd-workflower mode into $customModes"
+        return
+    }
+
+    Write-Info "Installing sdd-workflower mode into $customModes..."
+    if (-not (Test-Path $ModesDir)) { New-Item -ItemType Directory -Path $ModesDir -Force | Out-Null }
+
+    # Backup before any modification
+    $backup = ""
+    if (Test-Path $customModes) {
+        $ts     = (Get-Date -Format "yyyyMMddHHmmss")
+        $backup = "$customModes.bak.$ts"
+        Copy-Item -Force $customModes $backup
+        Write-Info "  Backed up $customModes → $backup"
+    }
+
+    $tmpOut = "$customModes.tmp"
+
+    $pyScript = @'
+import sys, os
+
+try:
+    import yaml
+except ImportError:
+    print("[WARN]    PyYAML not available — skipping mode install.", file=sys.stderr)
+    print("[WARN]    Install PyYAML (pip install pyyaml) and re-run, or merge manually.", file=sys.stderr)
+    sys.exit(0)
+
+mode_src, custom_modes_path, tmp_out = sys.argv[1], sys.argv[2], sys.argv[3]
+
+with open(mode_src, "r", encoding="utf-8") as f:
+    source_doc = yaml.safe_load(f)
+
+if not isinstance(source_doc, dict):
+    print(f"[ERROR]   {mode_src} is not a valid YAML mapping.", file=sys.stderr)
+    sys.exit(3)
+
+if "customModes" in source_doc:
+    entries = source_doc.get("customModes", []) or []
+    mode_entry = next((e for e in entries if e.get("slug") == "sdd-workflower"), None)
+    if mode_entry is None:
+        print("[ERROR]   No slug 'sdd-workflower' found in modes/sdd-workflower.yaml.", file=sys.stderr)
+        sys.exit(3)
+else:
+    mode_entry = source_doc
+
+existing_doc = {"customModes": []}
+if os.path.exists(custom_modes_path):
+    with open(custom_modes_path, "r", encoding="utf-8") as f:
+        loaded = yaml.safe_load(f)
+    if loaded is not None:
+        existing_doc = loaded
+    if "customModes" not in existing_doc or not isinstance(existing_doc["customModes"], list):
+        existing_doc["customModes"] = []
+
+modes_list = existing_doc["customModes"]
+replaced = False
+for i, entry in enumerate(modes_list):
+    if isinstance(entry, dict) and entry.get("slug") == "sdd-workflower":
+        modes_list[i] = mode_entry
+        replaced = True
+        break
+if not replaced:
+    modes_list.append(mode_entry)
+
+existing_doc["customModes"] = modes_list
+
+with open(tmp_out, "w", encoding="utf-8") as f:
+    yaml.dump(existing_doc, f, default_flow_style=False, allow_unicode=True, sort_keys=False)
+
+with open(tmp_out, "r", encoding="utf-8") as f:
+    yaml.safe_load(f)
+
+print(f"[ok] {'replaced' if replaced else 'appended'} sdd-workflower entry")
+'@
+
+    $pyScriptPath = Join-Path $script:TmpDir "mode_merge.py"
+    if (-not $script:TmpDir) {
+        $script:TmpDir = Join-Path $env:TEMP "sdd-workflower-agent-install-$(Get-Random)"
+        New-Item -ItemType Directory -Path $script:TmpDir -Force | Out-Null
+    }
+    $pyScriptPath = Join-Path $script:TmpDir "mode_merge.py"
+    [System.IO.File]::WriteAllText($pyScriptPath, $pyScript, [System.Text.Encoding]::UTF8)
+
+    & $py.Source $pyScriptPath $modeSrc $customModes $tmpOut
+    $pyExit = $LASTEXITCODE
+
+    if ($pyExit -ne 0) {
+        Write-Err "Mode merge failed (exit $pyExit)."
+        if ($backup -and (Test-Path $backup)) {
+            Copy-Item -Force $backup $customModes
+            Write-Warn "  Restored backup from $backup."
+        }
+        if (Test-Path $tmpOut) { Remove-Item -Force $tmpOut }
+        exit $pyExit
+    }
+
+    if (-not (Test-Path $tmpOut)) {
+        Write-Warn "PyYAML not available — mode install skipped (see WARN above)."
+        return
+    }
+
+    Move-Item -Force $tmpOut $customModes
+    Write-Success "Mode sdd-workflower installed to $customModes."
+}
+
+# ---------------------------------------------------------------------------
+# -Clean: remove stale unordered rule filenames; warn about orphaned skills
+# ---------------------------------------------------------------------------
+function Invoke-Clean {
+    param([string[]]$SkillDirs)
+    Write-Info "Running -Clean: checking for stale artifacts..."
+
+    $staleRules    = @("critical.md", "code-style.md", "testing.md", "documentation.md")
+    $removedRules  = 0
+
+    if (Test-Path $RulesDir) {
+        foreach ($fname in $staleRules) {
+            $stalePath = Join-Path $RulesDir $fname
+            if (Test-Path $stalePath) {
+                if ($DryRun) {
+                    Write-DryRun "  Would remove stale rule: $stalePath"
+                } else {
+                    Remove-Item -Force $stalePath
+                    Write-Warn "  Removed stale rule: $stalePath"
+                }
+                $removedRules++
+            }
+        }
+    }
+    if ($removedRules -eq 0) { Write-Info "  No stale rule filenames found." }
+
+    if (Test-Path $SkillsDir) {
+        $orphaned = 0
+        Get-ChildItem -Path $SkillsDir -Directory | ForEach-Object {
+            $skillName = $_.Name
+            if ($SkillDirs -notcontains $skillName) {
+                Write-Warn "  Orphaned skill (not in current release): $skillName at $($_.FullName)"
+                $orphaned++
+            }
+        }
+        if ($orphaned -eq 0) { Write-Info "  No orphaned skill directories found." }
+    }
 }
 
 # ---------------------------------------------------------------------------
 # Print installation summary
 # ---------------------------------------------------------------------------
-function Print-Summary {
+function Show-Summary {
+    param([string[]]$SkillDirs)
     Write-Host ""
-    Write-Success "Installation complete!"
+    if ($DryRun) {
+        Write-DryRun "Dry run complete — no files were modified."
+    } else {
+        Write-Success "Installation complete!"
+    }
     Write-Host ""
-    Write-Host "  Version:    $script:Version"
+    if ($script:Version) {
+        Write-Host "  Version:    $script:Version"
+    } else {
+        Write-Host "  Source:     local working tree"
+    }
     Write-Host "  Skills dir: $SkillsDir"
     Write-Host "  Agents dir: $AgentsDir"
     Write-Host "  Rules dir:  $RulesDir"
+    Write-Host "  Modes dir:  $ModesDir"
     Write-Host ""
-    Write-Host "Installed skills:"
-    foreach ($skill in $SkillDirs) {
-        if (Test-Path (Join-Path $SkillsDir $skill)) {
-            Write-Host "  [ok] $skill"
+    if (-not $DryRun) {
+        Write-Host "Installed skills:"
+        foreach ($skill in $SkillDirs) {
+            if (Test-Path (Join-Path $SkillsDir $skill)) {
+                Write-Host "  [ok] $skill"
+            }
         }
+        Write-Host ""
     }
-    Write-Host ""
     Write-Info "Documentation: https://$GheHost/$Repo"
     Write-Host ""
 }
@@ -332,21 +569,27 @@ function Print-Summary {
 # Main
 # ---------------------------------------------------------------------------
 function Main {
+    if ($Help) { Show-Help; exit 0 }
+
     Write-Host ""
     Write-Info "sdd-workflower agent for Bob — installer (Windows)"
+    if ($DryRun) { Write-DryRun "Dry-run mode active — no files will be modified." }
     Write-Host ""
 
+    # Expose $Version as a script-scoped mutable variable for Confirm-Tag normalisation
+    $script:Version = $Version
+
     try {
-        Resolve-Version
-        Clone-Repo
-        Check-BobInstallation
-        Install-Skills
+        Set-RepoDir
+        $skillDirs = Get-SkillDirs -SkillsRoot (Join-Path $script:RepoDir "skills")
+        Test-BobInstallation
+        Install-Skills   -SkillDirs $skillDirs
         Install-Agents
         Install-Rules
-        Print-Summary
+        Install-Mode
+        if ($Clean) { Invoke-Clean -SkillDirs $skillDirs }
+        Show-Summary -SkillDirs $skillDirs
     } finally {
-        # $script:TmpDir is initialised to $null at script scope, so this is always safe
-        # under Set-StrictMode even if Clone-Repo was never reached
         if ($script:TmpDir -and (Test-Path $script:TmpDir)) {
             Remove-Item -Recurse -Force $script:TmpDir -ErrorAction SilentlyContinue
         }
