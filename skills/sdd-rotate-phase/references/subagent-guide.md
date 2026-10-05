@@ -115,7 +115,9 @@ tag → push) should be delegated to a focused runner.
 spawn_subagent(
     name="general",
     description="""
-You are git-workflows-runner. Execute these Git steps exactly:
+**Act as the git-workflows-runner agent persona.**
+
+Execute these Git steps exactly:
 
 1. git add specs/phases/phase-02/ specs/plan.md specs/tasks.md specs/validation.md
 2. git commit -m "chore(sdd): rotate to phase 3" -m "<body>"
@@ -159,7 +161,9 @@ needs to be polled.
 spawn_subagent(
     name="general",
     description="""
-You are gh-workflows-runner. Perform these GitHub steps:
+**Act as the gh-workflows-runner agent persona.**
+
+Perform these GitHub steps:
 
 1. gh pr create \
      --base main \

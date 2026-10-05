@@ -12,7 +12,9 @@ Spawn `git-workflows-runner` to handle local branch creation, commit, and pre-me
 spawn_subagent({
   name: "general",
   description: `
-    You are git-workflows-runner. Perform the following local Git operations:
+    **Act as the git-workflows-runner agent persona.**
+
+    Perform the following local Git operations:
     1. Confirm the working tree is clean: git status --short (expect empty output).
     2. Create and checkout a feature branch: git checkout -b feature/plan-phase-${NEXT_PHASE}.
     3. Stage the updated plan: git add specs/plan.md.
@@ -33,7 +35,9 @@ Spawn `gh-workflows-runner` after the local commit to push the branch and open a
 spawn_subagent({
   name: "general",
   description: `
-    You are gh-workflows-runner. Perform the following remote operations:
+    **Act as the gh-workflows-runner agent persona.**
+
+    Perform the following remote operations:
     1. Push the current branch: git push --set-upstream origin feature/plan-phase-${NEXT_PHASE}.
     2. Open a PR against main: gh pr create --title "docs(plan): add Phase ${NEXT_PHASE} section" --body "Adds the Phase ${NEXT_PHASE} plan section to specs/plan.md." --base main.
     3. Report the PR URL.

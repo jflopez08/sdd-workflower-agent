@@ -51,21 +51,33 @@ The agent always returns a JSON block with exactly these four fields:
 
 Spawn the agent as a subagent. Pass the required inputs in the prompt. Example:
 
-```
-Invoke quick-commit-agent with:
-  branch: "feature/my-branch"
-  staged_files: ["quick-commit/SKILL.md", "quick-commit/scripts/validate_commit.py"]
-  change_summary: "add validate_commit.py and document usage in SKILL.md"
+```javascript
+spawn_subagent({
+  name: "general",
+  description: `
+    **Act as the quick-commit-agent agent persona.**
+
+    branch: "feature/my-branch"
+    staged_files: ["quick-commit/SKILL.md", "quick-commit/scripts/validate_commit.py"]
+    change_summary: "add validate_commit.py and document usage in SKILL.md"
+  `
+})
 ```
 
 For a protected-branch push where the user has already confirmed:
 
-```
-Invoke quick-commit-agent with:
-  branch: "main"
-  staged_files: ["."]
-  change_summary: "bump version to 1.9.0 in SKILL.md"
-  confirmed_main_push: true
+```javascript
+spawn_subagent({
+  name: "general",
+  description: `
+    **Act as the quick-commit-agent agent persona.**
+
+    branch: "main"
+    staged_files: ["."]
+    change_summary: "bump version to 1.9.0 in SKILL.md"
+    confirmed_main_push: true
+  `
+})
 ```
 
 ---
