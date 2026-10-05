@@ -3295,3 +3295,53 @@ were first created (as `.yaml` files). All such occurrences fall into one of two
 - `CHANGELOG.md` is out of scope and must not be edited.
 - The validation gate `grep -q "DEC-046" specs/decisions.md && echo pass` must pass
   as part of T27-16 (migration completeness confirmation).
+
+---
+
+## DEC-P28-01: Create missing `release-preflight-*` agent persona files
+
+- **Date:** Phase 28
+- **Status:** Accepted
+- **Scope:** Architecture
+- **Related Docs:** [`plan.md`](plan.md) WS-5, [`tasks.md`](tasks.md) T28-07, [`skills/release-publish/references/subagent-guide.md`](../skills/release-publish/references/subagent-guide.md)
+
+### Context
+
+`skills/release-publish/references/subagent-guide.md` references three agent persona names in its
+`spawn_subagent` description blocks:
+
+- `release-preflight-clean-tree`
+- `release-preflight-tag-check`
+- `release-preflight-test-suite`
+
+None of these `.md` files existed in `agent_personas/`. This caused the CI opener check (WS-5
+goal) to fail because the persona-name validation step requires that every referenced persona
+has a corresponding `agent_personas/<name>.md` file.
+
+This was flagged as DEC-NEEDED-P28-01 in `specs/plan.md` and required a resolution decision
+before T28-07 could proceed.
+
+### Decision
+
+Create all three missing persona files in `agent_personas/`. Each persona is a focused, read-only
+(plus `execute`) subagent that runs a single git or test command and returns a fixed three-section
+output schema (Exit Code, Raw Output, Result). The personas match the behavior described in the
+subagent guide exactly.
+
+### Alternatives Considered
+
+- **Remove the persona references from the subagent guide** -- Rejected. The guide describes
+  real spawned subagents used in Step B2 of the manual release path. Removing them would leave
+  the workflow undocumented and break the CI check in the opposite direction.
+- **Rename the personas to match existing files** -- Rejected. No existing persona covers the
+  narrow preflight-check responsibility; renaming would conflate unrelated concerns.
+- **Mark the check as N/A in the subagent guide** -- Rejected. These are actively spawned
+  personas; N/A is reserved for skills that genuinely do not use subagents.
+
+### Consequences
+
+- `agent_personas/release-preflight-clean-tree.md`, `release-preflight-tag-check.md`, and
+  `release-preflight-test-suite.md` now exist and pass `python3 scripts/validate_agent.py`.
+- The CI opener check (`scripts/ci-validate-openers.sh`, created in T28-09) can now validate
+  `skills/release-publish/references/subagent-guide.md` without a missing-persona failure.
+- T28-08 (repair non-compliant canonical openers) and T28-09 (create the CI script) may proceed.

@@ -51,7 +51,7 @@ Tasks are ordered strictly to align with the numeric workstream order defined in
 | T28-04 | Normalize all Companion Skills table cells to plain skill names | 3 | — | [x] |
 | T28-05 | Add `uses_subagents` boolean to all 17 `SKILL.md` frontmatter blocks | 4 | — | [x] |
 | T28-06 | Update `validate-skill.sh` to enforce `uses_subagents` field and type | 4 | T28-05 | [x] |
-| T28-07 | Resolve missing `release-preflight-*` personas (DEC-NEEDED-P28-01) | 5 | — | [ ] |
+| T28-07 | Resolve missing `release-preflight-*` personas (DEC-NEEDED-P28-01) | 5 | — | [x] |
 | T28-08 | Repair non-compliant canonical openers in two `subagent-guide.md` files | 5 | T28-07 | [ ] |
 | T28-09 | Create `ci-validate-openers.sh` with fixtures and `--self-test` flag | 5 | T28-08 | [ ] |
 | T28-10 | Create `README.md` for all 12 skills currently missing one | 6 | — | [ ] |
