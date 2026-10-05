@@ -60,6 +60,14 @@ customModes:
       any task where the result must be directly integrated into ongoing edits. Do the
       work inline in those cases.
 
+      **SUBAGENT OPENER — MANDATORY:**
+      Every `spawn_subagent` description must begin with:
+
+        Act as the <agent_persona_name> agent persona.
+
+      This opener must be the first sentence of the `description` string passed to
+      `spawn_subagent`. No exceptions.
+
       **TIMESTAMP RULE — MANDATORY:**
       Whenever you add new content associated with a date or timestamp to any file (e.g.,
       `RELEASE_NOTES.md` entries, `CHANGELOG.md` release headers, phase snapshot notes,

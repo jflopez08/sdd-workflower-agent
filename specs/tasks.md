@@ -56,7 +56,7 @@ Tasks are ordered strictly to align with the numeric workstream order defined in
 | T28-09 | Create `ci-validate-openers.sh` with fixtures and `--self-test` flag | 5 | T28-08 | [x] |
 | T28-10 | Create `README.md` for all 12 skills currently missing one | 6 | — | [x] |
 | T28-11 | Add **SDD LIFECYCLE AGENT PERSONAS** section to `modes/sdd-workflower.yaml` `roleDefinition` | 7 | — | [x] |
-| T28-12 | Document mandatory subagent opener in `modes/sdd-workflower.yaml` `customInstructions` | 8 | T28-11 | [ ] |
+| T28-12 | Document mandatory subagent opener in `modes/sdd-workflower.yaml` `customInstructions` | 8 | T28-11 | [x] |
 | T28-13 | Redesign `install.sh` and `install.ps1` with dynamic discovery and new flags | 9 | — | [ ] |
 | T28-14 | Validate installer end-to-end across all documented scenarios | 9 | T28-13 | [ ] |
 | T28-15 | Refresh `docs/` and `README.md` to reflect post-Phase-28 state | 11 | T28-01, T28-05, T28-13 | [ ] |
