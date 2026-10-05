@@ -8,6 +8,10 @@
 #   3. All required metadata fields are present
 #   4. SKILL.md is ≤ 500 lines
 #   5. references/ subdirectory exists
+#   6. metadata.uses_subagents field is present
+#   7. metadata.uses_subagents is a native YAML boolean (not a quoted string)
+#   8. If uses_subagents: true, references/subagent-guide.md must exist
+#   9. If uses_subagents: false, warn if spawn_subagent appears in the SKILL.md body
 #
 # Usage:
 #   ./scripts/validate-skill.sh <skill-directory>
@@ -23,6 +27,7 @@
 # Output format (stdout):
 #   PASS: sdd-docs
 #   FAIL: bad-skill — SKILL.md not found
+#   WARN: bad-skill — uses_subagents: false but spawn_subagent found in body
 #
 
 set -euo pipefail
@@ -43,13 +48,25 @@ SKILL_DIR="${1%/}"   # strip trailing slash
 # Derive a short label for messages (basename)
 SKILL_LABEL="$(basename "${SKILL_DIR}")"
 
+# ─── Colours ─────────────────────────────────────────────────────────────────
+YELLOW='\033[0;33m'
+
 # ─── Helpers ─────────────────────────────────────────────────────────────────
+WARNINGS=()
+
 fail() {
     echo -e "${RED}FAIL: ${SKILL_LABEL} — $*${NC}"
     exit 1
 }
 
+warn() {
+    WARNINGS+=("$*")
+}
+
 pass() {
+    for w in "${WARNINGS[@]+"${WARNINGS[@]}"}"; do
+        echo -e "${YELLOW}WARN: ${SKILL_LABEL} — ${w}${NC}"
+    done
     echo -e "${GREEN}PASS: ${SKILL_LABEL}${NC}"
     exit 0
 }
@@ -147,6 +164,23 @@ if missing:
     print(f"missing required fields: {', '.join(missing)}")
     sys.exit(1)
 
+# ─── Check 6: uses_subagents field present ────────────────────────────────────
+metadata = fm.get('metadata', {}) or {}
+if 'uses_subagents' not in metadata:
+    print("missing required field: metadata.uses_subagents")
+    sys.exit(1)
+
+# ─── Check 7: uses_subagents is a native YAML boolean ─────────────────────────
+uses_subagents = metadata['uses_subagents']
+if not isinstance(uses_subagents, bool):
+    print(
+        f"metadata.uses_subagents must be a native YAML boolean (true/false), "
+        f"got {type(uses_subagents).__name__}: {uses_subagents!r}"
+    )
+    sys.exit(1)
+
+# Emit the boolean value so the shell can act on it
+print(f"uses_subagents={'true' if uses_subagents else 'false'}")
 sys.exit(0)
 PYEOF
 )
@@ -155,6 +189,23 @@ set -e
 
 if [ "${YAML_EXIT}" -ne 0 ]; then
     fail "${YAML_RESULT}"
+fi
+
+# Extract the uses_subagents value emitted by Python (last line of output)
+USES_SUBAGENTS=$(echo "${YAML_RESULT}" | grep '^uses_subagents=' | cut -d= -f2)
+
+# ─── Check 8: uses_subagents: true → references/subagent-guide.md must exist ──
+if [ "${USES_SUBAGENTS}" = "true" ] && [ ! -f "${SKILL_DIR}/references/subagent-guide.md" ]; then
+    fail "uses_subagents: true but references/subagent-guide.md not found"
+fi
+
+# ─── Check 9: uses_subagents: false → warn if spawn_subagent in body ──────────
+if [ "${USES_SUBAGENTS}" = "false" ]; then
+    # Extract body (everything after the closing --- of frontmatter)
+    BODY=$(awk 'BEGIN{n=0} /^---$/{n++; if(n==2){found=1; next}} found{print}' "${SKILL_MD}")
+    if echo "${BODY}" | grep -q "spawn_subagent"; then
+        warn "uses_subagents: false but spawn_subagent found in body (mismatch)"
+    fi
 fi
 
 # ─── All checks passed ────────────────────────────────────────────────────────

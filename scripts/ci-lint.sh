@@ -209,6 +209,32 @@ PYEOF
 
     echo ""
 
+    # ─── Pass 2: uses_subagents structural checks (via validate-skill.sh) ────
+    log_info "Running uses_subagents checks via validate-skill.sh..."
+    echo ""
+
+    local subagent_failed=0
+    for f in "${skill_files[@]}"; do
+        local skill_dir
+        skill_dir="$(dirname "${f#./}")"
+        local vs_result
+        local vs_exit
+        set +e
+        vs_result=$("${SCRIPT_DIR}/validate-skill.sh" "${skill_dir}" 2>&1)
+        vs_exit=$?
+        set -e
+        if [ "${vs_exit}" -ne 0 ]; then
+            echo -e "${RED}${vs_result}${NC}"
+            ((subagent_failed++)) || true
+            ((failed++)) || true
+        else
+            # Print any WARN lines; suppress the PASS line to avoid duplication
+            echo "${vs_result}" | grep -E '^.*(WARN|FAIL):' || true
+        fi
+    done
+
+    echo ""
+
     # Summary
     local total="${#skill_files[@]}"
     local passed=$((total - failed))
