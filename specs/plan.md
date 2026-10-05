@@ -95,14 +95,14 @@
   share a prerequisite that canonical structures (E1, F2) are derived first. All of A–G must
   complete before H (integrated validation and release preparation) begins.
 - Phase 28 depends on Phase 27: Phase 27 must be complete (v1.21.0 released) before Phase 28
-  work begins. Within Phase 28, rule-file renaming (WS-1), companion-skills normalization
-  (WS-3), missing README authoring (WS-6), agent-persona mode section (WS-7), and AGENT.md
-  generation (WS-12) are independent entry points that can proceed in parallel. WS-4
-  (`uses_subagents` flag) must complete before WS-5 (CI opener enforcement), as the
-  `validate-skill.sh` update covers both. WS-1 must complete before WS-2 (convention
-  documentation) so canonical prefixed names are known. WS-8 (mode opener docs) can proceed
-  alongside WS-7. WS-9 (installer redesign) is independent and the longest workstream.
-  All of WS-1 through WS-9 and WS-11 and WS-12 must complete before WS-10 (release rotation)
+  work begins. Within Phase 28, rule-file renaming (WS-A), companion-skills normalization
+  (WS-C), missing README authoring (WS-F), agent-persona mode section (WS-G), and AGENT.md
+  generation (WS-L) are independent entry points that can proceed in parallel. WS-D
+  (`uses_subagents` flag) must complete before WS-E (CI opener enforcement), as the
+  `validate-skill.sh` update covers both. WS-A must complete before WS-B (convention
+  documentation) so canonical prefixed names are known. WS-H (mode opener docs) can proceed
+  alongside WS-G. WS-I (installer redesign) is independent and the longest workstream.
+  All of WS-A through WS-I and WS-K and WS-L must complete before WS-J (release rotation)
   begins.
 
 ---
@@ -489,7 +489,7 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 ### Deliverables
 
-#### Workstream 1 — Ordered Rule-File Naming
+#### Workstream A — Ordered Rule-File Naming
 
 Intended canonical load order (from `modes/sdd-workflower.yaml` `customInstructions` rule 11):
 
@@ -521,7 +521,7 @@ grep -rn "rules/critical\|rules/code-style\|rules/testing\|rules/documentation" 
   | grep -v specs/t26-18 | grep -v specs/plan.md | grep -v specs/tasks.md   # no output = no stale references
 ```
 
-#### Workstream 2 — Rule Naming Convention Documentation
+#### Workstream B — Rule Naming Convention Documentation
 
 - Add a subsection to `specs/constitution.md` (under the rules/governance section) documenting:
   the zero-padded two-digit prefix format, how load order is determined, how new files are
@@ -529,7 +529,7 @@ grep -rn "rules/critical\|rules/code-style\|rules/testing\|rules/documentation" 
 - Update `docs/ARCHITECTURE.md` rule files table to show prefixed names and describe ordering.
 - Update `README.md` rule-file path references to use prefixed names.
 
-#### Workstream 3 — Normalize Companion Skills References
+#### Workstream C — Normalize Companion Skills References
 
 Each Companion Skills table cell must contain the plain skill name only — no Markdown links,
 no inline-code backtick formatting, no version annotations. Audit all 17 `skills/*/SKILL.md`
@@ -541,7 +541,7 @@ grep -n "\[.*\](.*SKILL\.md)" skills/*/SKILL.md     # no output = no Markdown li
 grep -n "| \`[a-z-]*\` |" skills/*/SKILL.md          # no output = no inline-code cells
 ```
 
-#### Workstream 4 — `uses_subagents` Frontmatter Metadata
+#### Workstream D — `uses_subagents` Frontmatter Metadata
 
 Add `uses_subagents: true` or `uses_subagents: false` (native YAML boolean) to the `metadata`
 block of every `SKILL.md`, immediately after `example_prompts`.
@@ -588,7 +588,7 @@ for f in skills/*/SKILL.md; do
 done   # no output = no mismatches
 ```
 
-#### Workstream 5 — Enforce Canonical Subagent Opener in CI
+#### Workstream E — Enforce Canonical Subagent Opener in CI
 
 Create `scripts/ci-validate-openers.sh`. For each `skills/*/references/subagent-guide.md`,
 skip "Not applicable" stubs; for each `spawn_subagent` description block, verify the first
@@ -646,7 +646,7 @@ Blocking dependency: the three `release-preflight-*` persona names referenced in
 `skills/release-publish/references/subagent-guide.md` must be resolved (DEC-NEEDED-P28-01)
 before the CI check can pass for that file.
 
-#### Workstream 6 — Add Missing Skill READMEs
+#### Workstream F — Add Missing Skill READMEs
 
 Create `README.md` for each of the 12 skills currently missing one, using
 `skills/sdd-docs/README.md` as the structural benchmark. Required sections per file:
@@ -663,7 +663,7 @@ Validation:
 for d in skills/*/; do [ -f "${d}README.md" ] || echo "MISSING: $d"; done   # no output
 ```
 
-#### Workstream 7 — SDD Lifecycle Agent Personas in Mode `roleDefinition`
+#### Workstream G — SDD Lifecycle Agent Personas in Mode `roleDefinition`
 
 Add a **SDD LIFECYCLE AGENT PERSONAS:** bullet-list section to `roleDefinition` in
 `modes/sdd-workflower.yaml`, immediately after the **SDD LIFECYCLE SKILLS:** section.
@@ -673,7 +673,7 @@ mirrors the existing skills section.
 Validation: persona count in added section equals `ls agent_personas/*.md | wc -l`; no
 duplicate entries; YAML parses cleanly with `yaml.safe_load`.
 
-#### Workstream 8 — Document Canonical Subagent Opener in Mode `customInstructions`
+#### Workstream H — Document Canonical Subagent Opener in Mode `customInstructions`
 
 Within `SUBAGENT DELEGATION` in `customInstructions` of `modes/sdd-workflower.yaml`,
 add an explicit **SUBAGENT OPENER — MANDATORY** note stating that every `spawn_subagent`
@@ -683,10 +683,10 @@ description must begin with:
 Act as the <agent_persona_name> agent persona.
 ```
 
-The wording must align exactly with the CI rule in Workstream 5 and with every
+The wording must align exactly with the CI rule in Workstream E and with every
 `subagent-guide.md`.
 
-#### Workstream 9 — Redesign Installation and Version Selection
+#### Workstream I — Redesign Installation and Version Selection
 
 **Key changes to both `install.sh` and `install.ps1`:**
 
@@ -737,14 +737,14 @@ missing dest dirs; existing unrelated custom modes; existing same-slug mode; mal
 `custom_modes.yaml`; interrupted install; no-color/noninteractive; dynamic skill discovery;
 Linux/macOS and Windows parity.
 
-#### Workstream 10 — Release Rotation for `1.22.0`
+#### Workstream J — Release Rotation for `1.22.0`
 
 At phase close: update `VERSION` → `1.22.0`; run `sync-skill-versions.sh`; update
 `CHANGELOG.md` and `release-notes/RELEASE_NOTES.md`; update `specs/plan.md` Phase 28 status
 → `✅ Complete`; verify CI clean; create phase snapshot `specs/phases/phase-28/`; tag
 `v1.22.0`; publish GitHub release.
 
-#### Workstream 11 — Refresh Codebase-Status Documentation
+#### Workstream K — Refresh Codebase-Status Documentation
 
 | File | Change |
 |---|---|
@@ -754,7 +754,7 @@ At phase close: update `VERSION` → `1.22.0`; run `sync-skill-versions.sh`; upd
 | `specs/constitution.md` | Rule naming convention subsection; `uses_subagents` as required frontmatter field |
 | `specs/spec-index.md` | Register any new specs artifacts from Phase 28 |
 
-#### Workstream 12 — AGENT.md via `/init`
+#### Workstream L — AGENT.md via `/init`
 
 Generate `AGENT.md` at six scopes using the `/init` skill:
 
@@ -802,16 +802,16 @@ follow-up tasks; do not duplicate constitution content verbatim. Add a governanc
 
 **Files to modify:**
 
-`modes/sdd-workflower.yaml` (WS-1, WS-7, WS-8); `specs/constitution.md` (WS-2, WS-4);
-`docs/ARCHITECTURE.md` (WS-2, WS-11); `docs/INSTALL.md` (WS-9, WS-11);
-`README.md` (WS-1, WS-11); `specs/decisions.md` (WS-1 forward-instruction refs);
-`specs/spec-index.md` (WS-11); all 17 `skills/*/SKILL.md` (WS-3, WS-4);
-`skills/quick-commit/references/subagent-guide.md` (WS-5);
-`skills/sdd-plan-next-phase/references/subagent-guide.md` (WS-5);
-`scripts/validate-skill.sh` (WS-4, WS-5);
-`.github/workflows/skill-lint.yml` (WS-5);
-`install.sh`, `install.ps1` (WS-9);
-`VERSION`, `CHANGELOG.md`, `release-notes/RELEASE_NOTES.md`, `specs/plan.md` (WS-10).
+`modes/sdd-workflower.yaml` (WS-A, WS-G, WS-H); `specs/constitution.md` (WS-B, WS-D);
+`docs/ARCHITECTURE.md` (WS-B, WS-K); `docs/INSTALL.md` (WS-I, WS-K);
+`README.md` (WS-A, WS-K); `specs/decisions.md` (WS-A forward-instruction refs);
+`specs/spec-index.md` (WS-K); all 17 `skills/*/SKILL.md` (WS-C, WS-D);
+`skills/quick-commit/references/subagent-guide.md` (WS-E);
+`skills/sdd-plan-next-phase/references/subagent-guide.md` (WS-E);
+`scripts/validate-skill.sh` (WS-D, WS-E);
+`.github/workflows/skill-lint.yml` (WS-E);
+`install.sh`, `install.ps1` (WS-I);
+`VERSION`, `CHANGELOG.md`, `release-notes/RELEASE_NOTES.md`, `specs/plan.md` (WS-J).
 
 **Files inspected and determined unaffected:**
 
@@ -828,7 +828,7 @@ all `specs/phases/**/` frozen snapshots;
 `release-publish/references/subagent-guide.md` references persona names
 `release-preflight-clean-tree`, `release-preflight-tag-check`,
 `release-preflight-test-suite` — not present in `agent_personas/`. Must be resolved
-(DEC-NEEDED-P28-01) before WS-5 CI check can pass for that file. Recommended default:
+(DEC-NEEDED-P28-01) before WS-E CI check can pass for that file. Recommended default:
 create the three missing persona `.md` files.
 
 ### Non-Goals for Phase 28
@@ -846,13 +846,13 @@ create the three missing persona `.md` files.
 
 **Workstream dependency ordering:**
 
-1. WS-1 (rule renames) can begin immediately; must complete before WS-2.
-2. WS-3, WS-6, WS-7, WS-12 are independent entry points; parallelizable.
-3. WS-4 must complete before WS-5 (`validate-skill.sh` updated together).
-4. WS-8 can proceed alongside WS-7 (both in `modes/sdd-workflower.yaml`).
-5. WS-9 is independent; longest workstream.
-6. WS-11 can begin after WS-1, WS-4, WS-9 finalize their schemas.
-7. WS-10 is terminal — all other workstreams must complete first.
+1. WS-A (rule renames) can begin immediately; must complete before WS-B.
+2. WS-C, WS-F, WS-G, WS-L are independent entry points; parallelizable.
+3. WS-D must complete before WS-E (`validate-skill.sh` updated together).
+4. WS-H can proceed alongside WS-G (both in `modes/sdd-workflower.yaml`).
+5. WS-I is independent; longest workstream.
+6. WS-K can begin after WS-A, WS-D, WS-I finalize their schemas.
+7. WS-J is terminal — all other workstreams must complete first.
 
 ### Risks and Migration Considerations
 
