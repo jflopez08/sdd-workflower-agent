@@ -47,7 +47,7 @@ Tasks are ordered strictly to align with the numeric workstream order defined in
 |---------|-------|------------|------|--------|
 | T28-01 | Rename all four rule files to zero-padded prefixed names | 1 | — | [x] |
 | T28-02 | Update all active file references to prefixed rule filenames | 1 | T28-01 | [x] |
-| T28-03 | Document rule naming convention in constitution, architecture, and README | 2 | T28-01 | [ ] |
+| T28-03 | Document rule naming convention in constitution, architecture, and README | 2 | T28-01 | [x] |
 | T28-04 | Normalize all Companion Skills table cells to plain skill names | 3 | — | [ ] |
 | T28-05 | Add `uses_subagents` boolean to all 17 `SKILL.md` frontmatter blocks | 4 | — | [ ] |
 | T28-06 | Update `validate-skill.sh` to enforce `uses_subagents` field and type | 4 | T28-05 | [ ] |

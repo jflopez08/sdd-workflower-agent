@@ -93,10 +93,10 @@ The sdd-workflower agent enforces a canonical project layout. See `specs/` for f
 ├── modes/                   # Custom Bob mode definitions
 │   └── sdd-workflower.yaml  # SDD Workflower orchestrator mode
 ├── rules/                   # Reusable rule files (installed to ~/.bob/rules-sdd-workflower/)
-│   ├── critical.md
-│   ├── code-style.md
-│   ├── testing.md
-│   └── documentation.md
+│   ├── 01-critical.md
+│   ├── 02-code-style.md
+│   ├── 03-testing.md
+│   └── 04-documentation.md
 ├── specs/                   # SDD specification documents
 │   ├── requirements.md
 │   ├── plan.md

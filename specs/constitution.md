@@ -1,6 +1,6 @@
 # sdd-workflower Agent for Bob — Project Constitution
 
-**Version:** 1.6 (Phase 26)
+**Version:** 1.7 (Phase 28)
 **Applies to:** All contributors, agents, and automated tooling working in this repository.
 
 ---
@@ -125,6 +125,53 @@ to sibling skills) are allowed.
 | `install.ps1` | Repository-root installer for Windows. See §1.4. |
 | `docs/` | User-facing documentation (e.g. `INSTALL.md`). No SDD specs here. |
 | `.github/workflows/` | GitHub Actions workflow YAML files only. |
+
+### 2.5 Rule File Naming Convention
+
+Rule files in `rules/` use a zero-padded two-digit numeric prefix to enforce explicit load order.
+
+#### Format
+
+```
+rules/<NN>-<slug>.md
+```
+
+- `<NN>` — zero-padded two-digit integer (e.g. `01`, `02`, `10`).
+- `<slug>` — lowercase kebab-case descriptive name (e.g. `critical`, `code-style`).
+
+Examples: `01-critical.md`, `02-code-style.md`, `03-testing.md`, `04-documentation.md`.
+
+#### Load Order
+
+Files are loaded in ascending numeric order. A lower prefix number means higher precedence:
+`01-critical.md` is always loaded before `02-code-style.md`, which is loaded before
+`03-testing.md`, and so on. Agents and tooling must process rule files in this sorted prefix
+order.
+
+#### Inserting New Rule Files
+
+When adding a new rule file, choose the next available unused prefix integer (append to the
+sequence). Inserting a file in the middle of an existing range is allowed only if the
+surrounding files are also renumbered to maintain a gap-free sequence — see Renumbering below.
+New rule files must be registered in `docs/ARCHITECTURE.md` rule files table.
+
+#### Renumbering Compatibility
+
+Renumbering existing rule files (i.e., changing a prefix from `02` to `03`) is a breaking change
+because any Bob mode YAML, install script, or external reference that names a rule file by its
+full filename will break. Renumbering requires:
+
+1. A dedicated task in `specs/tasks.md` for the rename.
+2. A companion task to update all references across the repository (modes, install scripts,
+   `docs/ARCHITECTURE.md`, `README.md`, constitution examples).
+3. A `MAJOR` version bump if renumbering changes the order of already-published rule files.
+
+#### CI Validation
+
+Every file in `rules/` must match the `^[0-9]{2}-[a-z][a-z0-9-]*\.md$` pattern. Enforcement
+via `scripts/ci-validate.sh` is planned; until that gate is implemented, contributors must verify
+the pattern manually before committing. Add new rule files only after confirming they match the
+pattern above.
 
 ### 2.4 Architecture Documentation Maintenance
 
@@ -439,3 +486,4 @@ This repository follows [Semantic Versioning 2.0.0](https://semver.org/):
 | 1.4 | Phase 3 baseline | Added §1.3 SKILL.md 500-line limit rule (DEC-013) |
 | 1.5 | Phase 25 | Removed `task-run/` and `release-run/` from §2.2 dependency diagram and §7.5 managed directories list (T25-50) |
 | 1.6 | Phase 26 | Added §2.4 (Architecture Documentation Maintenance) rule requiring `docs/ARCHITECTURE.md` to remain synchronized with current skills |
+| 1.7 | Phase 28 | Added §2.5 (Rule File Naming Convention) documenting zero-padded two-digit prefix format, load order, insertion procedure, renumbering implications, and CI validation (T28-03) |

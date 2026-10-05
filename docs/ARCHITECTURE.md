@@ -46,10 +46,10 @@ sdd-workflower-agent/
 │   └── sdd-workflower.yaml          # SDD Workflower orchestrator mode
 │
 ├── rules/                           # Reusable rule files (installed to ~/.bob/rules-sdd-workflower/)
-│   ├── critical.md                  # Mandatory constraints (C-00 … C-19)
-│   ├── code-style.md                # Coding conventions (S-01 … S-33)
-│   ├── testing.md                   # Testing standards (T-01 … T-15)
-│   └── documentation.md             # Documentation standards (D-01 … D-26)
+│   ├── 01-critical.md               # Mandatory constraints (C-00 … C-19) — loaded first
+│   ├── 02-code-style.md             # Coding conventions (S-01 … S-33)
+│   ├── 03-testing.md                # Testing standards (T-01 … T-15)
+│   └── 04-documentation.md          # Documentation standards (D-01 … D-26) — loaded last
 │
 ├── skills/                          # All 17 Bob skill directories
 │   ├── sdd-docs/
@@ -368,7 +368,18 @@ The following normative documents govern the conventions enforced by these skill
 | Risk Register | [`specs/risk-register.md`](../specs/risk-register.md) | Known risks and mitigations |
 | Validation | [`specs/validation.md`](../specs/validation.md) | Per-phase acceptance gates and verification commands |
 | Roadmap | [`specs/plan.md`](../specs/plan.md) | Multi-phase roadmap with status, version ranges, and phase dependencies |
-| Critical Rules | [`rules/01-critical.md`](../rules/01-critical.md) | Mandatory constraints for all agents and humans (C-00 … C-19) |
-| Code Style Rules | [`rules/02-code-style.md`](../rules/02-code-style.md) | Coding conventions enforced in all skill and script work (S-01 … S-33) |
-| Testing Rules | [`rules/03-testing.md`](../rules/03-testing.md) | Testing standards for scripts, SKILL.md changes, and CI (T-01 … T-15) |
-| Documentation Rules | [`rules/04-documentation.md`](../rules/04-documentation.md) | Documentation and process standards (D-01 … D-26) |
+
+### Rule Files
+
+Rule files live in `rules/` and are installed to `~/.bob/rules-sdd-workflower/` by the installer.
+They use a zero-padded two-digit numeric prefix that determines load order: lower prefix = higher
+precedence. Files are processed in ascending prefix order (`01` before `02`, and so on).
+See [`specs/constitution.md §2.5`](../specs/constitution.md) for the full naming convention,
+insertion procedure, and renumbering policy.
+
+| Load Order | File | Rule Set | Rule IDs |
+|---|---|---|---|
+| 1 (first) | [`rules/01-critical.md`](../rules/01-critical.md) | Mandatory constraints | C-00 … C-19 |
+| 2 | [`rules/02-code-style.md`](../rules/02-code-style.md) | Coding conventions | S-01 … S-33 |
+| 3 | [`rules/03-testing.md`](../rules/03-testing.md) | Testing standards | T-01 … T-15 |
+| 4 (last) | [`rules/04-documentation.md`](../rules/04-documentation.md) | Documentation standards | D-01 … D-26 |
