@@ -465,6 +465,29 @@ except ImportError:
     print("[WARN]    PyYAML not available — skipping mode install.", file=sys.stderr)
     sys.exit(0)
 
+# Use a literal block representer for multi-line strings so the output
+# stays human-readable (matching the source file style) instead of emitting
+# quoted scalars with backslash line-continuations.
+class _LiteralStr(str):
+    pass
+
+def _literal_representer(dumper, data):
+    if "\n" in data:
+        return dumper.represent_scalar("tag:yaml.org,2002:str", data, style="|")
+    return dumper.represent_scalar("tag:yaml.org,2002:str", data)
+
+def _mark_multiline(obj):
+    """Recursively wrap multi-line strings so they serialise as literal blocks."""
+    if isinstance(obj, dict):
+        return {k: _mark_multiline(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_mark_multiline(v) for v in obj]
+    if isinstance(obj, str) and "\n" in obj:
+        return _LiteralStr(obj)
+    return obj
+
+yaml.add_representer(_LiteralStr, _literal_representer)
+
 mode_src, custom_modes_path, tmp_out = sys.argv[1], sys.argv[2], sys.argv[3]
 
 with open(mode_src, "r", encoding="utf-8") as f:
@@ -503,6 +526,9 @@ if not replaced:
     modes_list.append(mode_entry)
 
 existing_doc["customModes"] = modes_list
+
+# Mark multi-line strings before dumping so they use literal block style
+existing_doc = _mark_multiline(existing_doc)
 
 with open(tmp_out, "w", encoding="utf-8") as f:
     yaml.dump(existing_doc, f, default_flow_style=False, allow_unicode=True, sort_keys=False)
