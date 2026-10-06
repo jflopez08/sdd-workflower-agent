@@ -51,6 +51,7 @@ content that Bob reads directly.
 
 ```bash
 # Clone the repository and run directly from the working tree
+export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
 git clone https://x-token:$GH_TOKEN@github.ibm.com/jfls/sdd-workflower-agent.git
 cd sdd-workflower-agent
 bash install.sh
@@ -59,10 +60,15 @@ bash install.sh
 **Option B — pipe from raw URL (token required for SAML-protected GHE):**
 
 ```bash
-GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
-  curl -fsSL -H "Authorization: token $GH_TOKEN" \
+export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
+curl -fsSL -H "Authorization: token $GH_TOKEN" \
   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh | bash
 ```
+
+> **Why `export`?** Using `GH_TOKEN=value curl …` sets the variable only for `curl`'s
+> environment, not for the `bash` subshell spawned by `| bash`. The install script calls
+> the GitHub API (`/releases/latest`) internally, so the child process needs `GH_TOKEN`
+> in its environment. `export` ensures it is inherited.
 
 > **Tip:** You can also use `op run` to inject secrets automatically:
 > ```bash
@@ -133,13 +139,14 @@ without modifying any destination files.
 ### macOS / Linux
 
 ```bash
-GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential") \
-  bash install.sh --version v1.22.0
+export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
+bash install.sh --version v1.22.0
 ```
 
 Or when piping from raw URL:
 
 ```bash
+export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
 curl -fsSL -H "Authorization: token $GH_TOKEN" \
   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh -o install.sh
 bash install.sh --version v1.22.0
@@ -221,6 +228,7 @@ irm -Headers $headers https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/
 The recommended approach is to clone the repository and run the script locally:
 
 ```bash
+export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
 git clone --depth 1 https://x-token:$GH_TOKEN@github.ibm.com/jfls/sdd-workflower-agent.git
 cd sdd-workflower-agent
 bash install.sh
@@ -229,6 +237,7 @@ bash install.sh
 Or download the script, review it, then run it:
 
 ```bash
+export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
 curl -fsSL -H "Authorization: token $GH_TOKEN" \
   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh -o install.sh
 less install.sh
