@@ -31,7 +31,7 @@
 | Phase 25 | Repository Restructure, Architecture Documentation & `sdd-workflower` Mode | ✅ Complete | v1.18.6 → v1.19.0 |
 | Phase 26 | `sdd-workflower` Agent Alignment, Mode Enhancement & Rule Extraction | ✅ Complete | v1.19.0 → v1.20.0 |
 | Phase 27 | Agent Persona Markdown Migration and Skill Subagent Guidance Standardization | ✅ Complete | v1.20.0 → v1.21.0 |
-| Phase 28 | Rule File Ordering, Skill Metadata & Companion Skills Normalization, CI Enforcement, Installer Redesign, and AGENT.md Scaffolding | 🔄 In Progress | v1.21.0 → v1.22.0 |
+| Phase 28 | Rule File Ordering, Skill Metadata & Companion Skills Normalization, CI Enforcement, Installer Redesign, and AGENT.md Scaffolding | ✅ Complete | v1.21.0 → v1.22.0 |
 
 ### Phase Dependencies
 
@@ -876,25 +876,25 @@ create the three missing persona `.md` files.
 
 ### Exit Criteria
 
-- [ ] All four rule files in `rules/` carry zero-padded numeric prefixes (`01-`–`04-`).
-- [ ] All references to old unordered rule filenames in active files are replaced.
-- [ ] Rule naming convention documented in `specs/constitution.md` and `docs/ARCHITECTURE.md`.
-- [ ] All 17 `SKILL.md` Companion Skills tables use plain skill names only.
-- [ ] All 17 `SKILL.md` files contain `uses_subagents` as a native YAML boolean.
-- [ ] `scripts/validate-skill.sh` enforces `uses_subagents` field presence and type.
-- [ ] `scripts/ci-validate-openers.sh` exists and exits 0 for all compliant `subagent-guide.md` files.
-- [ ] `.github/workflows/skill-lint.yml` includes the opener-compliance step.
-- [ ] `skills/quick-commit/references/subagent-guide.md` and `skills/sdd-plan-next-phase/references/subagent-guide.md` updated to canonical opener form.
-- [ ] All 12 missing skill `README.md` files created and conforming to `sdd-docs/README.md` structure.
-- [ ] `modes/sdd-workflower.yaml` `roleDefinition` contains a **SDD LIFECYCLE AGENT PERSONAS** section listing all 10 personas.
-- [ ] `modes/sdd-workflower.yaml` `customInstructions` explicitly documents the mandatory subagent opener.
-- [ ] `install.sh` and `install.ps1` use dynamic discovery, install the mode via YAML merge, and support `--version`/`--help`/`--dry-run`/`--clean`.
-- [ ] All installer validation scenarios pass (see `validation.md`).
-- [ ] All 6 scoped `AGENT.md` files generated and reviewed.
-- [ ] `docs/` and `README.md` reflect the post-Phase-28 state.
-- [ ] `scripts/ci-lint.sh` and `scripts/ci-validate.sh` exit 0.
-- [ ] Phase 28 snapshot committed to `specs/phases/phase-28/`.
-- [ ] `CHANGELOG.md` updated with Phase 28 entries.
-- [ ] `VERSION` → `1.22.0`; all SKILL.md files synced.
-- [ ] `v1.22.0` tag published and GitHub release visible.
-- [ ] Phase 28 status set to `✅ Complete` only after all above gates pass with evidence.
+- [x] All four rule files in `rules/` carry zero-padded numeric prefixes (`01-`–`04-`).
+- [x] All references to old unordered rule filenames in active files are replaced.
+- [x] Rule naming convention documented in `specs/constitution.md` and `docs/ARCHITECTURE.md`.
+- [x] All 17 `SKILL.md` Companion Skills tables use plain skill names only.
+- [x] All 17 `SKILL.md` files contain `uses_subagents` as a native YAML boolean.
+- [x] `scripts/validate-skill.sh` enforces `uses_subagents` field presence and type.
+- [x] `scripts/ci-validate-openers.sh` exists and exits 0 for all compliant `subagent-guide.md` files.
+- [x] `.github/workflows/skill-lint.yml` includes the opener-compliance step.
+- [x] `skills/quick-commit/references/subagent-guide.md` and `skills/sdd-plan-next-phase/references/subagent-guide.md` updated to canonical opener form.
+- [x] All 12 missing skill `README.md` files created and conforming to `sdd-docs/README.md` structure.
+- [x] `modes/sdd-workflower.yaml` `roleDefinition` contains a **SDD LIFECYCLE AGENT PERSONAS** section listing all 10 personas.
+- [x] `modes/sdd-workflower.yaml` `customInstructions` explicitly documents the mandatory subagent opener.
+- [x] `install.sh` and `install.ps1` use dynamic discovery, install the mode via YAML merge, and support `--version`/`--help`/`--dry-run`/`--clean`.
+- [x] All installer validation scenarios pass (see `validation.md`).
+- [x] All 6 scoped `AGENT.md` files generated and reviewed.
+- [x] `docs/` and `README.md` reflect the post-Phase-28 state.
+- [x] `scripts/ci-lint.sh` and `scripts/ci-validate.sh` exit 0.
+- [x] Phase 28 snapshot committed to `specs/phases/phase-28/`.
+- [x] `CHANGELOG.md` updated with Phase 28 entries.
+- [x] `VERSION` → `1.22.0`; all SKILL.md files synced.
+- [x] `v1.22.0` tag published and GitHub release visible.
+- [x] Phase 28 status set to `✅ Complete` only after all above gates pass with evidence.
