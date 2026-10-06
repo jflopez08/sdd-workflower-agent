@@ -129,16 +129,53 @@ function Get-SkillDirs {
 }
 
 # ---------------------------------------------------------------------------
+# Resolve the latest release tag from GitHub Releases API
+# ---------------------------------------------------------------------------
+function Get-LatestReleaseTag {
+    Write-Info "Resolving latest release tag from $GheHost..."
+
+    $apiUrl = "https://$GheHost/api/v3/repos/$Repo/releases/latest"
+    if ($GheHost -eq "github.com") {
+        $apiUrl = "https://api.$GheHost/repos/$Repo/releases/latest"
+    }
+
+    $authHeaders = @{}
+    if ($GhToken) { $authHeaders["Authorization"] = "token $GhToken" }
+
+    try {
+        $release = Invoke-RestMethod -Uri $apiUrl -Headers $authHeaders -UseBasicParsing -ErrorAction Stop
+        if ($release -and $release.tag_name) {
+            $script:Version = $release.tag_name
+            Write-Info "Resolved latest release: $script:Version"
+            return
+        }
+    } catch {
+        Write-Err "Could not resolve latest release tag from $apiUrl."
+        if (-not $GhToken) { Write-Err "This host may require authentication — try setting `$env:GH_TOKEN." }
+        exit 1
+    }
+
+    Write-Err "Could not resolve latest release tag from $apiUrl."
+    exit 1
+}
+
+# ---------------------------------------------------------------------------
 # Set $script:RepoDir: either the local working tree or a downloaded release tarball
 # ---------------------------------------------------------------------------
 function Set-RepoDir {
-    if (-not $Version) {
-        # No -Version: use the local working tree (directory containing this script)
-        $script:RepoDir = $PSScriptRoot
-        if (-not $script:RepoDir) {
-            # Fallback when invoked via iex/piped
-            $script:RepoDir = (Get-Location).Path
+    if (-not $script:Version) {
+        # Check if running via iex / piped (no $PSScriptRoot and no skills directory in current location)
+        if (-not $PSScriptRoot -or -not (Test-Path (Join-Path $PSScriptRoot "skills"))) {
+            if (-not (Test-Path (Join-Path (Get-Location).Path "skills"))) {
+                Write-Info "Running via pipe/iex with no version specified — fetching latest release..."
+                Get-LatestReleaseTag
+                Get-Release
+                return
+            }
         }
+
+        # No -Version and local source tree found: use the local working tree
+        $script:RepoDir = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
         Write-Info "Installing from local working tree: $($script:RepoDir)"
         return
     }

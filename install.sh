@@ -33,11 +33,13 @@ AGENTS_DIR="${AGENTS_DIR:-${HOME}/.bob/agents}"
 RULES_DIR="${RULES_DIR:-${HOME}/.bob/rules-sdd-workflower}"
 MODES_DIR="${MODES_DIR:-${HOME}/.bob/settings}"
 GH_TOKEN="${GH_TOKEN:-}"
+VERSION="${VERSION:-}"
+SKILL_DIRS=()
 
 # ---------------------------------------------------------------------------
 # Flags (parsed below)
 # ---------------------------------------------------------------------------
-FLAG_VERSION=""
+FLAG_VERSION="${VERSION}"
 FLAG_DRY_RUN=false
 FLAG_CLEAN=false
 FLAG_HELP=false
@@ -113,6 +115,7 @@ Flags:
 
 Environment variables:
   GH_TOKEN     Personal access token for github.ibm.com (required with --version)
+  VERSION      Pin to a specific release tag (overridden by --version)
   SKILLS_DIR   Skills install directory      (default: ~/.bob/skills)
   AGENTS_DIR   Agents install directory      (default: ~/.bob/agents)
   RULES_DIR    Rules install directory       (default: ~/.bob/rules-sdd-workflower)
@@ -147,12 +150,58 @@ discover_skills() {
 }
 
 # ---------------------------------------------------------------------------
+# Resolve the latest release tag from GitHub Releases API
+# ---------------------------------------------------------------------------
+resolve_latest_release() {
+    log_info "Resolving latest release tag from ${GH_HOST}..."
+
+    local api_url="https://${GH_HOST}/api/v3/repos/${REPO}/releases/latest"
+    if [ "${GH_HOST}" = "github.com" ]; then
+        api_url="https://api.${GH_HOST}/repos/${REPO}/releases/latest"
+    fi
+
+    local auth_header=""
+    [ -n "${GH_TOKEN}" ] && auth_header="Authorization: token ${GH_TOKEN}"
+
+    local response
+    if [ -n "${auth_header}" ]; then
+        response=$(curl -sSL -H "${auth_header}" "${api_url}" 2>/dev/null) || true
+    else
+        response=$(curl -sSL "${api_url}" 2>/dev/null) || true
+    fi
+
+    local latest_tag=""
+    if [ -n "${response}" ]; then
+        # Extract "tag_name": "v..."
+        latest_tag=$(echo "${response}" | grep -o '"tag_name": *"[^"]*"' | head -1 | sed 's/"tag_name": *"//;s/"//') || true
+    fi
+
+    if [ -z "${latest_tag}" ]; then
+        log_error "Could not resolve latest release tag from ${api_url}."
+        [ -z "${GH_TOKEN}" ] && log_error "This host may require authentication — try setting GH_TOKEN."
+        exit 1
+    fi
+
+    FLAG_VERSION="${latest_tag}"
+    log_info "Resolved latest release: ${FLAG_VERSION}"
+}
+
+# ---------------------------------------------------------------------------
 # Set REPO_DIR: either the local working tree or a downloaded release tarball
 # ---------------------------------------------------------------------------
 set_repo_dir() {
     if [ -z "${FLAG_VERSION}" ]; then
-        # No --version flag: use the local working tree (the directory containing this script)
-        REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+        # Check if running via stdin/piped script (e.g. curl ... | bash)
+        local script_src="${BASH_SOURCE[0]:-}"
+        if [ -z "${script_src}" ] || [ "${script_src}" = "bash" ] || [ "${script_src}" = "-" ] || [ ! -f "${script_src}" ]; then
+            log_info "Running via stdin/pipe with no version specified — fetching latest release..."
+            resolve_latest_release
+            download_release
+            return
+        fi
+
+        # No --version flag and running from file: use the local working tree
+        REPO_DIR="$(cd "$(dirname "${script_src}")" && pwd)"
         log_info "Installing from local working tree: ${REPO_DIR}"
         return
     fi
