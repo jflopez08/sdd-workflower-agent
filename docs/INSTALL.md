@@ -171,7 +171,18 @@ The installer automatically merges the `sdd-workflower` custom mode into
 - If `python3` is not available, the mode step is skipped with a WARN message and
   manual merge instructions are printed.
 
-**Requirements:** `python3` and `PyYAML` (`pip3 install pyyaml`).
+**Requirements:** `python3` must be in your PATH. No pre-installed `PyYAML` is required.
+
+The installer creates a **temporary Python virtual environment** (`python3 -m venv`) at
+runtime, installs `pyyaml` into it, runs the merge, then deletes the environment. This
+means the mode step works out of the box on:
+
+- **Homebrew Python** (macOS) — where system-level `pip install` is blocked by PEP 668
+- **`pyenv`-managed Python**
+- **Windows Python** from winget, scoop, or the Microsoft Store
+- Any other Python 3.3+ installation
+
+No packages are installed into your system or user site-packages.
 
 > **Manual merge:** If `python3` is unavailable, copy the `sdd-workflower` entry from
 > `modes/sdd-workflower.yaml` and add it to the `customModes` list in

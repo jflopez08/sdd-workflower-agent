@@ -414,15 +414,22 @@ install_mode() {
 
     local tmp_out="${custom_modes}.tmp"
 
+    # Create a temporary venv so pyyaml is available regardless of how Python
+    # was installed (Homebrew, system, pyenv, etc.) without touching system packages.
+    local venv_dir
+    venv_dir=$(mktemp -d)
+    trap 'rm -rf "${venv_dir:-}"' RETURN
+    python3 -m venv "${venv_dir}" >/dev/null 2>&1
+    "${venv_dir}/bin/pip" install --quiet pyyaml >/dev/null 2>&1
+
     local py_exit=0
-    python3 - "${mode_src}" "${custom_modes}" "${tmp_out}" <<'PYEOF' || py_exit=$?
+    "${venv_dir}/bin/python3" - "${mode_src}" "${custom_modes}" "${tmp_out}" <<'PYEOF' || py_exit=$?
 import sys, os
 
 try:
     import yaml
 except ImportError:
     print("[WARN]    PyYAML not available — skipping mode install.", file=sys.stderr)
-    print("[WARN]    Install PyYAML (pip3 install pyyaml) and re-run, or merge manually.", file=sys.stderr)
     sys.exit(0)
 
 mode_src, custom_modes_path, tmp_out = sys.argv[1], sys.argv[2], sys.argv[3]

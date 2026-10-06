@@ -406,6 +406,19 @@ function Install-Mode {
 
     $tmpOut = "$customModes.tmp"
 
+    # Create a temporary venv so pyyaml is available regardless of how Python
+    # was installed (winget, scoop, pyenv-win, etc.) without touching system packages.
+    $venvDir = Join-Path ([System.IO.Path]::GetTempPath()) ("sdd-venv-" + [System.IO.Path]::GetRandomFileName())
+    & $pyExe -m venv $venvDir 2>$null
+    $venvPy  = Join-Path $venvDir "Scripts\python.exe"
+    $venvPip = Join-Path $venvDir "Scripts\pip.exe"
+    if (-not (Test-Path $venvPy)) {
+        # Unix-layout venv (e.g. WSL-style or cross-platform Python on Windows)
+        $venvPy  = Join-Path $venvDir "bin/python3"
+        $venvPip = Join-Path $venvDir "bin/pip"
+    }
+    & $venvPip install --quiet pyyaml 2>$null | Out-Null
+
     $pyScript = @'
 import sys, os
 
@@ -413,7 +426,6 @@ try:
     import yaml
 except ImportError:
     print("[WARN]    PyYAML not available — skipping mode install.", file=sys.stderr)
-    print("[WARN]    Install PyYAML (pip install pyyaml) and re-run, or merge manually.", file=sys.stderr)
     sys.exit(0)
 
 mode_src, custom_modes_path, tmp_out = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -472,9 +484,9 @@ print(f"[ok] {'replaced' if replaced else 'appended'} sdd-workflower entry")
     $pyScriptPath = Join-Path $script:TmpDir "mode_merge.py"
     [System.IO.File]::WriteAllText($pyScriptPath, $pyScript, [System.Text.Encoding]::UTF8)
 
-    $pyExe = if ($py.Source) { $py.Source } else { $py.Name }
-    & $pyExe $pyScriptPath $modeSrc $customModes $tmpOut
+    & $venvPy $pyScriptPath $modeSrc $customModes $tmpOut
     $pyExit = $LASTEXITCODE
+    Remove-Item -Recurse -Force $venvDir -ErrorAction SilentlyContinue
 
     if ($pyExit -ne 0) {
         Write-Err "Mode merge failed (exit $pyExit)."
