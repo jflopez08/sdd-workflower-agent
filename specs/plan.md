@@ -431,7 +431,7 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 ## Phase 28 — Rule File Ordering, Skill Metadata & Companion Skills Normalization, CI Enforcement, Installer Redesign, and AGENT.md Scaffolding
 
 **Target Release:** v1.22.0
-**Status:** 🔄 In Progress
+**Status:** ✅ Complete
 **Depends On:** Phase 27 complete (v1.21.0 released)
 
 ### Objectives
@@ -479,9 +479,9 @@ grep -r 'version:' */SKILL.md | grep -v '1.1.0'
 
 **Assumptions (to be confirmed during implementation):**
 
-- ASSUMPTION-P28-01: The `external-references/custom_modes.yaml` file is treated as read-only
-  reference material and is not modified by the installer. The merge target is exclusively
-  `~/.bob/settings/custom_modes.yaml`.
+- ASSUMPTION-P28-01: The `external-references/custom_modes.yaml` file was treated as read-only
+  reference material and was not modified by the installer. The merge target was exclusively
+  `~/.bob/settings/custom_modes.yaml`. (`external-references/` removed in v1.22.1.)
 - ASSUMPTION-P28-02: `python3` is available on all supported install platforms for the YAML-aware
   mode merge. If absent, the installer skips mode installation and prints a clear manual-merge guide.
 - ASSUMPTION-P28-03: No `AGENT.md` file already exists at any scope in the repository; generation
@@ -821,7 +821,7 @@ follow-up tasks; do not duplicate constitution content verbatim. Add a governanc
 `scripts/ci-lint.sh` (no rule paths; opener check is a new separate script);
 all `specs/phases/**/` frozen snapshots;
 `specs/t26-18-rule-inventory.md` (historical record; preserved unchanged);
-`external-references/custom_modes.yaml` (read-only reference material).
+`external-references/` (removed in v1.22.1 — no longer part of the repository layout).
 
 **Discrepancy requiring a decision task during implementation:**
 

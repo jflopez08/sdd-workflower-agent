@@ -35,7 +35,7 @@ project type; adapt variables as described in the [adaptation table](#per-projec
 
 ### Pattern 1 — Binary Installer
 
-**Reference implementation:** `external-references/install.sh` and `external-references/install.ps1`
+**Reference implementation:** root `install.sh` and `install.ps1` (adapt the binary distribution configuration block).
 
 **Use for:** projects that compile and release platform-specific binaries (Go, Rust, C, etc.).
 
@@ -137,8 +137,8 @@ If neither `install.sh` nor `install.ps1` is present at the repository root, the
 
 Copy the appropriate reference installer and adapt the configuration block:
 
-**Binary project:** copy from `external-references/install.sh` / `external-references/install.ps1`
-and update `REPO`, `GHE_HOST`, `BINARY_NAME`, and `INSTALL_DIR`.
+**Binary project:** use the root `install.sh` / `install.ps1` as a starting point and adapt
+`REPO`, `GHE_HOST`, `BINARY_NAME`, and `INSTALL_DIR` for a binary distribution layout.
 
 **Skill / docs repo:** copy from this repository's root `install.sh` / `install.ps1`
 and update `REPO`, `GH_HOST`, `SKILLS_DIR`, `AGENTS_DIR`, and `SKILL_DIRS`.

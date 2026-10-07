@@ -292,8 +292,8 @@ Note the absence and suggest one of:
 
 **Option A — Create from template**
 Copy the appropriate reference installer and adapt the configuration block:
-- **Binary project:** copy from `external-references/install.sh` / `external-references/install.ps1`
-  and update `REPO`, `GHE_HOST`, `BINARY_NAME`, and `INSTALL_DIR`.
+- **Binary project:** use the root `install.sh` / `install.ps1` as a starting point and adapt
+  `REPO`, `GHE_HOST`, `BINARY_NAME`, and `INSTALL_DIR` for a binary distribution layout.
 - **Skill / docs repo:** copy from this repository's root `install.sh` / `install.ps1`
   and update `REPO`, `GH_HOST`, `SKILLS_DIR`, `AGENTS_DIR`, and `SKILL_DIRS`.
 
@@ -311,8 +311,7 @@ Add an `## Installation` heading that includes the release download URL or
   per-script interfaces, and cleanup behavior.
 - [`references/install-script-guide.md`](references/install-script-guide.md) — Installer patterns,
   archive naming conventions, configurable variables, and per-project-type adaptation.
-- [`external-references/`](../external-references/) — Reference implementations of `install.sh`
-  and `install.ps1` for binary projects.
+- Root [`install.sh`](../../install.sh) / [`install.ps1`](../../install.ps1) — Reference implementations of installer patterns for skill and binary projects.
 
 ## Companion Skills and Agent Personas
 

@@ -9,7 +9,7 @@ orchestrators) working here. Read this before touching any file.
 **Purpose:** A coherent bundle of a custom Bob mode, a skills collection, and agent personas
 delivering a complete spec-driven development (SDD) workflow — from project initialisation and
 phase management through task execution, QA, and release automation.  
-**Version source:** [`VERSION`](VERSION) (plain semver, no `v` prefix, e.g. `1.22.0`).
+**Version source:** [`VERSION`](VERSION) (plain semver, no `v` prefix, e.g. `1.22.1`).
 
 ## Top-Level Entry Points
 

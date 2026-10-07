@@ -166,7 +166,7 @@ Below is an excerpt illustrating a complete, well-formed phase section:
 ### Objectives
 
 - Enrich `sdd-plan-next-phase/SKILL.md` with supporting files and directories following the
-  `external-references/persona-creator/` pattern (references, templates, evals, scripts, eval-viewer).
+  standard skill enrichment pattern (references, templates, evals, scripts, eval-viewer).
 - Add a **Companion Skills** section to `sdd-plan-next-phase/SKILL.md` listing `git-workflows`
   and `github-cli` as companion skills, plus agent personas `git-workflows-runner` and
   `gh-workflows-runner` as delegatable subagents.

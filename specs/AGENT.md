@@ -27,7 +27,6 @@ No skill bodies live here — only specification, planning, and governance files
 | `decisions.md` | Architectural decisions (ADRs) with rationale and alternatives |
 | `risk-register.md` | Identified risks, likelihood, impact, and mitigations |
 | `spec-index.md` | Quick-reference index of all spec documents |
-| `new-skill-candidates.md` | Candidate skills under consideration |
 
 ### Phase Snapshot Archive
 
