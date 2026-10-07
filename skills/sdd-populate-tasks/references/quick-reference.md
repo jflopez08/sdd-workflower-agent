@@ -128,11 +128,6 @@ Identify which task each exit criterion governs and add the check there.
 | Validation | At least 1 runnable `bash` command |
 | Gate | Mirrors the corresponding Exit Criterion; binary |
 
-### Line Limit
-
-Total file length **≤ 500 lines**. If over: merge tasks touching the same file, shorten step
-descriptions, or move background context to a comment.
-
 ---
 
 ## Common Edge Cases

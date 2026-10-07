@@ -234,8 +234,7 @@ Objectives section.>
 
 ## Step 5 — Review, Output, and Delegation
 
-1. Count the lines in the draft. If it would exceed 500 lines, consolidate tasks or move verbose context to reference docs.
-2. Present the full draft to the user in a code block (or offer to write it directly if requested).
+1. Present the full draft to the user in a code block (or offer to write it directly if requested).
 3. Ask the user:
    > "Does this task list look right? Should I write it to `specs/tasks.md`, or do you want to adjust anything first?"
 4. If approved, write the file using `write_file` or `apply_diff`.
