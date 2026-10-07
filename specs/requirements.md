@@ -3,276 +3,206 @@
 ## Problem Statement
 
 The `sdd-workflower-agent` repository ships the **sdd-workflower agent for Bob** — a coherent
-bundle of a custom mode, a skills collection, and agent personas for subagents — that guides
-spec-driven development workflows. Phase 1 addressed metadata completeness and version
-synchronization. Phase 2 addresses two new problems:
+bundle consisting of a custom mode (`sdd-workflower`), a curated collection of 17 Bob skills,
+13 headless subagent personas, and ordered rule files — providing end-to-end guidance for
+spec-driven development (SDD) workflows.
 
-1. **No install mechanism** — Users who want to use these skills must manually clone the
-   repository and copy directories by hand into `~/.bob/skills/`. There is no one-command
-   installer and no documented install path.
+Over successive development phases (Phases 1 through 28), the repository has evolved from an
+ad-hoc skill collection into a mature, rigorously tested, and fully automated agent bundle.
 
-2. **No CI enforcement** — There are no GitHub Actions workflows to gate pull requests on
-   metadata completeness or to automate the release process. The release pipeline relies
-   entirely on the `release-publish` skill being invoked correctly by the engineer.
+### Core Problems Addressed & Current Status
 
-### Phase 1 Problem Statement (retained for context)
+1. **Complete SDD Lifecycle Guidance** — Teams need structured, verifiable workflows for spec-driven
+   development (project bootstrapping, multi-phase roadmap planning, task breakdown with dependency
+   ordering, step-by-step implementation, isolated verification, conventional commits with PRs, code
+   review, and release automation). ✅ **Resolved** across 17 skills in `skills/` and the `sdd-workflower` mode.
 
-1. **Incomplete metadata** — Some skills were missing fields that the `persona-creator` skill
-   standard defines as required (e.g. `display_name`, `short_description`, `iconName`,
-   `example_prompts`). ✅ Resolved in Phase 1.
+2. **Mode-Level Orchestration & Tool Access** — Complex SDD workflows require custom mode orchestration
+   with full tool permissions, clear behavioral rules, structured lifecycle workflows, and strict verification gates.
+   ✅ **Resolved** via `modes/sdd-workflower.yaml` with 10 tool groups and custom workflow prompts.
 
-2. **Version drift** — The `metadata.version` field in every SKILL.md was hand-set and out of
-   sync with git tag releases. ✅ Resolved in Phase 1 via `sync-skill-versions.sh`.
+3. **Subagent Delegation & Context Optimization** — Heavy, repetitive, or parallel workloads (e.g. running
+   multiple QA tools, inspecting git status, validating changelog format, snapshotting phase artifacts) risk
+   exhausting or polluting the main conversation context. ✅ **Resolved** via 13 headless subagent personas in
+   `agent_personas/` conforming to the canonical subagent opener contract and `uses_subagents` metadata.
+
+4. **Rule File Ordering & Lexical Determinism** — Reusable behavioral rules must be loaded deterministically
+   by Bob and agent toolchains without platform-dependent sort discrepancies. ✅ **Resolved** via zero-padded
+   prefixed rule files (`01-critical.md`, `02-code-style.md`, `03-testing.md`, `04-documentation.md`) in `rules/`.
+
+5. **Universal Cross-Platform Installation** — Users require a one-command installer supporting dynamic artifact
+   discovery, safe YAML merging for `custom_modes.yaml`, rule installation into `~/.bob/rules-sdd-workflower/`,
+   persona installation into `~/.bob/agents/`, and flags for custom versions, cleaning, and dry runs.
+   ✅ **Resolved** via `install.sh` (macOS/Linux) and `install.ps1` (Windows PowerShell 5.1+).
+
+6. **Continuous Quality & Schema Enforcement** — All skills, agent personas, rule files, documentation, and
+   openers must be guarded by strict CI linting and evaluation scripts before PR merges or version tagging.
+   ✅ **Resolved** via `scripts/ci-lint.sh`, `scripts/ci-validate.sh`, `scripts/ci-validate-openers.sh`,
+   `scripts/validate-skill.sh`, `scripts/validate_agent.py`, and GitHub Actions workflows.
+
+---
 
 ## Users & Personas
 
 ### Primary Users
 
-1. **Skill consumers** — Bob users who trigger skills from the `sdd-workflower-agent` package. They
-   rely on `display_name`, `short_description`, and `example_prompts` being complete and
-   accurate for discoverability and correct skill activation.
+1. **SDD Practitioners & Bob Users** — Software engineers using Bob to author specs, implement backlog tasks,
+   run multi-language quality checks, and manage project release tags. They interact with the `sdd-workflower` custom
+   mode or invoke skills directly.
+2. **Skill & Persona Maintainers** — Authors who create, modify, or extend skills in `skills/`, agent personas in
+   `agent_personas/`, or rules in `rules/`. They rely on `constitution.md`, linting scripts, and evaluation suites
+   to prevent regressions.
+3. **Automated CI/CD & Release Tooling** — GitHub Actions workflows and release scripts (`scripts/ci-release.sh`,
+   `scripts/release.sh`, `scripts/sync-skill-versions.sh`) that enforce pull request validity and automate tag cuts.
 
-2. **Skill authors / maintainers** — Engineers who add or update skills in this repository.
-   They need a clear metadata contract to follow and an automated version-sync mechanism so
-   they do not have to manually update version fields in every SKILL.md on each release.
-
-3. **Automated release tooling** — The `release-prepare` and `release-publish` skills (and any
-   CI/CD scripts) that produce new git tags. These need a reliable hook to propagate the new
-   version into all SKILL.md metadata blocks. The end-to-end release pipeline is orchestrated
-   by the `sdd-workflower` mode.
+---
 
 ## Goals
 
 ### Functional Goals
 
-#### Phase 1 Goals (✅ Complete)
+1. **Comprehensive SDD Cycle Support** — Provide dedicated, modular skills for every phase of the SDD lifecycle:
+   - *Spec & Phase Management*: `sdd-docs`, `sdd-plan-next-phase`, `sdd-populate-tasks`, `sdd-rotate-phase`, `sdd-status`, `sdd-validate`.
+   - *Task Execution*: `task-implement`, `task-verify`, `task-commit`, `task-merge`.
+   - *Release Management*: `release-prepare`, `release-publish`.
+   - *Version Control & QA*: `git-workflows`, `quick-commit`, `go-qa`, `python-qa`, `rust-qa`.
 
-1. **Metadata completeness** — Every SKILL.md in this repository must contain all required
-   frontmatter fields.
+2. **Custom Mode Orchestration** — Provide `modes/sdd-workflower.yaml` configuring role definition, custom instructions,
+   rule loading instructions, lifecycle subagent personas table, and 10 tool groups.
 
-2. **Version synchronization** — Each time a git tag release is created, the `metadata.version`
-   field in every SKILL.md is updated to match the new tag.
+3. **Subagent Persona Architecture** — Ship 13 Markdown-based agent personas in `agent_personas/` with YAML frontmatter,
+   focused system prompts, minimal tool scopes, canonical opener compliance, and JSON-formatted response summaries.
 
-3. **Audit trail** — A CHANGELOG.md entry is written for each tag.
+4. **Deterministic Rule Hierarchy** — Deliver ordered rule files in `rules/` covering critical invariants, coding styles,
+   testing standards, and documentation guidelines.
 
-#### Phase 2 Goals
+5. **Cross-Platform One-Command Installation** — Provide `install.sh` and `install.ps1` that dynamically discover and install
+   all skills (`~/.bob/skills/<name>/`), personas (`~/.bob/agents/`), rules (`~/.bob/rules-sdd-workflower/`), and merge
+   the custom mode entry into `~/.bob/settings/custom_modes.yaml`.
 
-4. **One-command install** — Any Bob user on macOS, Linux, or Windows can install all skills
-   and agents from this repository into their local Bob environment with a single command:
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/<org>/sdd-workflower-agent/main/install.sh | bash
-   ```
-   This copies all skill directories to `~/.bob/skills/<name>/` and all agent YAML files to
-   `~/.bob/agents/`.
+6. **Automated Version Synchronization & Release Pipeline** — Provide automated scripts to synchronize `metadata.version`
+   across all 17 `SKILL.md` files from `VERSION` and run preflight checks during release operations.
 
-5. **CI metadata gate** — Every pull request to `main` is automatically checked for metadata
-   completeness and YAML validity via a GitHub Actions workflow. Failing PRs cannot be merged.
+7. **CI Quality Gates** — Enforce metadata completeness, YAML frontmatter syntax, `uses_subagents` consistency, canonical
+   subagent openers, changelog formatting, and evaluation suites on every PR and commit.
 
-6. **Automated release pipeline** — The release pipeline (`scripts/ci-release.sh`) automates
-   the sequence: version sync → commit → tag → push → GitHub release creation, replacing
-   the manual `release-publish` skill workflow for tag-cut operations.
+8. **Scoped Repository Scaffolding** — Provide contextual `AGENT.md` files at repository root and throughout subdirectories
+   (`specs/`, `rules/`, `agent_personas/`, `skills/`, `scripts/`) to orient agents working in those scopes.
 
 ### Non-Functional Goals
 
-1. **Minimal surface area** — The version-sync mechanism should touch only `metadata.version`
-   in each SKILL.md; it must not reformat, reorder, or otherwise alter any other frontmatter
-   fields.
+1. **Idempotency & Non-Destructive Operations** — Installers, version sync tools, and phase rotation scripts must be
+   safe to re-run multiple times without data corruption or duplicate entries.
+2. **Minimal Surface Area & Modularity** — Skills remain bounded (≤ 500 lines for core `SKILL.md`), delegating detailed
+   procedures to `references/` or `templates/`.
+3. **Cross-Platform Compatibility** — Scripts and installers run seamlessly across macOS (zsh/bash), Linux (bash),
+   and Windows (PowerShell 5.1+).
+4. **Context Conservation** — Subagents are utilized for token-heavy analysis and validation tasks to keep the primary
+   agent conversation clean and efficient.
 
-2. **Idempotency** — Running the install script or version-sync script against the same tag
-   twice produces no net change.
-
-3. **Correctness** — All automated changes to SKILL.md files must preserve valid YAML
-   frontmatter (the `--- ... ---` delimiters must remain intact and parseable).
-
-4. **Cross-platform install** — The `install.sh` script must work on macOS (zsh/bash) and
-   Linux (bash). The `install.ps1` script must work on Windows PowerShell 5.1+.
+---
 
 ## Non-Goals
 
-1. **Semantic per-skill versioning** — Each skill does not carry its own independent version
-   history. All skills in the repository share the same version, derived from the repository
-   git tag.
+1. **Independent Semantic Per-Skill Versioning** — All 17 skills share the monolithic release version defined in `VERSION`.
+2. **Binary Distribution** — The bundle distributes pure Markdown, YAML, and Shell/PowerShell scripts; no compiled binaries.
+3. **External Registry Hosting** — Distribution relies directly on Git repository cloning and raw URL installer scripts rather
+   than third-party package managers.
+4. **General-Purpose Application Framework** — The agent is tailored specifically to spec-driven development on the Bob platform.
 
-2. **Automated content rewrites** — Phase 1 audits metadata completeness by hand (agent-assisted)
-   and applies targeted patch diffs. There is no general-purpose SKILL.md content generator.
-
-3. **Cross-repository propagation** — Only skills within this repository (`sdd-workflower-agent`) are
-   in scope. Skills installed in `~/.bob/skills/` from other repositories are not touched.
-
-4. **Skill eval infrastructure** — Deferred to Phase 3. No eval runner or eval sets are
-   produced in Phase 2.
-
-5. **Binary distribution** — The install scripts copy source files (SKILL.md + supporting
-   markdown), not compiled binaries. There are no compiled artifacts in this repository.
-
-6. **Registry publishing** — Skills are not submitted to any skill registry or package
-   manager in Phase 2.
+---
 
 ## Primary User Flows
 
-### Flow 1: Skill metadata audit and patch (Phase 1 — complete)
+### Flow 1: Complete Task Lifecycle (Implement → Verify → Commit → Merge)
 
-1. An agent reads each SKILL.md in the repository.
-2. It compares the frontmatter against the required metadata schema (from `persona-creator`).
-3. For each missing or malformed field it computes the correct value and applies a targeted diff.
-4. The patched SKILL.md files are committed.
+1. **Implement**: User requests task execution; Bob invokes `task-implement` to read `specs/tasks.md`, execute steps, and track progress via `update_todo_list`.
+2. **Verify**: Bob runs `task-verify` to execute task verification commands, run unit/integration suites, and produce a verification report.
+3. **Commit**: Bob runs `task-commit` to stage changed files, format a conventional commit message, create a feature branch (`feature/<task-id>`), and open a PR.
+4. **Merge**: Bob runs `task-merge` to review the diff across 5 quality dimensions, rebase onto `main`, delete the feature branch, and update `specs/tasks.md`.
 
-### Flow 2: Tag-triggered version update (Phase 1 — complete)
+### Flow 2: Phase Snapshot and Rotation (`sdd-rotate-phase`)
 
-1. A maintainer creates a new git tag (e.g. `v1.1.0`) via `release-publish` or the `sdd-workflower` mode release pipeline.
-2. The version-sync script reads the VERSION file (or the new tag) to determine the new version.
-3. The script updates `metadata.version` in every SKILL.md to the new version string.
-4. The updated files are staged and committed as part of the release commit.
+1. User or orchestrator invokes `/sdd-rotate-phase` at phase completion.
+2. Skill validates phase exit criteria and spawns `sdd-snapshot-agent` to archive `specs/plan.md`, `specs/tasks.md`, and `specs/validation.md` into `specs/phases/phase-XX/`.
+3. `specs/phases/README.md` is updated with phase metadata.
+4. Root `specs/tasks.md` and `specs/validation.md` are reset and prepared for Phase N+1.
+5. All changes are committed with a standardized rotation commit message.
 
-### Flow 5: Install skills via one-liner (Phase 2)
+### Flow 3: One-Command Installation & Upgrade
 
-1. A Bob user visits the repository README or runs the install command:
+1. User executes the installer one-liner:
    ```bash
    curl -fsSL https://raw.githubusercontent.com/<org>/sdd-workflower-agent/main/install.sh | bash
    ```
-2. The script auto-detects the latest GitHub release tag (or uses `$VERSION`).
-3. The repository is cloned at that tag into a temporary directory.
-4. All skill directories are copied to `~/.bob/skills/<skill-name>/`.
-5. All agent YAML files are copied to `~/.bob/agents/`.
-6. The script prints a summary of installed skills and their versions.
-7. The user can immediately use the skills in Bob without restarting.
+   *(or PowerShell equivalent `irm .../install.ps1 | iex` on Windows)*.
+2. Installer clones repository, discovers all skills, personas, and rules dynamically.
+3. Copies skills to `~/.bob/skills/`, personas to `~/.bob/agents/`, rules to `~/.bob/rules-sdd-workflower/`.
+4. Merges `modes/sdd-workflower.yaml` safely into `~/.bob/settings/custom_modes.yaml`.
+5. Prints summary report of installed artifacts.
 
-### Flow 6: Upgrade skills to a new version (Phase 2)
+### Flow 4: Subagent-Assisted Parallel QA & Checks
 
-1. A Bob user re-runs the install command (or sets `VERSION=v1.2.0`).
-2. The script overwrites the existing skill directories with the new version.
-3. No manual cleanup is required; the install is idempotent.
+1. When a skill (e.g. `release-publish`, `task-verify`, `go-qa`, `python-qa`, `rust-qa`) needs parallel or heavy execution, it constructs a canonical opener.
+2. Bob executes `spawn_subagent` passing the persona identifier (e.g. `agent_personas/release-preflight-test-suite.md`).
+3. The subagent executes in an isolated context and returns a compact JSON summary.
+4. The parent skill parses the JSON and proceeds without context bloat.
 
-### Flow 7: CI PR gate enforces metadata completeness (Phase 2)
+### Flow 5: Automated Release Pipeline
 
-1. A contributor opens a pull request to `main`.
-2. GitHub Actions triggers the `skill-lint` workflow.
-3. `scripts/ci-lint.sh` is run against all SKILL.md files.
-4. If any required field is missing or YAML is invalid, the check fails and the PR is blocked.
-5. The contributor fixes the metadata and pushes; the check passes on re-run.
-
-### Flow 8: Automated release via ci-release.sh (Phase 2)
-
-1. A maintainer runs `./scripts/ci-release.sh 1.2.0` (or equivalent via `release-publish` skill).
-2. Preflight checks pass (clean tree, VERSION file matches, tag does not exist).
-3. `sync-skill-versions.sh` updates all `metadata.version` fields to `"1.2.0"`.
-4. Changes are committed as `chore: sync skill versions to v1.2.0`.
-5. Annotated tag `v1.2.0` is created and pushed.
-6. GitHub release `v1.2.0` is created with `RELEASE_NOTES.md` as the body.
+1. Maintainer runs `./scripts/ci-release.sh <version>`.
+2. Preflight checks verify a clean working tree and test suite health.
+3. `sync-skill-versions.sh` updates `metadata.version` across all 17 `SKILL.md` files to match `<version>`.
+4. Git commit and annotated tag `v<version>` are created and pushed.
+5. GitHub release is created with release notes.
 
 ---
 
-### Flow 3: Skill creation and modification in managed directories (Phase 1 — ongoing)
+## Constraints & Governance
 
-1. A contributor creates or modifies a SKILL.md in one of the managed skill directories
-   (see `constitution.md` §7.5 for the authoritative list).
-2. Before making any changes, the contributor **activates the `skill-creator` skill** to
-   ensure the frontmatter schema, description quality, and `example_prompts` standards are
-   applied correctly.
-3. They follow `skill-creator` guidance during authoring or editing.
-4. After the change, they run the V-01 metadata completeness check to confirm no required
-   fields were inadvertently dropped.
-5. For new skills, `metadata.version` is set to `"1.0"` (the initial placeholder) and will
-   be overwritten by the version-sync script at the next tag release.
+### Skill & Agent Modification Constraints
 
-### Flow 4: Agent persona creation for subagent-enhanced skills (Phase 1 — ongoing)
+- **Skill Authoring Standard:** Any modifications to files in `skills/` must conform to `specs/constitution.md` (§1.1), include all mandatory frontmatter fields (including `uses_subagents: true|false`), maintain `SKILL.md` line bounds (≤ 500 lines), and include a `README.md`.
+- **Agent Persona Standard:** Any persona added to `agent_personas/` must be a `.md` file with valid YAML frontmatter, focused description, system prompt, minimal tool list, and structured output schema (`specs/constitution.md` §1.3).
+- **Rule File Standard:** Rule files in `rules/` must carry zero-padded numeric prefixes (`01-` through `04-`), follow strict markdown styling, and avoid duplicate rule identifiers (`specs/constitution.md` §2.5).
 
-1. A skill author decides to enhance an existing skill to leverage subagents (e.g. to
-   reduce main-context token usage or parallelize work across focused agents).
-2. Before authoring any agent persona YAML file, the contributor **activates the
-   `persona-creator` skill** (`use_skill("persona-creator")`) to ensure identity design,
-   system prompt structure, tool selection, output schema, and behavior constraints are
-   correctly defined.
-3. They follow the `persona-creator` guided workflow: identity design → system prompt →
-   tool selection → output schema → behavior constraints.
-4. The resulting YAML file is placed in `agents/` at the repository root.
-5. The enhancement is treated as a `MINOR` version bump per `constitution.md` §8.1.
+### Platform & Environment Constraints
+
+- **Cross-Platform Compatibility:** Shell scripts target POSIX / bash 3.2+ (macOS/Linux). Windows scripts target PowerShell 5.1+.
+- **Dependencies:** Relies on standard tooling (`git`, `sed`, `awk`, `grep`, `python3`). Python scripts use the standard library only (no external pip dependencies).
 
 ---
 
-## Constraints
+## Current Status & Success Criteria
 
-### Skill Modification Constraint
+### Operational Status (v1.22.0)
 
-- **Managed skill directories:** Whenever any file in the skill directories listed in
-  `constitution.md` §7.5 is created, modified, or enhanced, the `skill-creator` skill must
-  be activated prior to making changes. This applies to agents and human contributors alike.
-- **Rationale:** `skill-creator` enforces the metadata schema defined in §1.1 of the
-  constitution, preventing drift in `display_name`, `short_description`, `iconName`, and
-  `example_prompts` that would otherwise require a future audit pass.
+| Area | Current Status | Verification Gate |
+|------|----------------|-------------------|
+| **Skills Collection** | 17 operational skills in `skills/` | Validated by `scripts/validate-skill.sh` and `ci-lint.sh` |
+| **Agent Personas** | 13 headless subagents in `agent_personas/` | Validated by `scripts/validate_agent.py` and `ci-validate.sh` |
+| **Custom Mode** | `modes/sdd-workflower.yaml` with 10 tool groups | Validated by custom mode schema tests and installer merge checks |
+| **Rule Files** | 4 ordered files in `rules/` (`01-` to `04-`) | Verified lexical load order and reference integrity |
+| **Installers** | `install.sh` and `install.ps1` with flags (`--version`, `--clean`, `--dry-run`) | Validated across 14 test matrices |
+| **CI Automation** | Full GitHub Actions workflows (`ci-lint`, `ci-validate`, `ci-validate-openers`) | Verified on pull requests and pushes |
+| **Documentation & Scaffolding** | Complete `docs/`, `specs/`, and 6 scoped `AGENT.md` files | Synchronized at v1.22.0 |
 
-### Agent Persona Constraint
+---
 
-- **Agent persona directory:** Whenever any agent persona YAML file is created or modified
-  in `agents/`, the `persona-creator` skill must be activated prior to making changes.
-  This applies to agents and human contributors alike.
-- **Rationale:** `persona-creator` enforces correct identity design, system prompt structure,
-  minimal tool selection, canonical output schema, and behavior constraints — ensuring
-  subagent personas introduced by skill enhancements are reliable and consistent.
-- **Reference:** `constitution.md` §7.6, `decisions.md` DEC-008.
+## Resolved Questions & Architectural Decisions
 
-### Platform Constraints
+- ✅ **ADR DEC-001 / DEC-002**: Three-part semver (`1.x.y`) used across all skills; synchronized automatically via `scripts/sync-skill-versions.sh`.
+- ✅ **ADR DEC-041 / DEC-042 / DEC-044**: Repository renamed to `sdd-workflower-agent`; custom mode named `sdd-workflower`; personas unified in `agent_personas/`.
+- ✅ **ADR DEC-043**: Deprecated monolithic skills `task-run` and `release-run` in favor of orchestrator workflows in `modes/sdd-workflower.yaml`.
+- ✅ **ADR DEC-P28-01**: Created `release-preflight-*` persona definitions in `agent_personas/` and enforced canonical subagent openers in CI via `scripts/ci-validate-openers.sh`.
 
-- **Shell environment**: macOS (zsh) and Linux (bash). Scripts must be POSIX-compatible or
-  explicitly target bash 3.2+.
-- **Dependencies**: Only tools available in a standard macOS developer environment are permitted
-  (`git`, `sed`, `awk`, `grep`, `python3`). No external package managers.
-- **YAML parsing**: Frontmatter is delimited by `---` on its own line. Scripts must handle both
-  `version: "1.0"` (quoted) and `version: 1.0` (unquoted) formats.
-
-### Operational Constraints
-
-- **Non-destructive edits**: The version-sync script must never truncate a SKILL.md body. It
-  only modifies the `version:` line inside the frontmatter block.
-- **Dry-run mode**: The version-sync script and release script must support a `--dry-run` flag
-  that prints changes without writing them.
-- **Install idempotency**: The install scripts must be safe to run multiple times. Re-running
-  upgrades skills to the requested version without leaving stale files.
-- **No side effects outside target directories**: The install scripts must only write to
-  `SKILLS_DIR` and `AGENTS_DIR`. They must not modify shell rc files or system paths.
-
-## Success Criteria
-
-### Phase 1 Success Criteria (✅ Complete)
-
-1. **Metadata completeness**: Running a metadata audit against all SKILL.md files produces zero
-   missing-field findings.
-2. **Version sync correctness**: After the version-sync script runs for tag `v1.1.0`, every
-   SKILL.md has `metadata.version: "1.1.0"` in its frontmatter.
-3. **YAML validity**: All modified SKILL.md files parse as valid YAML frontmatter.
-4. **No content corruption**: The body of every SKILL.md is byte-for-byte identical after a
-   version-only sync.
-5. **Idempotency**: Running the script twice in a row produces no second commit.
-
-### Phase 2 Success Criteria
-
-6. **Install works on macOS/Linux**: Running `bash install.sh` installs all 17 skill directories
-   to `~/.bob/skills/` and any agents to `~/.bob/agents/` without error.
-7. **Install works on Windows**: Running `install.ps1` installs all 17 skill directories to
-   `$HOME\.bob\skills\` and any agents to `$HOME\.bob\agents\` without error.
-8. **CI lint gate blocks bad PRs**: A PR that introduces a SKILL.md missing a required field
-   fails the `skill-lint` GitHub Actions check.
-9. **ci-release.sh dry-run succeeds**: `DRY_RUN=true ./scripts/ci-release.sh 1.2.0` exits 0.
-10. **Release tag v1.2.0 published**: After Phase 2, git tag `v1.2.0` exists and all SKILL.md
-    files carry `metadata.version: "1.2.0"`.
-
-## Open Questions
-
-- [ ] Should `install.sh` also verify that `~/.bob/` exists and warn if it does not (indicating
-  Bob is not installed)? **Decision pending — see DEC-009.**
-- [ ] Should the `release.yml` workflow also update the `install.sh` default `REPO` variable
-  automatically, or should that be a one-time setup? **Assumed one-time setup for Phase 2.**
-
-### Resolved Questions (Phase 1)
-
-- ✅ `metadata.version` uses three-part semver `"1.1.0"` — see DEC-001.
-- ✅ Version-sync is triggered explicitly by the release skill — see DEC-002.
-- ✅ No skills opt out of repository-wide version sync.
+---
 
 ## Version History
 
-- **Phase 1 baseline** (initial): Requirements drafted for skill metadata audit and version sync.
-- **Phase 1 amendment**: Added Flows 3 and 4; added Skill Modification and Agent Persona
-  Constraints.
-- **Phase 2 baseline**: Rewrote Problem Statement, added Goals 4–6, added Flows 5–8, updated
-  Non-Goals, added Phase 2 Success Criteria, updated Constraints.
+- **Phase 1 baseline**: Initial requirements for metadata completeness and version synchronization.
+- **Phase 2 baseline**: Added installer scripts, CI PR lint gates, and automated release pipeline.
+- **Phase 25 baseline**: Repository restructure, skills consolidation under `skills/`, `agent_personas/` rename, and `modes/sdd-workflower.yaml` creation.
+- **Phase 26 baseline**: Generalization of mode scope, extraction of reusable rules into `rules/`, and 10 tool-group permissions.
+- **Phase 27 baseline**: Migration of agent personas to Markdown and standardization of subagent invocation guidance.
+- **Phase 28 baseline**: Numeric rule file ordering (`01-`…`04-`), `uses_subagents` boolean metadata across all 17 skills, CI canonical opener enforcement, full skill `README.md` coverage, installer redesign with dynamic discovery and flags, and scoped `AGENT.md` scaffolding (v1.22.0).
