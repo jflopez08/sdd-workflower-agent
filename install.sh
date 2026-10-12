@@ -5,7 +5,7 @@
 #   bash install.sh [--version <tag>] [--dry-run] [--clean] [--help]
 #
 # Flags:
-#   --version <tag>   Install a specific release tag (e.g. v1.22.0).
+#   --version <tag>   Install a specific release tag (e.g. v1.22.2).
 #                     Without this flag the installer copies from the local working tree.
 #   --dry-run         Print all actions without modifying any destination files.
 #   --clean           Remove stale unordered rule filenames and warn about orphaned skills.

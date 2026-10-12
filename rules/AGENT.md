@@ -54,7 +54,8 @@ CI enforcement via `scripts/ci-validate.sh` is planned but not yet active.
 1. Choose the **next available unused prefix integer** (append to the sequence — do not
    insert in the middle unless you renumber surrounding files).
 2. Name it `<NN>-<slug>.md` following the pattern above.
-3. Register it in `docs/ARCHITECTURE.md` rule files table.
+3. Register it in `docs/ARCHITECTURE.md` rule files table and in the rule file list in
+   `modes/sdd-workflower.yaml` (operating rule 11), using the full numbered filename.
 4. Update this `AGENT.md` file with the new entry in the inventory table.
 
 ## Renumbering Existing Files

@@ -2,7 +2,7 @@
 
 **Phase:** 28 — Rule File Ordering, Skill Metadata & Companion Skills Normalization, CI Enforcement, Installer Redesign, and AGENT.md Scaffolding
 
-**Version:** v1.21.0 → v1.22.0
+**Version:** v1.21.0 → v1.22.0 (patch releases v1.22.1, v1.22.2 tracked in `CHANGELOG.md`)
 
 **Target Release:** `v1.22.0`
 

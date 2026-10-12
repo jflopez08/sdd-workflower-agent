@@ -175,17 +175,17 @@ ad-hoc skill collection into a mature, rigorously tested, and fully automated ag
 
 ## Current Status & Success Criteria
 
-### Operational Status (v1.22.0)
+### Operational Status (v1.22.2)
 
 | Area | Current Status | Verification Gate |
 |------|----------------|-------------------|
 | **Skills Collection** | 17 operational skills in `skills/` | Validated by `scripts/validate-skill.sh` and `ci-lint.sh` |
 | **Agent Personas** | 13 headless subagents in `agent_personas/` | Validated by `scripts/validate_agent.py` and `ci-validate.sh` |
 | **Custom Mode** | `modes/sdd-workflower.yaml` with 10 tool groups | Validated by custom mode schema tests and installer merge checks |
-| **Rule Files** | 4 ordered files in `rules/` (`01-` to `04-`) | Verified lexical load order and reference integrity |
+| **Rule Files** | 4 ordered files in `rules/` (`01-` to `04-`); `modes/sdd-workflower.yaml` references the numbered filenames | Verified lexical load order and reference integrity |
 | **Installers** | `install.sh` and `install.ps1` with flags (`--version`, `--clean`, `--dry-run`) | Validated across 14 test matrices |
 | **CI Automation** | Full GitHub Actions workflows (`ci-lint`, `ci-validate`, `ci-validate-openers`) | Verified on pull requests and pushes |
-| **Documentation & Scaffolding** | Complete `docs/`, `specs/`, and 6 scoped `AGENT.md` files | Synchronized at v1.22.0 |
+| **Documentation & Scaffolding** | Complete `docs/`, `specs/`, and 6 scoped `AGENT.md` files | Synchronized at v1.22.2 |
 
 ---
 
@@ -206,3 +206,4 @@ ad-hoc skill collection into a mature, rigorously tested, and fully automated ag
 - **Phase 26 baseline**: Generalization of mode scope, extraction of reusable rules into `rules/`, and 10 tool-group permissions.
 - **Phase 27 baseline**: Migration of agent personas to Markdown and standardization of subagent invocation guidance.
 - **Phase 28 baseline**: Numeric rule file ordering (`01-`…`04-`), `uses_subagents` boolean metadata across all 17 skills, CI canonical opener enforcement, full skill `README.md` coverage, installer redesign with dynamic discovery and flags, and scoped `AGENT.md` scaffolding (v1.22.0).
+- **Post-Phase-28 patches**: v1.22.1 (installer and `sdd-populate-tasks` fixes, `external-references/` removed); v1.22.2 (`modes/sdd-workflower.yaml` rule file paths corrected to `01-critical.md` … `04-documentation.md`).

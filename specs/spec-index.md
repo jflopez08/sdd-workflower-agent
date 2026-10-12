@@ -185,6 +185,7 @@ Use this file to quickly answer:
 | SPEC-147 | `sdd-workflower.yaml` SDD lifecycle agent personas section and mandatory opener instruction | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-G+H`](plan.md), [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml) |
 | SPEC-148 | Redesigned `install.sh` and `install.ps1` with dynamic discovery, mode installation, and new flags | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-I`](plan.md), [`install.sh`](../install.sh), [`install.ps1`](../install.ps1), [`docs/INSTALL.md`](../docs/INSTALL.md) |
 | SPEC-149 | Documentation refresh: `README.md`, `docs/ARCHITECTURE.md`, `docs/INSTALL.md`, `specs/constitution.md`, `specs/spec-index.md` updated for post-Phase-28 state | Implemented | Phase 28 (v1.22.0) | [`plan.md §Phase 28 WS-K`](plan.md) |
+| SPEC-150 | `modes/sdd-workflower.yaml` rule file references corrected to numbered filenames (`01-critical.md` … `04-documentation.md`) | Implemented | Patch (v1.22.2) | [`modes/sdd-workflower.yaml`](../modes/sdd-workflower.yaml), [`rules/`](../rules/), [`constitution.md §2.5`](constitution.md) |
 
 ---
 
@@ -452,3 +453,4 @@ This file should remain concise and index-oriented. Detailed design belongs in l
 - **v4.1** (Phase 26 baseline): Promoted SPEC-130–SPEC-135 (Phase 25 deliverables) to `Implemented`. Added SPEC-136–SPEC-141 (Phase 26 deliverables) as `Planned`.
 - **v4.2** (Phase 26, T26-05): Updated document title and introductory description to canonical "sdd-workflower agent for Bob" bundle identity (DEC-044).
 - **v4.3** (Phase 28, T28-15): Added SPEC-142 (rule file prefixed naming), SPEC-143 (`uses_subagents` frontmatter field), SPEC-144 (`validate-skill.sh` enforcement), SPEC-145 (opener convention + `ci-validate-openers.sh`), SPEC-146 (skill `README.md` files), SPEC-147 (`sdd-workflower.yaml` agent personas section), SPEC-148 (installer redesign), and SPEC-149 (documentation refresh) as Implemented Phase 28 items.
+- **v4.4** (Patch v1.22.2): Added SPEC-150 (`modes/sdd-workflower.yaml` rule file references corrected to numbered filenames) as Implemented.

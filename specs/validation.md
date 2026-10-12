@@ -2,7 +2,7 @@
 
 **Phase:** 28 — Rule File Ordering, Skill Metadata & Companion Skills Normalization, CI Enforcement, Installer Redesign, and AGENT.md Scaffolding
 **Status:** ✅ Complete
-**Tag:** v1.22.0
+**Tag:** v1.22.0 (latest patch: v1.22.2)
 
 > **Phase 27 validation** is archived at [`specs/phases/phase-27/validation.md`](phases/phase-27/validation.md).
 
@@ -102,6 +102,14 @@
 | Gate | Task | Required | Result | Evidence |
 |------|------|----------|--------|----------|
 | `AGENT.md` files generated at all required scopes | T28-16 | ✅ Yes | [x] | Generated 6 scoped `AGENT.md` files (`/AGENT.md`, `specs/`, `rules/`, `agent_personas/`, `skills/`, `scripts/`) |
+
+### Patch Release v1.22.2 — Mode Rule Filename Fix
+
+| Gate | Required | Result | Evidence |
+|------|----------|--------|----------|
+| `modes/sdd-workflower.yaml` references `01-critical.md` … `04-documentation.md` | ✅ Yes | [x] | `for f in 01-critical 02-code-style 03-testing 04-documentation; do grep -q "rules-sdd-workflower/$f.md" modes/sdd-workflower.yaml && test -f rules/$f.md; done` |
+| `VERSION` file reads `1.22.2`; all `SKILL.md` files synced | ✅ Yes | [x] | `cat VERSION`; `scripts/sync-skill-versions.sh` |
+| `release-notes/RELEASE_NOTES.md` passes changelog validation | ✅ Yes | [x] | `scripts/validate-changelog.sh release-notes/RELEASE_NOTES.md CHANGELOG.md` |
 
 ---
 

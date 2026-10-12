@@ -123,7 +123,7 @@ Both `install.sh` and `install.ps1` support the following flags:
 
 | Flag (bash) | Flag (PowerShell) | Description |
 |---|---|---|
-| `--version <tag>` | `-Version <tag>` | Download and install a specific release tag (e.g. `v1.22.0`). Without this flag the installer uses the local working tree. |
+| `--version <tag>` | `-Version <tag>` | Download and install a specific release tag (e.g. `v1.22.2`). Without this flag the installer uses the local working tree. |
 | `--dry-run` | `-DryRun` | Print all intended actions without modifying any destination files. Exit 0. |
 | `--clean` | `-Clean` | Remove stale unordered rule filenames (`critical.md`, `code-style.md`, etc.) and warn about orphaned skill directories not present in the current release. |
 | `--help` | `-Help` | Print usage text and exit 0. |
@@ -140,7 +140,7 @@ without modifying any destination files.
 
 ```bash
 export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
-bash install.sh --version v1.22.0
+bash install.sh --version v1.22.2
 ```
 
 Or when piping from raw URL:
@@ -149,14 +149,14 @@ Or when piping from raw URL:
 export GH_TOKEN=$(op read "op://Tools/GHES-PAT/credential")
 curl -fsSL -H "Authorization: token $GH_TOKEN" \
   https://raw.github.ibm.com/jfls/sdd-workflower-agent/main/install.sh -o install.sh
-bash install.sh --version v1.22.0
+bash install.sh --version v1.22.2
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
 $env:GH_TOKEN = op read "op://Tools/GHES-PAT/credential"
-.\install.ps1 -Version v1.22.0
+.\install.ps1 -Version v1.22.2
 Remove-Item Env:GH_TOKEN
 ```
 
@@ -303,7 +303,7 @@ existing skill directories are replaced cleanly and the mode entry is updated in
 git pull && bash install.sh
 
 # Upgrade to a specific version (downloads from GitHub Releases)
-bash install.sh --version v1.22.0
+bash install.sh --version v1.22.2
 ```
 
 ### Stale artifact cleanup

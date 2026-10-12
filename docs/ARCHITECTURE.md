@@ -39,7 +39,7 @@ QA checks concurrently, snapshotting phase artifacts).
 sdd-workflower-agent/
 ├── README.md                        # Human overview and quick-reference skill table
 ├── CONTRIBUTING.md                  # Version policy and release checklist
-├── VERSION                          # Single source of truth for the current version (e.g. "1.22.0")
+├── VERSION                          # Single source of truth for the current version (e.g. "1.22.2")
 ├── CHANGELOG.md                     # Keep a Changelog format; updated on every release
 │
 ├── modes/                           # Custom Bob mode definitions

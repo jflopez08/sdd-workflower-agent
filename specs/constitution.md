@@ -1,6 +1,6 @@
 # sdd-workflower Agent for Bob — Project Constitution
 
-**Version:** 1.9 (Phase 28)
+**Version:** 1.10 (Patch v1.22.2)
 **Applies to:** All contributors, agents, and automated tooling working in this repository.
 
 ---
@@ -142,6 +142,9 @@ rules/<NN>-<slug>.md
 - `<slug>` — lowercase kebab-case descriptive name (e.g. `critical`, `code-style`).
 
 Examples: `01-critical.md`, `02-code-style.md`, `03-testing.md`, `04-documentation.md`.
+
+The `modes/sdd-workflower.yaml` operating rule that tells Bob which rule files to read must
+reference these full numbered filenames (corrected in v1.22.2).
 
 #### Load Order
 
@@ -510,3 +513,4 @@ This rule applies to all contributors, agents, and automated tooling.
 | 1.7 | Phase 28 | Added §2.5 (Rule File Naming Convention) documenting zero-padded two-digit prefix format, load order, insertion procedure, renumbering implications, and CI validation (T28-03) |
 | 1.8 | Phase 28 | Added `uses_subagents` as a required frontmatter field in §1.1 (T28-15); updated optional fields note to reference `uses_subagents` ordering |
 | 1.9 | Phase 28 | Added §9.3 (AGENT.md Update Policy) requiring scoped `AGENT.md` updates in the same PR as structural changes (T28-16) |
+| 1.10 | Patch v1.22.2 | §2.5: added note that Bob mode YAML must reference the full numbered rule filenames, and that references were corrected in `modes/sdd-workflower.yaml` |
