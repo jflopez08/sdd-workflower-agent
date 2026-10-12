@@ -1,7 +1,7 @@
 ## [v1.22.2] - 2026-10-12
 
 ### Fixed
-- **`modes/sdd-workflower.yaml`** — corrected rule file paths in operating rule 11 to the installed numbered filenames (`01-critical.md`, `02-code-style.md`, `03-testing.md`, `04-documentation.md`); the mode previously referenced unprefixed names that do not exist in `~/.bob/rules-sdd-workflower/` (`fix(modes)`, 0bbbe51).
+- **`modes/sdd-workflower.yaml`** — corrected rule file paths in operating rule 11 to the installed numbered filenames (`01-critical.md`, `02-code-style.md`, `03-testing.md`, `04-documentation.md`); the mode previously referenced unprefixed names that do not exist in `~/.bob/rules-sdd-workflower/` (`fix(modes)`, 2067a98).
 
 ### Changed
 - **`VERSION`, `skills/*/SKILL.md`, `README.md`, `AGENT.md`, `docs/ARCHITECTURE.md`, `docs/INSTALL.md`, `install.sh`** — version references updated to 1.22.2 (`chore(release)`).
